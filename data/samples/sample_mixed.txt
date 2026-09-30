@@ -1,0 +1,24 @@
+#TOPIC: OOP-02-DongGoi
+#TAGS: midterm, ly-thuyet
+[MCQ|D:1]
+TAGS: midterm, code-tracing
+Q: Tính đóng gói là gì?
+A. Che giấu dữ liệu bên trong đối tượng
+B. Kế thừa từ lớp cha
+C. Đa hình lúc runtime
+D. Trừu tượng hóa giao diện
+ANS: A
+HINT: Nhớ 4 tính chất OOP.
+SOLUTION: A đúng vì đóng gói là che giấu dữ liệu. B/C/D là tính chất khác.
+---
+#TOPIC: OOP-03-KeThua
+[TF|D:2]
+Q: Cho lớp Dog extends Animal, xét các nhận định:
+a. Dog kế thừa thuộc tính của Animal
+b. Java cho phép Dog extends 2 lớp
+c. Có thể override phương thức của Animal
+d. Mọi Animal đều là Dog
+ANS: D S D S
+HINT: Java đơn kế thừa lớp.
+SOLUTION: a-Đúng do kế thừa, b-Sai do đơn kế thừa, c-Đúng do override, d-Sai.
+---

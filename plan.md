@@ -1,0 +1,234 @@
+# SmartExam – Plan chi tiết (bản chốt mới nhất)
+
+> Nguồn ý tưởng: `moodle/moodle` README – Open Source Learning Platform, tạo môi trường học cá nhân hóa trên 1 hệ thống robust, secure, integrated cho educator / admin / learner.
+> SmartExam là bản thu gọn: ôn tập từ tài liệu sẵn có -> sinh đề cá nhân hóa, nội dung OOP HUST để ôn giữa kì / cuối kì.
+
+## 1. Ràng buộc đã chốt
+
+1. **Java thuần:** không Spring Boot. JDK 17+ + `com.sun.net.httpserver.HttpServer` built-in.
+2. **DB:** SQLite file `smartexam.db` – 0 cài đặt, demo local.
+3. **Thời gian:** 5-6 tuần, demo `http://localhost:8080`.
+4. **AI/OCR:** không làm. Chỉ feed file chuẩn `.txt` hoặc `.json` (MCQ 4 đáp án + TF cụm 4 ý a-d).
+5. **App:** website, frontend HTML/CSS/JS thuần gọi JSON API Java.
+
+Lib ngoài tối thiểu: `sqlite-jdbc-3.x.jar`, `gson-2.x.jar`. Build Maven. Chi phí **0 VNĐ**.
+
+## 2. Kiến trúc tổng thể
+
+```text
+Browser (public/*.html + app.js, fetch JSON)
+  -> Web (Server.java:8080, Router.java, *Handler.java, SessionStore.java)
+  -> Service (AuthService, CourseService, QuestionService, ExamGenerator, GradingService, RecommendationService)
+  -> DAO (Database.java + *Dao.java via JDBC)
+  -> SQLite smartexam.db + data/materials/*.{txt,json} (Admin copy file vào project)
+```
+
+Luồng dữ liệu: `TXT (gõ tay) -> tools/extract_txt.py -> JSON chuẩn -> TxtExtractor/JsonExtractor (Java) -> DB questions/options -> sinh đề -> làm bài -> tutorial sau nộp`.
+
+## 3. Cấu trúc thư mục (thực tế)
+
+```text
+PROJECT/
+├── plan.md (file này)
+├── txt_format.md (spec TXT v1.1)
+├── README.md
+├── pom.xml
+├── resources/schema.sql
+├── tools/extract_txt.py (convert TXT->JSON, đã test OK)
+├── data/materials/ (file TXT/JSON do Admin bỏ vào project)
+├── data/samples/sample_mixed.txt (1 MCQ + 1 TF mẫu)
+├── data/samples/sample_mixed.json (output đã verify)
+├── smartexam.db (tạo tự động)
+├── src/main/java/com/smartexam/
+│   ├── Main.java
+│   ├── model/ (User abstract, Student, Admin, Course, Topic, LearningMaterial,
+│   │   Question abstract [qtype MCQ/TF], MultipleChoiceQuestion, TrueFalseQuestion,
+│   │   Tag [EXAM/SKILL], StudentProfile, Exam [MIDTERM/FINAL/MIXED],
+│   │   ExamQuestion, Attempt, Answer, LearningProgress)
+│   ├── dao/ (Database, UserDao, CourseDao, TopicDao, MaterialDao,
+│   │   QuestionDao, TagDao, ExamDao, AttemptDao, GenericDao)
+│   ├── service/ (AuthService, CourseService, DocumentExtractor interface,
+│   │   ExtractorFactory, TxtExtractor, JsonExtractor, QuestionService,
+│   │   ExamGenerator Strategy [Random/Topic/Weakness], GradingService,
+│   │   RecommendationService)
+│   ├── web/ (Server, Router, SessionStore, AuthHandler, CourseHandler,
+│   │   MaterialHandler, QuestionHandler, TagHandler, ExamHandler, StatsHandler)
+│   └── util/ (JsonUtil, Password SHA-256+salt, Validator)
+└── public/ (index, dashboard, courses, bank, exam-new, exam-take, result)
+```
+
+## 4. Mô hình OOP chi tiết
+
+```text
+User {id, username, passwordHash, role} <|-- Student
+                                     <|-- Admin
+Course {id, name} 1-* Topic {id, courseId, name, order_index}
+Topic 1-* LearningMaterial {id, topicId, title, filePath}
+Topic 1-* Question
+
+Question {id, topicId, qtype, content, difficulty 1-3, status PENDING/APPROVED,
+  tags[], analysis?, hint?, reasoning?, solution?}
+  + boolean validateAnswer(AnswerInput a) {abstract}
+  + double calculateScore(AnswerInput a) {abstract}
+  <|-- MultipleChoiceQuestion {options[4], correctIndex} (input int 0-3, score 0/1)
+  <|-- TrueFalseQuestion {statements[4] {text, correctBool}} (input boolean[4],
+       score k=4:1.0, k=3:0.5, k=2:0.25, k=1:0.1, k=0:0)
+
+Tag {id, name, type EXAM/SKILL} *-* Question (question_tags).
+Lọc chương dùng topicId, không dùng tag CHAPTER.
+Exam {id, title, examType MIDTERM/FINAL/MIXED, createdBy, timeLimitSec, createdAt}
+Exam 1-* ExamQuestion {examId, questionId, order}
+Attempt {id, examId, studentId, startedAt, submittedAt, score}
+Attempt 1-* Answer {attemptId, questionId, selected TEXT, score}
+```
+
+Pattern báo cáo: Strategy (`ExamGenerator`), Factory (`ExtractorFactory`), DAO (`GenericDao`).
+
+## 5. Thiết kế DB (SQLite, cú pháp đã fix)
+
+```sql
+CREATE TABLE users(id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, role TEXT NOT NULL);
+CREATE TABLE courses(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL);
+CREATE TABLE topics(id INTEGER PRIMARY KEY AUTOINCREMENT, course_id INTEGER NOT NULL REFERENCES courses(id), name TEXT NOT NULL, order_index INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE materials(id INTEGER PRIMARY KEY AUTOINCREMENT, topic_id INTEGER NOT NULL REFERENCES topics(id), title TEXT NOT NULL, file_path TEXT NOT NULL);
+CREATE TABLE questions(id INTEGER PRIMARY KEY AUTOINCREMENT, topic_id INTEGER NOT NULL REFERENCES topics(id), qtype TEXT NOT NULL, content TEXT NOT NULL, difficulty INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT 'PENDING', analysis TEXT, hint TEXT, reasoning TEXT, solution TEXT);
+CREATE TABLE options(id INTEGER PRIMARY KEY AUTOINCREMENT, question_id INTEGER NOT NULL REFERENCES questions(id), idx INTEGER NOT NULL, text TEXT NOT NULL, is_correct INTEGER NOT NULL, explanation TEXT);
+CREATE TABLE tags(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE NOT NULL, type TEXT NOT NULL);
+CREATE TABLE question_tags(question_id INTEGER NOT NULL REFERENCES questions(id), tag_id INTEGER NOT NULL REFERENCES tags(id), PRIMARY KEY(question_id, tag_id));
+CREATE TABLE exams(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, exam_type TEXT NOT NULL, time_limit_sec INTEGER NOT NULL, created_by INTEGER NOT NULL REFERENCES users(id), created_at TEXT NOT NULL);
+CREATE TABLE exam_questions(exam_id INTEGER NOT NULL REFERENCES exams(id), question_id INTEGER NOT NULL REFERENCES questions(id), q_order INTEGER NOT NULL, PRIMARY KEY(exam_id, question_id));
+CREATE TABLE attempts(id INTEGER PRIMARY KEY AUTOINCREMENT, exam_id INTEGER NOT NULL REFERENCES exams(id), student_id INTEGER NOT NULL REFERENCES users(id), score REAL NOT NULL DEFAULT 0, started_at TEXT NOT NULL, submitted_at TEXT);
+CREATE TABLE answers(id INTEGER PRIMARY KEY AUTOINCREMENT, attempt_id INTEGER NOT NULL REFERENCES attempts(id), question_id INTEGER NOT NULL REFERENCES questions(id), selected TEXT NOT NULL, score REAL NOT NULL DEFAULT 0);
+-- MCQ: selected "0".."3", score 0/1. TF: selected JSON "[1,0,1,0]", score 0/0.1/0.25/0.5/1.0
+```
+
+`mastery = SUM(answer.score)/SUM(max_score)` theo topic/tag (MCQ max 1, TF max 1.0).
+
+## 6. Quy chuẩn file đầu vào (TXT -> JSON -> DB)
+
+### 6.1 TXT v1.1 (spec đầy đủ ở `txt_format.md`)
+
+- `#TOPIC` bắt buộc trước block đầu, khớp mã §6.3.
+- `#TAGS` file + `TAGS:` block **merge union**, lower-case.
+- Block kết thúc `---`. Header `[MCQ|D:1]` / `[TF|D:2]`.
+- MCQ: `Q/A/B/C/D/ANS(A-D)`. TF: `Q/a/b/c/d/ANS(D S D S)`.
+- Optional tutorial: `HINT:/ANALYSIS:/REASONING:/SOLUTION:/EXPLAIN_A..D/a..d`. Dòng tiếp nối nối vào field trước.
+- Sai 1 block bỏ block đó, giữ block đúng + `errors[]`.
+
+Ví dụ (khớp `data/samples/sample_mixed.txt`):
+
+```text
+#TOPIC: OOP-02-DongGoi
+#TAGS: midterm, ly-thuyet
+[MCQ|D:1]
+TAGS: midterm, code-tracing
+Q: Tính đóng gói là gì?
+A. Che giấu dữ liệu bên trong đối tượng
+B. Kế thừa từ lớp cha
+C. Đa hình lúc runtime
+D. Trừu tượng hóa giao diện
+ANS: A
+HINT: Nhớ 4 tính chất OOP.
+SOLUTION: A đúng vì đóng gói là che giấu dữ liệu. B/C/D là tính chất khác.
+---
+#TOPIC: OOP-06-KetTapKeThua
+[TF|D:2]
+Q: Cho lớp Dog extends Animal, xét các nhận định:
+a. Dog kế thừa thuộc tính của Animal
+b. Java cho phép Dog extends 2 lớp
+c. Có thể override phương thức của Animal
+d. Mọi Animal đều là Dog
+ANS: D S D S
+HINT: Java đơn kế thừa lớp.
+SOLUTION: a-Đúng, b-Sai, c-Đúng, d-Sai.
+---
+```
+
+Convert: `python tools/extract_txt.py data/samples/sample_mixed.txt -o data/samples/sample_mixed.json` (đã test: 2 câu, 0 lỗi).
+
+### 6.2 JSON v1 (chuẩn lưu trữ, ví dụ rút gọn từ file đã verify)
+
+```json
+{
+  "topic": "OOP-02-DongGoi",
+  "tags": ["midterm", "ly-thuyet"],
+  "questions": [
+    {"type": "MCQ", "content": "...", "difficulty": 1, "tags": ["midterm", "code-tracing"],
+     "options": ["...", "...", "...", "..."], "answer": 0,
+     "hint": "...", "solution": "..."},
+    {"type": "TF", "content": "...", "difficulty": 2, "tags": ["midterm"],
+     "statements": [{"text": "...", "answer": true}, {"text": "...", "answer": false},
+                    {"text": "...", "answer": true}, {"text": "...", "answer": false}],
+     "hint": "...", "solution": "..."}
+  ]
+}
+```
+
+Validate: MCQ `options==4, answer 0-3`; TF `statements==4`; tags tự tạo nếu chưa có. Import xong `PENDING`, Admin duyệt `APPROVED` mới public.
+
+### 6.3 Nội dung HUST (theo `OOP23/Slide/Bai 01..12`)
+
+Course duy nhất: `IT3100 – OOP (HUST)`.
+
+| Mã topic | Slide gốc | Gợi ý |
+|---|---|---|
+| OOP-01-TongQuan | Bai 01 - Tong quan OOP | midterm |
+| OOP-02-JavaUML | Bai 02 - Co ban Java va UML | midterm |
+| OOP-03-TruuTuongDongGoi | Bai 03 - Truu tuong hoa va Dong goi | midterm |
+| OOP-04-KhoiTaoDT | Bai 04 - Khoi tao va su dung doi tuong | midterm |
+| OOP-05-XayDungLop | Bai 05 - Ky thuat xay dung lop | midterm |
+| OOP-06-KetTapKeThua | Bai 06 - Ket tap va ke thua | midterm |
+| OOP-07-KyThuatKeThua | Bai 07 - Mot so ky thuat trong ke thua | midterm/final |
+| OOP-08-DaHinh | Bai 08 - Da hinh | final |
+| OOP-09-Generic | Bai 09 - Lap trinh tong quat | final |
+| OOP-10-Exception | Bai 10 - Ngoai le | final |
+| OOP-11-JavaFX | Bai 11 - JavaFX | final |
+| OOP-12-ClassDiagram | Bai 12 - Bieu do lop | final |
+
+Tags seed: EXAM `midterm/final`, SKILL `ly-thuyet/code-tracing/code-writing`.
+Sinh đề **chỉ lọc chương liên quan** (topicIds + tags người tạo chọn). `examType` chỉ là nhãn + gợi ý (midterm 01-07, final 07-12). Tỉ lệ mặc định 65% MCQ + 35% TF.
+
+### 6.4 Tutorial 4 nấc sau khi nộp
+
+DB: `questions(analysis,hint,reasoning,solution)` + `options.explanation`.
+MVP bắt buộc `solution`, 3 nấc còn lại optional.
+`GET exam` không trả giải thích; `POST attempts` mới trả. `result.html` mở stepper `Phân tích -> Hint -> Suy nghĩ + giải thích từng ý -> Lời giải`, `topics.order_index` gợi ý chương yếu tiếp theo.
+
+## 7. API (`/api`)
+
+| Method | Endpoint | Quyền | Mô tả |
+|---|---|---|---|
+| POST | /api/register, /api/login, /api/logout | guest | auth cookie SESSION |
+| GET/POST | /api/courses, /api/topics?courseId= | all/admin | list (all) / tạo (admin) |
+| POST | /api/materials/upload (.txt/.json <2MB) | admin | Admin bỏ file vào project, trả {imported, errors[]} |
+| GET | /api/questions?topicId=&status=&qtype=&tag= | all | lọc MCQ/TF + tag |
+| POST | /api/questions/import | admin | paste text/JSON |
+| GET/POST | /api/tags | all/admin | list / tạo tag |
+| PUT/DELETE | /api/questions/:id | admin | duyệt/sửa/xóa + gán tag |
+| POST | /api/exams/generate {count, topicIds, tags, examType, strategy} | student | mặc định 65/35 |
+| GET | /api/exams/:id | student | đề thi, chưa có solution |
+| POST | /api/attempts {examId, answers[]} | student | chấm + trả tutorial 4 nấc |
+| GET | /api/stats/:studentId | student | mastery SUM(score)/SUM(max) |
+
+## 8. Tính năng MVP (P0)
+
+**Sinh viên:** login, dashboard mastery, lọc tag, tạo đề 3 strategy + examType, làm bài countdown, xem lịch sử + tutorial sau nộp. Không upload.
+**Admin (duy nhất upload):** copy/upload TXT/JSON, import PENDING private -> duyệt APPROVED public, CRUD course/topic/tag, sửa đáp án + giải thích, stats theo tag.
+P1: tự luận, PDF/DOCX, OCR, forum, AI.
+Nghiệm thu: Admin upload TXT+JSON 20 câu (13 MCQ + 7 TF) -> duyệt -> sinh đề 20 câu 65/35 <2s -> chấm đúng THPT -> dashboard + tutorial hiện đủ.
+
+## 9. Kế hoạch 5-6 tuần
+
+- **W1:** Maven, schema.sql, Model, Auth + index.html.
+- **W2:** Course/Topic/Tag + upload (admin) + courses.html.
+- **W3:** Txt/JsonExtractor (MCQ+TF cụm 4 ý + tutorial fields) + bank.html duyệt.
+- **W4:** ExamGenerator 65/35 + exam-new/take + GradingService THPT.
+- **W5:** Stats mastery + dashboard/result (tutorial stepper) + seed IT3100 12 topics, 60 MCQ + 30 TF.
+- **W6:** test full flow, UML + slide demo local.
+
+## 10. Rủi ro
+
+- HttpServer multipart thủ công -> giới hạn 2MB, chỉ txt/json, validate trước insert.
+- SQLite lock -> 1 connection + synchronized DAO.
+- Handler lẫn logic -> Handler chỉ parse JSON + gọi Service.
+- Nhập tutorial 4 nấc tốn công -> MVP chỉ bắt buộc solution.
