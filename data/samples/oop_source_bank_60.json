@@ -1,0 +1,1566 @@
+{
+  "source": "PROJECT/data/OOP Tests (OOP_20202, OOP_test1, Test 1, Test 2, final exams)",
+  "count": 60,
+  "questions": [
+    {
+      "topic": "OOP-05-XayDungLop",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Modifier nào có thể dùng để khai báo một trường của lớp Java?",
+      "options": [
+        "abstract",
+        "final",
+        "native",
+        "synchronized"
+      ],
+      "answer": 1,
+      "hint": "Phân biệt modifier dành cho field và modifier dành cho phương thức.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "final có thể áp dụng cho field để ngăn gán lại sau khi khởi tạo.",
+      "solution": "Đáp án B. final có thể áp dụng cho field để ngăn gán lại sau khi khởi tạo."
+    },
+    {
+      "topic": "OOP-05-XayDungLop",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Từ khóa nào không thể dùng làm modifier cho một phương thức Java?",
+      "options": [
+        "abstract",
+        "protected",
+        "private",
+        "const"
+      ],
+      "answer": 3,
+      "hint": "Java dùng final thay cho ý nghĩa hằng số.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "const là từ khóa dự trữ nhưng không được Java sử dụng để khai báo phương thức.",
+      "solution": "Đáp án D. const là từ khóa dự trữ nhưng không được Java sử dụng để khai báo phương thức."
+    },
+    {
+      "topic": "OOP-05-XayDungLop",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Hai lớp cùng package, một lớp gọi phương thức private của lớp kia. Kết quả là gì?",
+      "options": [
+        "Gọi được bình thường",
+        "Lỗi biên dịch",
+        "Lỗi khi chạy",
+        "Chỉ cảnh báo"
+      ],
+      "answer": 1,
+      "hint": "private có phạm vi hẹp hơn package-private.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "private chỉ cho phép truy cập bên trong chính lớp khai báo, kể cả hai lớp cùng package.",
+      "solution": "Đáp án B. private chỉ cho phép truy cập bên trong chính lớp khai báo, kể cả hai lớp cùng package."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Lớp cha có protected int calculate(int x). Khai báo ghi đè nào hợp lệ ở lớp con?",
+      "options": [
+        "private int calculate(int x)",
+        "public int calculate(int x)",
+        "public double calculate(int x)",
+        "static int calculate(int x)"
+      ],
+      "answer": 1,
+      "hint": "Kiểm tra chữ ký, kiểu trả về và mức truy cập.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Override được phép mở rộng quyền truy cập từ protected lên public và phải giữ kiểu trả về tương thích.",
+      "solution": "Đáp án B. Override được phép mở rộng quyền truy cập từ protected lên public và phải giữ kiểu trả về tương thích."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Lớp cha có public String getName(). Phương thức nào ở lớp con gây lỗi do kiểu trả về?",
+      "options": [
+        "public String getName()",
+        "public void getName(String s)",
+        "public void getName()",
+        "public String getTen()"
+      ],
+      "answer": 2,
+      "hint": "Overload khác tham số; override giữ chữ ký.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Cùng chữ ký getName() nhưng đổi kiểu trả về từ String sang void nên không thể override.",
+      "solution": "Đáp án C. Cùng chữ ký getName() nhưng đổi kiểu trả về từ String sang void nên không thể override."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Modifier nào ngăn một phương thức bị ghi đè ở lớp con?",
+      "options": [
+        "protected",
+        "final",
+        "public",
+        "transient"
+      ],
+      "answer": 1,
+      "hint": "Tìm modifier khóa hành vi kế thừa.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Phương thức final được kế thừa nhưng không thể override.",
+      "solution": "Đáp án B. Phương thức final được kế thừa nhưng không thể override."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Cho Student(String name, int age). Constructor nào là overload hợp lệ?",
+      "options": [
+        "int Student()",
+        "Student(int age, String name)",
+        "void Student(String name)",
+        "Student(String name, int age)"
+      ],
+      "answer": 1,
+      "hint": "Constructor không có kiểu trả về.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Student(int, String) là constructor và có danh sách tham số khác constructor ban đầu.",
+      "solution": "Đáp án B. Student(int, String) là constructor và có danh sách tham số khác constructor ban đầu."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Muốn gọi một constructor khác trong cùng lớp, cú pháp nào đúng?",
+      "options": [
+        "this(args);",
+        "super.this(args);",
+        "new this(args);",
+        "constructor(args);"
+      ],
+      "answer": 0,
+      "hint": "Phân biệt this(...) và super(...).",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "this(args) gọi constructor khác của cùng lớp và phải là câu lệnh đầu tiên.",
+      "solution": "Đáp án A. this(args) gọi constructor khác của cùng lớp và phải là câu lệnh đầu tiên."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Trong constructor lớp con, lời gọi constructor lớp cha tường minh phải nằm ở đâu?",
+      "options": [
+        "Bất kỳ vị trí nào",
+        "Câu lệnh đầu tiên",
+        "Câu lệnh cuối cùng",
+        "Sau khi gán mọi field"
+      ],
+      "answer": 1,
+      "hint": "Java phải khởi tạo phần lớp cha trước.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "super(args) phải là câu lệnh đầu tiên của constructor lớp con.",
+      "solution": "Đáp án B. super(args) phải là câu lệnh đầu tiên của constructor lớp con."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Khi nào trình biên dịch Java cung cấp constructor mặc định?",
+      "options": [
+        "Luôn luôn",
+        "Khi lớp không khai báo constructor nào",
+        "Khi mọi field là private",
+        "Khi lớp là public"
+      ],
+      "answer": 1,
+      "hint": "Một phương thức void trùng tên lớp không phải constructor.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Constructor mặc định chỉ được sinh nếu lớp không có bất kỳ constructor tự khai báo nào.",
+      "solution": "Đáp án B. Constructor mặc định chỉ được sinh nếu lớp không có bất kỳ constructor tự khai báo nào."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Lớp cha chỉ có Super(int x), lớp con không khai báo constructor. Điều gì xảy ra?",
+      "options": [
+        "Chạy bình thường",
+        "Lỗi biên dịch vì super() không tồn tại",
+        "Lỗi NullPointerException",
+        "Java tự tạo Super()"
+      ],
+      "answer": 1,
+      "hint": "Xét lời gọi super() ngầm định.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Constructor mặc định của lớp con ngầm gọi super(), nhưng lớp cha không có constructor không tham số.",
+      "solution": "Đáp án B. Constructor mặc định của lớp con ngầm gọi super(), nhưng lớp cha không có constructor không tham số."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Khi tạo một đối tượng lớp con, constructor nào bắt đầu thực thi trước?",
+      "options": [
+        "Constructor lớp con",
+        "Constructor lớp cha",
+        "Cả hai đồng thời",
+        "Không xác định"
+      ],
+      "answer": 1,
+      "hint": "Phần kế thừa phải được khởi tạo trước.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Chuỗi khởi tạo đi từ lớp cha xuống lớp con.",
+      "solution": "Đáp án B. Chuỗi khởi tạo đi từ lớp cha xuống lớp con."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Cho final int z = 17; sau đó thực hiện z = -1;. Kết quả là gì?",
+      "options": [
+        "z bằng -1",
+        "Lỗi biên dịch",
+        "ArithmeticException",
+        "z vẫn bằng 17 và chỉ có cảnh báo"
+      ],
+      "answer": 1,
+      "hint": "final hạn chế phép gán lại.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Biến local final chỉ được gán một lần.",
+      "solution": "Đáp án B. Biến local final chỉ được gán một lần."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Kiểu nào sau đây có thể dùng trực tiếp trong switch của Java 17?",
+      "options": [
+        "double",
+        "long",
+        "String",
+        "float"
+      ],
+      "answer": 2,
+      "hint": "Nhớ các kiểu integral phù hợp, enum và String.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "switch hỗ trợ String, nhưng không hỗ trợ long, float hoặc double.",
+      "solution": "Đáp án C. switch hỗ trợ String, nhưng không hỗ trợ long, float hoặc double."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Sau khi gọi void change(int x) với một biến int, phép gán x bên trong phương thức ảnh hưởng thế nào đến biến gọi?",
+      "options": [
+        "Biến gọi luôn đổi",
+        "Biến gọi không đổi",
+        "Chỉ đổi nếu x là final",
+        "Gây lỗi biên dịch"
+      ],
+      "answer": 1,
+      "hint": "Mọi tham số Java đều truyền theo giá trị.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Java truyền bản sao giá trị int nên việc gán tham số không đổi biến bên ngoài.",
+      "solution": "Đáp án B. Java truyền bản sao giá trị int nên việc gán tham số không đổi biến bên ngoài."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Phương thức nhận int[] a và thực hiện a[0]++. Điều gì xảy ra với mảng của bên gọi?",
+      "options": [
+        "Phần tử đầu tăng",
+        "Mảng không đổi",
+        "Tham chiếu bên gọi thành null",
+        "Lỗi vì mảng bất biến"
+      ],
+      "answer": 0,
+      "hint": "Truyền tham trị của một tham chiếu vẫn chia sẻ đối tượng.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Bản sao tham chiếu vẫn trỏ tới cùng đối tượng mảng nên thay đổi phần tử được quan sát bên ngoài.",
+      "solution": "Đáp án A. Bản sao tham chiếu vẫn trỏ tới cùng đối tượng mảng nên thay đổi phần tử được quan sát bên ngoài."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Với for (int value : array) value++;, mảng ban đầu thay đổi thế nào?",
+      "options": [
+        "Mọi phần tử tăng",
+        "Chỉ phần tử đầu tăng",
+        "Không phần tử nào đổi",
+        "Mảng bị xóa"
+      ],
+      "answer": 2,
+      "hint": "Enhanced for không cung cấp vị trí để gán ngược.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "value là biến cục bộ nhận bản sao từng phần tử nguyên thủy.",
+      "solution": "Đáp án C. value là biến cục bộ nhận bản sao từng phần tử nguyên thủy."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Cho String s = \"ab\" + \"12\"; String t = \"ab\" + 12; String u = new String(\"ab12\");. Kết quả s == t và s == u là gì?",
+      "options": [
+        "true, true",
+        "true, false",
+        "false, true",
+        "false, false"
+      ],
+      "answer": 1,
+      "hint": "== so sánh tham chiếu của String.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "s và t là hằng biểu thức cùng dùng chuỗi trong pool; u là đối tượng mới.",
+      "solution": "Đáp án B. s và t là hằng biểu thức cùng dùng chuỗi trong pool; u là đối tượng mới."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Cho Integer a = new Integer(10); int b = 10;. Biểu thức a == b cho kết quả gì?",
+      "options": [
+        "true",
+        "false",
+        "Lỗi biên dịch",
+        "Phụ thuộc JVM"
+      ],
+      "answer": 0,
+      "hint": "Một toán hạng primitive có thể kích hoạt unboxing.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "a được unbox thành int trước khi so sánh với b.",
+      "solution": "Đáp án A. a được unbox thành int trước khi so sánh với b."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Từ khóa new chủ yếu thực hiện việc gì?",
+      "options": [
+        "Chỉ khai báo biến",
+        "Cấp phát đối tượng và gọi constructor",
+        "Giải phóng bộ nhớ",
+        "Nạp package"
+      ],
+      "answer": 1,
+      "hint": "Phân biệt khai báo tham chiếu và tạo đối tượng.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "new tạo đối tượng trên heap, khởi tạo nó qua constructor rồi trả về tham chiếu.",
+      "solution": "Đáp án B. new tạo đối tượng trên heap, khởi tạo nó qua constructor rồi trả về tham chiếu."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Field int và field tham chiếu chưa được gán tường minh có giá trị mặc định nào?",
+      "options": [
+        "1 và null",
+        "0 và null",
+        "0 và đối tượng rỗng",
+        "Không có giá trị"
+      ],
+      "answer": 1,
+      "hint": "Quy tắc này áp dụng cho field, không áp dụng cho biến local.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Field số nguyên mặc định bằng 0 và field tham chiếu mặc định bằng null.",
+      "solution": "Đáp án B. Field số nguyên mặc định bằng 0 và field tham chiếu mặc định bằng null."
+    },
+    {
+      "topic": "OOP-05-XayDungLop",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Trong static main, gọi trực tiếp increase() là phương thức instance mà không có đối tượng. Kết quả?",
+      "options": [
+        "Gọi được",
+        "Lỗi biên dịch",
+        "In giá trị mặc định",
+        "Lỗi chỉ khi chạy"
+      ],
+      "answer": 1,
+      "hint": "static thuộc lớp, instance thuộc đối tượng.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Ngữ cảnh static không có this nên cần một đối tượng để gọi phương thức instance.",
+      "solution": "Đáp án B. Ngữ cảnh static không có this nên cần một đối tượng để gọi phương thức instance."
+    },
+    {
+      "topic": "OOP-05-XayDungLop",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Một field static counter được tăng trong mỗi constructor. Hai đối tượng mới dùng counter như thế nào?",
+      "options": [
+        "Mỗi đối tượng có counter riêng",
+        "Cùng chia sẻ một counter",
+        "counter luôn bằng 0",
+        "Không thể truy cập trong constructor"
+      ],
+      "answer": 1,
+      "hint": "static chỉ có một bản cho mỗi class loader.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Field static thuộc lớp và được chia sẻ bởi mọi thể hiện.",
+      "solution": "Đáp án B. Field static thuộc lớp và được chia sẻ bởi mọi thể hiện."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Điều gì quyết định hai phương thức có overload hợp lệ?",
+      "options": [
+        "Khác kiểu trả về",
+        "Khác danh sách tham số",
+        "Khác tên biến local",
+        "Khác mức truy cập בלבד"
+      ],
+      "answer": 1,
+      "hint": "Xét chữ ký phương thức.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Overload được phân biệt bằng tên cùng danh sách tham số khác nhau; kiểu trả về không đủ.",
+      "solution": "Đáp án B. Overload được phân biệt bằng tên cùng danh sách tham số khác nhau; kiểu trả về không đủ."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Hai khai báo method(int... a) và method(int[] a) trong cùng lớp có hợp lệ không?",
+      "options": [
+        "Có, là overload",
+        "Không, cùng chữ ký sau biên dịch",
+        "Có nếu khác mức truy cập",
+        "Chỉ hợp lệ trong abstract class"
+      ],
+      "answer": 1,
+      "hint": "Varargs được biên dịch thành mảng.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Varargs int... được biểu diễn như int[] nên hai khai báo trùng chữ ký.",
+      "solution": "Đáp án B. Varargs int... được biểu diễn như int[] nên hai khai báo trùng chữ ký."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Java đánh giá toán hạng của biểu thức số học theo thứ tự nào?",
+      "options": [
+        "Phải sang trái",
+        "Trái sang phải",
+        "Ngẫu nhiên",
+        "Theo giá trị lớn trước"
+      ],
+      "answer": 1,
+      "hint": "Tách thứ tự đánh giá khỏi độ ưu tiên toán tử.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Các toán hạng được đánh giá từ trái sang phải, dù độ ưu tiên vẫn quyết định cách nhóm phép toán.",
+      "solution": "Đáp án B. Các toán hạng được đánh giá từ trái sang phải, dù độ ưu tiên vẫn quyết định cách nhóm phép toán."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Khai báo void A() trong lớp A là gì?",
+      "options": [
+        "Constructor",
+        "Phương thức instance tên A",
+        "Destructor",
+        "Khối static"
+      ],
+      "answer": 1,
+      "hint": "Constructor không khai báo kiểu trả về.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Có kiểu trả về void nên đây là phương thức, không phải constructor.",
+      "solution": "Đáp án B. Có kiểu trả về void nên đây là phương thức, không phải constructor."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "A() gọi this(10), rồi lần lượt in 1 và 2. Sau đó phương thức void A() in 4 và 3. new A().A() in gì?",
+      "options": [
+        "1 2 4 3",
+        "2 1 3 4",
+        "1 4 2 3",
+        "Chỉ 1 2"
+      ],
+      "answer": 0,
+      "hint": "Phân biệt constructor A() và phương thức void A().",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Constructor A(int) in 1, A() in 2; lời gọi phương thức A() tiếp tục in 4 rồi 3.",
+      "solution": "Đáp án A. Constructor A(int) in 1, A() in 2; lời gọi phương thức A() tiếp tục in 4 rồi 3."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Chuỗi lời gọi overload method(\"JAVA\") cuối cùng nối bao nhiêu lần từ JAVA nếu các tham số lần lượt là s1, s2=s1+s1, s3=s1+s2?",
+      "options": [
+        "3 lần",
+        "4 lần",
+        "5 lần",
+        "6 lần"
+      ],
+      "answer": 3,
+      "hint": "Đếm số bản sao trong từng tham số.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Kết quả s1+s2+s3 gồm 1 + 2 + 3 = 6 lần chuỗi JAVA.",
+      "solution": "Đáp án D. Kết quả s1+s2+s3 gồm 1 + 2 + 3 = 6 lần chuỗi JAVA."
+    },
+    {
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Setter mang lại lợi ích nào so với field public?",
+      "options": [
+        "Luôn chạy nhanh hơn",
+        "Có thể kiểm tra dữ liệu trước khi gán",
+        "Cho phép đa kế thừa",
+        "Tự động lưu database"
+      ],
+      "answer": 1,
+      "hint": "Đóng gói là kiểm soát truy cập trạng thái.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Setter tạo điểm kiểm soát để kiểm tra và bảo vệ bất biến của đối tượng.",
+      "solution": "Đáp án B. Setter tạo điểm kiểm soát để kiểm tra và bảo vệ bất biến của đối tượng."
+    },
+    {
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Thành phần nào nên mô tả dịch vụ lớp cung cấp mà không buộc người dùng biết cài đặt?",
+      "options": [
+        "Giao diện công khai",
+        "Biến local",
+        "Bytecode riêng",
+        "Stack frame"
+      ],
+      "answer": 0,
+      "hint": "Tách what khỏi how.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Giao diện công khai là hợp đồng sử dụng; chi tiết cài đặt được che giấu.",
+      "solution": "Đáp án A. Giao diện công khai là hợp đồng sử dụng; chi tiết cài đặt được che giấu."
+    },
+    {
+      "topic": "OOP-06-KetTapKeThua",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Lớp OTo chứa một field DongCo. Quan hệ phù hợp nhất giữa OTo và DongCo là gì?",
+      "options": [
+        "Kế thừa",
+        "Kết tập/bao chứa",
+        "Ghi đè",
+        "Nạp chồng"
+      ],
+      "answer": 1,
+      "hint": "Phân biệt is-a và has-a.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "OTo có một DongCo thay vì là một DongCo, nên đây là quan hệ has-a.",
+      "solution": "Đáp án B. OTo có một DongCo thay vì là một DongCo, nên đây là quan hệ has-a."
+    },
+    {
+      "topic": "OOP-06-KetTapKeThua",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "OToTai extends OTo và OTo extends PhuongTien. Quan hệ giữa OToTai và PhuongTien là gì?",
+      "options": [
+        "Không liên quan",
+        "Kế thừa gián tiếp",
+        "Chỉ kết tập",
+        "Chỉ phụ thuộc"
+      ],
+      "answer": 1,
+      "hint": "Theo chuỗi extends.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Kế thừa có tính bắc cầu: OToTai là một PhuongTien thông qua OTo.",
+      "solution": "Đáp án B. Kế thừa có tính bắc cầu: OToTai là một PhuongTien thông qua OTo."
+    },
+    {
+      "topic": "OOP-06-KetTapKeThua",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Java cho phép một lớp thực hiện bao nhiêu interface?",
+      "options": [
+        "Tối đa một",
+        "Tối đa hai",
+        "Nhiều interface",
+        "Không interface nào"
+      ],
+      "answer": 2,
+      "hint": "Phân biệt đa kế thừa kiểu và đa kế thừa lớp.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Một lớp có thể implements nhiều interface dù chỉ extends trực tiếp một lớp.",
+      "solution": "Đáp án C. Một lớp có thể implements nhiều interface dù chỉ extends trực tiếp một lớp."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Điều gì xảy ra với new AbstractShape() nếu AbstractShape là abstract class?",
+      "options": [
+        "Tạo đối tượng bình thường",
+        "Lỗi biên dịch",
+        "Trả về null",
+        "Chỉ cảnh báo"
+      ],
+      "answer": 1,
+      "hint": "Cần một lớp cụ thể hoàn thiện phương thức abstract.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Abstract class không thể được khởi tạo trực tiếp.",
+      "solution": "Đáp án B. Abstract class không thể được khởi tạo trực tiếp."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Field khai báo trong interface mặc định có modifier nào?",
+      "options": [
+        "private final",
+        "public static final",
+        "protected static",
+        "public volatile"
+      ],
+      "answer": 1,
+      "hint": "Field interface là hằng cấp kiểu.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Mọi field của interface ngầm là public static final.",
+      "solution": "Đáp án B. Mọi field của interface ngầm là public static final."
+    },
+    {
+      "topic": "OOP-06-KetTapKeThua",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Cho A a = new B(); cả A và B đều khai báo int i, lần lượt 10 và 20. a.i bằng bao nhiêu?",
+      "options": [
+        "10",
+        "20",
+        "Lỗi biên dịch",
+        "Phụ thuộc constructor"
+      ],
+      "answer": 0,
+      "hint": "Dynamic dispatch áp dụng cho phương thức instance, không cho field.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Field được phân giải theo kiểu tham chiếu A, không dispatch động.",
+      "solution": "Đáp án A. Field được phân giải theo kiểu tham chiếu A, không dispatch động."
+    },
+    {
+      "topic": "OOP-08-DaHinh",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "source-oop-tests"
+      ],
+      "content": "Cho A a = new B(); B override method(). Lời gọi a.method() chọn phiên bản nào?",
+      "options": [
+        "A.method luôn luôn",
+        "B.method theo đối tượng thực",
+        "Cả hai cùng chạy",
+        "Lỗi vì khác kiểu"
+      ],
+      "answer": 1,
+      "hint": "So sánh với cách truy cập field.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Phương thức instance override được dispatch động theo kiểu thực B.",
+      "solution": "Đáp án B. Phương thức instance override được dispatch động theo kiểu thực B."
+    },
+    {
+      "topic": "OOP-08-DaHinh",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "source-oop-tests"
+      ],
+      "content": "Phép gán Person p = new Manager(); được gọi là gì?",
+      "options": [
+        "Downcast",
+        "Upcast",
+        "Overload",
+        "Unboxing"
+      ],
+      "answer": 1,
+      "hint": "Đi từ kiểu cụ thể lên kiểu tổng quát.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Tham chiếu lớp cha trỏ tới đối tượng lớp con là upcast an toàn.",
+      "solution": "Đáp án B. Tham chiếu lớp cha trỏ tới đối tượng lớp con là upcast an toàn."
+    },
+    {
+      "topic": "OOP-08-DaHinh",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "source-oop-tests"
+      ],
+      "content": "Person p = new Employee(); sau đó Manager m = (Manager) p;. Điều gì xảy ra?",
+      "options": [
+        "Luôn thành công",
+        "Lỗi biên dịch",
+        "ClassCastException khi chạy",
+        "m nhận null"
+      ],
+      "answer": 2,
+      "hint": "Downcast phải phù hợp kiểu thực.",
+      "analysis": "Đối chiếu từng lựa chọn với quy tắc ngôn ngữ Java và nguyên lý OOP liên quan.",
+      "reasoning": "Cast qua biên dịch nhưng đối tượng thực là Employee, không phải Manager.",
+      "solution": "Đáp án C. Cast qua biên dịch nhưng đối tượng thực là Employee, không phải Manager."
+    },
+    {
+      "topic": "OOP-05-XayDungLop",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét các nhận định về modifier và thành viên lớp:",
+      "statements": [
+        {
+          "text": "Field có thể khai báo final.",
+          "answer": true,
+          "explanation": "final ngăn field bị gán lại sau khi đã khởi tạo."
+        },
+        {
+          "text": "abstract là modifier hợp lệ cho mọi field.",
+          "answer": false,
+          "explanation": "abstract áp dụng cho lớp và phương thức, không áp dụng cho field."
+        },
+        {
+          "text": "Một thành viên public có thể được truy cập từ package khác nếu lớp chứa nó cũng truy cập được.",
+          "answer": true,
+          "explanation": "public là mức truy cập rộng nhất."
+        },
+        {
+          "text": "Thành viên private được truy cập trực tiếp từ mọi lớp cùng package.",
+          "answer": false,
+          "explanation": "private chỉ truy cập trực tiếp trong chính lớp khai báo."
+        }
+      ],
+      "hint": "Đối chiếu phạm vi truy cập và nơi từng modifier được phép xuất hiện.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: final ngăn field bị gán lại sau khi đã khởi tạo.\nb. Sai: abstract áp dụng cho lớp và phương thức, không áp dụng cho field.\nc. Đúng: public là mức truy cập rộng nhất.\nd. Sai: private chỉ truy cập trực tiếp trong chính lớp khai báo.",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
+    },
+    {
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét các nhận định về đóng gói:",
+      "statements": [
+        {
+          "text": "Đặt field private giúp hạn chế thay đổi trạng thái tùy tiện.",
+          "answer": true,
+          "explanation": "Lớp kiểm soát quyền đọc và ghi trạng thái."
+        },
+        {
+          "text": "Setter có thể kiểm tra tính hợp lệ của dữ liệu.",
+          "answer": true,
+          "explanation": "Setter là điểm thích hợp để áp dụng validation."
+        },
+        {
+          "text": "Đóng gói đảm bảo chương trình luôn chạy nhanh hơn.",
+          "answer": false,
+          "explanation": "Đây là lợi ích thiết kế, không phải cam kết hiệu năng."
+        },
+        {
+          "text": "Có thể thay đổi cài đặt bên trong mà giữ ổn định giao diện công khai.",
+          "answer": true,
+          "explanation": "Mã sử dụng lớp chỉ phụ thuộc hợp đồng công khai."
+        }
+      ],
+      "hint": "Tập trung vào bảo vệ trạng thái và giảm phụ thuộc.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Lớp kiểm soát quyền đọc và ghi trạng thái.\nb. Đúng: Setter là điểm thích hợp để áp dụng validation.\nc. Sai: Đây là lợi ích thiết kế, không phải cam kết hiệu năng.\nd. Đúng: Mã sử dụng lớp chỉ phụ thuộc hợp đồng công khai.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét các nhận định về constructor:",
+      "statements": [
+        {
+          "text": "Constructor có cùng tên lớp và không có kiểu trả về.",
+          "answer": true,
+          "explanation": "Đó là cú pháp nhận diện constructor."
+        },
+        {
+          "text": "Constructor được kế thừa như phương thức instance.",
+          "answer": false,
+          "explanation": "Constructor không được kế thừa."
+        },
+        {
+          "text": "Constructor có thể được overload.",
+          "answer": true,
+          "explanation": "Các constructor có thể khác danh sách tham số."
+        },
+        {
+          "text": "void ClassName() là constructor hợp lệ.",
+          "answer": false,
+          "explanation": "Có void nên đó là phương thức."
+        }
+      ],
+      "hint": "Kiểm tra tên, kiểu trả về và khả năng kế thừa.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Đó là cú pháp nhận diện constructor.\nb. Sai: Constructor không được kế thừa.\nc. Đúng: Các constructor có thể khác danh sách tham số.\nd. Sai: Có void nên đó là phương thức.",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét constructor mặc định do trình biên dịch cung cấp:",
+      "statements": [
+        {
+          "text": "Chỉ được sinh khi lớp không khai báo constructor nào.",
+          "answer": true,
+          "explanation": "Một constructor tự viết bất kỳ sẽ ngăn việc sinh mặc định."
+        },
+        {
+          "text": "Luôn có danh sách tham số rỗng.",
+          "answer": true,
+          "explanation": "Constructor mặc định không nhận tham số."
+        },
+        {
+          "text": "Ngầm gọi super().",
+          "answer": true,
+          "explanation": "Lời gọi constructor cha không tham số được chèn ở đầu."
+        },
+        {
+          "text": "Vẫn được sinh khi lớp đã có constructor nhận int.",
+          "answer": false,
+          "explanation": "Khi đã có constructor tự viết, trình biên dịch không sinh thêm."
+        }
+      ],
+      "hint": "Phân biệt constructor mặc định với constructor không tham số tự viết.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Một constructor tự viết bất kỳ sẽ ngăn việc sinh mặc định.\nb. Đúng: Constructor mặc định không nhận tham số.\nc. Đúng: Lời gọi constructor cha không tham số được chèn ở đầu.\nd. Sai: Khi đã có constructor tự viết, trình biên dịch không sinh thêm.",
+      "solution": "Đáp án: Đúng, Đúng, Đúng, Sai."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét các lời gọi this(...) và super(...) trong constructor:",
+      "statements": [
+        {
+          "text": "this(...) gọi constructor khác của cùng lớp.",
+          "answer": true,
+          "explanation": "this(...) chuyển tới một overload trong cùng lớp."
+        },
+        {
+          "text": "super(...) gọi constructor lớp cha.",
+          "answer": true,
+          "explanation": "super(...) khởi tạo phần lớp cha."
+        },
+        {
+          "text": "Có thể đặt this(...) sau một câu lệnh gán field.",
+          "answer": false,
+          "explanation": "this(...) phải là câu lệnh đầu tiên."
+        },
+        {
+          "text": "Một constructor có thể gọi trực tiếp cả this(...) và super(...).",
+          "answer": false,
+          "explanation": "Cả hai đều phải đứng đầu nên chỉ chọn một; chuỗi this cuối cùng sẽ gọi super."
+        }
+      ],
+      "hint": "Cả this(...) và super(...) đều chịu quy tắc câu lệnh đầu tiên.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: this(...) chuyển tới một overload trong cùng lớp.\nb. Đúng: super(...) khởi tạo phần lớp cha.\nc. Sai: this(...) phải là câu lệnh đầu tiên.\nd. Sai: Cả hai đều phải đứng đầu nên chỉ chọn một; chuỗi this cuối cùng sẽ gọi super.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Sai."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét nạp chồng phương thức:",
+      "statements": [
+        {
+          "text": "Các overload có cùng tên và khác danh sách tham số.",
+          "answer": true,
+          "explanation": "Tham số giúp trình biên dịch chọn phương thức."
+        },
+        {
+          "text": "Chỉ đổi kiểu trả về là đủ để overload.",
+          "answer": false,
+          "explanation": "Kiểu trả về không phân biệt chữ ký overload."
+        },
+        {
+          "text": "Một overload có thể static và overload khác là instance nếu tham số khác nhau.",
+          "answer": true,
+          "explanation": "static không ngăn overload khi chữ ký tham số khác."
+        },
+        {
+          "text": "int... và int[] tạo hai overload khác nhau.",
+          "answer": false,
+          "explanation": "Varargs được biểu diễn bằng mảng và hai chữ ký trùng nhau."
+        }
+      ],
+      "hint": "Xét chữ ký sau khi varargs được chuyển thành mảng.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Tham số giúp trình biên dịch chọn phương thức.\nb. Sai: Kiểu trả về không phân biệt chữ ký overload.\nc. Đúng: static không ngăn overload khi chữ ký tham số khác.\nd. Sai: Varargs được biểu diễn bằng mảng và hai chữ ký trùng nhau.",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét ghi đè phương thức:",
+      "statements": [
+        {
+          "text": "Phương thức lớp con phải có chữ ký tương ứng phương thức cha.",
+          "answer": true,
+          "explanation": "Override thay thế cùng một hợp đồng phương thức."
+        },
+        {
+          "text": "Lớp con có thể giảm public xuống private.",
+          "answer": false,
+          "explanation": "Override không được thu hẹp quyền truy cập."
+        },
+        {
+          "text": "Kiểu trả về có thể là kiểu con tương thích.",
+          "answer": true,
+          "explanation": "Java hỗ trợ covariant return type."
+        },
+        {
+          "text": "@Override giúp trình biên dịch phát hiện sai chữ ký.",
+          "answer": true,
+          "explanation": "Annotation yêu cầu phương thức thực sự override hoặc implement."
+        }
+      ],
+      "hint": "Override phải giữ hợp đồng truy cập và kiểu.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Override thay thế cùng một hợp đồng phương thức.\nb. Sai: Override không được thu hẹp quyền truy cập.\nc. Đúng: Java hỗ trợ covariant return type.\nd. Đúng: Annotation yêu cầu phương thức thực sự override hoặc implement.",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Đúng."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét private, static và final trong kế thừa:",
+      "statements": [
+        {
+          "text": "Phương thức final không thể bị override.",
+          "answer": true,
+          "explanation": "final khóa cài đặt ở lớp cha."
+        },
+        {
+          "text": "Phương thức private được override động.",
+          "answer": false,
+          "explanation": "private không được lớp con nhìn thấy để override."
+        },
+        {
+          "text": "Phương thức static bị che khuất thay vì override động.",
+          "answer": true,
+          "explanation": "Static method được phân giải theo kiểu tham chiếu."
+        },
+        {
+          "text": "Constructor có thể bị override.",
+          "answer": false,
+          "explanation": "Constructor không được kế thừa."
+        }
+      ],
+      "hint": "Không phải mọi thành viên cùng tên ở lớp con đều là override.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: final khóa cài đặt ở lớp cha.\nb. Sai: private không được lớp con nhìn thấy để override.\nc. Đúng: Static method được phân giải theo kiểu tham chiếu.\nd. Sai: Constructor không được kế thừa.",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
+    },
+    {
+      "topic": "OOP-06-KetTapKeThua",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét kế thừa lớp trong Java:",
+      "statements": [
+        {
+          "text": "Một lớp chỉ extends trực tiếp một lớp cha.",
+          "answer": true,
+          "explanation": "Java dùng đơn kế thừa lớp."
+        },
+        {
+          "text": "Kế thừa biểu diễn quan hệ is-a.",
+          "answer": true,
+          "explanation": "Đối tượng lớp con cũng là một đối tượng của lớp cha."
+        },
+        {
+          "text": "Lớp con truy cập trực tiếp mọi field private của lớp cha.",
+          "answer": false,
+          "explanation": "private chỉ truy cập trong lớp khai báo."
+        },
+        {
+          "text": "Lớp con thừa hưởng các phương thức public không bị chặn bởi quy tắc khác.",
+          "answer": true,
+          "explanation": "Public method là phần giao diện được kế thừa."
+        }
+      ],
+      "hint": "Phân biệt thành viên tồn tại trong đối tượng với quyền truy cập trực tiếp.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Java dùng đơn kế thừa lớp.\nb. Đúng: Đối tượng lớp con cũng là một đối tượng của lớp cha.\nc. Sai: private chỉ truy cập trong lớp khai báo.\nd. Đúng: Public method là phần giao diện được kế thừa.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
+    },
+    {
+      "topic": "OOP-06-KetTapKeThua",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét quan hệ has-a và vòng đời đối tượng:",
+      "statements": [
+        {
+          "text": "Một field DongCo trong OTo biểu diễn quan hệ has-a.",
+          "answer": true,
+          "explanation": "OTo chứa hoặc tham chiếu tới DongCo."
+        },
+        {
+          "text": "Has-a luôn đồng nghĩa với extends.",
+          "answer": false,
+          "explanation": "extends biểu diễn is-a."
+        },
+        {
+          "text": "Composition thường ràng buộc vòng đời thành phần chặt hơn aggregation.",
+          "answer": true,
+          "explanation": "Thành phần composition thường thuộc sở hữu toàn phần."
+        },
+        {
+          "text": "Aggregation và inheritance là cùng một quan hệ UML.",
+          "answer": false,
+          "explanation": "Chúng có ý nghĩa và ký hiệu khác nhau."
+        }
+      ],
+      "hint": "Hỏi đối tượng là một loại khác hay chỉ chứa đối tượng khác.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: OTo chứa hoặc tham chiếu tới DongCo.\nb. Sai: extends biểu diễn is-a.\nc. Đúng: Thành phần composition thường thuộc sở hữu toàn phần.\nd. Sai: Chúng có ý nghĩa và ký hiệu khác nhau.",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét abstract class:",
+      "statements": [
+        {
+          "text": "Abstract class có thể có constructor.",
+          "answer": true,
+          "explanation": "Constructor khởi tạo phần trạng thái khi lớp con được tạo."
+        },
+        {
+          "text": "Abstract class có thể chứa phương thức concrete.",
+          "answer": true,
+          "explanation": "Không bắt buộc mọi phương thức đều abstract."
+        },
+        {
+          "text": "Có thể new trực tiếp abstract class.",
+          "answer": false,
+          "explanation": "Abstract class chưa phải kiểu cụ thể để khởi tạo."
+        },
+        {
+          "text": "Lớp concrete phải hoàn thiện các phương thức abstract còn thiếu.",
+          "answer": true,
+          "explanation": "Nếu không, chính lớp đó cũng phải abstract."
+        }
+      ],
+      "hint": "Abstract class vẫn là lớp, chỉ bị cấm khởi tạo trực tiếp.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Constructor khởi tạo phần trạng thái khi lớp con được tạo.\nb. Đúng: Không bắt buộc mọi phương thức đều abstract.\nc. Sai: Abstract class chưa phải kiểu cụ thể để khởi tạo.\nd. Đúng: Nếu không, chính lớp đó cũng phải abstract.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
+    },
+    {
+      "topic": "OOP-07-KyThuatKeThua",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét interface Java:",
+      "statements": [
+        {
+          "text": "Một lớp có thể implements nhiều interface.",
+          "answer": true,
+          "explanation": "Java hỗ trợ nhiều hợp đồng interface."
+        },
+        {
+          "text": "Field interface ngầm là public static final.",
+          "answer": true,
+          "explanation": "Field interface là hằng cấp kiểu."
+        },
+        {
+          "text": "Interface có constructor để tạo đối tượng.",
+          "answer": false,
+          "explanation": "Interface không được khởi tạo."
+        },
+        {
+          "text": "Một interface có thể extends interface khác.",
+          "answer": true,
+          "explanation": "Interface hỗ trợ kế thừa interface."
+        }
+      ],
+      "hint": "Interface mô tả hợp đồng và không trực tiếp tạo đối tượng.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Java hỗ trợ nhiều hợp đồng interface.\nb. Đúng: Field interface là hằng cấp kiểu.\nc. Sai: Interface không được khởi tạo.\nd. Đúng: Interface hỗ trợ kế thừa interface.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét cơ chế truyền tham số trong Java:",
+      "statements": [
+        {
+          "text": "Tham số primitive nhận bản sao giá trị.",
+          "answer": true,
+          "explanation": "Thay đổi tham số không đổi biến primitive bên gọi."
+        },
+        {
+          "text": "Tham số object nhận bản sao của tham chiếu.",
+          "answer": true,
+          "explanation": "Hai bản sao tham chiếu có thể trỏ cùng đối tượng."
+        },
+        {
+          "text": "Gán tham số object sang đối tượng mới làm biến bên gọi đổi theo.",
+          "answer": false,
+          "explanation": "Chỉ bản sao tham chiếu cục bộ bị gán lại."
+        },
+        {
+          "text": "Sửa field của đối tượng qua tham số có thể được bên gọi quan sát.",
+          "answer": true,
+          "explanation": "Cả hai tham chiếu cùng trỏ tới đối tượng đó."
+        }
+      ],
+      "hint": "Java luôn pass-by-value, kể cả giá trị được sao chép là một tham chiếu.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Thay đổi tham số không đổi biến primitive bên gọi.\nb. Đúng: Hai bản sao tham chiếu có thể trỏ cùng đối tượng.\nc. Sai: Chỉ bản sao tham chiếu cục bộ bị gán lại.\nd. Đúng: Cả hai tham chiếu cùng trỏ tới đối tượng đó.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét String và wrapper:",
+      "statements": [
+        {
+          "text": "== trên hai String so sánh tham chiếu.",
+          "answer": true,
+          "explanation": "Nội dung nên so sánh bằng equals."
+        },
+        {
+          "text": "new String(\"x\") luôn buộc biến trỏ tới đối tượng mới.",
+          "answer": true,
+          "explanation": "Biểu thức new tạo một đối tượng String mới."
+        },
+        {
+          "text": "Integer có thể được unbox khi so sánh với int.",
+          "answer": true,
+          "explanation": "Java chuyển wrapper thành primitive trong ngữ cảnh phù hợp."
+        },
+        {
+          "text": "Mọi Integer cùng giá trị luôn có cùng tham chiếu.",
+          "answer": false,
+          "explanation": "Điều này không được đảm bảo, đặc biệt với new hoặc ngoài cache."
+        }
+      ],
+      "hint": "Tách nội dung, tham chiếu, boxing và unboxing.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Nội dung nên so sánh bằng equals.\nb. Đúng: Biểu thức new tạo một đối tượng String mới.\nc. Đúng: Java chuyển wrapper thành primitive trong ngữ cảnh phù hợp.\nd. Sai: Điều này không được đảm bảo, đặc biệt với new hoặc ngoài cache.",
+      "solution": "Đáp án: Đúng, Đúng, Đúng, Sai."
+    },
+    {
+      "topic": "OOP-05-XayDungLop",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét thành viên static và instance:",
+      "statements": [
+        {
+          "text": "Field static được chia sẻ giữa các đối tượng.",
+          "answer": true,
+          "explanation": "Field thuộc lớp chứ không thuộc từng instance."
+        },
+        {
+          "text": "Phương thức static có this.",
+          "answer": false,
+          "explanation": "Không có instance ngầm trong ngữ cảnh static."
+        },
+        {
+          "text": "Phương thức instance có thể đọc field static.",
+          "answer": true,
+          "explanation": "Thành viên static vẫn truy cập được từ mã của lớp."
+        },
+        {
+          "text": "Có thể gọi trực tiếp phương thức instance từ main mà không có đối tượng.",
+          "answer": false,
+          "explanation": "Cần một receiver instance."
+        }
+      ],
+      "hint": "Xác định thành viên thuộc lớp hay thuộc đối tượng.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Field thuộc lớp chứ không thuộc từng instance.\nb. Sai: Không có instance ngầm trong ngữ cảnh static.\nc. Đúng: Thành viên static vẫn truy cập được từ mã của lớp.\nd. Sai: Cần một receiver instance.",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
+    },
+    {
+      "topic": "OOP-02-JavaUML",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét các quan hệ và ký hiệu cơ bản trong UML lớp:",
+      "statements": [
+        {
+          "text": "Kế thừa thường dùng mũi tên tam giác rỗng hướng tới lớp cha.",
+          "answer": true,
+          "explanation": "Đó là ký hiệu generalization."
+        },
+        {
+          "text": "Multiplicity 1..* nghĩa là ít nhất một.",
+          "answer": true,
+          "explanation": "Cận dưới là 1 và cận trên không giới hạn."
+        },
+        {
+          "text": "Composition dùng hình thoi đặc ở phía whole.",
+          "answer": true,
+          "explanation": "Hình thoi đặc biểu diễn sở hữu vòng đời chặt."
+        },
+        {
+          "text": "Private thường ký hiệu bằng dấu +.",
+          "answer": false,
+          "explanation": "Dấu - là private; dấu + là public."
+        }
+      ],
+      "hint": "Nhớ generalization, multiplicity, composition và visibility.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Đó là ký hiệu generalization.\nb. Đúng: Cận dưới là 1 và cận trên không giới hạn.\nc. Đúng: Hình thoi đặc biểu diễn sở hữu vòng đời chặt.\nd. Sai: Dấu - là private; dấu + là public.",
+      "solution": "Đáp án: Đúng, Đúng, Đúng, Sai."
+    },
+    {
+      "topic": "OOP-04-KhoiTaoDT",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "source-oop-tests"
+      ],
+      "content": "Xét quá trình tạo và thu hồi đối tượng Java:",
+      "statements": [
+        {
+          "text": "new cấp phát và khởi tạo đối tượng.",
+          "answer": true,
+          "explanation": "Constructor chạy trong quá trình tạo đối tượng."
+        },
+        {
+          "text": "Biến tham chiếu chứa toàn bộ dữ liệu đối tượng.",
+          "answer": false,
+          "explanation": "Biến giữ tham chiếu tới đối tượng."
+        },
+        {
+          "text": "Garbage collector có thể thu hồi đối tượng không còn reachable.",
+          "answer": true,
+          "explanation": "Khả năng reachability quyết định đối tượng đủ điều kiện thu gom."
+        },
+        {
+          "text": "Lập trình viên phải gọi destructor cho mọi đối tượng.",
+          "answer": false,
+          "explanation": "Java không có destructor theo mô hình C++."
+        }
+      ],
+      "hint": "Phân biệt tham chiếu, đối tượng và quản lý bộ nhớ tự động.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Constructor chạy trong quá trình tạo đối tượng.\nb. Sai: Biến giữ tham chiếu tới đối tượng.\nc. Đúng: Khả năng reachability quyết định đối tượng đủ điều kiện thu gom.\nd. Sai: Java không có destructor theo mô hình C++.",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
+    },
+    {
+      "topic": "OOP-08-DaHinh",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "source-oop-tests"
+      ],
+      "content": "Xét đa hình và ép kiểu:",
+      "statements": [
+        {
+          "text": "Tham chiếu lớp cha có thể trỏ tới đối tượng lớp con.",
+          "answer": true,
+          "explanation": "Đây là upcast."
+        },
+        {
+          "text": "Override instance được chọn theo kiểu thực khi chạy.",
+          "answer": true,
+          "explanation": "Dynamic dispatch dùng lớp thực của đối tượng."
+        },
+        {
+          "text": "Downcast luôn an toàn nếu code biên dịch.",
+          "answer": false,
+          "explanation": "Có thể phát sinh ClassCastException."
+        },
+        {
+          "text": "Field bị che khuất được chọn động như method override.",
+          "answer": false,
+          "explanation": "Field được phân giải theo kiểu tham chiếu."
+        }
+      ],
+      "hint": "Phân biệt dispatch phương thức, truy cập field và cast.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Đây là upcast.\nb. Đúng: Dynamic dispatch dùng lớp thực của đối tượng.\nc. Sai: Có thể phát sinh ClassCastException.\nd. Sai: Field được phân giải theo kiểu tham chiếu.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Sai."
+    },
+    {
+      "topic": "OOP-10-Exception",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "source-oop-tests"
+      ],
+      "content": "Xét xử lý ngoại lệ trong Java:",
+      "statements": [
+        {
+          "text": "finally thường chạy dù có ngoại lệ.",
+          "answer": true,
+          "explanation": "finally dành cho công việc dọn dẹp sau try/catch."
+        },
+        {
+          "text": "Checked exception phải được catch hoặc khai báo throws.",
+          "answer": true,
+          "explanation": "Trình biên dịch kiểm tra checked exception."
+        },
+        {
+          "text": "RuntimeException luôn bắt buộc khai báo throws.",
+          "answer": false,
+          "explanation": "Unchecked exception không có yêu cầu đó."
+        },
+        {
+          "text": "catch giúp tách mã xử lý lỗi khỏi mã nghiệp vụ trong try.",
+          "answer": true,
+          "explanation": "Đây là lợi ích của cơ chế exception."
+        }
+      ],
+      "hint": "Phân biệt checked, unchecked và vai trò finally.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: finally dành cho công việc dọn dẹp sau try/catch.\nb. Đúng: Trình biên dịch kiểm tra checked exception.\nc. Sai: Unchecked exception không có yêu cầu đó.\nd. Đúng: Đây là lợi ích của cơ chế exception.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
+    },
+    {
+      "topic": "OOP-09-Generic",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "source-oop-tests"
+      ],
+      "content": "Xét generic trong Java:",
+      "statements": [
+        {
+          "text": "Có thể khai báo generic class.",
+          "answer": true,
+          "explanation": "Ví dụ class Box<T>."
+        },
+        {
+          "text": "Có thể khai báo generic method.",
+          "answer": true,
+          "explanation": "Type parameter có thể thuộc riêng phương thức."
+        },
+        {
+          "text": "Một lớp chỉ được có một type parameter.",
+          "answer": false,
+          "explanation": "Có thể khai báo nhiều tham số kiểu như Map<K,V>."
+        },
+        {
+          "text": "Có thể ràng buộc T extends Person.",
+          "answer": true,
+          "explanation": "Upper bound giới hạn kiểu được chấp nhận."
+        }
+      ],
+      "hint": "Generic hỗ trợ nhiều type parameter và bound.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Ví dụ class Box<T>.\nb. Đúng: Type parameter có thể thuộc riêng phương thức.\nc. Sai: Có thể khai báo nhiều tham số kiểu như Map<K,V>.\nd. Đúng: Upper bound giới hạn kiểu được chấp nhận.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
+    }
+  ]
+}

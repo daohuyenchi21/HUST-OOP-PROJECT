@@ -32,6 +32,31 @@ public final class ExamDao {
         });
     }
 
+    public void replace(long examId, String title, String type, int timeLimitSec, List<Question> questions) {
+        database.transaction(c -> {
+            try (PreparedStatement s = c.prepareStatement("SELECT COUNT(*) FROM attempts WHERE exam_id=?")) {
+                s.setLong(1, examId);
+                try (ResultSet r = s.executeQuery()) {
+                    if (r.next() && r.getLong(1) > 0) throw new IllegalArgumentException("Không thể tạo lại đề đã có lượt nộp");
+                }
+            }
+            try (PreparedStatement s = c.prepareStatement("UPDATE exams SET title=?,exam_type=?,time_limit_sec=? WHERE id=?")) {
+                s.setString(1, title);s.setString(2, type);s.setInt(3, timeLimitSec);s.setLong(4, examId);
+                if (s.executeUpdate() == 0) throw new IllegalArgumentException("Không tìm thấy đề");
+            }
+            try (PreparedStatement s = c.prepareStatement("DELETE FROM exam_questions WHERE exam_id=?")) {
+                s.setLong(1, examId);s.executeUpdate();
+            }
+            try (PreparedStatement s = c.prepareStatement("INSERT INTO exam_questions(exam_id,question_id,q_order) VALUES(?,?,?)")) {
+                for (int i=0;i<questions.size();i++) {
+                    s.setLong(1, examId);s.setLong(2, questions.get(i).getId());s.setInt(3, i+1);s.addBatch();
+                }
+                s.executeBatch();
+            }
+            return null;
+        });
+    }
+
     public Optional<Exam> findById(long id){return database.use(c->{try(PreparedStatement s=c.prepareStatement("SELECT * FROM exams WHERE id=?")){s.setLong(1,id);try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(new Exam(r.getLong("id"),r.getString("title"),r.getString("exam_type"),r.getInt("time_limit_sec"),r.getLong("created_by"),r.getString("created_at"))):Optional.empty();}}});}
 
     public List<ExamSummary> findPublished(long userId) {

@@ -82,8 +82,12 @@ Tài khoản mặc định:
 8. Mở **Đề thi** để xem trước đề vừa tạo.
 
 Tỷ lệ sinh đề mặc định là 65% MCQ và 35% Đúng/Sai, tùy theo số câu đã duyệt
-đáp ứng bộ lọc. Bộ mẫu 20 câu nằm tại
-`data/samples/oop_midterm_20.json`.
+đáp ứng bộ lọc. Dữ liệu mẫu hiện có tổng cộng 80 câu:
+
+- `data/samples/oop_midterm_20.json`: 20 câu ban đầu.
+- `data/samples/oop_source_bank_60.json`: 60 câu chuẩn hóa từ DOCX/PDF trong
+  `data/OOP Tests/`.
+- `tools/build_oop_bank.js`: script tái tạo có kiểm tra đủ 60 câu cho file trên.
 
 ## Các bước làm đề
 
@@ -144,6 +148,7 @@ smartexam.db                   Database tạo tự động khi chạy
 | `POST` | `/api/login`, `/api/register`, `/api/logout` | Guest/User | Xác thực |
 | `GET` | `/api/exams` | User | Danh sách toàn bộ đề do Admin tạo |
 | `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề |
+| `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Tạo lại câu của đề chưa có lượt nộp |
 | `GET` | `/api/exams/:id` | User | Lấy đề không kèm đáp án |
 | `POST` | `/api/attempts` | Student | Nộp và chấm bài |
 | `GET` | `/api/questions` | Admin | Quản lý ngân hàng câu hỏi |

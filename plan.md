@@ -48,6 +48,9 @@ PROJECT/
 ├── data/materials/ (file TXT/JSON do Admin bỏ vào project)
 ├── data/samples/sample_mixed.txt (1 MCQ + 1 TF mẫu)
 ├── data/samples/sample_mixed.json (output đã verify)
+├── data/samples/oop_midterm_20.json (bộ chuẩn hóa ban đầu)
+├── data/samples/oop_source_bank_60.json (60 câu từ nguồn OOP Tests)
+├── tools/build_oop_bank.js (tái tạo/kiểm tra bộ 60 câu)
 ├── smartexam.db (tạo tự động)
 ├── src/main/java/com/smartexam/
 │   ├── Main.java
@@ -264,6 +267,7 @@ Admin mặc định là `admin/admin123`. Mật khẩu seed có thể đổi b�
 | PUT/DELETE | /api/questions/:id | admin | duyệt/sửa/xóa + gán tag |
 | GET | /api/exams | user | tất cả đề do Admin tạo + trạng thái làm bài cá nhân |
 | POST | /api/exams/generate {count, topicIds, tags, examType, strategy} | admin | tạo/phát hành, mặc định 65/35 |
+| PUT | /api/exams/:id/regenerate | admin sở hữu | thay câu đề chưa có lượt nộp, giữ nguyên ID |
 | GET | /api/exams/:id | user | đề đã phát hành, chưa có solution |
 | POST | /api/attempts {examId, answers[]} | student | chấm + trả tutorial 4 nấc |
 | GET | /api/attempts/:id | owner/admin | xem lại kết quả |
@@ -290,7 +294,8 @@ sinh đề 20 câu 65/35 <2s -> đề xuất hiện cho Student -> Student làm 
 - **W2:** Course/Topic/Tag + upload (admin) + courses.html.
 - **W3:** Txt/JsonExtractor (MCQ+TF cụm 4 ý + tutorial fields) + bank.html duyệt.
 - **W4:** ExamGenerator 65/35 + exam-new/take + GradingService THPT.
-- **W5:** Stats mastery + dashboard/result (tutorial stepper) + seed IT3100 12 topics, 60 MCQ + 30 TF.
+- **W5:** Stats mastery + dashboard/result (tutorial tuần tự) + 80 câu mẫu đã duyệt
+  (53 MCQ + 27 TF) từ nguồn `data/OOP Tests`.
 - **W6:** test full flow, UML + slide demo local.
 
 ## 11. Rủi ro

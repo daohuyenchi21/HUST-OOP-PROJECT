@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class SmartExamFlowTest {
     @TempDir Path tempDir;
@@ -51,6 +52,9 @@ class SmartExamFlowTest {
             long examId = examService.generate(new GenerationRequest(2, List.of(), List.of(),
                 "MIXED", "RANDOM", 600), admin.getId());
             assertEquals(1, examService.list(student.getId()).size());
+            examService.regenerate(examId, new GenerationRequest(2, List.of(), List.of(),
+                "MIDTERM", "RANDOM", 600), admin.getId());
+            assertEquals("MIDTERM", exams.findById(examId).orElseThrow().examType());
 
             List<GradingService.SubmittedAnswer> submitted = new ArrayList<>();
             for (Question question : exams.questions(examId)) {
@@ -67,6 +71,8 @@ class SmartExamFlowTest {
             GradingService.Submission result = grading.submit(examId, student.getId(), submitted);
             assertEquals(2.0, result.attempt().score());
             assertEquals(2.0, result.maxScore());
+            assertThrows(IllegalArgumentException.class, () -> examService.regenerate(examId,
+                new GenerationRequest(2, List.of(), List.of(), "MIDTERM", "RANDOM", 600), admin.getId()));
             assertEquals(2, attempts.progress(student.getId()).stream()
                 .mapToInt(progress -> (int) progress.possible()).sum());
             assertEquals(2, grading.review(result.attempt().id(), student.getId(), false).results().size());

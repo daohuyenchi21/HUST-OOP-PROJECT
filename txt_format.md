@@ -71,6 +71,10 @@ python tools/extract_txt.py data/samples/sample_mixed.txt -o data/samples/sample
 Script trả lỗi nếu block không đúng cấu trúc. File JSON tạo ra có thể được tải
 lên SmartExam giống như file TXT.
 
+Ngoài mẫu nhỏ, repository có `data/samples/oop_source_bank_60.json` gồm 60 câu
+được chuẩn hóa từ các đề trong `data/OOP Tests/`. Có thể tái tạo và kiểm tra
+file này bằng `node tools/build_oop_bank.js`.
+
 ## 5. Build và chạy SmartExam
 
 Tại thư mục `PROJECT`, yêu cầu JDK 17+ và Maven 3.9+:
