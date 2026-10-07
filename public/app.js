@@ -225,7 +225,26 @@ async function resultPage() {
   const raw = sessionStorage.getItem("smartexam:last-result");
   if (!attemptId && !raw) { document.querySelector("#result").innerHTML = `<div class="panel empty">Chưa có kết quả trong phiên này.</div>`; return; }
   const data = attemptId ? await api(`/api/attempts/${attemptId}`) : JSON.parse(raw); const percent = data.maxScore ? Math.round(data.attempt.score / data.maxScore * 100) : 0;
-  document.querySelector("#result").innerHTML = `<section class="score-band"><div class="score-number">${data.attempt.score.toFixed(2)}</div><div><strong>${percent}% · ${data.maxScore} điểm tối đa</strong><div class="muted">${new Date(data.attempt.submittedAt).toLocaleString("vi-VN")}</div></div></section>${data.results.map((item,index) => `<details class="result-item" ${index===0?"open":""}><summary>Câu ${index+1} · ${item.score.toFixed(2)} điểm</summary><div class="result-body"><div class="question-content">${escapeHtml(item.content)}</div><div class="tutorial"><section><h4>Phân tích</h4><p>${escapeHtml(item.analysis || "Chưa có nội dung.")}</p></section><section><h4>Hint</h4><p>${escapeHtml(item.hint || "Chưa có nội dung.")}</p></section><section><h4>Suy nghĩ</h4><p>${escapeHtml(item.reasoning || (item.explanations || []).filter(Boolean).join("\n") || "Chưa có nội dung.")}</p></section><section><h4>Lời giải</h4><p>${escapeHtml(item.solution)}</p></section></div></div></details>`).join("")}`;
+  const tutorial = item => {
+    const steps = [
+      ["Phân tích", item.analysis || "Chưa có nội dung."],
+      ["Hint", item.hint || "Chưa có nội dung."],
+      ["Suy nghĩ", item.reasoning || (item.explanations || []).filter(Boolean).join("\n") || "Chưa có nội dung."],
+      ["Lời giải", item.solution || "Chưa có nội dung."]
+    ];
+    return `<div class="tutorial" data-tutorial>${steps.map(([title,content],step) => `<section class="tutorial-step"><button class="tutorial-trigger" type="button" data-step="${step}" aria-expanded="false" ${step === 0 ? "" : "disabled"}><span class="tutorial-number">${step + 1}</span><span>${title}</span></button><div class="tutorial-content" hidden><p>${escapeHtml(content)}</p></div></section>`).join("")}</div>`;
+  };
+  document.querySelector("#result").innerHTML = `<section class="score-band"><div class="score-number">${data.attempt.score.toFixed(2)}</div><div><strong>${percent}% · ${data.maxScore} điểm tối đa</strong><div class="muted">${new Date(data.attempt.submittedAt).toLocaleString("vi-VN")}</div></div></section>${data.results.map((item,index) => `<details class="result-item" ${index===0?"open":""}><summary>Câu ${index+1} · ${item.score.toFixed(2)} điểm</summary><div class="result-body"><div class="question-content">${escapeHtml(item.content)}</div>${tutorial(item)}</div></details>`).join("")}`;
+  document.querySelectorAll("[data-tutorial]").forEach(group => {
+    const buttons = [...group.querySelectorAll(".tutorial-trigger")];
+    buttons.forEach((button, step) => button.addEventListener("click", () => {
+      const card = button.closest(".tutorial-step");
+      card.classList.add("revealed");
+      card.querySelector(".tutorial-content").hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      if (buttons[step + 1]) buttons[step + 1].disabled = false;
+    }));
+  });
 }
 
 async function start() {

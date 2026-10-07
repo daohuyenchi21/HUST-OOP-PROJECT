@@ -91,7 +91,8 @@ Tỷ lệ sinh đề mặc định là 65% MCQ và 35% Đúng/Sai, tùy theo s�
 2. Mở **Đề thi** trên thanh điều hướng.
 3. Chọn **Làm bài** ở đề muốn làm.
 4. Trả lời, theo dõi đồng hồ và bấm **Nộp bài**.
-5. Xem điểm cùng phần Phân tích, Hint, Suy nghĩ và Lời giải.
+5. Xem điểm và lần lượt mở khóa **Phân tích → Hint → Suy nghĩ → Lời giải**.
+   Mỗi bước chỉ khả dụng sau khi bước bên trái đã được mở.
 6. Sau khi đã nộp, dùng **Xem kết quả** hoặc **Làm lại** từ danh sách đề.
 
 Student không thể mở Ngân hàng câu hỏi hoặc gọi API tạo đề. Backend trả `403`

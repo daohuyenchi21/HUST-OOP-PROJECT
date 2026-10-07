@@ -215,7 +215,10 @@ Sinh đề **chỉ lọc chương liên quan** (topicIds + tags người tạo c
 
 DB: `questions(analysis,hint,reasoning,solution)` + `options.explanation`.
 MVP bắt buộc `solution`, 3 nấc còn lại optional.
-`GET exam` không trả giải thích; `POST attempts` mới trả. `result.html` mở stepper `Phân tích -> Hint -> Suy nghĩ + giải thích từng ý -> Lời giải`, `topics.order_index` gợi ý chương yếu tiếp theo.
+`GET exam` không trả giải thích; `POST attempts` mới trả. `result.html` ban đầu
+che nội dung của cả bốn card. Người học phải click tuần tự từ trái sang phải để
+mở khóa `Phân tích -> Hint -> Suy nghĩ + giải thích từng ý -> Lời giải`.
+`topics.order_index` gợi ý chương yếu tiếp theo.
 
 ## 7. Build và chạy
 
