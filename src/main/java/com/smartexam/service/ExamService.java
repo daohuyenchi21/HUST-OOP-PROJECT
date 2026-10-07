@@ -1,0 +1,35 @@
+package com.smartexam.service;
+
+import com.smartexam.dao.ExamDao;
+import com.smartexam.dao.TopicDao;
+import com.smartexam.model.Exam;
+import com.smartexam.model.MultipleChoiceQuestion;
+import com.smartexam.model.Question;
+import com.smartexam.model.Topic;
+import com.smartexam.model.TrueFalseQuestion;
+import com.smartexam.util.Validator;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+public final class ExamService {
+    public record ExamView(Exam exam,List<Map<String,Object>> questions){}
+    public record ExamListItem(long id,String title,String examType,int timeLimitSec,String createdAt,int questionCount,Long attemptId,Double score){}
+    private final ExamDao exams;private final TopicDao topics;private final Map<String,ExamGenerator> generators;
+    public ExamService(ExamDao exams,TopicDao topics,ExamGenerator random,ExamGenerator topic,ExamGenerator weakness){this.exams=exams;this.topics=topics;this.generators=Map.of("RANDOM",random,"TOPIC",topic,"WEAKNESS",weakness);}
+    public long generate(GenerationRequest raw,long studentId){
+        int count=Validator.between(raw.count(),1,100,"Số câu");String type=Validator.oneOf(raw.examType(),"Loại đề","MIDTERM","FINAL","MIXED");String strategy=Validator.oneOf(raw.strategy(),"Chiến lược","RANDOM","TOPIC","WEAKNESS");
+        List<Long> topicIds=raw.topicIds()==null?List.of():raw.topicIds();if(topicIds.isEmpty())topicIds=defaultTopics(type);
+        List<String> tags=raw.tags()==null?List.of():raw.tags().stream().map(v->v.toLowerCase(Locale.ROOT)).toList();int time=raw.timeLimitSec()<=0?count*90:Validator.between(raw.timeLimitSec(),60,10800,"Thời gian");
+        GenerationRequest request=new GenerationRequest(count,topicIds,tags,type,strategy,time);List<Question> selected=generators.get(strategy).generate(request,studentId);
+        String title=(type.equals("MIDTERM")?"Giữa kỳ":type.equals("FINAL")?"Cuối kỳ":"Ôn tập")+" · "+count+" câu";
+        return exams.create(title,type,time,studentId,selected);
+    }
+    public ExamView get(long id,long userId,boolean admin){Exam exam=exams.findById(id).orElseThrow(()->new IllegalArgumentException("Không tìm thấy đề"));if(!admin&&!exams.isPublished(id))throw new SecurityException("Bạn không có quyền xem đề này");return new ExamView(exam,exams.questions(id).stream().map(this::publicQuestion).toList());}
+    public List<ExamListItem> list(long userId){return exams.findPublished(userId).stream().map(item->new ExamListItem(item.exam().id(),item.exam().title(),item.exam().examType(),item.exam().timeLimitSec(),item.exam().createdAt(),item.questionCount(),item.attemptId(),item.score())).toList();}
+    private List<Long> defaultTopics(String type){List<Topic> all=topics.findAll();if(type.equals("MIDTERM"))return all.stream().filter(t->t.orderIndex()<=7).map(Topic::id).toList();if(type.equals("FINAL"))return all.stream().filter(t->t.orderIndex()>=7).map(Topic::id).toList();return all.stream().map(Topic::id).toList();}
+    private Map<String,Object> publicQuestion(Question question){Map<String,Object> value=new LinkedHashMap<>();value.put("id",question.getId());value.put("topicId",question.getTopicId());value.put("qtype",question.getQtype());value.put("content",question.getContent());value.put("difficulty",question.getDifficulty());value.put("tags",question.getTags());if(question instanceof MultipleChoiceQuestion mcq)value.put("options",mcq.getOptions().stream().map(MultipleChoiceQuestion.Option::text).toList());else if(question instanceof TrueFalseQuestion tf)value.put("statements",tf.getStatements().stream().map(TrueFalseQuestion.Statement::text).toList());return value;}
+}

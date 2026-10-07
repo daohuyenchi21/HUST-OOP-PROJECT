@@ -23,7 +23,17 @@ Browser (public/*.html + app.js, fetch JSON)
   -> SQLite smartexam.db + data/materials/*.{txt,json} (Admin copy file vào project)
 ```
 
-Luồng dữ liệu: `TXT (gõ tay) -> tools/extract_txt.py -> JSON chuẩn -> TxtExtractor/JsonExtractor (Java) -> DB questions/options -> sinh đề -> làm bài -> tutorial sau nộp`.
+Luồng dữ liệu: `TXT (gõ tay) -> tools/extract_txt.py -> JSON chuẩn -> TxtExtractor/JsonExtractor (Java) -> DB questions/options -> Admin duyệt -> Admin tạo đề -> Student làm bài -> tutorial sau nộp`.
+
+### Phân quyền đã chốt
+
+- **Admin:** quản lý danh mục và ngân hàng câu hỏi, duyệt câu, tạo/phát hành đề,
+  xem trước đề. Admin không nộp bài thi.
+- **Student:** xem môn học, dashboard và toàn bộ đề do Admin phát hành; làm lại đề,
+  nộp bài và xem kết quả cá nhân. Student không được xem ngân hàng hay tạo đề.
+- Mọi đề có `created_by` trỏ tới một Admin mới được coi là đề đã phát hành.
+  `GET /api/exams` trả cùng danh sách đề phát hành nhưng gắn trạng thái làm bài
+  riêng của người đang đăng nhập.
 
 ## 3. Cấu trúc thư mục (thực tế)
 
@@ -33,7 +43,7 @@ PROJECT/
 ├── txt_format.md (spec TXT v1.1)
 ├── README.md
 ├── pom.xml
-├── resources/schema.sql
+├── src/main/resources/schema.sql
 ├── tools/extract_txt.py (convert TXT->JSON, đã test OK)
 ├── data/materials/ (file TXT/JSON do Admin bỏ vào project)
 ├── data/samples/sample_mixed.txt (1 MCQ + 1 TF mẫu)
@@ -45,8 +55,8 @@ PROJECT/
 │   │   Question abstract [qtype MCQ/TF], MultipleChoiceQuestion, TrueFalseQuestion,
 │   │   Tag [EXAM/SKILL], StudentProfile, Exam [MIDTERM/FINAL/MIXED],
 │   │   ExamQuestion, Attempt, Answer, LearningProgress)
-│   ├── dao/ (Database, UserDao, CourseDao, TopicDao, MaterialDao,
-│   │   QuestionDao, TagDao, ExamDao, AttemptDao, GenericDao)
+│   ├── dao/ (Database, GenericDao, UserDao, CourseDao, TopicDao, MaterialDao,
+│   │   QuestionDao, TagDao, ExamDao, AttemptDao)
 │   ├── service/ (AuthService, CourseService, DocumentExtractor interface,
 │   │   ExtractorFactory, TxtExtractor, JsonExtractor, QuestionService,
 │   │   ExamGenerator Strategy [Random/Topic/Weakness], GradingService,
@@ -54,7 +64,7 @@ PROJECT/
 │   ├── web/ (Server, Router, SessionStore, AuthHandler, CourseHandler,
 │   │   MaterialHandler, QuestionHandler, TagHandler, ExamHandler, StatsHandler)
 │   └── util/ (JsonUtil, Password SHA-256+salt, Validator)
-└── public/ (index, dashboard, courses, bank, exam-new, exam-take, result)
+└── public/ (index, dashboard, courses, bank, exams, exam-new, exam-take, result)
 ```
 
 ## 4. Mô hình OOP chi tiết
@@ -76,13 +86,14 @@ Question {id, topicId, qtype, content, difficulty 1-3, status PENDING/APPROVED,
 
 Tag {id, name, type EXAM/SKILL} *-* Question (question_tags).
 Lọc chương dùng topicId, không dùng tag CHAPTER.
-Exam {id, title, examType MIDTERM/FINAL/MIXED, createdBy, timeLimitSec, createdAt}
+Exam {id, title, examType MIDTERM/FINAL/MIXED, createdBy(Admin), timeLimitSec, createdAt}
 Exam 1-* ExamQuestion {examId, questionId, order}
 Attempt {id, examId, studentId, startedAt, submittedAt, score}
 Attempt 1-* Answer {attemptId, questionId, selected TEXT, score}
 ```
 
-Pattern báo cáo: Strategy (`ExamGenerator`), Factory (`ExtractorFactory`), DAO (`GenericDao`).
+Pattern báo cáo: Strategy (`ExamGenerator`), Factory (`ExtractorFactory`), DAO
+(`UserDao`, `QuestionDao`, `ExamDao`...).
 
 ## 5. Thiết kế DB (SQLite, cú pháp đã fix)
 
@@ -104,6 +115,18 @@ CREATE TABLE answers(id INTEGER PRIMARY KEY AUTOINCREMENT, attempt_id INTEGER NO
 
 `mastery = SUM(answer.score)/SUM(max_score)` theo topic/tag (MCQ max 1, TF max 1.0).
 
+### Chính sách lưu trữ
+
+- SQLite `smartexam.db` là nguồn dữ liệu bền vững cho users, danh mục, questions,
+  exams, attempts và answers.
+- File Admin upload được sao chép vào `data/materials/`; DB lưu metadata và dữ
+  liệu câu hỏi đã chuẩn hóa.
+- Session cookie ánh xạ tới session trong RAM, TTL 12 giờ. Restart server yêu cầu
+  đăng nhập lại nhưng không làm mất dữ liệu SQLite.
+- Deadline của lượt làm đang mở nằm ở `sessionStorage` trình duyệt; điểm và câu
+  trả lời chỉ được ghi DB khi nộp bài.
+- Backup local: dừng server, sao chép `smartexam.db` và `data/materials/`.
+
 ## 6. Quy chuẩn file đầu vào (TXT -> JSON -> DB)
 
 ### 6.1 TXT v1.1 (spec đầy đủ ở `txt_format.md`)
@@ -118,7 +141,7 @@ CREATE TABLE answers(id INTEGER PRIMARY KEY AUTOINCREMENT, attempt_id INTEGER NO
 Ví dụ (khớp `data/samples/sample_mixed.txt`):
 
 ```text
-#TOPIC: OOP-02-DongGoi
+#TOPIC: OOP-03-TruuTuongDongGoi
 #TAGS: midterm, ly-thuyet
 [MCQ|D:1]
 TAGS: midterm, code-tracing
@@ -150,7 +173,7 @@ Convert: `python tools/extract_txt.py data/samples/sample_mixed.txt -o data/samp
 
 ```json
 {
-  "topic": "OOP-02-DongGoi",
+  "topic": "OOP-03-TruuTuongDongGoi",
   "tags": ["midterm", "ly-thuyet"],
   "questions": [
     {"type": "MCQ", "content": "...", "difficulty": 1, "tags": ["midterm", "code-tracing"],
@@ -194,30 +217,71 @@ DB: `questions(analysis,hint,reasoning,solution)` + `options.explanation`.
 MVP bắt buộc `solution`, 3 nấc còn lại optional.
 `GET exam` không trả giải thích; `POST attempts` mới trả. `result.html` mở stepper `Phân tích -> Hint -> Suy nghĩ + giải thích từng ý -> Lời giải`, `topics.order_index` gợi ý chương yếu tiếp theo.
 
-## 7. API (`/api`)
+## 7. Build và chạy
+
+Yêu cầu JDK 17+ và Maven 3.9+. Tại thư mục `PROJECT`:
+
+```bash
+mvn clean test
+mvn package
+mvn exec:java
+```
+
+Ứng dụng mặc định chạy tại `http://localhost:8080` và tạo
+`smartexam.db`. Có thể cấu hình bằng:
+
+```bash
+SMARTEXAM_PORT=9090 SMARTEXAM_DB=data/demo.db mvn exec:java
+```
+
+Admin mặc định là `admin/admin123`. Mật khẩu seed có thể đổi bằng
+`SMARTEXAM_ADMIN_PASSWORD` khi tạo database lần đầu.
+
+### Quy trình tạo đề
+
+1. Admin đăng nhập và mở **Ngân hàng**.
+2. Upload/dán TXT hoặc JSON; hệ thống import câu ở trạng thái `PENDING`.
+3. Admin kiểm tra, sửa và duyệt câu thành `APPROVED`.
+4. Admin mở **Tạo đề**, chọn số câu, thời gian, loại đề, strategy, topic và tag.
+5. Hệ thống lấy câu đã duyệt theo tỷ lệ mặc định 65% MCQ + 35% TF, lưu đề với
+   `created_by` là Admin và phát hành ngay.
+6. Đề xuất hiện trong mục **Đề thi** của Admin và mọi Student.
+7. Student chọn **Làm bài**; sau khi nộp có thể **Xem kết quả** hoặc **Làm lại**.
+
+## 8. API (`/api`)
 
 | Method | Endpoint | Quyền | Mô tả |
 |---|---|---|---|
 | POST | /api/register, /api/login, /api/logout | guest | auth cookie SESSION |
 | GET/POST | /api/courses, /api/topics?courseId= | all/admin | list (all) / tạo (admin) |
 | POST | /api/materials/upload (.txt/.json <2MB) | admin | Admin bỏ file vào project, trả {imported, errors[]} |
-| GET | /api/questions?topicId=&status=&qtype=&tag= | all | lọc MCQ/TF + tag |
+| GET | /api/questions?topicId=&status=&qtype=&tag= | admin | lọc và quản trị MCQ/TF + tag |
 | POST | /api/questions/import | admin | paste text/JSON |
 | GET/POST | /api/tags | all/admin | list / tạo tag |
 | PUT/DELETE | /api/questions/:id | admin | duyệt/sửa/xóa + gán tag |
-| POST | /api/exams/generate {count, topicIds, tags, examType, strategy} | student | mặc định 65/35 |
-| GET | /api/exams/:id | student | đề thi, chưa có solution |
+| GET | /api/exams | user | tất cả đề do Admin tạo + trạng thái làm bài cá nhân |
+| POST | /api/exams/generate {count, topicIds, tags, examType, strategy} | admin | tạo/phát hành, mặc định 65/35 |
+| GET | /api/exams/:id | user | đề đã phát hành, chưa có solution |
 | POST | /api/attempts {examId, answers[]} | student | chấm + trả tutorial 4 nấc |
-| GET | /api/stats/:studentId | student | mastery SUM(score)/SUM(max) |
+| GET | /api/attempts/:id | owner/admin | xem lại kết quả |
+| GET | /api/stats/:studentId | owner/admin | mastery SUM(score)/SUM(max) |
 
-## 8. Tính năng MVP (P0)
+## 9. Tính năng MVP (P0)
 
-**Sinh viên:** login, dashboard mastery, lọc tag, tạo đề 3 strategy + examType, làm bài countdown, xem lịch sử + tutorial sau nộp. Không upload.
-**Admin (duy nhất upload):** copy/upload TXT/JSON, import PENDING private -> duyệt APPROVED public, CRUD course/topic/tag, sửa đáp án + giải thích, stats theo tag.
+**Sinh viên:** login, dashboard mastery, xem danh sách đề Admin đã phát hành, làm
+bài countdown, làm lại, xem lịch sử + tutorial sau nộp. Không xem ngân hàng,
+không upload và không tạo đề.
+
+**Admin:** copy/upload TXT/JSON, import PENDING private -> duyệt APPROVED, CRUD
+course/topic/tag, sửa đáp án + giải thích, tạo/phát hành đề, xem trước đề và stats
+theo tag. Admin không nộp bài.
+
 P1: tự luận, PDF/DOCX, OCR, forum, AI.
-Nghiệm thu: Admin upload TXT+JSON 20 câu (13 MCQ + 7 TF) -> duyệt -> sinh đề 20 câu 65/35 <2s -> chấm đúng THPT -> dashboard + tutorial hiện đủ.
+Nghiệm thu: Admin upload TXT+JSON 20 câu (13 MCQ + 7 TF) -> duyệt -> Admin
+sinh đề 20 câu 65/35 <2s -> đề xuất hiện cho Student -> Student làm và được chấm
+đúng THPT -> dashboard + tutorial hiện đủ.
 
-## 9. Kế hoạch 5-6 tuần
+## 10. Kế hoạch 5-6 tuần
 
 - **W1:** Maven, schema.sql, Model, Auth + index.html.
 - **W2:** Course/Topic/Tag + upload (admin) + courses.html.
@@ -226,7 +290,7 @@ Nghiệm thu: Admin upload TXT+JSON 20 câu (13 MCQ + 7 TF) -> duyệt -> sinh �
 - **W5:** Stats mastery + dashboard/result (tutorial stepper) + seed IT3100 12 topics, 60 MCQ + 30 TF.
 - **W6:** test full flow, UML + slide demo local.
 
-## 10. Rủi ro
+## 11. Rủi ro
 
 - HttpServer multipart thủ công -> giới hạn 2MB, chỉ txt/json, validate trước insert.
 - SQLite lock -> 1 connection + synchronized DAO.

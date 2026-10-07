@@ -1,12 +1,13 @@
-# TXT v1.1 – Format upload cho SmartExam (người gõ tay)
+# TXT v1.1 – Format upload cho SmartExam
 
-File `.txt` UTF-8. Hệ thống extract ra JSON chuẩn (mục 6.2 plan.md) rồi mới insert DB.
-Dùng script `tools/extract_txt.py` để convert + validate trước khi upload.
+File `.txt` dùng UTF-8. SmartExam có thể import trực tiếp file TXT; script
+`tools/extract_txt.py` là bước kiểm tra/convert sang JSON tùy chọn trước khi
+upload. Chỉ Admin có quyền nhập và duyệt câu hỏi.
 
 ## 1. Cấu trúc file
 
 ```text
-#TOPIC: <mã topic theo §6.3, vd OOP-02-DongGoi>
+#TOPIC: <mã topic theo §6.3, vd OOP-03-TruuTuongDongGoi>
 #TAGS: <tag exam/skill cách nhau dấu phẩy, áp dụng cho các block sau>
 
 [MCQ|D:1] hoặc [TF|D:2]   # header block, D=difficulty 1-3, mặc định 1
@@ -35,7 +36,7 @@ EXPLAIN_A: ...            # optional, giải thích riêng đáp án A (tương 
 ## 3. Ví dụ đầy đủ
 
 ```text
-#TOPIC: OOP-02-DongGoi
+#TOPIC: OOP-03-TruuTuongDongGoi
 #TAGS: midterm, ly-thuyet
 [MCQ|D:1]
 TAGS: midterm, code-tracing
@@ -48,7 +49,7 @@ ANS: A
 HINT: Nhớ 4 tính chất OOP.
 SOLUTION: A đúng vì đóng gói = che giấu dữ liệu. B/C/D là tính chất khác.
 ---
-#TOPIC: OOP-03-KeThua
+#TOPIC: OOP-06-KetTapKeThua
 [TF|D:2]
 Q: Cho lớp Dog extends Animal, xét các nhận định:
 a. Dog kế thừa thuộc tính của Animal
@@ -66,3 +67,33 @@ SOLUTION: a-Đúng (kế thừa), b-Sai (đơn kế thừa), c-Đúng (override)
 ```bash
 python tools/extract_txt.py data/samples/sample_mixed.txt -o data/samples/sample_mixed.json
 ```
+
+Script trả lỗi nếu block không đúng cấu trúc. File JSON tạo ra có thể được tải
+lên SmartExam giống như file TXT.
+
+## 5. Build và chạy SmartExam
+
+Tại thư mục `PROJECT`, yêu cầu JDK 17+ và Maven 3.9+:
+
+```bash
+mvn clean test
+mvn package
+mvn exec:java
+```
+
+Sau khi server báo đã chạy, mở `http://localhost:8080` và đăng nhập Admin
+`admin/admin123` nếu database chưa đổi tài khoản mặc định.
+
+## 6. Từ file TXT đến đề thi
+
+1. Admin mở **Ngân hàng** và chọn **Nhập câu hỏi**.
+2. Upload file TXT hoặc JSON đã convert.
+3. Đọc báo cáo số câu nhập thành công và các block lỗi.
+4. Sửa câu nếu cần, sau đó duyệt từng câu từ `PENDING` sang `APPROVED`.
+5. Mở **Tạo đề**, chọn loại đề, số câu, thời gian, strategy, topic và tag.
+6. Bấm **Tạo đề**. Đề được lưu với người tạo là Admin và phát hành ngay.
+7. Admin kiểm tra tại **Đề thi**; Student cũng thấy đề tại mục này và có thể
+   chọn **Làm bài**.
+
+Câu hỏi, đề và kết quả được lưu trong `smartexam.db`. Bản file upload được giữ
+tại `data/materials/` để truy vết nguồn nhập.

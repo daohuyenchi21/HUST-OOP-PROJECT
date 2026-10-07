@@ -1,54 +1,152 @@
-# SmartExam – Hệ thống ôn tập cá nhân hóa (OOP HUST)
+# SmartExam
 
-Web ôn thi OOP đại học: Admin nạp ngân hàng câu hỏi từ file chuẩn → sinh đề cá nhân hóa → sinh viên làm bài, chấm auto, xem tutorial giải chi tiết từng bước.
+SmartExam là website quản lý và làm đề OOP IT3100. Backend dùng Java 17,
+`HttpServer`, SQLite và Gson; frontend dùng HTML/CSS/JavaScript thuần.
 
-Chi tiết đầy đủ ở `plan.md`. Spec file TXT ở `txt_format.md`.
+## Phân quyền
 
-## 1. Chốt nhanh
+| Chức năng | Admin | Student |
+|---|---:|---:|
+| Quản lý môn học, topic và tag | Có | Chỉ xem |
+| Nhập, sửa, duyệt ngân hàng câu hỏi | Có | Không |
+| Tạo và phát hành đề | Có | Không |
+| Xem danh sách đề đã phát hành | Có | Có |
+| Làm bài, nộp bài, xem kết quả | Không | Có |
 
-- **Stack:** Java thuần (JDK 17+, `HttpServer` built-in, không Spring) + HTML/CSS/JS thuần + SQLite (`smartexam.db`). Lib duy nhất: `sqlite-jdbc`, `gson`. Demo `http://localhost:8080`.
-- **Nội dung:** 1 môn `IT3100 – OOP (HUST)`, 12 topics theo Slide `Bai 01..12` (Tổng quan → Java/UML → Đóng gói → … → JavaFX → ClassDiagram).
-- **Upload:** chỉ Admin. Copy `.txt/.json` vào `data/materials/` hoặc upload qua web → import `PENDING` → duyệt `APPROVED` mới public.
-- **Đề:** mặc định 65% MCQ + 35% TF, lọc theo chương liên quan (topicIds + tags), nhãn `MIDTERM/FINAL/MIXED` chỉ gợi ý.
+Đề do Admin tạo được phát hành tự động và xuất hiện tại **Đề thi** đối với mọi
+Student. Lượt làm và điểm số được lưu riêng theo từng Student.
 
-## 2. Dạng câu hỏi
+## Yêu cầu
 
-- **MCQ:** 1 stem + 4 đáp án A-D, 1 đáp án đúng. Chấm 0/1.
-- **TF cụm 4 ý:** 1 stem + 4 mệnh đề a-d, mỗi ý Đúng/Sai độc lập. Chấm THPT: 4/3/2/1 ý đúng = 1.0/0.5/0.25/1.0/0.
-- **Tag:** `EXAM (midterm/final)` + `SKILL (ly-thuyet/code-tracing/code-writing)`. Lọc chương dùng topic, không tag chương.
-- **Tutorial sau nộp:** mỗi câu có `analysis → hint → reasoning → solution` (lưu DB) + `explanation` từng đáp án/ý. `GET đề` không trả giải thích, `POST nộp` mới trả, hiện stepper ở trang kết quả.
+- JDK 17 trở lên.
+- Maven 3.9 trở lên.
+- Cổng `8080` còn trống, hoặc cấu hình cổng khác bằng `SMARTEXAM_PORT`.
 
-## 3. Pipeline file
-
-```text
-TXT (gõ tay, xem txt_format.md) → python tools/extract_txt.py → JSON chuẩn → Java import → DB
-```
+Kiểm tra môi trường:
 
 ```bash
-python tools/extract_txt.py data/samples/sample_mixed.txt -o data/samples/sample_mixed.json
+java -version
+mvn -version
 ```
 
-File mẫu đã verify: `data/samples/sample_mixed.txt` (1 MCQ + 1 TF) → `sample_mixed.json` (2 câu, 0 lỗi).
+## Build và kiểm thử
 
-## 4. Tính năng MVP
+Chạy tại thư mục `PROJECT`:
 
-**Sinh viên:** login, dashboard mastery `SUM(score)/SUM(max)` theo topic/tag, tạo đề 3 chiến lược (ngẫu nhiên / theo chủ đề / theo điểm yếu), làm bài countdown, lịch sử + tutorial.
-**Admin:** quản lý course/topic/tag, duyệt câu hỏi, sửa đáp án + giải thích, xem stats.
+```bash
+mvn clean test
+mvn package
+```
 
-## 5. Cấu trúc repo
+File build được tạo tại `target/smartexam-1.0.0.jar`. Dự án dùng
+`exec-maven-plugin` để chạy cùng đầy đủ dependency.
+
+## Chạy ứng dụng
+
+```bash
+mvn exec:java
+```
+
+Mở `http://localhost:8080`.
+
+Các biến môi trường:
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `SMARTEXAM_PORT` | `8080` | Cổng HTTP |
+| `SMARTEXAM_DB` | `smartexam.db` | Đường dẫn SQLite |
+| `SMARTEXAM_ADMIN_PASSWORD` | `admin123` | Mật khẩu Admin khi DB được tạo lần đầu |
+
+Ví dụ chạy ở cổng khác với DB riêng:
+
+```bash
+SMARTEXAM_PORT=9090 SMARTEXAM_DB=data/demo.db mvn exec:java
+```
+
+Tài khoản mặc định:
+
+- Admin: `admin` / `admin123`.
+- Student mẫu: `student` / `student123` trong DB demo hiện tại.
+
+`SMARTEXAM_ADMIN_PASSWORD` chỉ có tác dụng khi bảng người dùng chưa có dữ liệu.
+
+## Các bước tạo và phát hành đề
+
+1. Đăng nhập bằng tài khoản Admin.
+2. Mở **Ngân hàng**.
+3. Chọn **Nhập câu hỏi**, tải file `.txt`/`.json` hoặc dán nội dung chuẩn.
+4. Kiểm tra các câu `PENDING`, sửa nội dung nếu cần và bấm **Duyệt**.
+5. Mở **Tạo đề** trên thanh điều hướng.
+6. Chọn loại đề, số câu, thời gian, chiến lược, topic và tag.
+7. Bấm **Tạo đề**. Đề được lưu và phát hành ngay cho Student.
+8. Mở **Đề thi** để xem trước đề vừa tạo.
+
+Tỷ lệ sinh đề mặc định là 65% MCQ và 35% Đúng/Sai, tùy theo số câu đã duyệt
+đáp ứng bộ lọc. Bộ mẫu 20 câu nằm tại
+`data/samples/oop_midterm_20.json`.
+
+## Các bước làm đề
+
+1. Đăng nhập bằng tài khoản Student.
+2. Mở **Đề thi** trên thanh điều hướng.
+3. Chọn **Làm bài** ở đề muốn làm.
+4. Trả lời, theo dõi đồng hồ và bấm **Nộp bài**.
+5. Xem điểm cùng phần Phân tích, Hint, Suy nghĩ và Lời giải.
+6. Sau khi đã nộp, dùng **Xem kết quả** hoặc **Làm lại** từ danh sách đề.
+
+Student không thể mở Ngân hàng câu hỏi hoặc gọi API tạo đề. Backend trả `403`
+cho các thao tác không đúng quyền.
+
+## Nhập câu hỏi
+
+- Dung lượng file tối đa: 2 MB.
+- Định dạng hỗ trợ: TXT v1.1 và JSON chuẩn.
+- Câu hợp lệ được lưu ngay cả khi file có block khác bị lỗi.
+- Câu mới luôn ở trạng thái `PENDING`; chỉ câu `APPROVED` được dùng để tạo đề.
+- Quy chuẩn TXT đầy đủ: [`txt_format.md`](txt_format.md).
+- Đặc tả và kiến trúc: [`plan.md`](plan.md).
+
+## Lưu trữ dữ liệu
+
+- `smartexam.db`: SQLite lưu tài khoản, môn học, topic, tag, câu hỏi, đáp án,
+  đề đã phát hành, lượt làm và điểm.
+- `data/materials/`: bản sao nguyên liệu TXT/JSON do Admin upload.
+- Session đăng nhập: lưu trong RAM của tiến trình Java, hết khi server restart
+  hoặc sau 12 giờ.
+- Hạn giờ đang làm bài: lưu tạm trong `sessionStorage` của trình duyệt.
+
+Restart ứng dụng không làm mất SQLite hay file upload, nhưng người dùng phải
+đăng nhập lại. Khi sao lưu, nên dừng server rồi sao chép `smartexam.db` cùng
+thư mục `data/materials/`.
+
+## Cấu trúc dự án
 
 ```text
-plan.md, txt_format.md
-tools/extract_txt.py
-data/samples/, data/materials/
-src/... (model/dao/service/web theo plan §3) – chưa code, mới chốt plan
-public/ (7 trang: login, dashboard, courses, bank, exam-new, exam-take, result)
+src/main/java/com/smartexam/
+  model/      Các lớp User, Question, Exam, Attempt...
+  dao/        Truy cập SQLite và transaction
+  service/    Import, Strategy sinh đề, chấm điểm, gợi ý
+  web/        HttpServer, router, session cookie và handler
+  util/       JSON, hash mật khẩu và validation
+src/main/resources/schema.sql
+src/test/java/                 Unit và integration tests
+public/                        8 màn hình web
+data/materials/                Bản sao file Admin đã upload
+data/samples/                  Dữ liệu mẫu TXT/JSON
+smartexam.db                   Database tạo tự động khi chạy
 ```
 
-## 6. OOP chính
+## API chính
 
-`Question` abstract + `validateAnswer/calculateScore` → `MultipleChoiceQuestion`, `TrueFalseQuestion`. `ExamGenerator` Strategy, `DocumentExtractor` Factory (`TxtExtractor`/`JsonExtractor`).
+| Method | Endpoint | Quyền | Chức năng |
+|---|---|---|---|
+| `POST` | `/api/login`, `/api/register`, `/api/logout` | Guest/User | Xác thực |
+| `GET` | `/api/exams` | User | Danh sách toàn bộ đề do Admin tạo |
+| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề |
+| `GET` | `/api/exams/:id` | User | Lấy đề không kèm đáp án |
+| `POST` | `/api/attempts` | Student | Nộp và chấm bài |
+| `GET` | `/api/questions` | Admin | Quản lý ngân hàng câu hỏi |
+| `POST` | `/api/materials/upload` | Admin | Upload và import TXT/JSON |
 
-## 7. Không làm (P1)
-
-Tự luận, PDF/DOCX, OCR, AI sinh câu hỏi, forum. Chi phí demo local **0 VNĐ**.
+`GET /api/exams/:id` không trả đáp án. Đáp án và tutorial chỉ được trả sau khi
+Student nộp bài hoặc mở một kết quả thuộc quyền truy cập của mình.
