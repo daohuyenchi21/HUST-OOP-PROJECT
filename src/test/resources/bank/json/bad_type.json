@@ -1,0 +1,17 @@
+{
+  "topic": "OOP-01-TongQuan",
+  "questions": [
+    {
+      "type": "ESSAY",
+      "content": "Hỏi gì?",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": 1,
+      "solution": "s"
+    }
+  ]
+}

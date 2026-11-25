@@ -9,14 +9,16 @@ CREATE TABLE IF NOT EXISTS users (
 
 CREATE TABLE IF NOT EXISTS courses (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL
+    name TEXT NOT NULL,
+    code TEXT
 );
 
 CREATE TABLE IF NOT EXISTS topics (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
-    name TEXT NOT NULL UNIQUE,
-    order_index INTEGER NOT NULL DEFAULT 0
+    name TEXT NOT NULL,
+    order_index INTEGER NOT NULL DEFAULT 0,
+    UNIQUE(course_id, name)
 );
 
 CREATE TABLE IF NOT EXISTS materials (
@@ -36,7 +38,10 @@ CREATE TABLE IF NOT EXISTS questions (
     analysis TEXT,
     hint TEXT,
     reasoning TEXT,
-    solution TEXT
+    solution TEXT,
+    external_id TEXT,
+    source TEXT,
+    content_hash TEXT
 );
 
 CREATE TABLE IF NOT EXISTS options (

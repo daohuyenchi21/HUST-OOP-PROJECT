@@ -1,0 +1,31 @@
+#SCHEMA: 2
+#COURSE: IT3100
+#TOPIC: OOP-04-KhoiTaoDT
+#TAGS: midterm, code-tracing
+# Mẫu câu hỏi có code: đặt code trong khối ``` để giữ nguyên xuống dòng, thụt lề
+# và để các dòng như System.out.println không bị hiểu nhầm là key.
+[MCQ|D:2|ID:sample-code-static-counter]
+SRC: sample_code.txt
+Q: Đoạn code sau in ra gì?
+```java
+class Counter {
+    static int count = 0;
+    Counter() { count++; }
+}
+public class Main {
+    public static void main(String[] args) {
+        new Counter();
+        new Counter();
+        System.out.println(Counter.count);
+    }
+}
+```
+A. 0
+B. 1
+C. 2
+D. Lỗi biên dịch
+ANS: C
+HINT: Biến static dùng chung cho mọi đối tượng.
+SOLUTION: Mỗi lần gọi constructor tăng count, hai đối tượng nên count = 2.
+EXPLAIN_D: Code hợp lệ, không có lỗi biên dịch.
+---

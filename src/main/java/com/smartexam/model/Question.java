@@ -14,6 +14,8 @@ public abstract class Question {
     private final String hint;
     private final String reasoning;
     private final String solution;
+    private String externalId;
+    private String source;
 
     protected Question(long id, long topicId, String qtype, String content, int difficulty,
                        String status, List<String> tags, String analysis, String hint,
@@ -34,6 +36,13 @@ public abstract class Question {
     public abstract boolean validateAnswer(AnswerInput input);
     public abstract double calculateScore(AnswerInput input);
 
+    /** Gắn khóa ổn định (ID trong file nhập) và nguồn gốc; trả về chính đối tượng để chain. */
+    public Question withProvenance(String externalId, String source) {
+        this.externalId = externalId;
+        this.source = source;
+        return this;
+    }
+
     public long getId() { return id; }
     public long getTopicId() { return topicId; }
     public String getQtype() { return qtype; }
@@ -45,4 +54,6 @@ public abstract class Question {
     public String getHint() { return hint; }
     public String getReasoning() { return reasoning; }
     public String getSolution() { return solution; }
+    public String getExternalId() { return externalId; }
+    public String getSource() { return source; }
 }

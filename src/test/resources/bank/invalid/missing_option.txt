@@ -1,0 +1,9 @@
+#TOPIC: OOP-01-TongQuan
+[MCQ]
+Q: Hỏi gì?
+A. một
+B. hai
+D. bốn
+ANS: B
+SOLUTION: Vì hai.
+---

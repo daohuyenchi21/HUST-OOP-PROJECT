@@ -1,0 +1,46 @@
+{
+  "course": "IT3100",
+  "topic": "OOP-01-TongQuan",
+  "tags": [
+    "midterm"
+  ],
+  "questions": [
+    {
+      "type": "MCQ",
+      "content": "Hỏi gì?",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": 1,
+      "solution": "s",
+      "id": "j-1",
+      "source": "đề 1"
+    },
+    {
+      "type": "TF",
+      "content": "TF",
+      "statements": [
+        {
+          "text": "1",
+          "answer": true
+        },
+        {
+          "text": "2",
+          "answer": false
+        },
+        {
+          "text": "3",
+          "answer": true
+        },
+        {
+          "text": "4",
+          "answer": false
+        }
+      ],
+      "solution": "s"
+    }
+  ]
+}

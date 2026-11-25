@@ -3,6 +3,7 @@ package com.smartexam.service;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonPrimitive;
 import com.smartexam.dao.AttemptDao;
+import com.smartexam.dao.CourseDao;
 import com.smartexam.dao.Database;
 import com.smartexam.dao.ExamDao;
 import com.smartexam.dao.QuestionDao;
@@ -35,10 +36,10 @@ class SmartExamFlowTest {
             QuestionDao questions = new QuestionDao(database, tags);
             AttemptDao attempts = new AttemptDao(database);
             ExamDao exams = new ExamDao(database, questions);
-            QuestionService questionService = new QuestionService(questions, topics, new ExtractorFactory());
+            QuestionService questionService = new QuestionService(questions, topics, new CourseDao(database), tags, new ExtractorFactory());
 
-            String sample = Files.readString(Path.of("data/samples/sample_mixed.json"));
-            QuestionService.ImportReport report = questionService.importContent("sample.json", sample);
+            String sample = Files.readString(Path.of("data/samples/sample_mixed.txt"));
+            QuestionService.ImportReport report = questionService.importContent("sample.txt", sample);
             assertEquals(2, report.imported());
             assertEquals(0, report.errors().size());
             report.ids().forEach(questionService::approve);

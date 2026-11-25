@@ -1,0 +1,21 @@
+#TOPIC: OOP-01-TongQuan
+[MCQ]
+Q: Fence không đóng
+```java
+int x = 1;
+A. a
+B. b
+C. c
+D. d
+ANS: A
+SOLUTION: s
+---
+[MCQ]
+Q: Câu sau vẫn đọc được
+A. một
+B. hai
+C. ba
+D. bốn
+ANS: B
+SOLUTION: Vì hai.
+---

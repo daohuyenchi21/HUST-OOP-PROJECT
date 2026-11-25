@@ -1,0 +1,17 @@
+{
+  "topic": "OOP-01-TongQuan",
+  "questions": [
+    {
+      "type": "MCQ",
+      "content": "Hỏi gì?",
+      "options": [
+        "x",
+        "X",
+        "c",
+        "d"
+      ],
+      "answer": 1,
+      "solution": "s"
+    }
+  ]
+}

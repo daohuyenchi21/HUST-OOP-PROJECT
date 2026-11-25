@@ -1,0 +1,18 @@
+#TOPIC: OOP-01-TongQuan
+[MCQ|ID:code-1]
+Q: Đoạn code in ra gì?
+```java
+int x = 1;
+System.out.println(x);
+Dog.bark();
+```
+A. 1
+B. 2
+```
+a.b();
+```
+C. 3
+D. 4
+ANS: A
+SOLUTION: In ra 1.
+---

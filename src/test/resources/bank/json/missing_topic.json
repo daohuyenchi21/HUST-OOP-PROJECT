@@ -1,0 +1,16 @@
+{
+  "questions": [
+    {
+      "type": "MCQ",
+      "content": "Hỏi gì?",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": 1,
+      "solution": "s"
+    }
+  ]
+}

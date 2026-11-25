@@ -1,0 +1,29 @@
+{
+  "topic": "OOP-01-TongQuan",
+  "questions": [
+    {
+      "type": "MCQ",
+      "content": "Hỏi gì?",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": 7,
+      "solution": "s"
+    },
+    {
+      "type": "MCQ",
+      "content": "Câu tốt",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "answer": 1,
+      "solution": "s"
+    }
+  ]
+}

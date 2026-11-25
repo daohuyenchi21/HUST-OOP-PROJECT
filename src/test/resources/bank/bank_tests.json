@@ -1,0 +1,239 @@
+{
+ "_note": "Mỗi ca: file, số câu hợp lệ, danh sách mã lỗi (CODE hoặc CODE@dòng). Xem BankFormatGoldenTest.",
+ "tests": [
+  {
+   "file": "valid/bom_crlf.txt",
+   "questions": 1,
+   "errors": []
+  },
+  {
+   "file": "valid/code_fence.txt",
+   "questions": 1,
+   "errors": [],
+   "firstContains": "System.out.println(x);"
+  },
+  {
+   "file": "valid/comments_and_blank.txt",
+   "questions": 1,
+   "errors": []
+  },
+  {
+   "file": "valid/explain_and_src.txt",
+   "questions": 1,
+   "errors": []
+  },
+  {
+   "file": "valid/header_comment_id.txt",
+   "questions": 1,
+   "errors": []
+  },
+  {
+   "file": "valid/mcq_basic.txt",
+   "questions": 1,
+   "errors": []
+  },
+  {
+   "file": "valid/multi_course.txt",
+   "questions": 2,
+   "errors": []
+  },
+  {
+   "file": "valid/multiline_option.txt",
+   "questions": 1,
+   "errors": [],
+   "firstContains": "Chọn câu đúng"
+  },
+  {
+   "file": "valid/tf_basic.txt",
+   "questions": 1,
+   "errors": []
+  },
+  {
+   "file": "invalid/bad_answer_mcq.txt",
+   "questions": 0,
+   "errors": [
+    "BAD_ANSWER@8"
+   ]
+  },
+  {
+   "file": "invalid/bad_answer_tf.txt",
+   "questions": 0,
+   "errors": [
+    "BAD_ANSWER@8"
+   ]
+  },
+  {
+   "file": "invalid/bad_difficulty.txt",
+   "questions": 0,
+   "errors": [
+    "BAD_DIFFICULTY@2"
+   ]
+  },
+  {
+   "file": "invalid/bad_header_param.txt",
+   "questions": 0,
+   "errors": [
+    "BAD_HEADER@2"
+   ]
+  },
+  {
+   "file": "invalid/bad_id.txt",
+   "questions": 0,
+   "errors": [
+    "BAD_ID@2"
+   ]
+  },
+  {
+   "file": "invalid/bad_schema.txt",
+   "questions": 1,
+   "errors": [
+    "BAD_SCHEMA@1"
+   ]
+  },
+  {
+   "file": "invalid/bad_tag.txt",
+   "questions": 0,
+   "errors": [
+    "BAD_TAG@3"
+   ]
+  },
+  {
+   "file": "invalid/duplicate_key.txt",
+   "questions": 0,
+   "errors": [
+    "DUPLICATE_KEY@9"
+   ]
+  },
+  {
+   "file": "invalid/duplicate_option.txt",
+   "questions": 0,
+   "errors": [
+    "DUPLICATE_OPTION@2"
+   ]
+  },
+  {
+   "file": "invalid/fence_outside_field.txt",
+   "questions": 0,
+   "errors": [
+    "FENCE_OUTSIDE_FIELD@9"
+   ]
+  },
+  {
+   "file": "invalid/missing_option.txt",
+   "questions": 0,
+   "errors": [
+    "MISSING_FIELD@2"
+   ]
+  },
+  {
+   "file": "invalid/missing_solution.txt",
+   "questions": 0,
+   "errors": [
+    "MISSING_FIELD@2"
+   ]
+  },
+  {
+   "file": "invalid/missing_topic.txt",
+   "questions": 0,
+   "errors": [
+    "MISSING_TOPIC@1"
+   ]
+  },
+  {
+   "file": "invalid/no_blocks.txt",
+   "questions": 0,
+   "errors": [
+    "NO_BLOCKS"
+   ]
+  },
+  {
+   "file": "invalid/outside_block.txt",
+   "questions": 2,
+   "errors": [
+    "OUTSIDE_BLOCK@11"
+   ]
+  },
+  {
+   "file": "invalid/partial.txt",
+   "questions": 2,
+   "errors": [
+    "BAD_ANSWER@17"
+   ]
+  },
+  {
+   "file": "invalid/unclosed_fence.txt",
+   "questions": 1,
+   "errors": [
+    "UNCLOSED_FENCE@12"
+   ]
+  },
+  {
+   "file": "invalid/unknown_directive.txt",
+   "questions": 1,
+   "errors": [
+    "UNKNOWN_DIRECTIVE@1"
+   ]
+  },
+  {
+   "file": "invalid/unknown_key.txt",
+   "questions": 0,
+   "errors": [
+    "UNKNOWN_KEY@9"
+   ]
+  },
+  {
+   "file": "invalid/unrecognized_line.txt",
+   "questions": 0,
+   "errors": [
+    "UNRECOGNIZED_LINE@9"
+   ]
+  },
+  {
+   "file": "json/bad_answer.json",
+   "questions": 1,
+   "errors": [
+    "BAD_ANSWER"
+   ]
+  },
+  {
+   "file": "json/bad_type.json",
+   "questions": 0,
+   "errors": [
+    "BAD_TYPE"
+   ]
+  },
+  {
+   "file": "json/duplicate_option.json",
+   "questions": 0,
+   "errors": [
+    "DUPLICATE_OPTION"
+   ]
+  },
+  {
+   "file": "json/missing_solution.json",
+   "questions": 0,
+   "errors": [
+    "MISSING_FIELD"
+   ]
+  },
+  {
+   "file": "json/missing_topic.json",
+   "questions": 0,
+   "errors": [
+    "MISSING_TOPIC"
+   ]
+  },
+  {
+   "file": "json/not_json.json",
+   "questions": 0,
+   "errors": [
+    "BAD_JSON"
+   ]
+  },
+  {
+   "file": "json/valid.json",
+   "questions": 2,
+   "errors": []
+  }
+ ]
+}

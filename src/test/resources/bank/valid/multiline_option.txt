@@ -1,0 +1,12 @@
+#TOPIC: OOP-01-TongQuan
+[MCQ]
+Q: Chọn câu đúng
+A. dòng một
+   dòng hai của A
+B. b
+C. c
+D. d
+ANS: A
+SOLUTION: Lời giải
+   kéo dài hai dòng.
+---

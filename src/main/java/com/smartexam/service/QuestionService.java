@@ -1,47 +1,231 @@
 package com.smartexam.service;
 
+import com.smartexam.dao.CourseDao;
 import com.smartexam.dao.QuestionDao;
+import com.smartexam.dao.TagDao;
 import com.smartexam.dao.TopicDao;
+import com.smartexam.model.Course;
 import com.smartexam.model.MultipleChoiceQuestion;
 import com.smartexam.model.Question;
+import com.smartexam.model.Tag;
+import com.smartexam.model.Topic;
 import com.smartexam.model.TrueFalseQuestion;
+import com.smartexam.service.ExtractionResult.ImportError;
+import com.smartexam.util.QuestionFingerprint;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
+/**
+ * Nhập câu hỏi từ TXT/JSON vào ngân hàng.
+ *
+ * <p>Mã lỗi ở bước này: UNKNOWN_COURSE, AMBIGUOUS_COURSE, UNKNOWN_TOPIC, DUPLICATE_ID.
+ * Nhập lại cùng một file là an toàn: câu có {@code ID} được cập nhật tại chỗ (hoặc bỏ qua nếu không đổi),
+ * câu không có ID bị bỏ qua nếu trùng nội dung với câu đã có trong cùng môn.
+ */
 public final class QuestionService {
-    public record ImportReport(int imported,List<Long> ids,List<ExtractionResult.ImportError> errors){}
-    private static final Map<String,String> TOPIC_ALIASES=Map.of(
-        "OOP-02-DongGoi","OOP-03-TruuTuongDongGoi",
-        "OOP-03-KeThua","OOP-06-KetTapKeThua"
-    );
-    private final QuestionDao questions;private final TopicDao topics;private final ExtractorFactory extractors;
-    public QuestionService(QuestionDao questions,TopicDao topics,ExtractorFactory extractors){this.questions=questions;this.topics=topics;this.extractors=extractors;}
-    public ImportReport importContent(String filename,String content){
-        ExtractionResult extracted=(filename==null?extractors.forContent(content):extractors.forFilename(filename)).extract(content);
-        List<Question> valid=new ArrayList<>();List<ExtractionResult.ImportError> errors=new ArrayList<>(extracted.errors());int block=0;
-        for(QuestionDraft draft:extracted.questions()){block++;try{valid.add(toQuestion(draft,"PENDING"));}catch(RuntimeException exception){errors.add(new ExtractionResult.ImportError(block,exception.getMessage()));}}
-        List<Long> ids=questions.createAll(valid);return new ImportReport(ids.size(),ids,errors);
+    /**
+     * @param imported số câu mới được thêm
+     * @param updated  số câu có ID đã tồn tại và được cập nhật
+     * @param skipped  số câu bị bỏ qua vì không đổi hoặc trùng nội dung
+     * @param ids      id của các câu được thêm hoặc cập nhật (rỗng khi {@code dryRun})
+     * @param dryRun   true nếu chỉ kiểm tra, không ghi DB
+     */
+    public record ImportReport(int imported, int updated, int skipped, List<Long> ids,
+                               List<ImportError> errors, List<ImportError> warnings, boolean dryRun) {}
+
+    private final QuestionDao questions;
+    private final TopicDao topics;
+    private final CourseDao courses;
+    private final TagDao tags;
+    private final ExtractorFactory extractors;
+
+    public QuestionService(QuestionDao questions, TopicDao topics, CourseDao courses, TagDao tags, ExtractorFactory extractors) {
+        this.questions = questions;
+        this.topics = topics;
+        this.courses = courses;
+        this.tags = tags;
+        this.extractors = extractors;
     }
-    public List<Question> search(Long topicId,String status,String type,String tag){return questions.search(topicId,status,type,tag);}
-    public void approve(long id){questions.setStatus(id,"APPROVED");}
-    public void update(long id,String json){
-        Question current=questions.findById(id).orElseThrow(()->new IllegalArgumentException("Không tìm thấy câu hỏi"));
-        ExtractionResult result=new JsonExtractor().extract("{\"questions\":["+json+"]}");
-        if(result.questions().size()!=1){String reason=result.errors().isEmpty()?"Dữ liệu câu hỏi không hợp lệ":result.errors().get(0).reason();throw new IllegalArgumentException(reason);}
-        questions.replace(id,toQuestion(result.questions().get(0),current.getStatus()));
-    }
-    public void delete(long id){questions.delete(id);}
-    public long pendingCount(){return questions.countByStatus("PENDING");}
-    public long approvedCount(){return questions.countByStatus("APPROVED");}
-    private Question toQuestion(QuestionDraft draft,String status){
-        String topicName=TOPIC_ALIASES.getOrDefault(draft.topic(),draft.topic());long topicId=topics.findByName(topicName).orElseThrow(()->new IllegalArgumentException("Topic không tồn tại: "+draft.topic())).id();
-        if("MCQ".equals(draft.type())){
-            List<MultipleChoiceQuestion.Option> values=draft.options().stream().map(v->new MultipleChoiceQuestion.Option(v.text(),v.correct(),v.explanation())).toList();
-            return new MultipleChoiceQuestion(0,topicId,draft.content(),draft.difficulty(),status,draft.tags(),draft.analysis(),draft.hint(),draft.reasoning(),draft.solution(),values);
+
+    public ImportReport importContent(String filename, String content) { return run(filename, content, false); }
+
+    /** Chạy đúng quy trình nhập nhưng không ghi DB. */
+    public ImportReport preview(String filename, String content) { return run(filename, content, true); }
+
+    private ImportReport run(String filename, String content, boolean dryRun) {
+        DocumentExtractor extractor = filename == null ? extractors.forContent(content) : extractors.forFilename(filename);
+        ExtractionResult extracted = extractor.extract(content);
+        List<ImportError> errors = new ArrayList<>(extracted.errors());
+        List<ImportError> warnings = new ArrayList<>(extracted.warnings());
+        Set<String> knownTags = tags.findAll().stream().map(Tag::name).collect(Collectors.toSet());
+        Set<String> announcedTags = new HashSet<>();
+        Map<String, Course> courseCache = new HashMap<>();
+        Set<String> seenIds = new HashSet<>();
+        Set<String> seenHashes = new HashSet<>();
+        List<Question> creates = new ArrayList<>();
+        Map<Long, Question> updates = new LinkedHashMap<>();
+        int skipped = 0;
+
+        for (QuestionDraft draft : extracted.questions()) {
+            try {
+                Course course = resolveCourse(draft.course(), courseCache);
+                Topic topic = topics.findByCourseAndName(course.id(), draft.topic())
+                    .orElseThrow(() -> unknownTopic(course, draft.topic()));
+                Question question = toQuestion(draft, topic.id(), "PENDING");
+                String hash = QuestionFingerprint.identity(question);
+                String hashKey = course.id() + "/" + hash;
+                for (String tag : draft.tags()) {
+                    if (!knownTags.contains(tag) && announcedTags.add(tag)) {
+                        warnings.add(new ImportError(draft.block(), draft.line(), "NEW_TAG", "tag mới sẽ được tạo: " + tag));
+                    }
+                }
+                if (draft.externalId() != null) {
+                    if (!seenIds.add(course.id() + "/" + draft.externalId())) {
+                        throw new ImportException("DUPLICATE_ID", "ID '" + draft.externalId() + "' xuất hiện nhiều lần trong file");
+                    }
+                    Optional<Question> existing = questions.findByExternalId(course.id(), draft.externalId());
+                    if (existing.isPresent()) {
+                        Question old = existing.get();
+                        seenHashes.add(hashKey);
+                        if (QuestionFingerprint.full(old).equals(QuestionFingerprint.full(toQuestion(draft, topic.id(), old.getStatus())))) {
+                            skipped++;
+                        } else {
+                            if ("APPROVED".equals(old.getStatus())) {
+                                warnings.add(new ImportError(draft.block(), draft.line(), "REAPPROVAL",
+                                    "câu #" + old.getId() + " (ID " + draft.externalId() + ") đã thay đổi nên trở lại PENDING để duyệt lại"));
+                            }
+                            updates.put(old.getId(), question);
+                        }
+                        continue;
+                    }
+                }
+                Optional<Question> duplicate = questions.findByIdentity(course.id(), hash);
+                if (duplicate.isPresent()) {
+                    skipped++;
+                    warnings.add(new ImportError(draft.block(), draft.line(), "DUPLICATE_CONTENT", "bỏ qua: trùng nội dung với câu #" + duplicate.get().getId() + " đã có"));
+                } else if (!seenHashes.add(hashKey)) {
+                    skipped++;
+                    warnings.add(new ImportError(draft.block(), draft.line(), "DUPLICATE_CONTENT", "bỏ qua: trùng nội dung với một block trước trong cùng file"));
+                } else {
+                    creates.add(question);
+                }
+            } catch (ImportException exception) {
+                errors.add(new ImportError(draft.block(), draft.line(), exception.code(), exception.getMessage()));
+            } catch (IllegalArgumentException exception) {
+                errors.add(new ImportError(draft.block(), draft.line(), "INVALID", exception.getMessage()));
+            }
         }
-        List<TrueFalseQuestion.Statement> values=draft.options().stream().map(v->new TrueFalseQuestion.Statement(v.text(),v.correct(),v.explanation())).toList();
-        return new TrueFalseQuestion(0,topicId,draft.content(),draft.difficulty(),status,draft.tags(),draft.analysis(),draft.hint(),draft.reasoning(),draft.solution(),values);
+
+        List<Long> ids = new ArrayList<>();
+        if (!dryRun && (!creates.isEmpty() || !updates.isEmpty())) {
+            ids.addAll(updates.keySet());
+            ids.addAll(questions.applyBatch(creates, updates));
+        }
+        return new ImportReport(creates.size(), updates.size(), skipped, ids, errors, warnings, dryRun);
+    }
+
+    public List<Question> search(Long topicId, String status, String type, String tag) { return questions.search(topicId, status, type, tag); }
+
+    public void approve(long id) { questions.setStatus(id, "APPROVED"); }
+
+    public void update(long id, String json) {
+        Question current = questions.findById(id).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy câu hỏi"));
+        Topic currentTopic = topics.findById(current.getTopicId()).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy topic của câu hỏi"));
+        ExtractionResult result = new JsonExtractor().extract("{\"questions\":[" + json + "]}");
+        if (result.questions().size() != 1) {
+            String reason = result.errors().isEmpty() ? "Dữ liệu câu hỏi không hợp lệ" : result.errors().get(0).reason();
+            throw new IllegalArgumentException(reason);
+        }
+        QuestionDraft draft = result.questions().get(0);
+        Topic topic = topics.findByCourseAndName(currentTopic.courseId(), draft.topic())
+            .orElseThrow(() -> new ImportException("UNKNOWN_TOPIC", "Topic không tồn tại trong môn này: " + draft.topic()));
+        if (draft.externalId() != null) {
+            questions.findByExternalId(currentTopic.courseId(), draft.externalId()).filter(other -> other.getId() != id).ifPresent(other -> {
+                throw new ImportException("DUPLICATE_ID", "ID '" + draft.externalId() + "' đã thuộc câu #" + other.getId());
+            });
+        }
+        questions.replace(id, toQuestion(draft, topic.id(), current.getStatus()));
+    }
+
+    public void delete(long id) { questions.delete(id); }
+    public long pendingCount() { return questions.countByStatus("PENDING"); }
+    public long approvedCount() { return questions.countByStatus("APPROVED"); }
+
+    /** Không ghi #COURSE thì dùng môn duy nhất; có nhiều môn mà thiếu #COURSE là lỗi, không đoán. */
+    private Course resolveCourse(String reference, Map<String, Course> cache) {
+        String key = reference == null ? "" : reference.toLowerCase(Locale.ROOT);
+        Course cached = cache.get(key);
+        if (cached != null) return cached;
+        Course found;
+        List<Course> all = courses.findAll();
+        if (reference == null || reference.isBlank()) {
+            if (all.size() == 1) found = all.get(0);
+            else if (all.isEmpty()) throw new ImportException("UNKNOWN_COURSE", "chưa có môn học nào, hãy tạo môn trước khi nhập");
+            else throw new ImportException("AMBIGUOUS_COURSE", "hệ thống có " + all.size() + " môn (" + listCodes(all) + "), cần thêm dòng #COURSE: <mã môn>");
+        } else {
+            found = courses.findByCode(reference).or(() -> courses.findByName(reference))
+                .orElseThrow(() -> new ImportException("UNKNOWN_COURSE", "môn '" + reference + "' không tồn tại. Các môn có sẵn: " + listCodes(all)));
+        }
+        cache.put(key, found);
+        return found;
+    }
+
+    private String listCodes(List<Course> all) {
+        return all.stream().map(Course::code).collect(Collectors.joining(", "));
+    }
+
+    private ImportException unknownTopic(Course course, String name) {
+        List<String> names = topics.findByCourse(course.id()).stream().map(Topic::name).toList();
+        List<String> close = closest(name, names);
+        String hint = close.isEmpty() ? "" : ". Có phải: " + String.join(", ", close) + "?";
+        return new ImportException("UNKNOWN_TOPIC", "topic '" + name + "' không tồn tại trong môn " + course.code() + hint);
+    }
+
+    /** Gợi ý tối đa 3 topic gần nhất theo khoảng cách chỉnh sửa hoặc chứa nhau. */
+    static List<String> closest(String name, List<String> candidates) {
+        String lower = name.toLowerCase(Locale.ROOT);
+        return candidates.stream()
+            .map(candidate -> Map.entry(candidate, distance(lower, candidate.toLowerCase(Locale.ROOT))))
+            .filter(entry -> entry.getValue() <= Math.max(4, name.length() / 3)
+                || entry.getKey().toLowerCase(Locale.ROOT).contains(lower) || lower.contains(entry.getKey().toLowerCase(Locale.ROOT)))
+            .sorted(Map.Entry.comparingByValue())
+            .limit(3).map(Map.Entry::getKey).toList();
+    }
+
+    private static int distance(String a, String b) {
+        int[] previous = new int[b.length() + 1];
+        for (int j = 0; j <= b.length(); j++) previous[j] = j;
+        for (int i = 1; i <= a.length(); i++) {
+            int[] row = new int[b.length() + 1];
+            row[0] = i;
+            for (int j = 1; j <= b.length(); j++) {
+                int cost = a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1;
+                row[j] = Math.min(Math.min(row[j - 1] + 1, previous[j] + 1), previous[j - 1] + cost);
+            }
+            previous = row;
+        }
+        return previous[b.length()];
+    }
+
+    private Question toQuestion(QuestionDraft draft, long topicId, String status) {
+        if ("MCQ".equals(draft.type())) {
+            List<MultipleChoiceQuestion.Option> values = draft.options().stream()
+                .map(v -> new MultipleChoiceQuestion.Option(v.text(), v.correct(), v.explanation())).toList();
+            return new MultipleChoiceQuestion(0, topicId, draft.content(), draft.difficulty(), status, draft.tags(),
+                draft.analysis(), draft.hint(), draft.reasoning(), draft.solution(), values).withProvenance(draft.externalId(), draft.source());
+        }
+        List<TrueFalseQuestion.Statement> values = draft.options().stream()
+            .map(v -> new TrueFalseQuestion.Statement(v.text(), v.correct(), v.explanation())).toList();
+        return new TrueFalseQuestion(0, topicId, draft.content(), draft.difficulty(), status, draft.tags(),
+            draft.analysis(), draft.hint(), draft.reasoning(), draft.solution(), values).withProvenance(draft.externalId(), draft.source());
     }
 }

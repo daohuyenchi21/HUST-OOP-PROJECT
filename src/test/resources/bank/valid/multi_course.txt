@@ -1,0 +1,22 @@
+#COURSE: IT3100
+#TOPIC: OOP-01-TongQuan
+[MCQ]
+Q: Câu môn một
+A. một
+B. hai
+C. ba
+D. bốn
+ANS: B
+SOLUTION: Vì hai.
+---
+#COURSE: MAT101
+#TOPIC: Chuong-1
+[MCQ]
+Q: Câu môn hai
+A. một
+B. hai
+C. ba
+D. bốn
+ANS: B
+SOLUTION: Vì hai.
+---

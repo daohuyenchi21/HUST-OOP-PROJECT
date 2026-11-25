@@ -23,7 +23,7 @@ Browser (public/*.html + app.js, fetch JSON)
   -> SQLite smartexam.db + data/materials/*.{txt,json} (Admin copy file vào project)
 ```
 
-Luồng dữ liệu: `TXT (gõ tay) -> tools/extract_txt.py -> JSON chuẩn -> TxtExtractor/JsonExtractor (Java) -> DB questions/options -> Admin duyệt -> Admin tạo đề -> Student làm bài -> tutorial sau nộp`.
+Luồng dữ liệu: `TXT/JSON (soạn tay) -> tools/check_bank (kiểm tra cả thư mục) -> TxtExtractor/JsonExtractor + BankValidator (Java) -> QuestionService (môn/topic, ID, chống trùng) -> DB questions/options -> Admin duyệt -> Admin tạo đề -> Student làm bài -> tutorial sau nộp`.
 
 ### Phân quyền đã chốt
 
@@ -44,10 +44,9 @@ PROJECT/
 ├── README.md
 ├── pom.xml
 ├── src/main/resources/schema.sql
-├── tools/extract_txt.py (convert TXT->JSON, đã test OK)
+├── tools/check_bank.sh, check_bank.cmd (gọi com.smartexam.tools.CheckBank: kiểm tra + xuất JSON)
 ├── data/materials/ (file TXT/JSON do Admin bỏ vào project)
-├── data/samples/sample_mixed.txt (1 MCQ + 1 TF mẫu)
-├── data/samples/sample_mixed.json (output đã verify)
+├── data/samples/sample_mixed.txt (1 MCQ + 1 TF mẫu), sample_code.txt (câu có khối code)
 ├── data/samples/oop_midterm_20.json (bộ chuẩn hóa ban đầu)
 ├── data/samples/oop_source_bank_60.json (60 câu từ nguồn OOP Tests)
 ├── tools/build_oop_bank.js (tái tạo/kiểm tra bộ 60 câu)
@@ -102,10 +101,10 @@ Pattern báo cáo: Strategy (`ExamGenerator`), Factory (`ExtractorFactory`), DAO
 
 ```sql
 CREATE TABLE users(id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, role TEXT NOT NULL);
-CREATE TABLE courses(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL);
-CREATE TABLE topics(id INTEGER PRIMARY KEY AUTOINCREMENT, course_id INTEGER NOT NULL REFERENCES courses(id), name TEXT NOT NULL, order_index INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE courses(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, code TEXT);  -- code: mã môn cho #COURSE
+CREATE TABLE topics(id INTEGER PRIMARY KEY AUTOINCREMENT, course_id INTEGER NOT NULL REFERENCES courses(id), name TEXT NOT NULL, order_index INTEGER NOT NULL DEFAULT 0, UNIQUE(course_id, name));
 CREATE TABLE materials(id INTEGER PRIMARY KEY AUTOINCREMENT, topic_id INTEGER NOT NULL REFERENCES topics(id), title TEXT NOT NULL, file_path TEXT NOT NULL);
-CREATE TABLE questions(id INTEGER PRIMARY KEY AUTOINCREMENT, topic_id INTEGER NOT NULL REFERENCES topics(id), qtype TEXT NOT NULL, content TEXT NOT NULL, difficulty INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT 'PENDING', analysis TEXT, hint TEXT, reasoning TEXT, solution TEXT);
+CREATE TABLE questions(id INTEGER PRIMARY KEY AUTOINCREMENT, topic_id INTEGER NOT NULL REFERENCES topics(id), qtype TEXT NOT NULL, content TEXT NOT NULL, difficulty INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT 'PENDING', analysis TEXT, hint TEXT, reasoning TEXT, solution TEXT, external_id TEXT, source TEXT, content_hash TEXT);  -- external_id: ID trong file nhập; content_hash: chống trùng
 CREATE TABLE options(id INTEGER PRIMARY KEY AUTOINCREMENT, question_id INTEGER NOT NULL REFERENCES questions(id), idx INTEGER NOT NULL, text TEXT NOT NULL, is_correct INTEGER NOT NULL, explanation TEXT);
 CREATE TABLE tags(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE NOT NULL, type TEXT NOT NULL);
 CREATE TABLE question_tags(question_id INTEGER NOT NULL REFERENCES questions(id), tag_id INTEGER NOT NULL REFERENCES tags(id), PRIMARY KEY(question_id, tag_id));
@@ -132,21 +131,26 @@ CREATE TABLE answers(id INTEGER PRIMARY KEY AUTOINCREMENT, attempt_id INTEGER NO
 
 ## 6. Quy chuẩn file đầu vào (TXT -> JSON -> DB)
 
-### 6.1 TXT v1.1 (spec đầy đủ ở `txt_format.md`)
+### 6.1 TXT v2 (spec đầy đủ và bảng mã lỗi ở `txt_format.md`)
 
-- `#TOPIC` bắt buộc trước block đầu, khớp mã §6.3.
+- `#COURSE` chọn môn (bỏ qua nếu hệ thống chỉ có một môn); `#TOPIC` bắt buộc trước block đầu, khớp mã §6.3
+  và chỉ duy nhất trong một môn.
 - `#TAGS` file + `TAGS:` block **merge union**, lower-case.
-- Block kết thúc `---`. Header `[MCQ|D:1]` / `[TF|D:2]`.
-- MCQ: `Q/A/B/C/D/ANS(A-D)`. TF: `Q/a/b/c/d/ANS(D S D S)`.
-- Optional tutorial: `HINT:/ANALYSIS:/REASONING:/SOLUTION:/EXPLAIN_A..D/a..d`. Dòng tiếp nối nối vào field trước.
-- Sai 1 block bỏ block đó, giữ block đúng + `errors[]`.
+- Block kết thúc `---`. Header `[MCQ|D:1|ID:khóa-ổn-định]` / `[TF|D:2]`.
+- MCQ: `Q/A/B/C/D/ANS(A-D)`. TF: `Q/a/b/c/d/ANS(D S D S)`. `SOLUTION` bắt buộc.
+- Optional: `HINT/ANALYSIS/REASONING/EXPLAIN_A..D/SRC`. Dòng tiếp nối giữ xuống dòng; code đặt trong khối ```` ``` ````.
+- Đọc chặt: dòng lạ, key lạ, chỉ thị lạ, tham số header lạ đều báo lỗi có số dòng và mã lỗi.
+- Sai 1 block bỏ block đó, giữ block đúng + `errors[]` (mỗi lỗi có `block`, `line`, `code`, `reason`) và `warnings[]`.
+- `ID` cho phép nhập lại an toàn (cập nhật tại chỗ); câu không có `ID` bị bỏ qua nếu trùng nội dung.
 
 Ví dụ (khớp `data/samples/sample_mixed.txt`):
 
 ```text
+#SCHEMA: 2
+#COURSE: IT3100
 #TOPIC: OOP-03-TruuTuongDongGoi
 #TAGS: midterm, ly-thuyet
-[MCQ|D:1]
+[MCQ|D:1|ID:sample-mcq-dong-goi]
 TAGS: midterm, code-tracing
 Q: Tính đóng gói là gì?
 A. Che giấu dữ liệu bên trong đối tượng
@@ -170,9 +174,9 @@ SOLUTION: a-Đúng, b-Sai, c-Đúng, d-Sai.
 ---
 ```
 
-Convert: `python tools/extract_txt.py data/samples/sample_mixed.txt -o data/samples/sample_mixed.json` (đã test: 2 câu, 0 lỗi).
+Kiểm tra / convert: `tools/check_bank.sh data/samples` và `tools/check_bank.sh --to-json out.json file.txt` (dùng đúng bộ đọc của ứng dụng, không còn script Python riêng).
 
-### 6.2 JSON v1 (chuẩn lưu trữ, ví dụ rút gọn từ file đã verify)
+### 6.2 JSON v2 (chuẩn lưu trữ; thêm `course`, `id`, `source`, file JSON v1 vẫn đọc được)
 
 ```json
 {
@@ -190,7 +194,7 @@ Convert: `python tools/extract_txt.py data/samples/sample_mixed.txt -o data/samp
 }
 ```
 
-Validate: MCQ `options==4, answer 0-3`; TF `statements==4`; tags tự tạo nếu chưa có. Import xong `PENDING`, Admin duyệt `APPROVED` mới public.
+Validate chung với TXT (`BankValidator`): MCQ `options==4, answer 0-3`; TF `statements==4`; không trùng lựa chọn; giới hạn độ dài; tags tự tạo nếu chưa có (kèm cảnh báo `NEW_TAG`). Import xong `PENDING`, Admin duyệt `APPROVED` mới public.
 
 ### 6.3 Nội dung HUST (theo `OOP23/Slide/Bai 01..12`)
 
@@ -263,6 +267,7 @@ Admin mặc định là `admin/admin123`. Mật khẩu seed có thể đổi b�
 | POST | /api/materials/upload (.txt/.json <2MB) | admin | Admin bỏ file vào project, trả {imported, errors[]} |
 | GET | /api/questions?topicId=&status=&qtype=&tag= | admin | lọc và quản trị MCQ/TF + tag |
 | POST | /api/questions/import | admin | paste text/JSON |
+| POST | /api/questions/validate | admin | kiểm tra, không ghi DB (`/api/materials/upload?dryRun=true` cho file) |
 | GET/POST | /api/tags | all/admin | list / tạo tag |
 | PUT/DELETE | /api/questions/:id | admin | duyệt/sửa/xóa + gán tag |
 | GET | /api/exams | user | tất cả đề do Admin tạo + trạng thái làm bài cá nhân |

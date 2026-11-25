@@ -1,0 +1,16 @@
+#TOPIC: OOP-01-TongQuan
+[MCQ]
+SRC: Đề cuối kì 20221, trang 3
+Q: Có giải thích từng ý
+A. a
+B. b
+C. c
+D. d
+ANS: C
+HINT: gợi ý
+ANALYSIS: phân tích
+REASONING: suy nghĩ
+SOLUTION: lời giải
+EXPLAIN_A: vì sao A sai
+EXPLAIN_c: vì sao C đúng
+---

@@ -1,0 +1,10 @@
+#TOPIC: OOP-01-TongQuan
+[TF|D:3]
+Q: Xét các nhận định:
+a. Một
+b. Hai
+c. Ba
+d. Bốn
+ANS: Đ S T F
+SOLUTION: a đúng, b sai, c đúng, d sai.
+---

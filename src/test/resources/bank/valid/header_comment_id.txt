@@ -1,0 +1,10 @@
+#TOPIC: OOP-01-TongQuan
+[mcq|d:2|id:oop.q-07]   # ghi chú sau header
+Q: Hỏi gì?
+A. một
+B. hai
+C. ba
+D. bốn
+ANS: B
+SOLUTION: Vì hai.
+---

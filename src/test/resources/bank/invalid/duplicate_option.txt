@@ -1,0 +1,10 @@
+#TOPIC: OOP-01-TongQuan
+[MCQ]
+Q: Hai lựa chọn giống nhau
+A. Giống
+B.   giống
+C. c
+D. d
+ANS: A
+SOLUTION: s
+---

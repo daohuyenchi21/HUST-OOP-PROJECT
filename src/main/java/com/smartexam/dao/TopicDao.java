@@ -14,10 +14,11 @@ public final class TopicDao implements GenericDao<Topic> {
     public TopicDao(Database database) { this.database = database; }
 
     @Override public Optional<Topic> findById(long id) { return find("id", id); }
-    public Optional<Topic> findByName(String name) {
+    /** Mã topic chỉ duy nhất trong một môn, nên luôn tra theo cặp (môn, tên). */
+    public Optional<Topic> findByCourseAndName(long courseId, String name) {
         return database.use(c -> {
-            try (PreparedStatement s = c.prepareStatement("SELECT * FROM topics WHERE name=?")) {
-                s.setString(1, name); try (ResultSet r = s.executeQuery()) { return r.next() ? Optional.of(map(r)) : Optional.empty(); }
+            try (PreparedStatement s = c.prepareStatement("SELECT * FROM topics WHERE course_id=? AND name=?")) {
+                s.setLong(1, courseId); s.setString(2, name); try (ResultSet r = s.executeQuery()) { return r.next() ? Optional.of(map(r)) : Optional.empty(); }
             }
         });
     }

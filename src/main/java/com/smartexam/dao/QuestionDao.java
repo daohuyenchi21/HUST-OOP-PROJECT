@@ -3,6 +3,7 @@ package com.smartexam.dao;
 import com.smartexam.model.MultipleChoiceQuestion;
 import com.smartexam.model.Question;
 import com.smartexam.model.TrueFalseQuestion;
+import com.smartexam.util.QuestionFingerprint;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -117,19 +118,56 @@ public final class QuestionDao implements GenericDao<Question> {
     }
 
     public void replace(long id, Question question) {
-        database.transaction(connection -> {
-            try (PreparedStatement statement = connection.prepareStatement(
-                "UPDATE questions SET topic_id=?,qtype=?,content=?,difficulty=?,status=?,analysis=?,hint=?,reasoning=?,solution=? WHERE id=?")) {
-                bindQuestion(statement, question);
-                statement.setLong(10, id);
-                if (statement.executeUpdate() == 0) throw new IllegalArgumentException("Không tìm thấy câu hỏi");
-            }
-            try (PreparedStatement s = connection.prepareStatement("DELETE FROM options WHERE question_id=?")) { s.setLong(1,id); s.executeUpdate(); }
-            try (PreparedStatement s = connection.prepareStatement("DELETE FROM question_tags WHERE question_id=?")) { s.setLong(1,id); s.executeUpdate(); }
-            insertOptions(connection, id, question);
-            insertTags(connection, id, question.getTags());
-            return null;
+        database.transaction(connection -> { replace(connection, id, question); return null; });
+    }
+
+    /**
+     * Áp dụng cả lô nhập trong một transaction: thêm câu mới và cập nhật câu đã có.
+     * Lỗi ở bất kỳ câu nào sẽ hoàn tác toàn bộ lô.
+     */
+    public List<Long> applyBatch(List<Question> creates, java.util.Map<Long, Question> updates) {
+        return database.transaction(connection -> {
+            for (var entry : updates.entrySet()) replace(connection, entry.getKey(), entry.getValue());
+            List<Long> ids = new ArrayList<>();
+            for (Question question : creates) ids.add(insert(connection, question));
+            return ids;
         });
+    }
+
+    /** Câu hỏi của một môn có cùng ID nhập (khóa ổn định trong file TXT/JSON). */
+    public Optional<Question> findByExternalId(long courseId, String externalId) {
+        return database.use(connection -> findOne(connection,
+            "SELECT q.* FROM questions q JOIN topics t ON t.id=q.topic_id WHERE t.course_id=? AND q.external_id=? ORDER BY q.id LIMIT 1",
+            courseId, externalId));
+    }
+
+    /** Câu hỏi của một môn có cùng nội dung định danh (loại, đề, lựa chọn, đáp án). */
+    public Optional<Question> findByIdentity(long courseId, String contentHash) {
+        return database.use(connection -> findOne(connection,
+            "SELECT q.* FROM questions q JOIN topics t ON t.id=q.topic_id WHERE t.course_id=? AND q.content_hash=? ORDER BY q.id LIMIT 1",
+            courseId, contentHash));
+    }
+
+    private Optional<Question> findOne(Connection connection, String sql, Object... parameters) throws java.sql.SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            bind(statement, List.of(parameters));
+            try (ResultSet result = statement.executeQuery()) {
+                return result.next() ? Optional.of(map(connection, result)) : Optional.empty();
+            }
+        }
+    }
+
+    private void replace(Connection connection, long id, Question question) throws java.sql.SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(
+            "UPDATE questions SET topic_id=?,qtype=?,content=?,difficulty=?,status=?,analysis=?,hint=?,reasoning=?,solution=?,external_id=?,source=?,content_hash=? WHERE id=?")) {
+            bindQuestion(statement, question);
+            statement.setLong(13, id);
+            if (statement.executeUpdate() == 0) throw new IllegalArgumentException("Không tìm thấy câu hỏi");
+        }
+        try (PreparedStatement s = connection.prepareStatement("DELETE FROM options WHERE question_id=?")) { s.setLong(1, id); s.executeUpdate(); }
+        try (PreparedStatement s = connection.prepareStatement("DELETE FROM question_tags WHERE question_id=?")) { s.setLong(1, id); s.executeUpdate(); }
+        insertOptions(connection, id, question);
+        insertTags(connection, id, question.getTags());
     }
 
     @Override
@@ -155,7 +193,7 @@ public final class QuestionDao implements GenericDao<Question> {
     private long insert(Connection connection, Question question) throws java.sql.SQLException {
         long id;
         try (PreparedStatement statement = connection.prepareStatement(
-            "INSERT INTO questions(topic_id,qtype,content,difficulty,status,analysis,hint,reasoning,solution) VALUES(?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO questions(topic_id,qtype,content,difficulty,status,analysis,hint,reasoning,solution,external_id,source,content_hash) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
             Statement.RETURN_GENERATED_KEYS)) {
             bindQuestion(statement, question);
             statement.executeUpdate();
@@ -176,6 +214,9 @@ public final class QuestionDao implements GenericDao<Question> {
         statement.setString(7, question.getHint());
         statement.setString(8, question.getReasoning());
         statement.setString(9, question.getSolution());
+        statement.setString(10, question.getExternalId());
+        statement.setString(11, question.getSource());
+        statement.setString(12, QuestionFingerprint.identity(question));
     }
 
     private void insertOptions(Connection connection, long questionId, Question question) throws java.sql.SQLException {
@@ -236,13 +277,13 @@ public final class QuestionDao implements GenericDao<Question> {
             try (PreparedStatement s = connection.prepareStatement("SELECT * FROM options WHERE question_id=? ORDER BY idx")) {
                 s.setLong(1,id); try(ResultSet r=s.executeQuery()){while(r.next())options.add(new MultipleChoiceQuestion.Option(r.getString("text"),r.getInt("is_correct")==1,r.getString("explanation")));}
             }
-            return new MultipleChoiceQuestion(id,result.getLong("topic_id"),result.getString("content"),result.getInt("difficulty"),result.getString("status"),tags,result.getString("analysis"),result.getString("hint"),result.getString("reasoning"),result.getString("solution"),options);
+            return new MultipleChoiceQuestion(id,result.getLong("topic_id"),result.getString("content"),result.getInt("difficulty"),result.getString("status"),tags,result.getString("analysis"),result.getString("hint"),result.getString("reasoning"),result.getString("solution"),options).withProvenance(result.getString("external_id"),result.getString("source"));
         }
         List<TrueFalseQuestion.Statement> statements = new ArrayList<>();
         try (PreparedStatement s = connection.prepareStatement("SELECT * FROM options WHERE question_id=? ORDER BY idx")) {
             s.setLong(1,id); try(ResultSet r=s.executeQuery()){while(r.next())statements.add(new TrueFalseQuestion.Statement(r.getString("text"),r.getInt("is_correct")==1,r.getString("explanation")));}
         }
-        return new TrueFalseQuestion(id,result.getLong("topic_id"),result.getString("content"),result.getInt("difficulty"),result.getString("status"),tags,result.getString("analysis"),result.getString("hint"),result.getString("reasoning"),result.getString("solution"),statements);
+        return new TrueFalseQuestion(id,result.getLong("topic_id"),result.getString("content"),result.getInt("difficulty"),result.getString("status"),tags,result.getString("analysis"),result.getString("hint"),result.getString("reasoning"),result.getString("solution"),statements).withProvenance(result.getString("external_id"),result.getString("source"));
     }
 
     private List<String> loadTags(Connection connection, long questionId) throws java.sql.SQLException {

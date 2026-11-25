@@ -1,0 +1,28 @@
+#TOPIC: OOP-01-TongQuan
+[MCQ]
+Q: Câu tốt
+A. một
+B. hai
+C. ba
+D. bốn
+ANS: B
+SOLUTION: Vì hai.
+---
+[MCQ]
+Q: Câu lỗi
+A. một
+B. hai
+C. ba
+D. bốn
+ANS: Z
+SOLUTION: Vì hai.
+---
+[MCQ]
+Q: Câu tốt ba
+A. một
+B. hai
+C. ba
+D. bốn
+ANS: B
+SOLUTION: Vì hai.
+---

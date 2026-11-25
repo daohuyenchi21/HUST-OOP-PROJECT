@@ -26,6 +26,7 @@ public final class Database implements AutoCloseable {
                 statement.execute("PRAGMA busy_timeout = 5000");
             }
             initialize();
+            migrate();
             seed();
         } catch (SQLException | IOException exception) {
             throw new IllegalStateException("Không thể khởi tạo SQLite", exception);
@@ -71,6 +72,113 @@ public final class Database implements AutoCloseable {
         }
     }
 
+    /** Nâng cấp DB cũ lên schema hiện tại. Mỗi bước tự kiểm tra cấu trúc nên chạy lại nhiều lần vẫn an toàn. */
+    private void migrate() throws SQLException {
+        if (!hasColumn("courses", "code")) {
+            execute("ALTER TABLE courses ADD COLUMN code TEXT");
+        }
+        backfillCourseCodes();
+        if (!hasColumn("questions", "external_id")) execute("ALTER TABLE questions ADD COLUMN external_id TEXT");
+        if (!hasColumn("questions", "source")) execute("ALTER TABLE questions ADD COLUMN source TEXT");
+        if (!hasColumn("questions", "content_hash")) execute("ALTER TABLE questions ADD COLUMN content_hash TEXT");
+        backfillContentHashes();
+        if (topicNameIsGloballyUnique()) rebuildTopicsWithPerCourseUniqueness();
+        execute("CREATE INDEX IF NOT EXISTS idx_questions_external ON questions(external_id)");
+        execute("CREATE INDEX IF NOT EXISTS idx_questions_hash ON questions(content_hash)");
+        execute("PRAGMA user_version = 2");
+    }
+
+    private void backfillCourseCodes() throws SQLException {
+        java.util.Set<String> used = new java.util.HashSet<>();
+        java.util.List<long[]> missing = new java.util.ArrayList<>();
+        java.util.List<String> names = new java.util.ArrayList<>();
+        try (Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery("SELECT id, name, code FROM courses ORDER BY id")) {
+            while (result.next()) {
+                String code = result.getString("code");
+                if (code == null || code.isBlank()) { missing.add(new long[]{result.getLong("id")}); names.add(result.getString("name")); }
+                else used.add(code.toLowerCase(java.util.Locale.ROOT));
+            }
+        }
+        for (int i = 0; i < missing.size(); i++) {
+            long id = missing.get(i)[0];
+            String code = com.smartexam.util.CourseCode.derive(names.get(i));
+            if (code.isEmpty()) code = "C" + id;
+            if (!used.add(code.toLowerCase(java.util.Locale.ROOT))) { code = code + "-" + id; used.add(code.toLowerCase(java.util.Locale.ROOT)); }
+            try (PreparedStatement update = connection.prepareStatement("UPDATE courses SET code=? WHERE id=?")) {
+                update.setString(1, code);
+                update.setLong(2, id);
+                update.executeUpdate();
+            }
+        }
+    }
+
+    private void backfillContentHashes() throws SQLException {
+        java.util.Map<Long, String[]> rows = new java.util.LinkedHashMap<>();
+        try (Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery("SELECT id, qtype, content FROM questions WHERE content_hash IS NULL")) {
+            while (result.next()) rows.put(result.getLong(1), new String[]{result.getString(2), result.getString(3)});
+        }
+        if (rows.isEmpty()) return;
+        try (PreparedStatement options = connection.prepareStatement("SELECT text, is_correct FROM options WHERE question_id=? ORDER BY idx");
+             PreparedStatement update = connection.prepareStatement("UPDATE questions SET content_hash=? WHERE id=?")) {
+            for (var row : rows.entrySet()) {
+                java.util.List<String> texts = new java.util.ArrayList<>();
+                java.util.List<Boolean> flags = new java.util.ArrayList<>();
+                options.setLong(1, row.getKey());
+                try (ResultSet result = options.executeQuery()) {
+                    while (result.next()) { texts.add(result.getString(1)); flags.add(result.getInt(2) == 1); }
+                }
+                update.setString(1, com.smartexam.util.QuestionFingerprint.identity(row.getValue()[0], row.getValue()[1], texts, flags));
+                update.setLong(2, row.getKey());
+                update.executeUpdate();
+            }
+        }
+    }
+
+    private boolean topicNameIsGloballyUnique() throws SQLException {
+        try (Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery("SELECT sql FROM sqlite_master WHERE type='table' AND name='topics'")) {
+            return result.next() && result.getString(1).matches("(?is).*\\bname\\s+TEXT\\s+NOT\\s+NULL\\s+UNIQUE.*");
+        }
+    }
+
+    /** Quy trình đổi bảng của SQLite: tạo bảng mới, chép dữ liệu, xóa bảng cũ, đổi tên. Tắt khóa ngoại để không kích hoạt ON DELETE CASCADE. */
+    private void rebuildTopicsWithPerCourseUniqueness() throws SQLException {
+        execute("PRAGMA foreign_keys = OFF");
+        try {
+            connection.setAutoCommit(false);
+            try {
+                execute("CREATE TABLE topics_new (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                    + "course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE, "
+                    + "name TEXT NOT NULL, order_index INTEGER NOT NULL DEFAULT 0, UNIQUE(course_id, name))");
+                execute("INSERT INTO topics_new(id, course_id, name, order_index) SELECT id, course_id, name, order_index FROM topics");
+                execute("DROP TABLE topics");
+                execute("ALTER TABLE topics_new RENAME TO topics");
+                connection.commit();
+            } catch (SQLException exception) {
+                connection.rollback();
+                throw exception;
+            } finally {
+                connection.setAutoCommit(true);
+            }
+        } finally {
+            execute("PRAGMA foreign_keys = ON");
+        }
+    }
+
+    private boolean hasColumn(String table, String column) throws SQLException {
+        try (Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery("PRAGMA table_info(" + table + ")")) {
+            while (result.next()) if (column.equalsIgnoreCase(result.getString("name"))) return true;
+            return false;
+        }
+    }
+
+    private void execute(String sql) throws SQLException {
+        try (Statement statement = connection.createStatement()) { statement.execute(sql); }
+    }
+
     private void seed() throws SQLException {
         if (count("users") == 0) {
             String password = System.getenv().getOrDefault("SMARTEXAM_ADMIN_PASSWORD", "admin123");
@@ -84,8 +192,9 @@ public final class Database implements AutoCloseable {
         if (count("courses") == 0) {
             long courseId;
             try (PreparedStatement statement = connection.prepareStatement(
-                "INSERT INTO courses(name) VALUES(?)", Statement.RETURN_GENERATED_KEYS)) {
+                "INSERT INTO courses(name, code) VALUES(?, ?)", Statement.RETURN_GENERATED_KEYS)) {
                 statement.setString(1, "IT3100 – OOP (HUST)");
+                statement.setString(2, "IT3100");
                 statement.executeUpdate();
                 try (ResultSet keys = statement.getGeneratedKeys()) { keys.next(); courseId = keys.getLong(1); }
             }

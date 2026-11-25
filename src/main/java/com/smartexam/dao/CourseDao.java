@@ -34,18 +34,38 @@ public final class CourseDao implements GenericDao<Course> {
 
     @Override public long create(Course value) {
         return database.use(c -> {
-            try (PreparedStatement s = c.prepareStatement("INSERT INTO courses(name) VALUES(?)", Statement.RETURN_GENERATED_KEYS)) {
-                s.setString(1, value.name()); s.executeUpdate();
+            try (PreparedStatement s = c.prepareStatement("INSERT INTO courses(name, code) VALUES(?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+                s.setString(1, value.name()); s.setString(2, value.code()); s.executeUpdate();
                 try (ResultSet r = s.getGeneratedKeys()) { r.next(); return r.getLong(1); }
             }
         });
     }
 
-    public void update(long id,String name){database.use(c->{try(PreparedStatement s=c.prepareStatement("UPDATE courses SET name=? WHERE id=?")){s.setString(1,name);s.setLong(2,id);if(s.executeUpdate()==0)throw new IllegalArgumentException("Không tìm thấy môn học");return null;}});}
+    public void update(long id,String code,String name){database.use(c->{try(PreparedStatement s=c.prepareStatement("UPDATE courses SET name=?,code=? WHERE id=?")){s.setString(1,name);s.setString(2,code);s.setLong(3,id);if(s.executeUpdate()==0)throw new IllegalArgumentException("Không tìm thấy môn học");return null;}});}
+
+    /** Tìm theo mã môn, không phân biệt hoa thường. */
+    public Optional<Course> findByCode(String code) {
+        return database.use(c -> {
+            try (PreparedStatement s = c.prepareStatement("SELECT * FROM courses WHERE lower(code)=lower(?) ORDER BY id")) {
+                s.setString(1, code);
+                try (ResultSet r = s.executeQuery()) { return r.next() ? Optional.of(map(r)) : Optional.empty(); }
+            }
+        });
+    }
+
+    /** Tìm theo tên đầy đủ, không phân biệt hoa thường. */
+    public Optional<Course> findByName(String name) {
+        return database.use(c -> {
+            try (PreparedStatement s = c.prepareStatement("SELECT * FROM courses WHERE lower(name)=lower(?) ORDER BY id")) {
+                s.setString(1, name);
+                try (ResultSet r = s.executeQuery()) { return r.next() ? Optional.of(map(r)) : Optional.empty(); }
+            }
+        });
+    }
 
     @Override public void delete(long id) {
         database.use(c -> { try (PreparedStatement s = c.prepareStatement("DELETE FROM courses WHERE id=?")) { s.setLong(1, id); s.executeUpdate(); return null; } });
     }
 
-    private Course map(ResultSet r) throws java.sql.SQLException { return new Course(r.getLong("id"), r.getString("name")); }
+    private Course map(ResultSet r) throws java.sql.SQLException { return new Course(r.getLong("id"), r.getString("code"), r.getString("name")); }
 }

@@ -20,9 +20,10 @@ public final class MaterialHandler {
     private final QuestionService questions;private final QuestionDao questionDao;private final MaterialDao materials;private final SessionStore sessions;private final Path directory;
     public MaterialHandler(QuestionService questions,QuestionDao questionDao,MaterialDao materials,SessionStore sessions,Path directory){this.questions=questions;this.questionDao=questionDao;this.materials=materials;this.sessions=sessions;this.directory=directory;}
     public void upload(HttpExchange exchange,Map<String,String> ignored)throws IOException{
-        sessions.requireAdmin(exchange);String contentType=exchange.getRequestHeaders().getFirst("Content-Type");String raw=HttpUtil.body(exchange,2*1024*1024);Upload upload;
+        sessions.requireAdmin(exchange);boolean dryRun="true".equals(HttpUtil.query(exchange).get("dryRun"));String contentType=exchange.getRequestHeaders().getFirst("Content-Type");String raw=HttpUtil.body(exchange,2*1024*1024);Upload upload;
         if(contentType!=null&&contentType.startsWith("multipart/form-data"))upload=parseMultipart(contentType,raw);else{String filename=exchange.getRequestHeaders().getFirst("X-Filename");if(filename==null)throw new WebException(400,"Thiếu tên file");upload=new Upload(filename,raw);}
         String safe=Path.of(upload.filename()).getFileName().toString().replaceAll("[^A-Za-z0-9._-]","_");if(!(safe.toLowerCase().endsWith(".txt")||safe.toLowerCase().endsWith(".json")))throw new WebException(400,"Chỉ chấp nhận .txt hoặc .json");
+        if(dryRun){HttpUtil.sendJson(exchange,200,questions.preview(safe,upload.content()));return;}
         QuestionService.ImportReport report=questions.importContent(safe,upload.content());Files.createDirectories(directory);Path target=directory.resolve(Instant.now().toEpochMilli()+"-"+safe);Files.writeString(target,upload.content(),StandardCharsets.UTF_8);
         if(!report.ids().isEmpty()){long topicId=questionDao.findById(report.ids().get(0)).orElseThrow().getTopicId();materials.create(new LearningMaterial(0,topicId,safe,target.toString()));}
         HttpUtil.sendJson(exchange,201,report);

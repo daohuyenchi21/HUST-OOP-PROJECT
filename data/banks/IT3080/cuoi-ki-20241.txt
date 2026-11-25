@@ -1,0 +1,1027 @@
+#SCHEMA: 2
+#COURSE: IT3080
+#TAGS: final, term-20241, theory
+# Nguồn: "Mạng máy tính - cuối kì 20241" (đề trắc nghiệm, text trích từ PDF, bị mất cụm "ti" nên đã khôi phục theo ngữ cảnh).
+# Bỏ qua: câu cần hình (bảng MAC ở trang 2), câu trùng ngân hàng (đã nhập ở ngan-hang-*.txt), câu đáp án mơ hồ.
+# Câu "chọn n đáp án" chuyển sang Đúng/Sai; câu điền số chuyển sang trắc nghiệm 4 phương án. Đáp án do người chuyển đổi tự giải.
+#TOPIC: NET-01-TongQuan
+[MCQ|D:1|ID:mmt-ck241-010]
+SRC: Cuối kì 20241, câu "Lượng dữ liệu vận chuyển thành công..."
+Q: Lượng dữ liệu vận chuyển thành công từ nguồn đến đích trong một đơn vị thời gian được gọi là gì?
+A. Thông lượng
+B. Băng tần
+C. Độ trễ
+D. Băng thông
+ANS: A
+SOLUTION: Thông lượng (throughput) là lượng dữ liệu thực tế truyền thành công trong một đơn vị thời gian. Băng thông là dung lượng tối đa của đường truyền.
+---
+[MCQ|D:1|ID:mmt-ck241-017]
+SRC: Cuối kì 20241, câu "gói tin ở cổng vào được chuyển tiếp tới vài cổng ra"
+Q: Quan sát bộ định tuyến, quản trị mạng thấy gói tin ở cổng vào được chuyển tiếp tới một số cổng ra (không phải tất cả). Đây là cơ chế hoạt động gì?
+A. multicast
+B. unicast
+C. broadcast
+D. Các đáp án đều sai
+ANS: A
+SOLUTION: Multicast gửi tới một nhóm các nút nhận; unicast chỉ tới một nút, broadcast tới tất cả.
+---
+[MCQ|D:1|ID:mmt-ck241-018]
+SRC: Cuối kì 20241, câu "phương thức Unicast"
+Q: Trong mạng máy tính, phương thức truyền dữ liệu Unicast là gì?
+A. Dữ liệu từ 1 máy tính đi đến 1 máy tính khác
+B. Dữ liệu từ 1 máy tính đi đến tất cả các máy tính khác trong mạng
+C. Dữ liệu từ 1 máy tính đi đến một nhóm các máy tính trong mạng
+D. Dữ liệu từ 1 máy tính đi đến 1 máy tính ngẫu nhiên nào đó trong mạng
+ANS: A
+SOLUTION: Unicast là truyền một-một. Broadcast là một-tất cả, multicast là một-nhóm.
+---
+[MCQ|D:1|ID:mmt-ck241-023]
+SRC: Cuối kì 20241, câu "tại bên nhận, hoạt động nào ... ở mỗi tầng"
+Q: Trong kiến trúc phân tầng, tại bên nhận, hoạt động nào sau đây có thể được thực hiện khi xử lý ở mỗi tầng?
+A. Thêm tiêu đề mới và chuyển xuống tầng dưới
+B. Bóc tách tiêu đề và chuyển phần thân của gói tin lên tầng trên
+C. Phân nhỏ gói tin
+D. Thay thế tiêu đề của gói tin bằng tiêu đề mới và chuyển lên tầng trên
+ANS: B
+SOLUTION: Bên nhận thực hiện giải đóng gói: mỗi tầng bóc tiêu đề của mình và chuyển phần dữ liệu lên tầng trên. Thêm tiêu đề là việc của bên gửi.
+---
+[MCQ|D:1|ID:mmt-ck241-053]
+SRC: Cuối kì 20241, câu "yếu tố ảnh hưởng đến trễ khứ hồi"
+Q: Các yếu tố nào sau đây ảnh hưởng đến trễ khứ hồi (Round Trip Time) trong mạng?
+A. Băng thông đường truyền và tốc độ xử lý của các thiết bị mạng
+B. Chỉ tải trên đường truyền
+C. Chỉ tốc độ xử lý của nút nhận
+D. Tất cả các yếu tố nêu trong A, tải trên đường truyền và tốc độ xử lý của nút nhận
+ANS: D
+SOLUTION: RTT gồm trễ truyền (phụ thuộc băng thông), trễ xử lý ở thiết bị và nút nhận, và trễ hàng đợi (phụ thuộc tải). Tất cả đều ảnh hưởng.
+---
+[MCQ|D:1|ID:mmt-ck241-098]
+SRC: Cuối kì 20241, câu "Kiến trúc mạng là"
+Q: Kiến trúc mạng là gì?
+A. Cách nối các máy tính
+B. Cách nối các máy tính và tập hợp các quy tắc, quy ước truyền thông
+C. Mô hình OSI
+D. Hình dạng mạng máy tính
+ANS: B
+SOLUTION: Kiến trúc mạng gồm hình trạng (cách nối) và tập các giao thức (quy tắc, quy ước truyền thông).
+---
+[MCQ|D:1|ID:mmt-ck241-111]
+SRC: Cuối kì 20241, câu sắp xếp các tầng OSI (chuyển từ dạng ghép số thứ tự)
+Q: Thứ tự các tầng trong mô hình OSI khi liệt kê từ dưới lên là gì?
+A. Vật lý, liên kết dữ liệu, mạng, giao vận, phiên, trình diễn, ứng dụng
+B. Vật lý, liên kết dữ liệu, mạng, giao vận, trình diễn, phiên, ứng dụng
+C. Liên kết dữ liệu, vật lý, mạng, giao vận, phiên, trình diễn, ứng dụng
+D. Vật lý, liên kết dữ liệu, giao vận, mạng, phiên, trình diễn, ứng dụng
+ANS: A
+SOLUTION: Từ dưới lên: 1 vật lý, 2 liên kết dữ liệu, 3 mạng, 4 giao vận, 5 phiên, 6 trình diễn, 7 ứng dụng.
+---
+[MCQ|D:2|ID:mmt-ck241-112]
+SRC: Cuối kì 20241, câu "gói tin đi qua 13 router, số cạc mạng"
+Q: Khi truyền dữ liệu từ máy A đến máy B, giả thiết gói tin đi qua 13 router. Số card mạng (giao diện) mà gói tin đi qua là bao nhiêu?
+A. 1
+B. 24
+C. 13
+D. 28
+ANS: D
+SOLUTION: Mỗi router có 2 giao diện được đi qua (vào và ra): 13 x 2 = 26, cộng thêm card mạng của máy A và máy B là 28.
+---
+[TF|D:2|ID:mmt-ck241-134]
+SRC: Cuối kì 20241, câu "đặc điểm của mạng chuyển mạch kênh" (lược 1 ý)
+Q: Đánh giá từng đặc điểm của mạng sử dụng chuyển mạch kênh:
+a. Thiết lập kênh trước khi truyền
+b. Các gói tin có thể tới đích không đúng thứ tự
+c. Các gói tin trong mỗi kênh giữa 2 nút luôn đi theo cùng một tuyến đường
+d. Tài nguyên được cấp phát riêng cho mỗi kênh truyền giữa 2 nút
+ANS: Đ S Đ Đ
+SOLUTION: Chuyển mạch kênh thiết lập đường đi và tài nguyên riêng trước khi truyền, dữ liệu theo cùng một đường nên đến đúng thứ tự.
+---
+[MCQ|D:1|ID:mmt-ck241-140]
+SRC: Cuối kì 20241, câu "thông lượng trung bình qua 3 đoạn 5, 10, 15 Mbps"
+TAGS: calculation
+Q: Một đường truyền từ A đến B đi qua 3 đoạn có băng thông lần lượt 5 Mbps, 10 Mbps và 15 Mbps. Giả sử các đoạn chỉ phục vụ truyền dữ liệu từ A đến B, trễ trên thiết bị không đáng kể, tỷ lệ lỗi và mất gói bằng 0. Thông lượng trung bình từ A đến B là bao nhiêu?
+A. 5 Mbps
+B. 10 Mbps
+C. Không thể xác định được
+D. 15 Mbps
+ANS: A
+SOLUTION: Thông lượng bị giới hạn bởi đoạn có băng thông nhỏ nhất (nút cổ chai) là 5 Mbps.
+---
+#TOPIC: NET-02-TangUngDung
+[MCQ|D:1|ID:mmt-ck241-002]
+SRC: Cuối kì 20241, câu "DNS là viết tắt của gì"
+Q: DNS là viết tắt của cụm từ nào?
+A. Domain Name System
+B. Digital Naming Service
+C. Data Network Security
+D. Dynamic Network Service
+ANS: A
+SOLUTION: DNS là Domain Name System, hệ thống phân giải tên miền thành địa chỉ IP.
+---
+[MCQ|D:1|ID:mmt-ck241-015]
+SRC: Cuối kì 20241, câu "giao thức tầng ứng dụng để truyền email"
+Q: Giao thức tầng ứng dụng nào được sử dụng để truyền email?
+A. SNMP
+B. DHCP
+C. FTP
+D. SMTP
+ANS: D
+SOLUTION: SMTP (Simple Mail Transfer Protocol) dùng để gửi thư giữa các máy chủ thư và từ client lên server.
+---
+[MCQ|D:1|ID:mmt-ck241-022]
+SRC: Cuối kì 20241, câu "cổng tiêu chuẩn của HTTP"
+Q: Dịch vụ Web sử dụng giao thức HTTP có số hiệu cổng ứng dụng tiêu chuẩn là bao nhiêu?
+A. 20
+B. 21
+C. 80
+D. 25
+ANS: C
+SOLUTION: HTTP dùng cổng 80 (HTTPS dùng cổng 443). Cổng 20/21 là FTP, cổng 25 là SMTP.
+---
+[MCQ|D:1|ID:mmt-ck241-028]
+SRC: Cuối kì 20241, câu "khác biệt HTTP/1.0 và HTTP/1.1 về kết nối liên tục"
+Q: Sự khác biệt chính giữa HTTP/1.0 và HTTP/1.1 liên quan đến kết nối liên tục là gì?
+A. HTTP/1.0 hỗ trợ duy trì sử dụng 1 kết nối TCP, còn HTTP/1.1 thì không
+B. Cả HTTP/1.0 và HTTP/1.1 đều hỗ trợ duy trì sử dụng 1 kết nối TCP
+C. Cả HTTP/1.0 và HTTP/1.1 đều không hỗ trợ duy trì sử dụng 1 kết nối TCP
+D. HTTP/1.1 hỗ trợ duy trì sử dụng 1 kết nối TCP, còn HTTP/1.0 thì không
+ANS: D
+SOLUTION: HTTP/1.0 mặc định đóng kết nối sau mỗi đối tượng (non-persistent). HTTP/1.1 mặc định dùng kết nối bền vững (persistent).
+---
+[MCQ|D:2|ID:mmt-ck241-031]
+SRC: Cuối kì 20241, câu "nhiều máy chủ DHCP" (đáp án.txt ghi "máy trạm quyết định", giữ nguyên)
+Q: Nếu có nhiều máy chủ DHCP cùng cấp phát địa chỉ IP trong một mạng thì việc máy trạm được cấp phát địa chỉ IP của máy chủ DHCP nào do cái gì quyết định?
+A. Do dải địa chỉ IP được cấp phát bởi máy chủ DHCP
+B. Do máy trạm quyết định
+C. Do các máy chủ DHCP trao đổi và đưa ra quyết định
+D. Do địa chỉ IP của máy chủ DHCP
+ANS: B
+SOLUTION: Máy trạm quảng bá DHCP Discover, có thể nhận nhiều DHCP Offer và tự chọn một Offer bằng cách gửi DHCP Request cho máy chủ đó.
+---
+[MCQ|D:2|ID:mmt-ck241-041]
+SRC: Cuối kì 20241, câu "ưu điểm phân giải đệ quy so với tương tác"
+Q: Đâu là ưu điểm của phân giải tên đệ quy so với phân giải tên tương tác (iterative)?
+A. Tiết kiệm bộ nhớ của các máy chủ tên miền
+B. Tăng tốc phân giải tên miền
+C. Giảm bớt số cặp thông điệp yêu cầu/trả lời giữa máy client và cụm máy chủ tên miền
+D. Giảm tải cho máy chủ tên miền gốc
+ANS: C
+SOLUTION: Trong phân giải đệ quy, client chỉ gửi một yêu cầu cho máy chủ cục bộ và nhận một trả lời, còn việc hỏi các máy chủ khác do máy chủ đó thực hiện nên giảm số thông điệp phía client. Đổi lại máy chủ bị tải nhiều hơn.
+---
+[MCQ|D:1|ID:mmt-ck241-042]
+SRC: Cuối kì 20241, câu "HTTP stateless"
+Q: Khi nói về HTTP, thuật ngữ "không trạng thái" (stateless) có nghĩa là gì?
+A. Máy chủ không lưu giữ thông tin về các yêu cầu trước đó của khách hàng
+B. Kết nối giữa máy khách và máy chủ luôn được mã hóa
+C. Máy khách không lưu giữ thông tin về phản hồi của máy chủ
+D. Cả máy khách và máy chủ đều lưu giữ thông tin về nhau
+ANS: A
+SOLUTION: HTTP coi mỗi yêu cầu độc lập, máy chủ không nhớ trạng thái của các yêu cầu trước (dùng cookie để bù).
+---
+[TF|D:2|ID:mmt-ck241-056]
+SRC: Cuối kì 20241, câu "thông điệp DHCP server gửi"
+Q: Với mỗi thông điệp DHCP sau, cho biết nó có do máy chủ DHCP gửi trong quá trình cấp phát địa chỉ IP mới hay không:
+a. DHCP Discover
+b. DHCP Offer
+c. DHCP Request
+d. DHCP ACK
+ANS: S Đ S Đ
+SOLUTION: Quy trình DORA: client gửi Discover và Request, server gửi Offer và ACK.
+---
+[MCQ|D:1|ID:mmt-ck241-058]
+SRC: Cuối kì 20241, câu "mục đích của trình phân giải tên miền"
+Q: Mục đích của trình phân giải tên miền (name resolver) là gì?
+A. Phân giải tên miền thành địa chỉ IP
+B. Quản lý đăng ký tên miền
+C. Bảo mật thông tin liên lạc trên mạng Internet
+D. Lưu trữ các trang web
+ANS: A
+SOLUTION: Name resolver nhận tên miền và trả về địa chỉ IP tương ứng bằng cách truy vấn hệ thống DNS.
+---
+[TF|D:1|ID:mmt-ck241-066]
+SRC: Cuối kì 20241, câu "giao thức điều khiển dịch vụ email" (lược 1 ý)
+Q: Với mỗi giao thức sau, cho biết nó có điều khiển hoạt động của dịch vụ email hay không:
+a. SMTP
+b. POP
+c. IMAP
+d. ICMP
+ANS: Đ Đ Đ S
+SOLUTION: SMTP gửi thư, POP và IMAP lấy thư từ máy chủ. ICMP là giao thức báo lỗi tầng mạng.
+---
+[MCQ|D:1|ID:mmt-ck241-073]
+SRC: Cuối kì 20241, câu "chức năng chính của HTTP"
+Q: Chức năng chính của giao thức truyền siêu văn bản (HTTP) trong dịch vụ web là gì?
+A. Cung cấp liên lạc an toàn giữa máy chủ web và máy khách
+B. Xác định cấu trúc của các trang web bằng ngôn ngữ đánh dấu
+C. Quản lý cơ sở dữ liệu và lưu trữ dữ liệu người dùng trên máy chủ web
+D. Tạo điều kiện thuận lợi cho việc truyền tải các tài liệu siêu văn bản qua Internet
+ANS: D
+SOLUTION: HTTP là giao thức yêu cầu/đáp ứng để lấy và gửi tài liệu siêu văn bản. Cấu trúc trang do HTML đảm nhiệm, bảo mật do HTTPS/TLS.
+---
+[MCQ|D:1|ID:mmt-ck241-077]
+SRC: Cuối kì 20241, câu "mục đích của URL"
+Q: Điều nào sau đây mô tả đúng nhất mục đích của địa chỉ URL trong các dịch vụ web?
+A. URL xác định định dạng và kiểu dáng của trang web
+B. URL là địa chỉ của tài nguyên trên web
+C. URL chỉ định ngôn ngữ lập trình được sử dụng trong phát triển web
+D. URL xác định vị trí vật lý của máy chủ web trên Internet
+ANS: B
+SOLUTION: URL (Uniform Resource Locator) xác định tài nguyên và cách truy cập nó (giao thức, tên máy chủ, đường dẫn).
+---
+[MCQ|D:1|ID:mmt-ck241-079]
+SRC: Cuối kì 20241, câu "phương thức HTTP truy xuất dữ liệu"
+Q: Phương thức HTTP nào sau đây được sử dụng để truy xuất dữ liệu từ máy chủ?
+A. POST
+B. PUT
+C. DELETE
+D. GET
+ANS: D
+SOLUTION: GET yêu cầu máy chủ trả về tài nguyên. POST gửi dữ liệu, PUT cập nhật/tạo, DELETE xóa.
+---
+[MCQ|D:1|ID:mmt-ck241-080]
+SRC: Cuối kì 20241, câu "DHCP nằm ở tầng nào"
+Q: Giao thức DHCP nằm ở tầng nào trong mô hình TCP/IP?
+A. Tầng liên kết dữ liệu
+B. Tầng ứng dụng
+C. Tầng liên mạng
+D. Tầng giao vận
+ANS: B
+SOLUTION: DHCP là giao thức tầng ứng dụng, chạy trên UDP (cổng 67/68).
+---
+[MCQ|D:2|ID:mmt-ck241-082]
+SRC: Cuối kì 20241, câu "DNS resolver bộ đệm trống hỏi máy chủ nào đầu tiên"
+Q: Khi nhận yêu cầu phân giải tên miền hust.edu.vn, máy chủ phân giải tên miền (DNS Resolver) có bộ đệm trống và chưa biết thông tin gì về tên miền này. Thông điệp yêu cầu phân giải được gửi tới máy chủ nào trước tiên?
+A. Máy chủ gốc (root server)
+B. Máy chủ tên miền cấp 1 của zone .vn
+C. Máy chủ tên miền của sub-zone .edu.vn
+D. Máy chủ tên miền của Đại học Bách khoa Hà Nội
+ANS: A
+SOLUTION: Khi bộ đệm trống, resolver bắt đầu từ máy chủ gốc, sau đó đi xuống TLD (.vn), rồi .edu.vn, rồi máy chủ của trường.
+---
+[MCQ|D:1|ID:mmt-ck241-085]
+SRC: Cuối kì 20241, câu "đặc điểm mô hình peer to peer"
+Q: Đặc điểm của các ứng dụng sử dụng mô hình peer-to-peer là gì?
+A. Các ứng dụng client trao đổi dữ liệu trực tiếp với nhau
+B. Client luôn phải online
+C. Server luôn phải online
+D. Các ứng dụng client trao đổi dữ liệu không trực tiếp với nhau
+ANS: A
+SOLUTION: Trong P2P, các nút (peer) liên lạc trực tiếp với nhau và không cần máy chủ luôn hoạt động.
+---
+[MCQ|D:2|ID:mmt-ck241-094]
+SRC: Cuối kì 20241, câu "chế độ FTP client khởi tạo cả hai kết nối"
+Q: Chế độ FTP nào được sử dụng khi máy client khởi tạo cả kết nối điều khiển và kết nối dữ liệu đến máy chủ?
+A. Chế độ bảo mật
+B. Chế độ nhị phân
+C. Chế độ thụ động (passive)
+D. Chế độ chủ động (active)
+ANS: C
+SOLUTION: Ở chế độ chủ động server kết nối ngược lại client cho kết nối dữ liệu. Ở chế độ thụ động client khởi tạo cả hai kết nối, thuận lợi khi client nằm sau tường lửa/NAT.
+---
+[MCQ|D:2|ID:mmt-ck241-095]
+SRC: Cuối kì 20241, câu "khác biệt truy vấn DNS đệ quy và tương tác"
+Q: Điều gì mô tả chính xác sự khác biệt giữa truy vấn DNS đệ quy và truy vấn tương tác (iterative)?
+A. Truy vấn đệ quy là khi DNS Resolver truy vấn nhiều máy chủ tên miền đến khi có địa chỉ IP, còn truy vấn tương tác chỉ truy vấn một máy chủ duy nhất
+B. Truy vấn đệ quy nhanh hơn truy vấn tương tác do dùng được bộ đệm
+C. Truy vấn tương tác là khi DNS Resolver truy vấn nhiều máy chủ tên miền đến khi có địa chỉ IP, còn truy vấn đệ quy chỉ truy vấn một máy chủ duy nhất
+D. Truy vấn đệ quy và truy vấn tương tác là hai thuật ngữ dùng thay thế cho nhau
+ANS: C
+SOLUTION: Truy vấn tương tác: resolver tự lần lượt hỏi root, TLD, authoritative theo các tham chiếu trả về. Truy vấn đệ quy: resolver chỉ hỏi một máy chủ, máy chủ đó chịu trách nhiệm tìm hết câu trả lời.
+---
+[TF|D:2|ID:mmt-ck241-113]
+SRC: Cuối kì 20241, câu "khác biệt khi triển khai P2P so với client-server"
+Q: Đánh giá từng đặc điểm khi triển khai dịch vụ theo mô hình P2P so với mô hình client-server:
+a. Không cần tất cả các nút thành phần duy trì kết nối liên tục
+b. Không cần quản lý tài nguyên tập trung
+c. Các nút vừa gửi yêu cầu dịch vụ vừa cung cấp dịch vụ cho nút khác
+d. Có điểm thắt nút cổ chai
+ANS: Đ Đ Đ S
+SOLUTION: P2P phân tán, không có máy chủ trung tâm nên không có nút cổ chai tập trung (đó là nhược điểm của client-server).
+---
+[TF|D:2|ID:mmt-ck241-114]
+SRC: Cuối kì 20241, câu "máy chủ tên miền gốc"
+Q: Đánh giá từng phát biểu về máy chủ tên miền gốc (root server) trong hệ thống DNS:
+a. Quản lý thông tin các máy chủ tên miền cấp 1 (TLD server)
+b. Lưu trữ thông tin của toàn bộ tên miền trên Internet
+c. Không trả lời các thông điệp DNS Query
+d. Được triển khai ở nhiều vị trí khác nhau trên Internet
+ANS: Đ S S Đ
+SOLUTION: Root server biết địa chỉ các máy chủ TLD và được nhân bản (anycast) ở nhiều nơi trên thế giới. Nó không lưu mọi tên miền và vẫn trả lời truy vấn bằng tham chiếu tới TLD.
+---
+[TF|D:2|ID:mmt-ck241-120]
+SRC: Cuối kì 20241, câu "chương trình trên tầng ứng dụng" (lược 2 ý)
+Q: Đánh giá từng phát biểu về các chương trình trên tầng ứng dụng:
+a. Sử dụng socket để truyền dữ liệu
+b. Chỉ cần triển khai trên hệ thống đầu cuối
+c. Phải tự cài đặt các cơ chế đảm bảo truyền tin cậy
+d. Chọn đường đi tốt nhất để truyền dữ liệu
+ANS: Đ Đ S S
+SOLUTION: Ứng dụng chạy trên các đầu cuối và truy cập mạng qua socket. Độ tin cậy do TCP đảm bảo, tìm đường là việc của tầng mạng.
+---
+[MCQ|D:1|ID:mmt-ck241-129]
+SRC: Cuối kì 20241, câu "cổng dịch vụ DNS" (chuyển từ điền số)
+Q: Dịch vụ phân giải tên miền (DNS) đăng ký sử dụng số hiệu cổng dịch vụ nào?
+A. 25
+B. 53
+C. 80
+D. 110
+ANS: B
+SOLUTION: DNS dùng cổng 53 (UDP cho truy vấn thông thường, TCP cho truyền zone và bản tin lớn).
+---
+[TF|D:2|ID:mmt-ck241-137]
+SRC: Cuối kì 20241, câu "thay đổi của HTTP/1.1 so với HTTP/1.0"
+Q: Đánh giá từng thay đổi của HTTP/1.1 so với HTTP/1.0:
+a. Chỉ thiết lập 1 liên kết TCP để truyền nhiều thông điệp khác nhau
+b. Có cơ chế pipeline để tăng tốc độ truyền tin
+c. Bổ sung thêm các phương thức mới cho thông điệp HTTP Request
+d. Sử dụng cơ chế truyền tin cậy riêng của HTTP để luôn đảm bảo truyền thành công
+ANS: Đ Đ Đ S
+SOLUTION: HTTP/1.1 thêm kết nối bền vững, pipelining và các phương thức như PUT, DELETE, OPTIONS. Độ tin cậy do TCP đảm bảo chứ không phải HTTP.
+---
+[MCQ|D:1|ID:mmt-ck241-139]
+SRC: Cuối kì 20241, câu "mã trả lời khi không tìm thấy tài nguyên" (chuyển từ điền số)
+Q: Khi không tìm thấy tài nguyên được yêu cầu, máy chủ Web gửi thông điệp HTTP Response với mã trả lời nào?
+A. 200
+B. 301
+C. 404
+D. 500
+ANS: C
+SOLUTION: 404 Not Found. 200 OK, 301 Moved Permanently, 500 Internal Server Error.
+---
+#TOPIC: NET-03-TangGiaoVan
+[TF|D:2|ID:mmt-ck241-005]
+SRC: Cuối kì 20241, câu "gói tin TCP đóng liên kết" (đáp án.txt ghi SYN và SYN/ACK là sai: đó là gói mở liên kết)
+Q: Với mỗi gói tin TCP sau, cho biết nó có được dùng khi đóng liên kết hay không:
+a. SYN
+b. ACK
+c. FIN
+d. SYN/ACK
+ANS: S Đ Đ S
+SOLUTION: Đóng liên kết dùng FIN để báo kết thúc gửi và ACK để xác nhận. SYN và SYN/ACK dùng ở giai đoạn thiết lập liên kết (bắt tay ba bước).
+---
+[MCQ|D:1|ID:mmt-ck241-006]
+SRC: Cuối kì 20241, câu "đặc điểm giao thức TCP"
+Q: Giao thức TCP có đặc điểm nào sau đây?
+A. Hỗ trợ kiểm soát tắc nghẽn
+B. Không hỗ trợ truyền tin cậy
+C. Là giao thức không hướng kết nối
+D. Không có cơ chế kiểm soát luồng
+ANS: A
+SOLUTION: TCP hướng kết nối, tin cậy, có kiểm soát luồng và kiểm soát tắc nghẽn.
+---
+[MCQ|D:2|ID:mmt-ck241-008]
+SRC: Cuối kì 20241, câu "hạn chế của UDP"
+Q: Hạn chế của giao thức UDP là gì?
+A. Không có cơ chế truyền lại gói tin khi bị mất mát trên đường truyền
+B. Có thể làm quá tải phía nhận
+C. Tắc nghẽn trong mạng xảy ra thường xuyên hơn so với giao thức TCP
+D. Tất cả các đáp án trên đều đúng
+ANS: D
+SOLUTION: UDP không có báo nhận hay phát lại, không có kiểm soát luồng nên có thể làm quá tải bên nhận và không kiểm soát tắc nghẽn nên có thể làm mạng tắc nghẽn.
+---
+[MCQ|D:2|ID:mmt-ck241-009]
+SRC: Cuối kì 20241, câu "SAI về kiểm soát luồng trong TCP" (đáp án suy từ nội dung, không có trong đáp án.txt)
+Q: Phát biểu nào là SAI về việc kiểm soát luồng trong TCP?
+A. Một máy dựa vào trường "receive window" từ gói tin đến để biết có thể gửi thêm tối đa bao nhiêu byte cho máy còn lại
+B. Khi receive window bằng 0, máy gửi sẽ không gửi thêm dữ liệu
+C. Một máy tính dựa vào trường "receive window" từ gói tin đến để kiểm soát bộ đệm nhận dữ liệu của chính mình
+D. Kiểm soát luồng là cơ chế để máy gửi không gửi quá khả năng xử lý của máy nhận
+ANS: C
+SOLUTION: Receive window trong gói đến cho biết bộ đệm còn trống của đầu bên kia, dùng để giới hạn lượng gửi. Bộ đệm nhận của chính mình do mình quản lý và quảng bá qua receive window của gói gửi đi.
+---
+[MCQ|D:1|ID:mmt-ck241-025]
+SRC: Cuối kì 20241, câu "hoạt động ở tầng giao vận" (lược 1 phương án)
+Q: Hoạt động nào sau đây diễn ra ở tầng giao vận?
+A. Chuyển tiếp gói tin sang mạng khác
+B. Vận chuyển dữ liệu từ ứng dụng tới ứng dụng
+C. Tìm đường đi tốt nhất để truyền dữ liệu
+D. Vận chuyển dữ liệu từ nút mạng tới nút mạng trên liên kết vật lý
+ANS: B
+SOLUTION: Tầng giao vận cung cấp truyền thông giữa các tiến trình ứng dụng (end-to-end). Chuyển tiếp và tìm đường là tầng mạng, truyền trên liên kết là tầng liên kết dữ liệu.
+---
+[TF|D:2|ID:mmt-ck241-030]
+SRC: Cuối kì 20241, câu "kỹ thuật yêu cầu phát lại khi có lỗi"
+Q: Với mỗi kỹ thuật sau, cho biết nó có thể được dùng để yêu cầu phía gửi phát lại dữ liệu khi có lỗi hay không:
+a. Dừng và chờ (Stop-and-wait)
+b. Go back N
+c. Checksum
+d. Slow Start
+ANS: Đ Đ S S
+SOLUTION: Stop-and-wait và Go-back-N là các cơ chế ARQ (phát lại tự động). Checksum chỉ phát hiện lỗi, Slow Start thuộc điều khiển tắc nghẽn.
+---
+[MCQ|D:1|ID:mmt-ck241-033]
+SRC: Cuối kì 20241, câu "cơ chế nút B truyền phù hợp khả năng xử lý nút A"
+Q: Cơ chế nào sau đây khiến cho nút B truyền dữ liệu ở tốc độ phù hợp với khả năng xử lý của nút A?
+A. Kiểm soát lỗi
+B. Kiểm soát tắc nghẽn
+C. Điều khiển truy nhập đường truyền
+D. Kiểm soát luồng
+ANS: D
+SOLUTION: Kiểm soát luồng điều chỉnh tốc độ gửi theo khả năng nhận của bên nhận. Kiểm soát tắc nghẽn bảo vệ mạng.
+---
+[MCQ|D:2|ID:mmt-ck241-036]
+SRC: Cuối kì 20241, câu "stop-and-wait truyền file 10000 byte" (chuyển từ điền số; đáp án.txt: 1080 ms)
+TAGS: calculation
+Q: Hai tiến trình truyền tin bằng giao thức tin cậy dùng cơ chế stop-and-wait. File cần truyền 10000 byte, mỗi gói có payload 1000 byte, header bằng 0. RTT giữa hai máy là 100 ms, băng thông cố định 1 Mbps. Thời gian hoàn thành việc truyền hết file là bao nhiêu ms? (Bỏ qua thời gian truyền gói báo nhận.)
+A. 80
+B. 1000
+C. 1080
+D. 1800
+ANS: C
+HINT: Mỗi gói mất thời gian truyền + 1 RTT trước khi gửi gói kế tiếp.
+SOLUTION: Có 10000 / 1000 = 10 gói. Thời gian truyền mỗi gói = 8000 bit / 10^6 bit/s = 8 ms. Mỗi gói tốn 8 + 100 = 108 ms nên tổng = 10 x 108 = 1080 ms.
+---
+[MCQ|D:1|ID:mmt-ck241-046]
+SRC: Cuối kì 20241, câu "cờ TCP cho dữ liệu khẩn cấp"
+Q: Khi có dữ liệu được đánh dấu là khẩn cấp trong gói tin TCP, cờ (flag) nào sau đây sẽ được kích hoạt?
+A. SYN
+B. RST
+C. URG
+D. FIN
+ANS: C
+SOLUTION: Cờ URG báo trường Urgent Pointer có hiệu lực, chỉ vị trí dữ liệu khẩn cấp.
+---
+[MCQ|D:1|ID:mmt-ck241-047]
+SRC: Cuối kì 20241, câu "video streaming dùng giao thức tầng giao vận nào"
+Q: Ứng dụng video streaming có thể sử dụng giao thức nào ở tầng giao vận trong quá trình truyền video?
+A. Có thể sử dụng TCP hoặc UDP
+B. Chỉ UDP
+C. Chỉ TCP
+D. Có thể không sử dụng giao thức nào trong hai giao thức TCP và UDP
+ANS: A
+SOLUTION: Streaming thời gian thực thường dùng UDP, nhưng nhiều dịch vụ (như HTTP streaming/DASH) chạy trên TCP. Cả hai đều có thể.
+---
+[MCQ|D:1|ID:mmt-ck241-051]
+SRC: Cuối kì 20241, câu "sliding windows kiểm soát luồng bằng cách"
+Q: Cửa sổ trượt (sliding window) kiểm soát luồng bằng cách nào?
+A. Không cho trạm gửi phát dữ liệu cùng lúc với trạm nhận
+B. Không cho trạm gửi phát lượng dữ liệu nhiều hơn vùng đệm của trạm nhận
+C. Không cho trạm gửi phát lượng dữ liệu nhiều hơn vùng đệm còn trống của trạm nhận
+D. Không cho trạm gửi phát lượng dữ liệu nhiều hơn vùng đệm của chính nó
+ANS: C
+SOLUTION: Kích thước cửa sổ gửi bị giới hạn bởi vùng đệm còn trống của bên nhận (receive window).
+---
+[MCQ|D:3|ID:mmt-ck241-070]
+SRC: Cuối kì 20241, câu "trạng thái TCP server sau ESTABLISHED"
+Q: Trong chu trình trạng thái của TCP, TCP server đang ở trạng thái ESTABLISHED thì chuyển sang trạng thái nào tiếp theo (khi đóng kết nối thông thường)?
+A. SYN_RCVD
+B. CLOSE_WAIT
+C. CLOSED
+D. LISTEN
+ANS: B
+SOLUTION: Khi nhận FIN từ client, server gửi ACK và chuyển sang CLOSE_WAIT, sau đó gửi FIN rồi sang LAST_ACK và CLOSED. SYN_RCVD đứng trước ESTABLISHED, LISTEN là trạng thái chờ kết nối.
+---
+[TF|D:1|ID:mmt-ck241-078]
+SRC: Cuối kì 20241, câu "giao thức tầng giao vận" (lược 1 ý)
+Q: Với mỗi giao thức sau, cho biết nó có nằm ở tầng giao vận hay không:
+a. IP
+b. TCP
+c. UDP
+d. HTTP
+ANS: S Đ Đ S
+SOLUTION: TCP và UDP là giao thức tầng giao vận. IP ở tầng mạng, HTTP ở tầng ứng dụng.
+---
+[MCQ|D:2|ID:mmt-ck241-083]
+SRC: Cuối kì 20241, câu "bên nhận TCP KHÔNG thực hiện" (lược 1 phương án)
+Q: Trong hoạt động của giao thức TCP, bên nhận KHÔNG thực hiện hoạt động nào?
+A. Sửa lỗi bit trên gói tin
+B. Gửi báo nhận
+C. Đưa các gói tin không đúng thứ tự vào bộ đệm
+D. Kiểm tra lỗi bit trên gói tin
+ANS: A
+SOLUTION: TCP chỉ phát hiện lỗi bằng checksum và hủy gói lỗi; không sửa lỗi bit. Nó gửi ACK và lưu tạm các gói đến không đúng thứ tự.
+---
+[MCQ|D:2|ID:mmt-ck241-089]
+SRC: Cuối kì 20241, câu "cửa sổ nhận 100, cửa sổ tắc nghẽn 150"
+Q: Máy A cần gửi dữ liệu cho máy B. Kích thước cửa sổ nhận là 100 byte và kích thước cửa sổ tắc nghẽn là 150 byte. Để tránh máy B bị quá tải thì điều gì cần đảm bảo?
+A. Lượng dữ liệu gửi từ máy A cần nhỏ hơn 150 byte
+B. Lượng dữ liệu phản hồi từ máy B cần nhỏ hơn 150 byte
+C. Lượng dữ liệu phản hồi từ máy B cần nhỏ hơn 50 byte
+D. Lượng dữ liệu gửi từ máy A cần không vượt quá 100 byte
+ANS: D
+SOLUTION: Lượng gửi tối đa = min(cwnd, rwnd) = min(150, 100) = 100 byte. Cửa sổ nhận bảo vệ bên nhận, cửa sổ tắc nghẽn bảo vệ mạng.
+---
+[TF|D:3|ID:mmt-ck241-099]
+SRC: Cuối kì 20241, câu "Go-back-N khẳng định SAI"
+Q: Hai máy A (gửi) và B (nhận) dùng ARQ Go-back-N với cửa sổ 5. A gửi pk0, pk1, pk2, pk3, pk4 và pk2 bị lỗi trên đường truyền. Đánh giá từng khẳng định (Đúng hay Sai):
+a. Máy nhận gửi lại ack0, ack1, ack3 và ack4 tương ứng với các gói nhận thành công
+b. Máy nhận chỉ gửi lại ack0 và (nhiều lần) ack1
+c. Máy gửi chỉ gửi lại gói pk2 bị lỗi
+d. Máy gửi A gửi lại các gói pk2, pk3, pk4
+ANS: S Đ S Đ
+SOLUTION: Go-back-N không chấp nhận gói không đúng thứ tự nên pk3, pk4 bị bỏ và bên nhận chỉ lặp lại ack1. Bên gửi phát lại từ pk2 đến hết cửa sổ.
+---
+[TF|D:2|ID:mmt-ck241-102]
+SRC: Cuối kì 20241, câu "vì sao streaming video dùng UDP"
+Q: Đánh giá từng lý do các ứng dụng truyền dòng video có xu hướng dùng UDP thay vì TCP:
+a. UDP đơn giản hơn nên cho phép truyền dữ liệu nhanh hơn TCP
+b. Dữ liệu video không cần độ chính xác truyền thông tuyệt đối 100%
+c. UDP truyền được dữ liệu với băng thông lớn hơn trên cùng đường truyền
+d. TCP phức tạp hơn nên dễ sinh lỗi hơn
+ANS: Đ Đ S S
+SOLUTION: Video thời gian thực chấp nhận mất vài gói nhưng cần độ trễ thấp, nên không cần phát lại của TCP. UDP không làm tăng băng thông đường truyền.
+---
+[TF|D:1|ID:mmt-ck241-123]
+SRC: Cuối kì 20241, câu "hoạt động của bên gửi TCP" (lược 1 ý)
+Q: Đánh giá từng hoạt động của bên gửi trong giao thức TCP:
+a. Yêu cầu thiết lập liên kết trước khi gửi
+b. Chờ báo nhận
+c. Phát lại dữ liệu khi có lỗi
+d. Gửi dữ liệu với tốc độ nhanh nhất, không bị giới hạn
+ANS: Đ Đ Đ S
+SOLUTION: TCP hướng kết nối, dùng báo nhận và phát lại. Tốc độ gửi bị giới hạn bởi cửa sổ kiểm soát luồng và cửa sổ tắc nghẽn.
+---
+[MCQ|D:3|ID:mmt-ck241-124]
+SRC: Cuối kì 20241, câu "cwnd 14000, ssthresh 11200" (chuyển từ điền số)
+TAGS: calculation
+Q: Hai tiến trình truyền tin theo giao thức TCP. Tiến trình gửi đang có cửa sổ kiểm soát tắc nghẽn (cwnd) 14.000 byte và ngưỡng ssthresh 11.200 byte. Tiến trình gửi nhận được ACK báo thành công cho tất cả các gói đã gửi, giá trị Receive Window là 65.535. Giả sử 1 MSS = 1.400 byte. Trong lượt tiếp theo, tiến trình gửi có thể gửi tối đa bao nhiêu byte?
+A. 14.000
+B. 15.400
+C. 28.000
+D. 65.535
+ANS: B
+HINT: So sánh cwnd với ssthresh để biết đang ở giai đoạn nào.
+SOLUTION: cwnd 14.000 lớn hơn ssthresh 11.200 nên TCP đang ở giai đoạn tránh tắc nghẽn: mỗi RTT tăng cwnd thêm 1 MSS. cwnd mới = 14.000 + 1.400 = 15.400, nhỏ hơn Receive Window nên gửi tối đa 15.400 byte.
+---
+[MCQ|D:2|ID:mmt-ck241-131]
+SRC: Cuối kì 20241, câu "SAI về số hiệu cổng ứng dụng"
+Q: Phát biểu nào sau đây là SAI về số hiệu cổng ứng dụng?
+A. Được sử dụng để xác định đường đi khi chuyển tiếp gói tin
+B. Các chương trình ứng dụng trên một nút mạng phải đăng ký số hiệu cổng khác nhau
+C. Được sử dụng trong quá trình truyền tin giữa các ứng dụng tại tầng giao vận
+D. Là một số nguyên 16 bit
+ANS: A
+SOLUTION: Số hiệu cổng chỉ dùng để phân biệt tiến trình ở tầng giao vận. Đường đi khi chuyển tiếp được xác định bằng địa chỉ IP.
+---
+[TF|D:2|ID:mmt-ck241-110]
+SRC: Cuối kì 20241, câu ghép mô tả với kỹ thuật (chuyển từ ghép sang Đúng/Sai)
+Q: Với mỗi mô tả, cho biết kỹ thuật được ghép có đúng hay không:
+a. "Phía gửi được phép gửi nhiều gói tin mà không cần chờ báo nhận" - Cửa sổ trượt (Sliding window)
+b. "Phía gửi chỉ được gửi một gói tin và phải chờ báo nhận" - Loại bỏ chọn lọc (Selective Reject)
+c. "Phía gửi phải gửi lại đúng gói tin bị lỗi" - Dừng và chờ (Stop-and-wait)
+d. "Phía gửi phải gửi lại một số gói tin gồm cả gói không bị lỗi" - Go-back-N
+ANS: Đ S S Đ
+SOLUTION: Chỉ gửi một gói rồi chờ báo nhận là Stop-and-wait; gửi lại đúng gói lỗi là Selective Reject (Selective Repeat).
+---
+#TOPIC: NET-04-TangMang
+[TF|D:2|ID:mmt-ck241-001]
+SRC: Cuối kì 20241, câu "bộ 3 địa chỉ IP gán cho 3 cổng router" (thêm ý d)
+Q: Một router có 3 cổng ra (interface). Với mỗi bộ 3 địa chỉ sau, cho biết có thể gán cho 3 cổng của router đó hay không:
+a. 192.168.1.0/24, 192.168.2.0/24, 192.168.3.0/24
+b. 192.168.1.1/24, 192.168.1.2/24, 192.168.2.3/24
+c. 192.168.1.2/24, 192.168.2.3/24, 192.168.3.3/24
+d. 192.168.1.1/24, 192.168.2.1/24, 192.168.3.1/24
+ANS: S S Đ Đ
+SOLUTION: Mỗi cổng phải thuộc một mạng khác nhau và địa chỉ cổng phải là địa chỉ máy trạm hợp lệ. Bộ a dùng địa chỉ mạng (host bits = 0), bộ b có hai cổng cùng mạng 192.168.1.0/24.
+---
+[MCQ|D:2|ID:mmt-ck241-011]
+SRC: Cuối kì 20241, câu "không phải thông báo của ICMP"
+Q: Thông báo nào sau đây KHÔNG phải là thông báo của giao thức ICMP?
+A. Destination unreachable
+B. Router error
+C. Source quench
+D. Time exceeded
+ANS: B
+SOLUTION: ICMP có các loại Destination unreachable, Source quench (đã lỗi thời), Time exceeded, Echo request/reply... Không có loại "Router error".
+---
+[MCQ|D:1|ID:mmt-ck241-021]
+SRC: Cuối kì 20241, câu "PAT còn được hiểu là gì" (thêm phương án D)
+Q: PAT (Port Address Translation) còn được hiểu là gì?
+A. NAT Fast
+B. NAT Overload
+C. NAT Static
+D. NAT Passive
+ANS: B
+SOLUTION: PAT là NAT Overload: nhiều địa chỉ riêng dùng chung một địa chỉ công cộng, phân biệt bằng số hiệu cổng.
+---
+[MCQ|D:2|ID:mmt-ck241-024]
+SRC: Cuối kì 20241, câu "6 mạng kết nối bằng 5 router, bao nhiêu bảng định tuyến"
+Q: Có 6 mạng đang kết nối với nhau sử dụng 5 router. Có bao nhiêu bảng định tuyến (của các router) được sử dụng?
+A. 5
+B. 6
+C. 1
+D. 11
+ANS: A
+SOLUTION: Mỗi router có một bảng định tuyến riêng nên có 5 bảng.
+---
+[TF|D:2|ID:mmt-ck241-026]
+SRC: Cuối kì 20241, câu "địa chỉ KHÔNG phải IP công cộng" (đáp án.txt thiếu 172.20.10.1)
+Q: Với mỗi địa chỉ sau, cho biết nó có KHÔNG phải là địa chỉ IP công cộng hay không:
+a. 172.20.10.1
+b. 31.13.77.35
+c. 192.168.10.1
+d. 10.20.10.1
+ANS: Đ S Đ Đ
+SOLUTION: Dải riêng gồm 10.0.0.0/8, 172.16.0.0-172.31.255.255 và 192.168.0.0/16. 172.20.10.1 thuộc dải 172.16/12 nên là địa chỉ riêng; 31.13.77.35 là địa chỉ công cộng.
+---
+[MCQ|D:1|ID:mmt-ck241-029]
+SRC: Cuối kì 20241, câu "vai trò của tầng mạng trong TCP/IP"
+Q: Đâu là vai trò của tầng mạng trong mô hình TCP/IP?
+A. Phân giải tên miền thành địa chỉ IP
+B. Định tuyến và chuyển gói tin giữa các mạng
+C. Quản lý tình trạng kết nối của các máy tính
+D. Tất cả các đáp án trên đều đúng
+ANS: B
+SOLUTION: Tầng mạng định địa chỉ logic, định tuyến và chuyển tiếp gói IP. Phân giải tên miền là DNS ở tầng ứng dụng.
+---
+[TF|D:3|ID:mmt-ck241-034]
+SRC: Cuối kì 20241, câu "vì sao OSPF phân cấp" (đáp án.txt ghi A, C; đã xem lại: phân cấp không làm giảm độ phức tạp cấu hình)
+Q: Đánh giá từng lý do OSPF dùng cơ chế phân cấp (chia vùng) trong mạng có kích thước lớn:
+a. Để giảm độ phức tạp khi cấu hình các router
+b. Để tăng tốc độ hội tụ
+c. Để giảm lưu lượng thông tin định tuyến cần trao đổi
+d. Để giảm độ trễ truyền tin của dữ liệu người dùng
+ANS: S Đ Đ S
+SOLUTION: Chia vùng giới hạn phạm vi lan truyền LSA và kích thước cơ sở dữ liệu trạng thái liên kết, nên giảm lưu lượng định tuyến, giảm khối lượng tính toán SPF và hội tụ nhanh hơn. Cấu hình phân cấp thực ra phức tạp hơn.
+---
+[MCQ|D:2|ID:mmt-ck241-052]
+SRC: Cuối kì 20241, câu "gói IP 1000 byte, MTU 100, số phân mảnh"
+TAGS: calculation
+Q: Một gói tin IP có kích thước 1000 byte (gồm tiêu đề 20 byte) được gửi đến router R. Router phải chuyển tiếp gói này tới đường truyền có MTU = 100 byte. Số phân mảnh của gói tin IP này là bao nhiêu?
+A. 10
+B. 12
+C. 13
+D. 50
+ANS: C
+SOLUTION: Dữ liệu = 1000 - 20 = 980 byte. Mỗi mảnh chứa tối đa 100 - 20 = 80 byte dữ liệu (là bội của 8). 980 / 80 = 12,25 nên cần 13 mảnh.
+---
+[TF|D:2|ID:mmt-ck241-055]
+SRC: Cuối kì 20241, câu "giao thức BGP liên vùng"
+Q: Đánh giá từng phát biểu về giao thức định tuyến liên vùng BGP:
+a. Định tuyến BGP ưu tiên chính sách hơn là hiệu năng
+b. Không có cơ chế tự tránh gói tin lặp vòng
+c. Sử dụng định tuyến path-vector thay vì link-state hay distance-vector
+d. Việc chọn đường dựa vào tiêu chí băng thông để đạt hiệu năng tối đa
+ANS: Đ S Đ S
+SOLUTION: BGP chọn đường theo chính sách của nhà quản trị AS; thông tin AS-path cho phép phát hiện và tránh vòng lặp.
+---
+[MCQ|D:1|ID:mmt-ck241-063]
+SRC: Cuối kì 20241, câu "vai trò không phải của tầng mạng"
+Q: Vai trò nào sau đây KHÔNG phải của tầng mạng?
+A. Định địa chỉ logic
+B. Chuyển tiếp gói tin
+C. Sửa lỗi
+D. Định tuyến
+ANS: C
+SOLUTION: Tầng mạng định địa chỉ, định tuyến và chuyển tiếp. IP không sửa lỗi; việc phát hiện lỗi/sửa lỗi thuộc tầng liên kết dữ liệu hoặc giao vận.
+---
+[TF|D:2|ID:mmt-ck241-064]
+SRC: Cuối kì 20241, câu bảng "switch hay router" (chuyển từ chọn 1 trong 2)
+Q: Với mỗi đặc điểm sau, cho biết nó là của SWITCH (Đúng) hay của ROUTER (Sai):
+a. Chuyển dữ liệu tới nút đích trong cùng mạng
+b. Chuyển dữ liệu tới nút đích trên một mạng khác
+c. Chuyển dữ liệu theo địa chỉ IP
+d. Xây dựng bảng chuyển tiếp bằng hoạt động tự học
+ANS: Đ S S Đ
+SOLUTION: Switch (tầng 2) chuyển theo địa chỉ MAC trong cùng mạng và tự học bảng MAC. Router (tầng 3) chuyển theo địa chỉ IP giữa các mạng và xây dựng bảng bằng định tuyến.
+---
+[MCQ|D:2|ID:mmt-ck241-067]
+SRC: Cuối kì 20241, câu "kích thước tiêu đề ICMP"
+Q: Kích thước phần tiêu đề của gói tin ICMP là bao nhiêu?
+A. 8 bit
+B. 8 byte
+C. 16 bit
+D. 16 byte
+ANS: B
+SOLUTION: Tiêu đề ICMP dài 8 byte: Type (1), Code (1), Checksum (2) và 4 byte phụ thuộc loại thông điệp.
+---
+[MCQ|D:2|ID:mmt-ck241-075]
+SRC: Cuối kì 20241, câu "ICMP nằm ở đâu trong mô hình TCP/IP"
+Q: ICMP nằm ở đâu trong mô hình TCP/IP?
+A. Tầng mạng, phía dưới giao thức IP
+B. Tầng liên kết dữ liệu
+C. Tầng mạng, phía trên giao thức IP
+D. Tầng giao vận
+ANS: C
+SOLUTION: Thông điệp ICMP được đóng gói trong gói IP (Protocol = 1), nên ICMP thuộc tầng mạng nhưng nằm trên IP.
+---
+[MCQ|D:2|ID:mmt-ck241-092]
+SRC: Cuối kì 20241, câu "giao thức IP không có vai trò nào"
+Q: Giao thức IP KHÔNG có vai trò nào sau đây?
+A. Định danh các nút mạng
+B. Chuyển tiếp các gói tin trong mạng
+C. Đóng gói dữ liệu
+D. Tìm tuyến đường để gửi dữ liệu từ nguồn tới đích
+ANS: D
+SOLUTION: IP định địa chỉ, đóng gói và chuyển tiếp theo bảng. Việc tìm tuyến đường (xây dựng bảng) do các giao thức định tuyến như RIP, OSPF, BGP đảm nhiệm.
+---
+[MCQ|D:3|ID:mmt-ck241-097]
+SRC: Cuối kì 20241, câu "8880 byte UDP, Ethernet 1500, số mảnh IP và offset mảnh cuối"
+TAGS: calculation
+Q: Máy A gửi 8880 byte dữ liệu bằng UDP đến máy B trong mạng Ethernet LAN. Khung Ethernet có kích thước tối đa 1500 byte. Tiêu đề UDP dài 8 byte, tiêu đề IP dài 20 byte. Dữ liệu bị phân thành bao nhiêu mảnh IP và giá trị Fragment Offset của mảnh cuối cùng bằng bao nhiêu?
+A. 6 và 7400
+B. 6 và 925
+C. 7 và 1110
+D. 7 và 8880
+ANS: C
+HINT: Payload của IP gồm cả tiêu đề UDP. Offset tính theo đơn vị 8 byte.
+SOLUTION: Payload IP = 8880 + 8 = 8888 byte. Mỗi mảnh chứa tối đa 1500 - 20 = 1480 byte (là bội của 8). 8888 / 1480 = 6,005 nên 7 mảnh, mảnh cuối chứa 8 byte. Offset mảnh cuối = 6 x 1480 / 8 = 1110.
+---
+[MCQ|D:1|ID:mmt-ck241-107]
+SRC: Cuối kì 20241, câu "kiểm tra IP có nằm trong mạng cục bộ không"
+Q: Làm thế nào để kiểm tra xem địa chỉ IP của gói tin có nằm trong mạng cục bộ không?
+A. Gửi bản tin RARP với địa chỉ IP của gói tin
+B. Không có cách nào đúng
+C. Kiểm tra địa chỉ IP cùng mặt nạ mạng
+D. Gửi gói tin đến Default Gateway
+ANS: C
+SOLUTION: Nút thực hiện phép AND bit địa chỉ đích với mặt nạ mạng và so với địa chỉ mạng của mình; nếu trùng thì đích cùng mạng cục bộ.
+---
+[MCQ|D:1|ID:mmt-ck241-118]
+SRC: Cuối kì 20241, câu "trường trong tiêu đề IP xác định loại payload"
+Q: Trường nào trong tiêu đề của gói tin IP được dùng để xác định loại dữ liệu (payload) mà gói tin IP đang vận chuyển?
+A. Type of service
+B. Checksum
+C. Identification
+D. Protocol
+ANS: D
+SOLUTION: Trường Protocol cho biết giao thức tầng trên (6 = TCP, 17 = UDP, 1 = ICMP).
+---
+[MCQ|D:2|ID:mmt-ck241-127]
+SRC: Cuối kì 20241, câu "mạng cung cấp địa chỉ cho 109 máy, mặt nạ nào" (chuyển từ điền số)
+TAGS: calculation
+Q: Mạng cần cung cấp địa chỉ cho 109 máy. Dùng mặt nạ mạng nào để hạn chế dư thừa địa chỉ IP?
+A. 255.255.255.0
+B. 255.255.255.128
+C. 255.255.255.192
+D. 255.255.255.224
+ANS: B
+SOLUTION: Cần ít nhất 109 + 2 = 111 địa chỉ nên cần 7 bit máy trạm (128 địa chỉ): /25 = 255.255.255.128. Mặt nạ /26 chỉ có 62 địa chỉ máy trạm, không đủ.
+---
+[MCQ|D:2|ID:mmt-ck241-132]
+SRC: Cuối kì 20241, câu "địa chỉ quảng bá của mạng 208.139.245.0/26" (chuyển từ điền số)
+TAGS: calculation
+Q: Địa chỉ quảng bá của mạng 208.139.245.0/26 là địa chỉ nào?
+A. 208.139.245.63
+B. 208.139.245.255
+C. 208.139.245.127
+D. 208.139.245.62
+ANS: A
+SOLUTION: /26 có 6 bit máy trạm nên mạng có 64 địa chỉ (0-63). Địa chỉ quảng bá là địa chỉ cuối: 208.139.245.63.
+---
+[TF|D:2|ID:mmt-ck241-133]
+SRC: Cuối kì 20241, câu "giao thức link-state đúng" (thay ý D)
+Q: Đánh giá từng phát biểu về giao thức định tuyến dạng link-state:
+a. Các router trao đổi với nhau thông tin khoảng cách đường đi
+b. Các router trao đổi với nhau thông tin về các liên kết (link)
+c. Mỗi router có thể nhận thông tin từ tất cả các router khác
+d. Mỗi router tự chạy thuật toán Dijkstra trên cơ sở dữ liệu trạng thái liên kết của nó
+ANS: S Đ Đ Đ
+SOLUTION: Link-state quảng bá trạng thái liên kết tới mọi router (flooding); mỗi router xây dựng bản đồ mạng và tự tính đường đi ngắn nhất bằng Dijkstra. Trao đổi vector khoảng cách là của distance-vector.
+---
+[MCQ|D:1|ID:mmt-ck241-135]
+SRC: Cuối kì 20241, câu "gói có TTL = 0, nút báo lỗi bằng thông điệp nào"
+Q: Khi nhận được một gói tin có TTL = 0 (hết hạn), nút mạng báo lỗi bằng thông điệp nào?
+A. ICMP Time exceeded
+B. ICMP Destination Network Unknown
+C. ICMP Echo Request
+D. ICMP Echo Reply
+ANS: A
+SOLUTION: Khi TTL về 0, router hủy gói và gửi ICMP Time Exceeded cho nút nguồn (cơ chế mà traceroute sử dụng).
+---
+[MCQ|D:2|ID:mmt-ck241-138]
+SRC: Cuối kì 20241, câu "172.29.0.0/16 với mặt nạ 255.255.255.192, bao nhiêu mạng con" (chuyển từ điền số)
+TAGS: calculation
+Q: Mạng đang dùng địa chỉ 172.29.0.0/16 có thể có bao nhiêu mạng con nếu dùng mặt nạ 255.255.255.192?
+A. 4
+B. 64
+C. 256
+D. 1024
+ANS: D
+SOLUTION: 255.255.255.192 là /26. Mượn thêm 26 - 16 = 10 bit nên có 2^10 = 1024 mạng con.
+---
+[MCQ|D:3|ID:mmt-ck241-141]
+SRC: Cuối kì 20241, câu "payload 4723 byte, MTU 968, lượng dữ liệu mảnh cuối" (chuyển từ điền số)
+TAGS: calculation
+Q: Một gói tin IP có payload 4723 byte đi vào mạng có MTU = 968 byte, tiêu đề IP 20 byte. Lượng dữ liệu ở mảnh IP cuối cùng là bao nhiêu byte?
+A. 3
+B. 51
+C. 931
+D. 944
+ANS: A
+HINT: Dữ liệu mỗi mảnh (trừ mảnh cuối) phải là bội của 8 byte.
+SOLUTION: Dữ liệu tối đa mỗi mảnh = 968 - 20 = 948, làm tròn xuống bội của 8 là 944. 4723 = 5 x 944 + 3 nên có 6 mảnh, mảnh cuối chứa 3 byte.
+---
+#TOPIC: NET-05-TangLienKet
+[TF|D:1|ID:mmt-ck241-004]
+SRC: Cuối kì 20241, câu "mạng có thể có topo hình sao" (thêm ý d; đáp án.txt: A, B)
+Q: Với mỗi mạng sau, cho biết nó có thể có topo hình sao hay không:
+a. Mạng Wifi (có access point)
+b. Mạng Ethernet sử dụng switch
+c. Mạng Internet
+d. Mạng Ethernet dùng cáp đồng trục chung cho mọi máy
+ANS: Đ Đ S S
+SOLUTION: Wifi có AP và Ethernet có switch tạo hình sao quanh thiết bị trung tâm. Internet là mạng lưới nhiều mạng, cáp đồng trục chung là hình trục (bus).
+---
+[TF|D:2|ID:mmt-ck241-007]
+SRC: Cuối kì 20241, câu "thiết bị hoạt động chính ở tầng liên kết dữ liệu" (đáp án.txt ghi Repeater, Hub là chưa đúng)
+Q: Với mỗi thiết bị sau, cho biết nó có hoạt động chính ở tầng liên kết dữ liệu hay không:
+a. Repeater
+b. Hub
+c. Switch
+d. Bridge
+ANS: S S Đ Đ
+SOLUTION: Repeater và hub là thiết bị tầng vật lý (khuếch đại và phát lại tín hiệu). Switch và bridge chuyển khung theo địa chỉ MAC ở tầng liên kết dữ liệu.
+---
+[MCQ|D:1|ID:mmt-ck241-013]
+SRC: Cuối kì 20241, câu "chia dải phổ thành các dải tần số"
+Q: Phương pháp chia kênh nào chia dải phổ của kênh truyền thành từng dải tần số khác nhau cho từng người dùng chung kênh truyền?
+A. TDMA
+B. CDMA
+C. FDMA
+D. Các phương pháp khác được đề cập đều đúng
+ANS: C
+SOLUTION: FDMA (Frequency Division Multiple Access) chia theo tần số. TDMA chia theo thời gian, CDMA dùng mã.
+---
+[TF|D:2|ID:mmt-ck241-014]
+SRC: Cuối kì 20241, câu "chỉ cần chức năng tầng liên kết dữ liệu" (chọn 3)
+Q: Để vận chuyển dữ liệu giữa hai nút mạng, với mỗi trường hợp sau cho biết có chỉ cần dùng chức năng của tầng liên kết dữ liệu hay không:
+a. Hai nút nối trực tiếp với nhau bằng một đường cáp
+b. Hai nút nối với nhau thông qua một router
+c. Hai nút nối không dây qua cùng một access point
+d. Hai nút nối chung vào cùng một switch
+ANS: Đ S Đ Đ
+SOLUTION: Khi hai nút ở cùng một mạng (cùng miền liên kết) thì chuyển khung theo MAC là đủ. Qua router phải dùng tầng mạng để định tuyến giữa các mạng.
+---
+[MCQ|D:1|ID:mmt-ck241-016]
+SRC: Cuối kì 20241, câu "hình trạng mọi nút kết nối thiết bị trung tâm"
+Q: Hình trạng mạng nào mà tất cả các nút kết nối với một thiết bị trung tâm?
+A. Hình lưới (Mesh)
+B. Hình trục (Bus)
+C. Hình vòng (Ring)
+D. Hình sao (Star)
+ANS: D
+SOLUTION: Hình sao có thiết bị trung tâm (hub/switch) nối tới mọi nút.
+---
+[MCQ|D:1|ID:mmt-ck241-037]
+SRC: Cuối kì 20241, câu "chuẩn Ethernet nhanh nhất"
+Q: Tiêu chuẩn Ethernet nào sau đây cho phép truyền dữ liệu với tốc độ nhanh nhất?
+A. 100BASE-T
+B. 1000BASE-T
+C. 10BASE5
+D. 10BASE2
+ANS: B
+SOLUTION: 1000BASE-T đạt 1 Gbps, 100BASE-T 100 Mbps, 10BASE5/10BASE2 chỉ 10 Mbps.
+---
+[MCQ|D:2|ID:mmt-ck241-057]
+SRC: Cuối kì 20241, câu "khi nào cần kiểm soát truy nhập trong tầng liên kết"
+Q: Khi nào cần chức năng kiểm soát truy nhập (media access control) trong tầng liên kết dữ liệu?
+A. Các nút nối với nhau theo topology điểm-đa điểm
+B. Các nút nối với nhau theo topology điểm-điểm
+C. Các nút mạng sử dụng địa chỉ MAC
+D. Các nút mạng nối với nhau bởi các nút trung gian
+ANS: A
+SOLUTION: Khi nhiều nút dùng chung một đường truyền (điểm-đa điểm) thì cần quy tắc quyết định ai được truyền. Với liên kết điểm-điểm không có tranh chấp.
+---
+[MCQ|D:1|ID:mmt-ck241-059]
+SRC: Cuối kì 20241, câu "chức năng chính của Hub"
+Q: Chức năng chính của Hub trong mạng LAN là gì?
+A. Chuyển mạch gói/khung tin
+B. Chọn đường giữa những thiết bị khác nhau
+C. Quản lý địa chỉ IP
+D. Quảng bá dữ liệu đến tất cả các thiết bị có kết nối đến Hub
+ANS: D
+SOLUTION: Hub là thiết bị tầng vật lý, lặp lại tín hiệu nhận được ra mọi cổng khác.
+---
+[MCQ|D:1|ID:mmt-ck241-061]
+SRC: Cuối kì 20241, câu "cơ chế đa truy nhập cho IEEE 802.11"
+Q: Cơ chế kiểm soát đa truy nhập nào được sử dụng cho chuẩn IEEE 802.11 trong mạng LAN không dây?
+A. CSMA/CD
+B. CSMA/CA
+C. ALOHA
+D. CDMA
+ANS: B
+SOLUTION: Trong WLAN không thể phát hiện đụng độ khi đang truyền nên dùng CSMA/CA (tránh đụng độ).
+---
+[TF|D:1|ID:mmt-ck241-071]
+SRC: Cuối kì 20241, câu "Slotted Aloha đúng" (lược 2 ý; đáp án.txt không có)
+Q: Đánh giá từng phát biểu về Slotted Aloha:
+a. Kiểm tra trạng thái đường truyền trước khi gửi dữ liệu
+b. Đồng bộ thời gian giữa các nút
+c. Thuộc nhóm phương pháp điều khiển truy cập ngẫu nhiên
+d. Mỗi nút mạng được phép truyền trong khe thời gian dành riêng cho nút đó
+ANS: S Đ Đ S
+SOLUTION: Slotted Aloha là truy cập ngẫu nhiên có đồng bộ khe thời gian, các nút không nghe đường truyền và không có khe riêng (đó là TDMA).
+---
+[MCQ|D:2|ID:mmt-ck241-074]
+SRC: Cuối kì 20241, câu "mạng có thể có topo hình trục"
+Q: Chọn mạng có thể có topo hình trục (bus):
+A. Mạng Wifi
+B. Mạng Ethernet sử dụng switch
+C. Mạng Internet
+D. Không có đáp án đúng
+ANS: D
+SOLUTION: Wifi (có AP) và Ethernet dùng switch là hình sao, Internet là mạng lưới. Hình trục cần cáp dùng chung như Ethernet đồng trục.
+---
+[MCQ|D:1|ID:mmt-ck241-086]
+SRC: Cuối kì 20241, câu "vấn đề mà MAC giải quyết"
+Q: Vấn đề mà kiểm soát đa truy nhập đường truyền (media access control) giải quyết là gì?
+A. Điều khiển hai nút truyền theo thứ tự của giao thức mạng
+B. Điều khiển truyền dữ liệu giữa các nút mạng nối với nhau bằng switch
+C. Điều khiển nút gửi không truyền quá nhanh, làm quá tải nút nhận
+D. Điều khiển việc sử dụng đường truyền chung khi có nhiều nút cùng muốn truyền tin
+ANS: D
+SOLUTION: MAC giải quyết tranh chấp khi nhiều nút dùng chung một môi trường truyền. Phương án C là kiểm soát luồng.
+---
+[MCQ|D:2|ID:mmt-ck241-090]
+SRC: Cuối kì 20241, câu "switch nhận gói có MAC nguồn chưa có trong bảng"
+Q: Switch xử lý như thế nào khi nhận được một khung tin mà địa chỉ MAC nguồn chưa có trong bảng MAC/CAM?
+A. Hủy khung tin
+B. Thêm địa chỉ MAC nguồn cùng cổng nhận vào bảng MAC/CAM
+C. Gửi ngược lại nút nguồn
+D. Chỉ quảng bá khung ra các cổng trừ cổng nhận
+ANS: B
+SOLUTION: Switch tự học: mỗi khung đến cho phép ghi cặp (MAC nguồn, cổng nhận). Việc chuyển khung còn tùy địa chỉ đích đã biết hay chưa.
+---
+[MCQ|D:1|ID:mmt-ck241-100]
+SRC: Cuối kì 20241, câu "ARP reply gửi theo phương thức nào"
+Q: Thông điệp ARP Reply được gửi theo phương thức nào?
+A. Multicast
+B. Tất cả đều đúng
+C. Broadcast
+D. Unicast
+ANS: D
+SOLUTION: ARP Request được quảng bá, còn ARP Reply gửi unicast thẳng tới nút đã hỏi (nút đích đã biết MAC nguồn từ Request).
+---
+[TF|D:2|ID:mmt-ck241-115]
+SRC: Cuối kì 20241, câu "bảng MAC, khung vào e2, nguồn 55-..-ee, đích 11-..-aa" (lược 2 ý)
+Q: Bảng MAC/CAM của switch: 11-11-11-aa-aa-aa ở e1; 22-22-22-bb-bb-bb ở e2; 33-33-33-cc-cc-cc ở e3; 44-44-44-dd-dd-dd ở e1. Cổng e2 nhận được khung có địa chỉ nguồn 55-55-55-ee-ee-ee và địa chỉ đích 11-11-11-aa-aa-aa. Đánh giá từng xử lý của switch:
+a. Hủy khung tin
+b. Gửi khung tin ra cổng e1
+c. Gửi khung ra tất cả các cổng trừ cổng vào e2
+d. Thêm địa chỉ 55-55-55-ee-ee-ee vào bảng với cổng e2
+ANS: S Đ S Đ
+SOLUTION: Địa chỉ đích đã có trong bảng ở cổng e1 nên chuyển ra e1. Địa chỉ nguồn chưa có nên được học với cổng e2.
+---
+[TF|D:2|ID:mmt-ck241-116]
+SRC: Cuối kì 20241, câu "đặc điểm của CSMA" (thay ý D)
+Q: Đánh giá từng đặc điểm của phương pháp CSMA:
+a. Các nút sử dụng đường truyền một cách ngẫu nhiên
+b. Lắng nghe tín hiệu sóng mang (carrier) trên đường truyền trước khi gửi
+c. Các nút sử dụng đường truyền đồng thời, mỗi nút dùng một mã riêng để truyền tin
+d. Phát hiện đụng độ ngay trong khi truyền khung (với CSMA thuần, không có CD)
+ANS: Đ Đ S S
+SOLUTION: CSMA là truy cập ngẫu nhiên có nghe sóng mang trước khi gửi. Dùng mã riêng là CDMA, phát hiện đụng độ khi đang truyền là bổ sung của CSMA/CD.
+---
+[MCQ|D:3|ID:mmt-ck241-119]
+SRC: Cuối kì 20241, câu "tính checksum 4 bit cho 101000110111" (chuyển từ điền nhị phân)
+TAGS: calculation
+Q: Dữ liệu gửi đi là 101000110111 (nhị phân). Hệ thống dùng mã checksum 4 bit (tổng bù một của các từ 4 bit). Mã checksum đính kèm là gì?
+A. 0101
+B. 1010
+C. 1111
+D. 0000
+ANS: B
+HINT: Chia dữ liệu thành các từ 4 bit, cộng có nhớ vòng (wrap-around) rồi lấy bù 1.
+SOLUTION: Các từ: 1010, 0011, 0111. Cộng: 1010 + 0011 = 1101; 1101 + 0111 = 10100, cộng nhớ vòng 0100 + 1 = 0101. Bù 1 của 0101 là 1010.
+---
+[MCQ|D:2|ID:mmt-ck241-122]
+SRC: Cuối kì 20241, câu "hình trạng một đường truyền dùng chung cho mọi nút"
+Q: Hình trạng mạng nào sử dụng một đường truyền dùng chung cho mọi nút?
+A. Hình sao (Star)
+B. Hình trục (Bus)
+C. Hình lưới (Mesh)
+D. Hình vòng (Ring)
+ANS: B
+SOLUTION: Trong hình trục, mọi nút gắn vào một đường truyền chung (bus).
+---
+[TF|D:2|ID:mmt-ck241-128]
+SRC: Cuối kì 20241, câu ghép phương pháp với loại (chuyển từ ghép sang Đúng/Sai)
+Q: Với mỗi phương pháp điều khiển truy nhập, cho biết loại được ghép có đúng hay không:
+a. TDMA - Chia kênh
+b. FDMA - Truy nhập ngẫu nhiên
+c. CSMA - Truy nhập ngẫu nhiên
+d. Token Ring - Truy nhập tuần tự
+ANS: Đ S Đ Đ
+SOLUTION: TDMA và FDMA là chia kênh (channelization), CSMA là truy nhập ngẫu nhiên, Token Ring là truy nhập tuần tự (có điều khiển).
+---
+#TOPIC: NET-06-TangVatLy
+[MCQ|D:2|ID:mmt-ck241-105]
+SRC: Cuối kì 20241, câu "đặc điểm của Manchester giúp tự đồng bộ"
+Q: Đặc điểm nào sau đây trong thiết kế của mã Manchester làm cho bên truyền và bên nhận có thể tự đồng bộ?
+A. Mỗi bit được duy trì ở một mức điện áp
+B. Sử dụng 2 mức điện áp +V và -V
+C. Bit 1 được biểu diễn luân phiên bởi 2 xung +V và -V
+D. Luôn có chuyển mức điện áp ở giữa thời gian một bit
+ANS: D
+SOLUTION: Mã Manchester luôn có chuyển mức điện áp ở giữa mỗi bit, nên tín hiệu nhận mang cả thông tin đồng hồ để đồng bộ.
+---
+[MCQ|D:1|ID:mmt-ck241-121]
+SRC: Cuối kì 20241, câu "mục đích của Manchester, NRZ-L, AMI"
+Q: Các phương pháp mã hóa như Manchester, NRZ-L, AMI Bipolar được sử dụng để làm gì?
+A. Biểu diễn dữ liệu thành tín hiệu
+B. Kiểm soát luồng
+C. Kiểm soát lỗi khi truyền dữ liệu trên đường truyền
+D. Bảo mật cho dữ liệu
+ANS: A
+SOLUTION: Đây là các mã đường truyền (line coding) ở tầng vật lý, biểu diễn bit thành mức điện áp.
+---
+[MCQ|D:1|ID:mmt-ck241-136]
+SRC: Cuối kì 20241, câu "tầng vật lý thực hiện chức năng nào"
+Q: Tầng vật lý thực hiện chức năng nào sau đây?
+A. Đánh số các gói dữ liệu gửi đi
+B. Biểu diễn các bit thành tín hiệu và ngược lại
+C. Đóng gói dữ liệu thành các gói tin
+D. Kiểm tra dữ liệu nhận được có bị lỗi không
+ANS: B
+SOLUTION: Tầng vật lý chuyển bit thành tín hiệu (và ngược lại) trên môi trường truyền. Đánh số, đóng gói và kiểm lỗi là của các tầng cao hơn.
+---

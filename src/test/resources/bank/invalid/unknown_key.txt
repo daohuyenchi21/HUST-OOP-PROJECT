@@ -1,0 +1,11 @@
+#TOPIC: OOP-01-TongQuan
+[MCQ]
+Q: Có key gõ sai
+A. a
+B. b
+C. c
+D. d
+ANS: A
+HIN: gõ thiếu chữ T
+SOLUTION: s
+---
