@@ -1,5 +1,4 @@
 target/
-smartexam.db
 smartexam.db-shm
 smartexam.db-wal
 data/materials/*
