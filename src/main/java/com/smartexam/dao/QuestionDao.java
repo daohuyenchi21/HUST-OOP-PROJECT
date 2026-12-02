@@ -181,6 +181,28 @@ public final class QuestionDao implements GenericDao<Question> {
         });
     }
 
+    /** Câu hỏi đang nằm trong bao nhiêu đề (đề giữ tham chiếu nên không được xoá câu). */
+    public int countExamsUsing(long questionId) {
+        return database.use(connection -> {
+            try (PreparedStatement statement = connection.prepareStatement(
+                "SELECT COUNT(DISTINCT exam_id) FROM exam_questions WHERE question_id=?")) {
+                statement.setLong(1, questionId);
+                try (ResultSet result = statement.executeQuery()) { return result.getInt(1); }
+            }
+        });
+    }
+
+    /** Đã có sinh viên trả lời câu này chưa (điểm đã lưu được chấm theo nội dung hiện tại). */
+    public boolean hasAnswers(long questionId) {
+        return database.use(connection -> {
+            try (PreparedStatement statement = connection.prepareStatement(
+                "SELECT 1 FROM answers WHERE question_id=? LIMIT 1")) {
+                statement.setLong(1, questionId);
+                try (ResultSet result = statement.executeQuery()) { return result.next(); }
+            }
+        });
+    }
+
     public long countByStatus(String status) {
         return database.use(connection -> {
             try (PreparedStatement statement = connection.prepareStatement("SELECT COUNT(*) FROM questions WHERE status=?")) {

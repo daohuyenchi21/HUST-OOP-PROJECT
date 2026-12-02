@@ -63,6 +63,18 @@ public final class CourseDao implements GenericDao<Course> {
         });
     }
 
+    /** Số câu hỏi của môn đang nằm trong đề; khác 0 thì không xoá được môn. */
+    public int countExamQuestions(long courseId) {
+        return database.use(c -> {
+            try (PreparedStatement s = c.prepareStatement(
+                "SELECT COUNT(*) FROM exam_questions eq JOIN questions q ON q.id=eq.question_id "
+                    + "JOIN topics t ON t.id=q.topic_id WHERE t.course_id=?")) {
+                s.setLong(1, courseId);
+                try (ResultSet r = s.executeQuery()) { return r.getInt(1); }
+            }
+        });
+    }
+
     @Override public void delete(long id) {
         database.use(c -> { try (PreparedStatement s = c.prepareStatement("DELETE FROM courses WHERE id=?")) { s.setLong(1, id); s.executeUpdate(); return null; } });
     }

@@ -160,14 +160,18 @@ smartexam.db                   Database tạo tự động khi chạy
 | Method | Endpoint | Quyền | Chức năng |
 |---|---|---|---|
 | `POST` | `/api/login`, `/api/register`, `/api/logout` | Guest/User | Xác thực |
-| `GET` | `/api/exams` | User | Danh sách toàn bộ đề do Admin tạo |
-| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề |
+| `GET` | `/api/exams` | User | Đề người dùng được thấy: Admin thấy tất cả, Student thấy đề chung và đề riêng của mình |
+| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề; `targetStudentId` (tùy chọn) giao đề riêng, bắt buộc với `strategy: WEAKNESS` |
+| `GET` | `/api/students` | Admin | Danh sách sinh viên, số lượt làm và topic yếu nhất |
+| `GET` | `/api/stats/:studentId` | Chủ tài khoản/Admin | Mastery theo topic và tag |
 | `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Tạo lại câu của đề chưa có lượt nộp |
 | `GET` | `/api/exams/:id` | User | Lấy đề không kèm đáp án |
 | `POST` | `/api/attempts` | Student | Nộp và chấm bài |
 | `GET` | `/api/questions` | Admin | Quản lý ngân hàng câu hỏi |
 | `POST` | `/api/materials/upload` | Admin | Upload và import TXT/JSON (`?dryRun=true` để chỉ kiểm tra) |
 | `POST` | `/api/questions/validate` | Admin | Kiểm tra nội dung dán vào, không ghi DB |
+
+Đề riêng (`exams.target_student_id`) chỉ sinh viên đích và Admin được xem, làm và nộp; người khác nhận `403`.
 
 `GET /api/exams/:id` không trả đáp án. Đáp án và tutorial chỉ được trả sau khi
 Student nộp bài hoặc mở một kết quả thuộc quyền truy cập của mình.

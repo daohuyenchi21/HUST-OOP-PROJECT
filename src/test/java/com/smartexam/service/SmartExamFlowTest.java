@@ -47,12 +47,12 @@ class SmartExamFlowTest {
             UserDao users = new UserDao(database);
             User student = users.createStudent("student", Password.hash("secret12"));
             User admin = users.findByUsername("admin").orElseThrow();
-            ExamService examService = new ExamService(exams, topics,
+            ExamService examService = new ExamService(exams, topics, users,
                 new RandomExamGenerator(questions), new TopicExamGenerator(questions),
                 new WeaknessExamGenerator(questions, attempts));
             long examId = examService.generate(new GenerationRequest(2, List.of(), List.of(),
                 "MIXED", "RANDOM", 600), admin.getId());
-            assertEquals(1, examService.list(student.getId()).size());
+            assertEquals(1, examService.list(student).size());
             examService.regenerate(examId, new GenerationRequest(2, List.of(), List.of(),
                 "MIDTERM", "RANDOM", 600), admin.getId());
             assertEquals("MIDTERM", exams.findById(examId).orElseThrow().examType());
@@ -68,15 +68,16 @@ class SmartExamFlowTest {
                     submitted.add(new GradingService.SubmittedAnswer(question.getId(), answer));
                 }
             }
-            GradingService grading = new GradingService(exams, attempts);
-            GradingService.Submission result = grading.submit(examId, student.getId(), submitted);
+            GradingService grading = new GradingService(exams, attempts, examService);
+            grading.start(examId, student);   // server ghi giờ bắt đầu trước khi nộp
+            GradingService.Submission result = grading.submit(examId, student, submitted);
             assertEquals(2.0, result.attempt().score());
             assertEquals(2.0, result.maxScore());
             assertThrows(IllegalArgumentException.class, () -> examService.regenerate(examId,
                 new GenerationRequest(2, List.of(), List.of(), "MIDTERM", "RANDOM", 600), admin.getId()));
             assertEquals(2, attempts.progress(student.getId()).stream()
                 .mapToInt(progress -> (int) progress.possible()).sum());
-            assertEquals(2, grading.review(result.attempt().id(), student.getId(), false).results().size());
+            assertEquals(2, grading.review(result.attempt().id(), student).results().size());
             assertEquals(2, attempts.tagProgress(student.getId()).stream()
                 .filter(progress -> progress.tagName().equals("midterm"))
                 .mapToInt(progress -> (int) progress.possible()).sum());

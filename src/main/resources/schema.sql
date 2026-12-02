@@ -72,7 +72,11 @@ CREATE TABLE IF NOT EXISTS exams (
     exam_type TEXT NOT NULL CHECK(exam_type IN ('MIDTERM', 'FINAL', 'MIXED')),
     time_limit_sec INTEGER NOT NULL,
     created_by INTEGER NOT NULL REFERENCES users(id),
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    -- NULL = đề chung, có giá trị = đề riêng của sinh viên này.
+    -- Index idx_exams_target được tạo trong Database.migrate() vì DB cũ chưa có cột này lúc chạy file này.
+    -- Không dùng dấu chấm phẩy trong chú thích: Database.initialize() tách câu lệnh theo dấu đó.
+    target_student_id INTEGER REFERENCES users(id)
 );
 
 CREATE TABLE IF NOT EXISTS exam_questions (

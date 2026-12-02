@@ -7,6 +7,8 @@ import com.smartexam.model.User;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public final class UserDao {
@@ -34,6 +36,22 @@ public final class UserDao {
                     return result.next() ? Optional.of(map(result)) : Optional.empty();
                 }
             }
+        });
+    }
+
+    /** Tất cả tài khoản sinh viên, sắp theo tên đăng nhập. */
+    public List<Student> findStudents() {
+        return database.use(connection -> {
+            List<Student> students = new ArrayList<>();
+            try (PreparedStatement statement = connection.prepareStatement(
+                "SELECT * FROM users WHERE role = 'STUDENT' ORDER BY username");
+                 ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    students.add(new Student(result.getLong("id"), result.getString("username"),
+                        result.getString("password_hash")));
+                }
+            }
+            return students;
         });
     }
 

@@ -64,9 +64,15 @@ function nav() {
 function examTable(exams) {
   if (!exams.length) return `<div class="empty">Chưa có đề thi nào được Admin phát hành.</div>`;
   return `<div class="table-wrap"><table><thead><tr><th>Đề thi</th><th>Số câu</th><th>Thời gian</th><th>Trạng thái</th><th></th></tr></thead><tbody>${exams.map(exam => {
-    const status = me.role === "ADMIN" ? `<span class="badge">Đã phát hành</span>` : exam.attemptId ? `<span class="badge">Đã nộp · ${exam.score.toFixed(2)} điểm</span>` : `<span class="badge pending">Chưa làm</span>`;
-    const actions = me.role === "ADMIN" ? `<a class="btn small secondary" href="/exam-take.html?id=${exam.id}">Xem trước</a>` : `${exam.attemptId ? `<a class="btn small secondary" href="/result.html?attemptId=${exam.attemptId}">Xem kết quả</a>` : ""}<a class="btn small" href="/exam-take.html?id=${exam.id}">${exam.attemptId ? "Làm lại" : "Làm bài"}</a>`;
-    return `<tr><td><strong>${escapeHtml(exam.title)}</strong><div class="muted">Tạo ngày ${new Date(exam.createdAt).toLocaleDateString("vi-VN")}</div></td><td>${exam.questionCount}</td><td>${Math.round(exam.timeLimitSec / 60)} phút</td><td>${status}</td><td><div style="display:flex;gap:7px;flex-wrap:wrap">${actions}</div></td></tr>`;
+    // Đề thi (EXAM) chỉ làm 1 lượt; đề luyện tập (PRACTICE) làm lại được, điểm hiện là điểm cao nhất.
+    const isExamMode = exam.mode === "EXAM";
+    const modeBadge = `<span class="badge ${isExamMode ? "tf" : ""}" style="margin-left:6px">${isExamMode ? "Thi · 1 lượt" : "Luyện tập"}</span>`;
+    const scoreLabel = exam.score == null ? "" : ` · ${exam.score.toFixed(2)} điểm${isExamMode ? "" : " (cao nhất)"}`;
+    const status = me.role === "ADMIN" ? `<span class="badge">Đã phát hành</span>` : exam.attemptId ? `<span class="badge">Đã nộp${scoreLabel}</span>` : `<span class="badge pending">Chưa làm</span>`;
+    const canStart = !(isExamMode && exam.attemptId);
+    const actions = me.role === "ADMIN" ? `<a class="btn small secondary" href="/exam-take.html?id=${exam.id}">Xem trước</a>` : `${exam.attemptId ? `<a class="btn small secondary" href="/result.html?attemptId=${exam.attemptId}">Xem kết quả</a>` : ""}${canStart ? `<a class="btn small" href="/exam-take.html?id=${exam.id}">${exam.attemptId ? "Làm lại" : "Làm bài"}</a>` : ""}`;
+    const audience = exam.targetStudentId ? `<span class="badge tf" style="margin-left:6px">${escapeHtml(exam.audienceLabel)}</span>` : "";
+    return `<tr><td><strong>${escapeHtml(exam.title)}</strong>${modeBadge}${audience}<div class="muted">Tạo ngày ${new Date(exam.createdAt).toLocaleDateString("vi-VN")}</div></td><td>${exam.questionCount}</td><td>${Math.round(exam.timeLimitSec / 60)} phút</td><td>${status}</td><td><div style="display:flex;gap:7px;flex-wrap:wrap">${actions}</div></td></tr>`;
   }).join("")}</tbody></table></div>`;
 }
 
@@ -92,30 +98,33 @@ async function authPage() {
 }
 
 async function dashboardPage() {
-  const [data, exams] = await Promise.all([api(`/api/stats/${me.id}`), api("/api/exams")]);
+  const isAdmin = me.role === "ADMIN";
+  const [data, exams, students] = await Promise.all([api(`/api/stats/${me.id}`), api("/api/exams"), isAdmin ? api("/api/students") : Promise.resolve([])]);
   const primary = document.querySelector("#dashboard-primary");
   if (me.role === "ADMIN") { primary.href = "/exam-new.html"; primary.textContent = "+ Tạo đề mới"; }
   const progress = data.profile.progress || [];
   const attempted = data.attempts.length;
   const average = attempted ? data.attempts.reduce((sum, item) => sum + item.score, 0) / attempted : 0;
   const weakest = data.weakest[0];
-  const nextAction = me.role === "ADMIN" ? `<a class="btn" href="/exam-new.html?strategy=WEAKNESS">Tạo đề theo phần yếu</a>` : `<a class="btn" href="/exams.html">Chọn đề để luyện tập</a>`;
+  const nextAction = `<a class="btn" href="/exams.html">Chọn đề để luyện tập</a>`;
+  // Admin không làm bài nên thống kê của chính Admin luôn trống: hiển thị bảng sinh viên thay thế.
+  const studentTable = `<div class="panel"><h2>Sinh viên</h2>${students.length ? `<div class="table-wrap"><table><thead><tr><th>Sinh viên</th><th>Lượt làm</th><th>Topic yếu nhất</th><th></th></tr></thead><tbody>${students.map(student => `<tr><td><strong>${escapeHtml(student.username)}</strong></td><td>${student.attemptCount}</td><td>${student.weakestTopic ? `${escapeHtml(student.weakestTopic)} (${Math.round(student.weakestMastery * 100)}%)` : `<span class="muted">Chưa có dữ liệu</span>`}</td><td>${student.attemptCount ? `<a class="btn small" href="/exam-new.html?strategy=WEAKNESS&studentId=${student.id}">Tạo đề phần yếu</a>` : `<a class="btn small secondary" href="/exam-new.html?studentId=${student.id}">Giao đề riêng</a>`}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">Chưa có tài khoản sinh viên.</div>`}</div>`;
   document.querySelector("#dashboard").innerHTML = `
     <section class="grid three" style="margin-bottom:18px">
       <div class="metric"><small>Câu đã duyệt</small><strong>${data.approvedQuestions}</strong></div>
       <div class="metric"><small>Lượt làm bài</small><strong>${attempted}</strong></div>
       <div class="metric"><small>Điểm trung bình</small><strong>${average.toFixed(1)}</strong></div>
     </section>
-    <section class="grid two">
+    ${isAdmin ? studentTable : `    <section class="grid two">
       <div class="panel"><h2>Mức độ thành thạo</h2>${progress.map(item => `
         <div class="progress-row"><span>${escapeHtml(item.topicName)}</span><div class="progress-track"><div class="progress-fill" style="width:${Math.round(item.mastery * 100)}%"></div></div><strong>${Math.round(item.mastery * 100)}%</strong></div>`).join("")}</div>
       <div class="panel"><h2>Ưu tiên tiếp theo</h2>${weakest ? `<p><strong>${escapeHtml(weakest.topicName)}</strong></p><p class="muted">Mức hiện tại ${Math.round(weakest.mastery * 100)}%</p>${nextAction}` : `<div class="empty">Chưa có dữ liệu làm bài.</div>`}
         <h3 style="margin-top:28px">Lịch sử gần đây</h3>${data.attempts.slice(0, 5).map(item => `<a href="/result.html?attemptId=${item.id}" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>${new Date(item.submittedAt).toLocaleDateString("vi-VN")}</span><strong>${item.score.toFixed(2)} điểm</strong></a>`).join("") || `<div class="empty">Chưa có lượt nộp.</div>`}</div>
-    </section>
+    </section>`}
     <section class="panel" style="margin-top:18px"><div style="display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:14px"><h2 style="margin:0">Đề thi gần đây</h2><a class="btn small secondary" href="/exams.html">Xem tất cả</a></div>
       ${examTable(exams.slice(0, 5))}
     </section>
-    <section class="panel" style="margin-top:18px"><h2>Thành thạo theo tag</h2><div class="grid three">${data.tagProgress.map(item => `<div><div style="display:flex;justify-content:space-between"><strong>${escapeHtml(item.tagName)}</strong><span>${Math.round(item.mastery*100)}%</span></div><div class="progress-track" style="margin-top:8px"><div class="progress-fill" style="width:${Math.round(item.mastery*100)}%"></div></div></div>`).join("")}</div></section>`;
+    ${isAdmin ? "" : `<section class="panel" style="margin-top:18px"><h2>Thành thạo theo tag</h2><div class="grid three">${data.tagProgress.map(item => `<div><div style="display:flex;justify-content:space-between"><strong>${escapeHtml(item.tagName)}</strong><span>${Math.round(item.mastery*100)}%</span></div><div class="progress-track" style="margin-top:8px"><div class="progress-fill" style="width:${Math.round(item.mastery*100)}%"></div></div></div>`).join("")}</div></section>`}`;
 }
 
 async function examsPage() {
@@ -193,18 +202,65 @@ async function bankPage() {
 
 async function examNewPage() {
   if (me.role !== "ADMIN") { location.href = "/exams.html"; return; }
-  const [topics, tags] = await Promise.all([api("/api/topics"), api("/api/tags")]);
-  const requestedStrategy = new URLSearchParams(location.search).get("strategy") || "RANDOM";
+  const [courses, allTopics, tags, students] = await Promise.all([api("/api/courses"), api("/api/topics"), api("/api/tags"), api("/api/students")]);
+  // Mỗi đề thuộc đúng một môn: chỉ hiện topic của môn đang chọn.
+  let topics = [];
+  const courseOptions = courses.map(course => `<option value="${course.id}">${escapeHtml(course.code ? `${course.code} · ${course.name}` : course.name)}</option>`).join("");
+  const params = new URLSearchParams(location.search);
+  const requestedStrategy = params.get("strategy") || "RANDOM";
+  const requestedStudent = params.get("studentId") || "";
+  const studentOptions = students.map(student => `<option value="${student.id}" ${String(student.id) === requestedStudent ? "selected" : ""}>${escapeHtml(student.username)} · ${student.attemptCount} lượt làm</option>`).join("");
   document.querySelector("#exam-new").innerHTML = `<form id="generate-form" class="grid sidebar">
-    <aside class="panel"><div class="field"><label for="examType">Loại đề</label><select id="examType" name="examType"><option value="MIDTERM">Giữa kỳ</option><option value="FINAL">Cuối kỳ</option><option value="MIXED" selected>Hỗn hợp</option></select></div><div class="field"><label for="count">Số câu</label><input id="count" name="count" type="number" min="1" max="100" value="20"></div><div class="field"><label for="minutes">Thời gian (phút)</label><input id="minutes" name="minutes" type="number" min="1" max="180" value="30"></div><div class="field"><span class="label">Chiến lược</span><div class="segmented">${[["RANDOM","Ngẫu nhiên"],["TOPIC","Theo chương"],["WEAKNESS","Phần yếu"]].map(([value,label]) => `<label><input type="radio" name="strategy" value="${value}" ${value === requestedStrategy ? "checked" : ""}>${label}</label>`).join("")}</div></div><div id="generate-message" class="message"></div><button class="btn" type="submit" style="width:100%">Tạo đề</button></aside>
-    <section class="panel"><h2>Phạm vi chủ đề</h2><div class="checks" id="topic-checks">${topics.map(topic => `<label class="check"><input type="checkbox" name="topicIds" value="${topic.id}" checked><span><strong>${String(topic.orderIndex).padStart(2,"0")}</strong> · ${escapeHtml(topic.name)}</span></label>`).join("")}</div><h2 style="margin-top:25px">Tags</h2><div class="checks">${tags.map(tag => `<label class="check"><input type="checkbox" name="tags" value="${escapeHtml(tag.name)}"><span>${escapeHtml(tag.name)} <small class="muted">${tag.type}</small></span></label>`).join("")}</div></section></form>`;
-  document.querySelector("#examType").addEventListener("change", event => {
-    const type = event.target.value;
+    <aside class="panel"><div class="field"><label for="courseId">Môn học</label><select id="courseId" name="courseId">${courseOptions}</select></div><div class="field"><label for="examType">Loại đề</label><select id="examType" name="examType"><option value="MIDTERM">Giữa kỳ</option><option value="FINAL">Cuối kỳ</option><option value="MIXED" selected>Hỗn hợp</option></select></div><div class="field"><label for="count">Số câu</label><input id="count" name="count" type="number" min="1" max="100" value="20"></div><div class="field"><label for="minutes">Thời gian (phút)</label><input id="minutes" name="minutes" type="number" min="1" max="180" value="30"></div><div class="field"><span class="label">Chiến lược</span><div class="segmented">${[["RANDOM","Ngẫu nhiên"],["TOPIC","Theo chương"],["WEAKNESS","Phần yếu"]].map(([value,label]) => `<label><input type="radio" name="strategy" value="${value}" ${value === requestedStrategy ? "checked" : ""}>${label}</label>`).join("")}</div></div>
+      <div class="field"><label for="targetStudentId">Giao cho sinh viên</label><select id="targetStudentId" name="targetStudentId"><option value="" id="audience-all">— Tất cả (đề chung) —</option>${studentOptions}</select><small class="muted" id="audience-hint"></small></div>
+      <div id="generate-message" class="message"></div><button class="btn" type="submit" style="width:100%">Tạo đề</button></aside>
+    <section class="panel"><div id="student-mastery"></div><h2>Phạm vi chủ đề</h2><div class="checks" id="topic-checks"></div><h2 style="margin-top:25px">Tags</h2><div class="checks">${tags.map(tag => `<label class="check"><input type="checkbox" name="tags" value="${escapeHtml(tag.name)}"><span>${escapeHtml(tag.name)} <small class="muted">${tag.type}</small></span></label>`).join("")}</div></section></form>`;
+  const studentSelect = document.querySelector("#targetStudentId");
+  const strategy = () => document.querySelector('input[name="strategy"]:checked')?.value || "RANDOM";
+  // WEAKNESS bắt buộc chọn sinh viên: ẩn lựa chọn "Tất cả".
+  const syncAudience = () => {
+    const weakness = strategy() === "WEAKNESS";
+    const allOption = document.querySelector("#audience-all");
+    allOption.disabled = weakness; allOption.hidden = weakness;
+    if (weakness && !studentSelect.value && students.length) studentSelect.value = String(students[0].id);
+    document.querySelector("#audience-hint").textContent = weakness
+      ? "Đề phần yếu chỉ sinh viên này và Admin nhìn thấy."
+      : studentSelect.value ? "Đề riêng: chỉ sinh viên này và Admin nhìn thấy." : "Đề chung: mọi sinh viên đều nhìn thấy.";
+  };
+  // Bảng mastery của sinh viên đang chọn, để Admin thấy vì sao đề nghiêng về các topic yếu.
+  const showMastery = async () => {
+    const host = document.querySelector("#student-mastery");
+    if (!studentSelect.value) { host.innerHTML = ""; return; }
+    try {
+      const stats = await api(`/api/stats/${studentSelect.value}`);
+      const rows = (stats.profile.progress || []).filter(item => item.possible > 0);
+      host.innerHTML = `<h2>Mức thành thạo của sinh viên</h2>${rows.length ? rows.map(item => `<div class="progress-row"><span>${escapeHtml(item.topicName)}</span><div class="progress-track"><div class="progress-fill" style="width:${Math.round(item.mastery * 100)}%"></div></div><strong>${Math.round(item.mastery * 100)}%</strong></div>`).join("") : `<div class="empty">Sinh viên chưa có lượt làm bài, không thể tạo đề theo phần yếu.</div>`}<hr style="margin:22px 0;border:0;border-top:1px solid var(--line)">`;
+    } catch (error) { host.innerHTML = `<div class="message show error">${escapeHtml(error.message)}</div>`; }
+  };
+  document.querySelectorAll('input[name="strategy"]').forEach(input => input.addEventListener("change", () => { syncAudience(); showMastery(); }));
+  studentSelect.addEventListener("change", () => { syncAudience(); showMastery(); });
+  syncAudience(); showMastery();
+  const courseSelect = document.querySelector("#courseId");
+  // Đánh dấu topic theo loại đề: Giữa kỳ chương 1–7, Cuối kỳ chương 7 trở đi, Hỗn hợp tất cả.
+  const applyExamType = () => {
+    const type = document.querySelector("#examType").value;
     topics.forEach((topic, index) => { document.querySelectorAll('input[name="topicIds"]')[index].checked = type === "MIXED" || (type === "MIDTERM" ? topic.orderIndex <= 7 : topic.orderIndex >= 7); });
-  });
+  };
+  const renderTopics = () => {
+    const courseId = Number(courseSelect.value);
+    topics = allTopics.filter(topic => topic.courseId === courseId);
+    document.querySelector("#topic-checks").innerHTML = topics.length
+      ? topics.map(topic => `<label class="check"><input type="checkbox" name="topicIds" value="${topic.id}" checked><span><strong>${String(topic.orderIndex).padStart(2,"0")}</strong> · ${escapeHtml(topic.name)}</span></label>`).join("")
+      : `<div class="empty">Môn này chưa có topic.</div>`;
+    applyExamType();
+  };
+  courseSelect.addEventListener("change", renderTopics);
+  document.querySelector("#examType").addEventListener("change", applyExamType);
+  renderTopics();
   document.querySelector("#generate-form").addEventListener("submit", async event => {
     event.preventDefault(); const form = new FormData(event.target); const message = document.querySelector("#generate-message");
-    const payload = { count: Number(form.get("count")), timeLimitSec: Number(form.get("minutes")) * 60, examType: form.get("examType"), strategy: form.get("strategy"), topicIds: form.getAll("topicIds").map(Number), tags: form.getAll("tags") };
+    const target = form.get("targetStudentId");
+    const payload = { courseId: Number(form.get("courseId")), count: Number(form.get("count")), timeLimitSec: Number(form.get("minutes")) * 60, examType: form.get("examType"), strategy: form.get("strategy"), topicIds: form.getAll("topicIds").map(Number), tags: form.getAll("tags"), targetStudentId: target ? Number(target) : null };
     try { const result = await api("/api/exams/generate", { method: "POST", body: JSON.stringify(payload) }); location.href = `/exam-take.html?id=${result.examId}`; } catch (error) { showMessage(message, error.message, true); }
   });
 }
@@ -215,9 +271,10 @@ async function examTakePage() {
   const data = await api(`/api/exams/${examId}`);
   const adminPreview = me.role === "ADMIN";
   const answers = new Map(); let current = 0; let submitting = false;
-  const storageKey = `smartexam:deadline:${examId}`;
-  let deadline = adminPreview ? 0 : Number(sessionStorage.getItem(storageKey));
-  if (!adminPreview && !deadline) { deadline = Date.now() + data.exam.timeLimitSec * 1000; sessionStorage.setItem(storageKey, deadline); }
+  // Server ghi giờ bắt đầu và tính hạn chót; tải lại trang thì nhận lại đúng lượt đang làm và đúng hạn chót.
+  // Lệch giờ giữa máy và server được bù bằng remainingSec.
+  const session = adminPreview ? null : await api(`/api/exams/${examId}/start`, { method: "POST" });
+  const deadline = session && session.remainingSec >= 0 ? Date.now() + session.remainingSec * 1000 : 0;
   const host = document.querySelector("#exam-take");
   host.innerHTML = `<header class="page-head"><div><span class="eyebrow">${adminPreview ? "Xem trước · " : ""}${escapeHtml(data.exam.examType)}</span><h1>${escapeHtml(data.exam.title)}</h1></div></header><div class="exam-layout"><aside class="panel exam-sidebar">${adminPreview ? "" : `<div id="timer" class="timer"></div>`}<div class="question-nav" id="question-nav"></div>${adminPreview ? `<a class="btn secondary" href="/exams.html" style="width:100%;margin-top:16px">Về danh sách</a>` : `<button class="btn" id="submit-exam" style="width:100%;margin-top:16px">Nộp bài</button>`}</aside><section id="question"></section></div>`;
   const isDone = question => { const value = answers.get(question.id); return question.qtype === "MCQ" ? Number.isInteger(value) : Array.isArray(value) && value.every(item => typeof item === "boolean"); };
@@ -232,10 +289,10 @@ async function examTakePage() {
     document.querySelectorAll('input[name^="tf-"]').forEach(input => input.addEventListener("change", () => { const index=Number(input.name.split("-")[1]);const currentValue=answers.get(question.id)||[null,null,null,null];currentValue[index]=input.value==="true";answers.set(question.id,currentValue);renderNav(); }));
     document.querySelector("#prev").addEventListener("click",()=>{if(current>0){current--;render();}});document.querySelector("#next").addEventListener("click",()=>{if(current<data.questions.length-1){current++;render();}});renderNav();
   };
-  const submit = async auto => { if(submitting)return;if(!auto&&!confirm(`Nộp bài với ${[...answers.keys()].length}/${data.questions.length} câu đã trả lời?`))return;submitting=true;try{const payload={examId:Number(examId),answers:[...answers.entries()].map(([questionId,selected])=>({questionId,selected}))};const result=await api("/api/attempts",{method:"POST",body:JSON.stringify(payload)});sessionStorage.removeItem(storageKey);sessionStorage.setItem("smartexam:last-result",JSON.stringify(result));location.href="/result.html";}catch(error){submitting=false;alert(error.message);}};
+  const submit = async auto => { if(submitting)return;if(!auto&&!confirm(`Nộp bài với ${[...answers.keys()].length}/${data.questions.length} câu đã trả lời?`))return;submitting=true;try{const payload={examId:Number(examId),answers:[...answers.entries()].map(([questionId,selected])=>({questionId,selected}))};const result=await api("/api/attempts",{method:"POST",body:JSON.stringify(payload)});sessionStorage.setItem("smartexam:last-result",JSON.stringify(result));location.href="/result.html";}catch(error){submitting=false;alert(error.message);}};
   if (!adminPreview) {
     document.querySelector("#submit-exam").addEventListener("click",()=>submit(false));
-    const updateTimer=()=>{const remaining=Math.max(0,deadline-Date.now());const minutes=Math.floor(remaining/60000),seconds=Math.floor((remaining%60000)/1000);document.querySelector("#timer").textContent=`${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;if(remaining<=0){clearInterval(timer);submit(true);}};const timer=setInterval(updateTimer,1000);updateTimer();
+    const updateTimer=()=>{if(!deadline){document.querySelector("#timer").textContent="Không giới hạn";return;}const remaining=Math.max(0,deadline-Date.now());const minutes=Math.floor(remaining/60000),seconds=Math.floor((remaining%60000)/1000);document.querySelector("#timer").textContent=`${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;if(remaining<=0){clearInterval(timer);submit(true);}};const timer=setInterval(updateTimer,1000);updateTimer();
   }
   render();
 }
@@ -254,7 +311,10 @@ async function resultPage() {
     ];
     return `<div class="tutorial" data-tutorial>${steps.map(([title,content],step) => `<section class="tutorial-step"><button class="tutorial-trigger" type="button" data-step="${step}" aria-expanded="false" ${step === 0 ? "" : "disabled"}><span class="tutorial-number">${step + 1}</span><span>${title}</span></button><div class="tutorial-content" hidden><div class="tutorial-text">${richText(content)}</div></div></section>`).join("")}</div>`;
   };
-  document.querySelector("#result").innerHTML = `<section class="score-band"><div class="score-number">${data.attempt.score.toFixed(2)}</div><div><strong>${percent}% · ${data.maxScore} điểm tối đa</strong><div class="muted">${new Date(data.attempt.submittedAt).toLocaleString("vi-VN")}</div></div></section>${data.results.map((item,index) => `<details class="result-item" ${index===0?"open":""}><summary>Câu ${index+1} · ${item.score.toFixed(2)} điểm</summary><div class="result-body"><div class="question-content">${richText(item.content)}</div>${tutorial(item)}</div></details>`).join("")}`;
+  // Đề thi (answersRevealed = false): chỉ hiện điểm từng câu, không có đáp án và lời giải.
+  const revealed = data.answersRevealed !== false;
+  const hiddenNote = revealed ? "" : `<div class="panel muted" style="margin-bottom:16px">Đây là đề thi: chỉ hiển thị điểm, đáp án và lời giải được ẩn.</div>`;
+  document.querySelector("#result").innerHTML = `<section class="score-band"><div class="score-number">${data.attempt.score.toFixed(2)}</div><div><strong>${percent}% · ${data.maxScore} điểm tối đa</strong><div class="muted">${new Date(data.attempt.submittedAt).toLocaleString("vi-VN")}</div></div></section>${hiddenNote}${data.results.map((item,index) => `<details class="result-item" ${index===0?"open":""}><summary>Câu ${index+1} · ${item.score.toFixed(2)} điểm</summary><div class="result-body"><div class="question-content">${richText(item.content)}</div>${revealed ? tutorial(item) : ""}</div></details>`).join("")}`;
   document.querySelectorAll("[data-tutorial]").forEach(group => {
     const buttons = [...group.querySelectorAll(".tutorial-trigger")];
     buttons.forEach((button, step) => button.addEventListener("click", () => {

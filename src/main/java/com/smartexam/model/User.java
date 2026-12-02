@@ -1,5 +1,9 @@
 package com.smartexam.model;
 
+/**
+ * Người dùng của hệ thống. Lớp con quyết định quyền trong luồng đề thi bằng cách ghi đè
+ * {@link #canTakeExams()} và {@link #canManageExams()} (đa hình thay cho so sánh chuỗi role).
+ */
 public abstract class User {
     private final long id;
     private final String username;
@@ -12,6 +16,12 @@ public abstract class User {
         this.passwordHash = passwordHash;
         this.role = role;
     }
+
+    /** Có được làm và nộp bài thi hay không. */
+    public abstract boolean canTakeExams();
+
+    /** Có được tạo, tạo lại, xem trước mọi đề và xem thống kê của người khác hay không. */
+    public abstract boolean canManageExams();
 
     public long getId() { return id; }
     public String getUsername() { return username; }

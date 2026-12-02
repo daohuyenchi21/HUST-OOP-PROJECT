@@ -1,5 +1,6 @@
 package com.smartexam.service;
 
+import com.smartexam.exception.ResourceInUseException;
 import com.smartexam.dao.CourseDao;
 import com.smartexam.dao.TopicDao;
 import com.smartexam.model.Course;
@@ -38,7 +39,17 @@ public final class CourseService {
     private void ensureCodeFree(String code,long selfId){
         courses.findByCode(code).filter(other->other.id()!=selfId).ifPresent(other->{throw new IllegalArgumentException("Mã môn '"+code+"' đã được dùng cho "+other.name());});
     }
-    public void deleteCourse(long id){courses.delete(id);}
+    /** Không xoá môn còn câu hỏi nằm trong đề: xoá sẽ làm mất đề thi và bài làm cũ. */
+    public void deleteCourse(long id){
+        int used=courses.countExamQuestions(id);
+        if(used>0)throw new ResourceInUseException("Môn học có "+used+" câu hỏi đang nằm trong đề thi, không thể xoá","courseId="+id);
+        courses.delete(id);
+    }
     public void updateTopic(long id,String name,int order){topics.update(id,Validator.required(name,"Tên topic"),order);}
-    public void deleteTopic(long id){topics.delete(id);}
+    /** Không xoá topic còn câu hỏi nằm trong đề. */
+    public void deleteTopic(long id){
+        int used=topics.countExamQuestions(id);
+        if(used>0)throw new ResourceInUseException("Topic có "+used+" câu hỏi đang nằm trong đề thi, không thể xoá","topicId="+id);
+        topics.delete(id);
+    }
 }

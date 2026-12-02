@@ -85,7 +85,12 @@ public final class Database implements AutoCloseable {
         if (topicNameIsGloballyUnique()) rebuildTopicsWithPerCourseUniqueness();
         execute("CREATE INDEX IF NOT EXISTS idx_questions_external ON questions(external_id)");
         execute("CREATE INDEX IF NOT EXISTS idx_questions_hash ON questions(content_hash)");
-        execute("PRAGMA user_version = 2");
+        // Hướng B: đề riêng cho từng sinh viên. NULL = đề chung.
+        if (!hasColumn("exams", "target_student_id")) {
+            execute("ALTER TABLE exams ADD COLUMN target_student_id INTEGER REFERENCES users(id)");
+        }
+        execute("CREATE INDEX IF NOT EXISTS idx_exams_target ON exams(target_student_id)");
+        execute("PRAGMA user_version = 3");
     }
 
     private void backfillCourseCodes() throws SQLException {

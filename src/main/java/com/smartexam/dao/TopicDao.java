@@ -56,6 +56,17 @@ public final class TopicDao implements GenericDao<Topic> {
 
     public void update(long id,String name,int order){database.use(c->{try(PreparedStatement s=c.prepareStatement("UPDATE topics SET name=?,order_index=? WHERE id=?")){s.setString(1,name);s.setInt(2,order);s.setLong(3,id);if(s.executeUpdate()==0)throw new IllegalArgumentException("Không tìm thấy topic");return null;}});}
 
+    /** Số câu hỏi của topic đang nằm trong đề; khác 0 thì không xoá được topic. */
+    public int countExamQuestions(long topicId) {
+        return database.use(c -> {
+            try (PreparedStatement s = c.prepareStatement(
+                "SELECT COUNT(*) FROM exam_questions eq JOIN questions q ON q.id=eq.question_id WHERE q.topic_id=?")) {
+                s.setLong(1, topicId);
+                try (ResultSet r = s.executeQuery()) { return r.getInt(1); }
+            }
+        });
+    }
+
     @Override public void delete(long id) { database.use(c -> { try (PreparedStatement s = c.prepareStatement("DELETE FROM topics WHERE id=?")) { s.setLong(1,id); s.executeUpdate(); return null; } }); }
     private Topic map(ResultSet r) throws java.sql.SQLException { return new Topic(r.getLong("id"), r.getLong("course_id"), r.getString("name"), r.getInt("order_index")); }
 }

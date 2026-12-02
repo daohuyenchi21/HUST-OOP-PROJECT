@@ -1,5 +1,6 @@
 package com.smartexam.service;
 
+import com.smartexam.exception.ResourceInUseException;
 import com.smartexam.dao.CourseDao;
 import com.smartexam.dao.QuestionDao;
 import com.smartexam.dao.TagDao;
@@ -139,6 +140,9 @@ public final class QuestionService {
 
     public void update(long id, String json) {
         Question current = questions.findById(id).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy câu hỏi"));
+        if (questions.hasAnswers(id)) {
+            throw new ResourceInUseException("Câu hỏi đã có sinh viên làm, không thể sửa. Hãy tạo câu mới.", "questionId=" + id);
+        }
         Topic currentTopic = topics.findById(current.getTopicId()).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy topic của câu hỏi"));
         ExtractionResult result = new JsonExtractor().extract("{\"questions\":[" + json + "]}");
         if (result.questions().size() != 1) {
@@ -156,7 +160,14 @@ public final class QuestionService {
         questions.replace(id, toQuestion(draft, topic.id(), current.getStatus()));
     }
 
-    public void delete(long id) { questions.delete(id); }
+    /** Không xoá câu đã nằm trong đề: đề thi và bài làm cũ vẫn tham chiếu tới nó. */
+    public void delete(long id) {
+        int exams = questions.countExamsUsing(id);
+        if (exams > 0) {
+            throw new ResourceInUseException("Câu hỏi đang nằm trong " + exams + " đề, không thể xoá", "questionId=" + id);
+        }
+        questions.delete(id);
+    }
     public long pendingCount() { return questions.countByStatus("PENDING"); }
     public long approvedCount() { return questions.countByStatus("APPROVED"); }
 
