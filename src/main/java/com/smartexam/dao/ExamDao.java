@@ -64,8 +64,8 @@ public final class ExamDao {
             List<ExamSummary> values = new ArrayList<>();
             String sql = """
                     SELECT e.*, COUNT(eq.question_id) AS question_count,
-                           (SELECT a.id FROM attempts a WHERE a.exam_id=e.id AND a.student_id=? ORDER BY a.submitted_at DESC, a.id DESC LIMIT 1) AS attempt_id,
-                           (SELECT a.score FROM attempts a WHERE a.exam_id=e.id AND a.student_id=? ORDER BY a.submitted_at DESC, a.id DESC LIMIT 1) AS score
+                           (SELECT a.id FROM attempts a WHERE a.exam_id=e.id AND a.student_id=? AND a.status='SUBMITTED' ORDER BY a.submitted_at DESC, a.id DESC LIMIT 1) AS attempt_id,
+                           (SELECT a.score FROM attempts a WHERE a.exam_id=e.id AND a.student_id=? AND a.status='SUBMITTED' ORDER BY a.submitted_at DESC, a.id DESC LIMIT 1) AS score
                     FROM exams e
                     JOIN users creator ON creator.id=e.created_by AND creator.role='ADMIN'
                     LEFT JOIN exam_questions eq ON eq.exam_id=e.id
@@ -92,6 +92,17 @@ public final class ExamDao {
             String sql = "SELECT 1 FROM exams e JOIN users u ON u.id=e.created_by WHERE e.id=? AND u.role='ADMIN'";
             try (PreparedStatement s = c.prepareStatement(sql)) {
                 s.setLong(1, examId);
+                try (ResultSet r = s.executeQuery()) { return r.next(); }
+            }
+        });
+    }
+
+    public boolean containsPublishedQuestion(long questionId) {
+        return database.use(c -> {
+            String sql = "SELECT 1 FROM exam_questions eq JOIN exams e ON e.id=eq.exam_id JOIN users u ON u.id=e.created_by "
+                + "WHERE eq.question_id=? AND u.role='ADMIN' LIMIT 1";
+            try (PreparedStatement s = c.prepareStatement(sql)) {
+                s.setLong(1, questionId);
                 try (ResultSet r = s.executeQuery()) { return r.next(); }
             }
         });

@@ -160,7 +160,9 @@ public final class Database implements AutoCloseable {
         if (topicNameIsGloballyUnique()) rebuildTopicsWithPerCourseUniqueness();
         execute("CREATE INDEX IF NOT EXISTS idx_questions_external ON questions(external_id)");
         execute("CREATE INDEX IF NOT EXISTS idx_questions_hash ON questions(content_hash)");
-        execute("PRAGMA user_version = 2");
+        if (!hasColumn("attempts", "status")) execute("ALTER TABLE attempts ADD COLUMN status TEXT NOT NULL DEFAULT 'SUBMITTED'");
+        if (!hasColumn("attempts", "expires_at")) execute("ALTER TABLE attempts ADD COLUMN expires_at TEXT");
+        execute("PRAGMA user_version = 3");
     }
 
     private void backfillCourseCodes() throws SQLException {

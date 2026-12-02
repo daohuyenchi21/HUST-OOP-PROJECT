@@ -1,0 +1,26 @@
+package com.smartexam.service;
+
+import com.smartexam.model.MultipleChoiceQuestion;
+import com.smartexam.model.Question;
+import com.smartexam.model.TrueFalseQuestion;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** Dạng câu hỏi gửi cho người làm bài: không có đáp án và lời giải. */
+final class QuestionView {
+    private QuestionView() {}
+
+    static Map<String, Object> of(Question question) {
+        Map<String, Object> value = new LinkedHashMap<>();
+        value.put("id", question.getId());
+        value.put("topicId", question.getTopicId());
+        value.put("qtype", question.getQtype());
+        value.put("content", question.getContent());
+        value.put("difficulty", question.getDifficulty());
+        value.put("tags", question.getTags());
+        if (question instanceof MultipleChoiceQuestion mcq) value.put("options", mcq.getOptions().stream().map(MultipleChoiceQuestion.Option::text).toList());
+        else if (question instanceof TrueFalseQuestion tf) value.put("statements", tf.getStatements().stream().map(TrueFalseQuestion.Statement::text).toList());
+        return value;
+    }
+}

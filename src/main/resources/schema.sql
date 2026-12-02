@@ -88,7 +88,9 @@ CREATE TABLE IF NOT EXISTS attempts (
     student_id INTEGER NOT NULL REFERENCES users(id),
     score REAL NOT NULL DEFAULT 0,
     started_at TEXT NOT NULL,
-    submitted_at TEXT
+    submitted_at TEXT,
+    status TEXT NOT NULL DEFAULT 'SUBMITTED' CHECK(status IN ('IN_PROGRESS', 'SUBMITTED', 'EXPIRED')),
+    expires_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS answers (
@@ -111,3 +113,12 @@ CREATE TABLE IF NOT EXISTS sessions (
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_lower ON users(lower(username));
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+
+CREATE TABLE IF NOT EXISTS user_question_state (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+    flagged INTEGER NOT NULL DEFAULT 0 CHECK(flagged IN (0, 1)),
+    wrong_pending INTEGER NOT NULL DEFAULT 0 CHECK(wrong_pending IN (0, 1)),
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY(user_id, question_id)
+);

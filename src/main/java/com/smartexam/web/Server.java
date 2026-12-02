@@ -8,6 +8,7 @@ import com.smartexam.dao.Database;
 import com.smartexam.dao.ExamDao;
 import com.smartexam.dao.MaterialDao;
 import com.smartexam.dao.QuestionDao;
+import com.smartexam.dao.ReviewDao;
 import com.smartexam.dao.SessionDao;
 import com.smartexam.dao.TagDao;
 import com.smartexam.dao.TopicDao;
@@ -19,7 +20,9 @@ import com.smartexam.service.ExtractorFactory;
 import com.smartexam.service.GradingService;
 import com.smartexam.service.QuestionService;
 import com.smartexam.service.RandomExamGenerator;
+import com.smartexam.service.ExamExpiredException;
 import com.smartexam.service.RecommendationService;
+import com.smartexam.service.ReviewService;
 import com.smartexam.service.TopicExamGenerator;
 import com.smartexam.service.WeaknessExamGenerator;
 import com.smartexam.util.JsonUtil;
@@ -41,17 +44,18 @@ public final class Server implements AutoCloseable {
         UserDao users=new UserDao(database);CourseDao courses=new CourseDao(database);TopicDao topics=new TopicDao(database);TagDao tags=new TagDao(database);QuestionDao questions=new QuestionDao(database,tags);MaterialDao materials=new MaterialDao(database);ExamDao exams=new ExamDao(database,questions);AttemptDao attempts=new AttemptDao(database);
         SessionStore sessions=new SessionStore(users,new SessionDao(database));QuestionService questionService=new QuestionService(questions,topics,courses,tags,new ExtractorFactory());
         AuthHandler auth=new AuthHandler(new AuthService(users),sessions);CourseHandler course=new CourseHandler(new CourseService(courses,topics),sessions);QuestionHandler question=new QuestionHandler(questionService,sessions);TagHandler tag=new TagHandler(tags,sessions);
-        ExamService examService=new ExamService(exams,topics,new RandomExamGenerator(questions),new TopicExamGenerator(questions),new WeaknessExamGenerator(questions,attempts));ExamHandler exam=new ExamHandler(examService,new GradingService(exams,attempts),sessions);StatsHandler stats=new StatsHandler(new RecommendationService(attempts),attempts,questionService,sessions);MaterialHandler material=new MaterialHandler(questionService,questions,materials,sessions,Path.of("data/materials"));
+        ExamService examService=new ExamService(exams,topics,new RandomExamGenerator(questions),new TopicExamGenerator(questions),new WeaknessExamGenerator(questions,attempts));ExamHandler exam=new ExamHandler(examService,new GradingService(exams,attempts),sessions);ReviewHandler review=new ReviewHandler(new ReviewService(new ReviewDao(database),questions,exams),sessions);StatsHandler stats=new StatsHandler(new RecommendationService(attempts),attempts,questionService,sessions);MaterialHandler material=new MaterialHandler(questionService,questions,materials,sessions,Path.of("data/materials"));
         router.add("POST","/api/register",auth::register);router.add("POST","/api/login",auth::login);router.add("POST","/api/logout",auth::logout);router.add("GET","/api/me",auth::me);
         router.add("GET","/api/courses",course::courses);router.add("POST","/api/courses",course::createCourse);router.add("PUT","/api/courses/:id",course::updateCourse);router.add("DELETE","/api/courses/:id",course::deleteCourse);router.add("GET","/api/topics",course::topics);router.add("POST","/api/topics",course::createTopic);router.add("PUT","/api/topics/:id",course::updateTopic);router.add("DELETE","/api/topics/:id",course::deleteTopic);
         router.add("POST","/api/materials/upload",material::upload);router.add("GET","/api/questions",question::list);router.add("POST","/api/questions/import",question::importContent);router.add("POST","/api/questions/validate",question::validate);router.add("PUT","/api/questions/:id",question::update);router.add("DELETE","/api/questions/:id",question::delete);
-        router.add("GET","/api/tags",tag::list);router.add("POST","/api/tags",tag::create);router.add("PUT","/api/tags/:id",tag::update);router.add("DELETE","/api/tags/:id",tag::delete);router.add("GET","/api/exams",exam::list);router.add("POST","/api/exams/generate",exam::generate);router.add("PUT","/api/exams/:id/regenerate",exam::regenerate);router.add("GET","/api/exams/:id",exam::get);router.add("POST","/api/attempts",exam::submit);router.add("GET","/api/attempts/:id",exam::review);router.add("GET","/api/stats/:studentId",stats::stats);
+        router.add("GET","/api/tags",tag::list);router.add("POST","/api/tags",tag::create);router.add("PUT","/api/tags/:id",tag::update);router.add("DELETE","/api/tags/:id",tag::delete);router.add("GET","/api/exams",exam::list);router.add("POST","/api/exams/generate",exam::generate);router.add("PUT","/api/exams/:id/regenerate",exam::regenerate);router.add("GET","/api/exams/:id",exam::get);router.add("POST","/api/attempts/start",exam::start);router.add("POST","/api/attempts",exam::submit);router.add("POST","/api/practice/check",review::check);router.add("GET","/api/review-set",review::list);router.add("PUT","/api/review-set/:questionId",review::flag);router.add("GET","/api/attempts/:id",exam::review);router.add("GET","/api/stats/:studentId",stats::stats);
     }
     private void handle(HttpExchange exchange)throws IOException{
         try{
             if(exchange.getRequestURI().getPath().startsWith("/api/")){if(!router.dispatch(exchange))HttpUtil.sendJson(exchange,404,Map.of("error","API không tồn tại"));return;}
             staticFile(exchange);
         }catch(WebException exception){HttpUtil.sendJson(exchange,exception.status(),Map.of("error",exception.getMessage()));}
+        catch(ExamExpiredException exception){HttpUtil.sendJson(exchange,409,Map.of("error",exception.getMessage()));}
         catch(SecurityException exception){HttpUtil.sendJson(exchange,403,Map.of("error",exception.getMessage()));}
         catch(IllegalArgumentException exception){HttpUtil.sendJson(exchange,400,Map.of("error",exception.getMessage()==null?"Dữ liệu không hợp lệ":exception.getMessage()));}
         catch(Exception exception){exception.printStackTrace();HttpUtil.sendJson(exchange,500,Map.of("error","Lỗi máy chủ"));}

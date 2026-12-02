@@ -27,5 +27,5 @@ public final class SessionStore {
     public void remove(HttpExchange exchange){String token=cookie(exchange);if(token!=null)store.delete(hash(token));}
     public void setCookie(HttpExchange exchange,String token){exchange.getResponseHeaders().add("Set-Cookie","SESSION="+token+"; Path=/; HttpOnly; SameSite=Lax; Max-Age=43200");}
     public void clearCookie(HttpExchange exchange){exchange.getResponseHeaders().add("Set-Cookie","SESSION=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0");}
-    private String cookie(HttpExchange exchange){String header=exchange.getRequestHeaders().getFirst("Cookie");if(header==null)return null;for(String part:header.split(";")){String[] pair=part.trim().split("=",2);if(pair.length==2&&pair[0].equals("SESSION"))return pair[1];}return null;}
+    private String cookie(HttpExchange exchange){String header=exchange.getRequestHeaders().getFirst("Cookie");if(header==null)return null;for(String part:header.split(";")){String[] pair=part.trim().split("=",2);if(pair.length==2&&pair[0].equals("SESSION"))return pair[1].replaceAll("^\"|\"$","");}return null;}
 }
