@@ -85,6 +85,14 @@ public final class Database implements AutoCloseable {
 
     public boolean isPostgres() { return postgres; }
 
+    /** Trả về thông báo lỗi nếu chạy Postgres (production) mà mật khẩu admin seed còn yếu/mặc định; null nếu ổn. */
+    public static String weakAdminPasswordProblem(String target) {
+        if (!isPostgres(target)) return null;
+        String admin = System.getenv("SMARTEXAM_ADMIN_PASSWORD");
+        if (admin == null || admin.length() < 8 || admin.equals("admin123")) return "Khi dùng Postgres phải đặt SMARTEXAM_ADMIN_PASSWORD (>= 8 ký tự, khác admin123).";
+        return null;
+    }
+
     public <T> T use(SqlWork<T> work) {
         if (!postgres) {
             synchronized (this) { return run(work, connection); }

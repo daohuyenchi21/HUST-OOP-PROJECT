@@ -65,6 +65,8 @@ public final class MakeExams {
                 default -> { out.println("Tham số không hợp lệ: " + args[i]); return 2; }
             }
         }
+        String problem = Database.weakAdminPasswordProblem(db);
+        if (problem != null) { out.println(problem); return 2; }
         try (Database database = new Database(db)) {
             TagDao tags = new TagDao(database);
             TopicDao topics = new TopicDao(database);

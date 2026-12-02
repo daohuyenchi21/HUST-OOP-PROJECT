@@ -361,30 +361,33 @@ Bảng `user_question_state(user_id, question_id, flagged, wrong_pending, update
 
 ### 12.5 Hai chế độ làm bài
 
-| | Ôn tập (`PRACTICE`) | Thi (`EXAM`) |
+| | Ôn tập (`practice`, và `review` cho tập cần làm lại) | Thi (`exam`) |
 |---|---|---|
-| Giờ | không | server giữ `expires_at`; nộp trễ quá 30 giây → 409, lượt làm `EXPIRED` |
-| Phản hồi | chấm từng câu, hiện giải thích ngay | chỉ chấm khi nộp |
-| Điểm | không vào lịch sử điểm | tính điểm, vào lịch sử |
-| Ảnh hưởng | cập nhật tập "cần làm lại" + thống kê chủ đề | như ôn tập |
+| Giờ | không | `POST /api/attempts/start` tạo lượt `IN_PROGRESS`, server giữ `expires_at`; nộp trễ quá 30 giây → 409, lượt `EXPIRED` |
+| Phản hồi | chấm từng câu (`/api/practice/check`), hiện đáp án và lời giải ngay | chỉ chấm khi nộp |
+| Điểm | không tạo lượt làm, không vào lịch sử điểm | tính điểm, vào lịch sử và thống kê chủ đề |
+| Tập "cần làm lại" | cập nhật theo quy tắc 12.4 | cập nhật theo quy tắc 12.4 |
 
-"Làm lại câu cần ôn" là phiên động lấy từ tập của chính user, dùng chế độ ôn tập.
-Schema: thêm `attempts.mode`, `attempts.status` (`IN_PROGRESS`/`SUBMITTED`/`EXPIRED`), `attempts.expires_at`.
+- Bắt đầu lại khi lượt cũ còn hạn thì **tiếp tục lượt cũ** (đồng hồ không bị reset khi tải lại trang).
+- `POST /api/attempts` yêu cầu đã `start`; nộp mà chưa bắt đầu → 400.
+- Chấm ôn tập chỉ cho câu `APPROVED` thuộc một đề đã phát hành hoặc đang nằm trong tập của chính user.
+- Schema: `attempts.status` (`IN_PROGRESS`/`SUBMITTED`/`EXPIRED`), `attempts.expires_at`, bảng `user_question_state`, bảng `sessions`.
 
-### 12.6 API bổ sung (dự kiến)
+### 12.6 API bổ sung (đã làm)
 
 | Method | Endpoint | Quyền | Mô tả |
 |---|---|---|---|
-| POST | /api/attempts/start {examId, mode} | student | tạo lượt làm, trả `attemptId`, `expiresAt` (chế độ thi) |
-| POST | /api/practice/check {questionId, selected} | student | chấm 1 câu + giải thích, cập nhật tập |
+| POST | /api/attempts/start {examId} | student | tạo/tiếp tục lượt thi, trả `attemptId`, `expiresAt`, `serverNow` |
+| POST | /api/practice/check {questionId, selected} | student | chấm 1 câu + đáp án/lời giải, cập nhật tập |
 | PUT | /api/review-set/:questionId {flagged} | student | bật/tắt đánh dấu |
-| GET | /api/review-set | student | danh sách câu cần làm lại của chính mình |
+| GET | /api/review-set | student | câu cần làm lại của chính mình (không kèm đáp án) |
 
 ### 12.7 10 đề cuối kỳ OOP
 
 Ngân hàng OOP ~167 câu (87 trong `data/banks/IT3100-oop` + 80 trong `data/samples`); topic OOP-01 và OOP-12 chưa có câu.
-Bộ chọn theo blueprint: chia theo topic, cân bằng độ khó và 65/35 MCQ/TF, ưu tiên câu ít được dùng nhất để giảm trùng
-giữa các đề. Mặc định 30 câu / 45 phút, dùng mọi topic có câu. Kèm bảng trùng lặp giữa các đề để duyệt.
+Công cụ `tools/make_exams` (bộ chọn `BlueprintExamSelector`):  chia theo topic, cân bằng độ khó và 65/35 MCQ/TF, ưu tiên câu ít được dùng nhất để giảm trùng
+giữa các đề. Mặc định 30 câu (20 MCQ + 10 TF) / 45 phút, dùng mọi topic có câu. Kết quả thực tế: mỗi đề phủ 8–10 topic, độ khó
+trung bình 11/16/3, trùng tối đa 8 câu giữa hai đề (trung bình 3.1), không câu nào dùng quá 3 lần.
 Các câu OOP được duyệt `APPROVED` hàng loạt bởi admin trước khi tạo đề.
 
 ### 12.8 Kiểm thử hai user (`MultiUserIsolationTest`)
@@ -393,7 +396,11 @@ alice/bob cùng làm một đề, nộp song song: điểm và lượt làm tác
 alice làm đúng câu chỉ `wrong_pending` → pop; câu đang `flagged` → vẫn giữ. bob đọc stats/review/tập của alice → 403.
 Hết giờ → 409. Tên trùng khác hoa/thường bị từ chối. Phiên còn nguyên sau khi tạo lại `SessionStore`.
 
-### 12.9 Thứ tự thực hiện
+### 12.9 Triển khai
+
+Xem `docs/deploy.md` (Render + Neon, chuỗi kết nối, biến môi trường, nạp ngân hàng và tạo đề lên Neon).
+
+### 12.10 Thứ tự thực hiện
 
 1. Commit thay đổi đang treo (`app.js` nhiều file, `pom.xml`, ngân hàng IT3100/IT3080, docs).
 2. Trừu tượng hóa DB (HikariCP, dialect, schema Postgres), chạy lại 52 test.

@@ -1,0 +1,5 @@
+target/
+.git/
+smartexam.db*
+data/
+docs/
