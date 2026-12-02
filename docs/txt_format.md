@@ -1,118 +1,130 @@
-# TXT v2 – Giao thức nhập câu hỏi cho SmartExam
+# JSON v2 – Giao thức nhập câu hỏi cho SmartExam
 
-File `.txt` dùng UTF-8 (BOM và CRLF đều được chấp nhận). SmartExam đọc trực tiếp TXT và JSON;
-cả hai đi qua **cùng một bộ kiểm tra** (`BankValidator`) nên luôn chấp nhận và từ chối đúng cùng
-một tập câu. Chỉ Admin có quyền nhập và duyệt câu hỏi.
+File `.json` dùng UTF-8. SmartExam đọc trực tiếp JSON qua `JsonExtractor`; dữ liệu đọc được đi qua
+**cùng một bộ kiểm tra ngữ nghĩa** (`BankValidator`) như mọi nguồn nhập khác, nên quy tắc hợp lệ ở
+dưới áp dụng chung. Chỉ Admin có quyền nhập và duyệt câu hỏi.
 
-Nguyên tắc: **đọc chặt, báo lỗi rõ**. Dòng lạ, key gõ sai, header sai tham số đều bị báo lỗi kèm
-số dòng và mã lỗi, không bị bỏ qua âm thầm. Một block lỗi chỉ làm mất block đó, các block đúng
-vẫn được nhập.
+Nguyên tắc: **đọc chặt, báo lỗi rõ**. Field sai kiểu, thiếu field bắt buộc, giá trị ngoài phạm vi đều
+bị báo lỗi kèm số thứ tự câu (`block`) và mã lỗi, không bị bỏ qua âm thầm. Một câu lỗi chỉ làm mất câu
+đó, các câu đúng trong cùng file vẫn được nhập.
 
 ## 1. Cấu trúc file
 
-~~~~text
-#SCHEMA: 2                # tùy chọn, ghi để phiên bản sau nhận ra
-#COURSE: IT3100           # mã môn; bỏ qua nếu hệ thống chỉ có một môn
-#TOPIC: OOP-03-TruuTuongDongGoi
-#TAGS: midterm, ly-thuyet # áp dụng cho các block sau
+Dạng đầy đủ — một object gốc có `questions` là mảng các câu hỏi:
 
-[MCQ|D:2|ID:oop-20221-q07]  # loại | độ khó 1-3 (mặc định 1) | ID ổn định (tùy chọn)
-SRC: OOP cuối kì 20221, trang 3
-TAGS: code-tracing          # tùy chọn, gộp với #TAGS của file
-Q: Đoạn code sau in ra gì?
-```java
-System.out.println(1);
+```json
+{
+  "schema": 2,
+  "course": "IT3100",
+  "topic": "OOP-03-TruuTuongDongGoi",
+  "tags": ["midterm"],
+  "questions": [
+    {
+      "id": "oop-20221-q07",
+      "type": "MCQ",
+      "difficulty": 2,
+      "source": "OOP cuối kì 20221, trang 3",
+      "tags": ["code-tracing"],
+      "content": "Đoạn code sau in ra gì?\n```java\nSystem.out.println(1);\n```",
+      "options": ["1", "2", "3", "4"],
+      "answer": 0,
+      "solution": "Bắt buộc.",
+      "hint": "...",
+      "analysis": "...",
+      "reasoning": "...",
+      "explanations": {"B": "vì sao B sai"}
+    },
+    {
+      "type": "TF",
+      "content": "...",
+      "statements": [
+        {"text": "...", "answer": true},
+        {"text": "...", "answer": false},
+        {"text": "...", "answer": true},
+        {"text": "...", "answer": false}
+      ],
+      "solution": "..."
+    }
+  ]
+}
 ```
-A. 1
-B. 2
-C. 3
-D. 4
-ANS: A
-HINT: ...
-ANALYSIS: ...
-REASONING: ...
-SOLUTION: ...               # bắt buộc
-EXPLAIN_B: vì sao B sai     # tùy chọn, mỗi lựa chọn một dòng
----
-~~~~
 
-Block kết thúc bằng dòng `---`. Dòng `---` **luôn** kết thúc block, kể cả khi đang ở trong khối code.
+Dạng ngắn — file chỉ chứa một **mảng** câu hỏi, không có object gốc (không có `schema`/`course`/
+`topic`/`tags` dùng chung, mỗi câu phải tự khai các trường này nếu cần):
 
-## 2. Chỉ thị cấp file
+```json
+[
+  {"type": "MCQ", "course": "IT3100", "topic": "OOP-03-TruuTuongDongGoi", "content": "...",
+   "options": ["...", "...", "...", "..."], "answer": 0, "solution": "..."}
+]
+```
 
-| Chỉ thị | Ý nghĩa |
+## 2. Trường cấp gốc (chỉ áp dụng cho dạng object)
+
+| Trường | Ý nghĩa |
 |---|---|
-| `#SCHEMA: 2` | Phiên bản giao thức. Chấp nhận `1`, `1.1`, `2`; giá trị khác là lỗi `BAD_SCHEMA`. |
-| `#COURSE: <mã>` | Môn của các block sau (mã hoặc tên môn, không phân biệt hoa thường). Đổi `#COURSE` sẽ **xóa `#TOPIC` hiện tại**, vì mã topic chỉ duy nhất trong một môn. |
-| `#TOPIC: <mã topic>` | Topic của các block sau. Bắt buộc có trước block đầu tiên. |
-| `#TAGS: a, b` | Tag chung cho các block sau, chuẩn hóa chữ thường. |
+| `schema` | Ghi chú phiên bản định dạng (`2`). Chỉ mang tính thông tin, **không bị kiểm tra** khi nhập. |
+| `course` | Môn của các câu không tự khai `course` riêng. Bỏ qua nếu hệ thống chỉ có một môn. |
+| `topic` | Topic của các câu không tự khai `topic` riêng. |
+| `tags` | Mảng tag dùng chung, gộp với `tags` riêng của từng câu; chuẩn hóa chữ thường. |
+| `questions` | Bắt buộc nếu gốc là object: mảng các câu hỏi. |
 
-Chỉ thị có thể đặt trước bất kỳ block nào để đổi giá trị cho các block tiếp theo. Dòng bắt đầu bằng
-`##`, `# ` (dấu `#` rồi khoảng trắng) hoặc `//` ở ngoài block là chú thích. Chỉ thị khác (ví dụ gõ
-nhầm `#TOPC:`) là lỗi `UNKNOWN_DIRECTIVE`.
+Mỗi câu hỏi có thể ghi `course`, `topic`, `tags` riêng để override giá trị ở gốc; nếu không ghi thì
+kế thừa từ gốc.
 
-## 3. Block
+## 3. Trường của một câu hỏi
 
-### Header
+### Chung (MCQ và TF)
 
-`[MCQ]`, `[TF]`, kèm tham số tùy chọn cách nhau bằng `|`:
+| Trường | Bắt buộc | Ghi chú |
+|---|---|---|
+| `type` | **có** | `"MCQ"` hoặc `"TF"`, không phân biệt hoa thường |
+| `content` | **có** | Đề bài, chuỗi có thể chứa `\n` và khối code |
+| `solution` | **có** | Lời giải chính |
+| `id` | không | Khóa ổn định, xem §6. Chữ, số, `.`, `_`, `-`, tối đa 64 ký tự |
+| `difficulty` | không | `1`–`3`, mặc định `1` |
+| `course`, `topic` | không | Override giá trị kế thừa từ gốc |
+| `tags` | không | Mảng chuỗi, gộp với `tags` của gốc |
+| `source` | không | Nguồn gốc, ví dụ file đề và số trang |
+| `hint`, `analysis`, `reasoning` | không | Ba nấc còn lại của tutorial |
 
-| Tham số | Ý nghĩa |
-|---|---|
-| `D:1` – `D:3` | Độ khó, mặc định 1. Giá trị khác là `BAD_DIFFICULTY`. |
-| `ID:<mã>` | Khóa ổn định, xem §6. Chữ, số, `.`, `_`, `-`, tối đa 64 ký tự. |
+### MCQ
 
-Sau header được phép có chú thích `# ...`. Tham số lạ là `BAD_HEADER`.
+| Trường | Bắt buộc | Ghi chú |
+|---|---|---|
+| `options` | **có** | Mảng đúng **4** chuỗi lựa chọn |
+| `answer` | **có** | Chỉ số đáp án đúng, số nguyên **0–3** (ứng với `options[answer]`) |
+| `explanations` | không | Object, khóa là `"A"`–`"D"`, giá trị là lời giải thích riêng từng lựa chọn sai |
 
-### Field
+### TF
 
-| Field | MCQ | TF | Ghi chú |
-|---|---|---|---|
-| `Q:` | bắt buộc | bắt buộc | Đề bài, có thể nhiều dòng và có khối code |
-| `A.` `B.` `C.` `D.` | bắt buộc (chữ **hoa**) | – | Lựa chọn, có thể nhiều dòng |
-| `a.` `b.` `c.` `d.` | – | bắt buộc (chữ **thường**) | Bốn mệnh đề |
-| `ANS:` | `A`–`D` (đúng một đáp án) | 4 giá trị `Đ`/`S` theo thứ tự a–d | TF chấp nhận `Đ/S`, `D/S`, `T/F`, `ĐÚNG/SAI` |
-| `SOLUTION:` | **bắt buộc** | **bắt buộc** | Lời giải chính |
-| `HINT:` `ANALYSIS:` `REASONING:` | tùy chọn | tùy chọn | Ba nấc còn lại của tutorial |
-| `EXPLAIN_A:`…`EXPLAIN_D:` | tùy chọn | `EXPLAIN_a:`… | Giải thích riêng từng ý |
-| `TAGS:` | tùy chọn | tùy chọn | Gộp với `#TAGS` của file |
-| `SRC:` | tùy chọn | tùy chọn | Nguồn gốc, ví dụ file đề và số trang |
+| Trường | Bắt buộc | Ghi chú |
+|---|---|---|
+| `statements` | **có** | Mảng đúng **4** object `{"text": "...", "answer": true/false, "explanation": "..."}` |
+| `statements[i].answer` | **có** | Giá trị đúng/sai (boolean), không chấp nhận chuỗi |
+| `statements[i].explanation` | không | Giải thích riêng cho mệnh đề đó |
 
-Key không phân biệt hoa thường. Mỗi field chỉ xuất hiện một lần (`DUPLICATE_KEY`). Một dòng chữ hoa
-kết thúc bằng `:` mà không phải key hợp lệ (ví dụ `HIN:`) là `UNKNOWN_KEY`, để lỗi gõ sai không bị
-nuốt vào field trước.
-
-### Dòng tiếp nối
-
-Dòng không bắt đầu bằng key được nối vào field ngay trước (xuống dòng được giữ nguyên) với các field
-`Q`, lựa chọn/mệnh đề, `HINT`, `ANALYSIS`, `REASONING`, `SOLUTION`, `SRC`, `EXPLAIN_x`. Sau `ANS:`
-hoặc `TAGS:` không có dòng tiếp nối (`UNRECOGNIZED_LINE`).
+File JSON cũ (v1, không có `id`/`source`/`course`) vẫn đọc được.
 
 ## 4. Code trong câu hỏi
 
-Đặt code trong khối ` ``` ` để giữ nguyên xuống dòng, thụt lề và để các dòng như
-`System.out.println(x);` hay `Dog.bark();` không bị hiểu nhầm là key:
+Khối mã nằm ngay trong chuỗi `content` (hoặc `hint`/`analysis`/`reasoning`/`solution`/lựa chọn/mệnh
+đề), dùng ` ``` ` và xuống dòng `\n` như JSON chuẩn:
 
-~~~text
-Q: Đoạn code sau in ra gì?
-```java
-class Counter { static int count = 0; }
-System.out.println(Counter.count);
+```json
+{"content": "Đoạn code sau in ra gì?\n```java\nclass Counter { static int count = 0; }\nSystem.out.println(Counter.count);\n```"}
 ```
-A. 0
-~~~
 
-- Dòng mở là ` ```ngôn-ngữ ` (ngôn ngữ tùy chọn), dòng đóng là ` ``` ` đứng riêng.
-- Khối code chỉ nằm trong field có dòng tiếp nối (không đứng riêng, không sau `ANS`/`TAGS`):
-  `FENCE_OUTSIDE_FIELD`. Quên dòng đóng: `UNCLOSED_FENCE`.
-- Bên trong khối code mọi dòng được giữ nguyên, kể cả dòng giống key hoặc giống `A.`; ngoại lệ duy
-  nhất là dòng `---`.
-- Giao diện hiển thị khối code bằng phông đơn cách. Ngoài khối code, mỗi dòng tiếp nối bị cắt khoảng
-  trắng hai đầu.
+- Vì JSON đã escape chuỗi, không có khái niệm "dòng `---` kết thúc block" hay "field tiếp nối" như
+  khi gõ tay dạng dòng — toàn bộ nội dung một trường luôn là một chuỗi duy nhất.
+- Giao diện hiển thị khối nằm giữa hai dòng ` ``` ` bằng phông đơn cách, giữ nguyên xuống dòng và thụt
+  lề bên trong.
 
-## 5. Kiểm tra ngữ nghĩa (áp dụng cho cả TXT và JSON)
+## 5. Kiểm tra ngữ nghĩa
 
-- `Q` và `SOLUTION` không rỗng; đủ 4 lựa chọn/mệnh đề, không rỗng.
+Áp dụng chung cho mọi câu hỏi sau khi đọc xong, không phân biệt nguồn nhập:
+
+- `content` và `solution` không rỗng; đủ 4 lựa chọn/mệnh đề, không rỗng.
 - Các lựa chọn/mệnh đề không trùng nhau (so sánh không phân biệt hoa thường, bỏ khoảng trắng thừa):
   `DUPLICATE_OPTION`.
 - MCQ có đúng một đáp án đúng; TF có đủ 4 giá trị: `BAD_ANSWER`.
@@ -125,42 +137,41 @@ Nhập lại một file là an toàn:
 
 | Tình huống | Kết quả |
 |---|---|
-| Câu có `ID` chưa tồn tại trong môn | Thêm mới, trạng thái `PENDING` |
-| Câu có `ID` đã tồn tại, nội dung **không đổi** | Bỏ qua (`skipped`) |
-| Câu có `ID` đã tồn tại, nội dung **đổi** | Cập nhật tại chỗ (giữ nguyên id trong DB). Nếu câu đang `APPROVED` thì về `PENDING` kèm cảnh báo `REAPPROVAL` |
-| Câu không có `ID`, trùng nội dung (loại, đề, lựa chọn, đáp án) với câu đã có trong cùng môn | Bỏ qua, cảnh báo `DUPLICATE_CONTENT` |
-| Hai block cùng `ID` trong một file | Block sau bị `DUPLICATE_ID` |
+| Câu có `id` chưa tồn tại trong môn | Thêm mới, trạng thái `PENDING` |
+| Câu có `id` đã tồn tại, nội dung **không đổi** | Bỏ qua (`skipped`) |
+| Câu có `id` đã tồn tại, nội dung **đổi** | Cập nhật tại chỗ (giữ nguyên id trong DB). Nếu câu đang `APPROVED` thì về `PENDING` kèm cảnh báo `REAPPROVAL` |
+| Câu không có `id`, trùng nội dung (loại, đề, lựa chọn, đáp án) với câu đã có trong cùng môn | Bỏ qua, cảnh báo `DUPLICATE_CONTENT` |
+| Hai câu cùng `id` trong một file | Câu sau bị `DUPLICATE_ID` |
 
-`ID` duy nhất trong một môn. Nên đặt có quy ước, ví dụ `oop-20221-q07` (môn–kì thi–số câu).
-Câu đã có `ID` thì sửa trong file rồi nhập lại thay vì sửa tay trong DB, để file luôn là nguồn gốc.
+`id` duy nhất trong một môn. Nên đặt có quy ước, ví dụ `oop-20221-q07` (môn–kì thi–số câu).
+Câu đã có `id` thì sửa trong file rồi nhập lại thay vì sửa tay trong DB, để file luôn là nguồn gốc.
 
 ## 7. Nhiều môn học
 
 - Mỗi môn có **mã** (ví dụ `IT3100`, `MAT101`) do Admin đặt khi tạo môn, và tập topic riêng. Mã topic
   chỉ duy nhất **trong một môn**, hai môn có thể cùng có topic `Chuong-1`.
-- Hệ thống có một môn: có thể bỏ `#COURSE`. Có nhiều môn mà thiếu `#COURSE`: `AMBIGUOUS_COURSE`
-  (không đoán). Mã không tồn tại: `UNKNOWN_COURSE`, thông báo liệt kê các môn có sẵn.
+- Hệ thống có một môn: có thể bỏ `course`. Có nhiều môn mà thiếu `course` (ở gốc và ở từng câu):
+  `AMBIGUOUS_COURSE` (không đoán). Mã không tồn tại: `UNKNOWN_COURSE`, thông báo liệt kê các môn có sẵn.
 - Topic không tồn tại: `UNKNOWN_TOPIC`, thông báo gợi ý tối đa 3 topic gần nhất.
 - Tag chưa có trong hệ thống vẫn được tạo, kèm cảnh báo `NEW_TAG` một lần cho mỗi tag mới để bắt lỗi
   gõ sai (`midtrem`).
 
 ## 8. Mã lỗi và cảnh báo
 
-Lỗi (block bị bỏ):
+Lỗi (câu bị bỏ):
 
 | Mã | Nguyên nhân |
 |---|---|
-| `NO_BLOCKS` | File không có header `[MCQ]`/`[TF]` nào |
-| `UNKNOWN_DIRECTIVE`, `BAD_SCHEMA` | Chỉ thị `#...` không tồn tại, `#SCHEMA` không hỗ trợ |
-| `OUTSIDE_BLOCK` | Dòng nằm ngoài block (thiếu header hoặc thiếu `---`) |
-| `BAD_HEADER`, `BAD_DIFFICULTY`, `BAD_ID` | Tham số header sai |
-| `UNKNOWN_KEY`, `DUPLICATE_KEY`, `UNRECOGNIZED_LINE` | Key lạ, lặp key, dòng không thuộc field nào |
-| `UNCLOSED_FENCE`, `FENCE_OUTSIDE_FIELD` | Khối code sai |
-| `MISSING_TOPIC`, `MISSING_FIELD` | Thiếu topic, `Q`, `SOLUTION`, `ANS`, lựa chọn |
-| `BAD_ANSWER`, `DUPLICATE_OPTION`, `BAD_TAG`, `TOO_LONG` | Xem §5 |
+| `BAD_JSON` | File không phải JSON hợp lệ (lỗi cú pháp, thiếu mảng `questions`) |
+| `BAD_FIELD` | Một trường có kiểu dữ liệu sai (ví dụ `answer` không phải số) |
+| `BAD_TYPE` | `type` không phải `MCQ`/`TF` |
+| `MISSING_FIELD` | Thiếu `content`, `solution`, hoặc không đúng 4 `options`/`statements` |
+| `BAD_ANSWER` | `answer` ngoài 0–3, TF thiếu `answer` cho một mệnh đề, hoặc MCQ không đúng một đáp án đúng |
+| `MISSING_TOPIC` | Thiếu `topic` (ở câu và ở gốc) |
+| `BAD_DIFFICULTY`, `BAD_ID` | `difficulty` ngoài 1–3, `id` sai định dạng |
+| `DUPLICATE_OPTION`, `BAD_TAG`, `TOO_LONG` | Xem §5 |
 | `UNKNOWN_COURSE`, `AMBIGUOUS_COURSE`, `UNKNOWN_TOPIC` | Xem §7 |
 | `DUPLICATE_ID` | Xem §6 |
-| `BAD_JSON`, `BAD_FIELD`, `BAD_TYPE` | Chỉ với JSON |
 
 Cảnh báo (không chặn): `NEW_TAG`, `TOO_MANY_TAGS`, `DUPLICATE_CONTENT`, `REAPPROVAL`, và
 `LOW_COVERAGE` (chỉ do `check_bank`).
@@ -171,10 +182,9 @@ Một lệnh kiểm tra cả thư mục, chạy đúng quy trình nhập của �
 DB), nên không bao giờ làm đổi dữ liệu thật. Chạy tại `PROJECT` (cần JDK 17+ và Maven):
 
 ```bash
-tools/check_bank.sh data/samples                       # Linux/macOS/Git Bash
-tools\check_bank.cmd data\samples                      # Windows
-tools/check_bank.sh --db smartexam.db --strict bank/   # kiểm tra trên bản sao DB thật
-tools/check_bank.sh --to-json out.json de-moi.txt      # xuất JSON v2 các câu hợp lệ
+tools/check_bank.sh data/samples                        # Linux/macOS/Git Bash
+tools\check_bank.cmd data\samples                       # Windows
+tools/check_bank.sh --db smartexam.db --strict bank/    # kiểm tra trên bản sao DB thật
 ```
 
 | Tùy chọn | Ý nghĩa |
@@ -182,55 +192,26 @@ tools/check_bank.sh --to-json out.json de-moi.txt      # xuất JSON v2 các câ
 | `--db <file>` | Dùng môn, topic, tag và câu đã có của DB thật (trên bản sao). Mặc định: DB tạm với môn OOP mẫu |
 | `--min N` | Cảnh báo `LOW_COVERAGE` cho topic dưới N câu (mặc định 5) |
 | `--strict` | Coi cảnh báo là lỗi |
-| `--to-json <file>` | Ghi các câu hợp lệ ra JSON v2 |
 
-Kết quả gồm số câu mới/cập nhật/bỏ qua của từng file, lỗi dạng `file:dòng [MÃ] (block n) mô tả`, bảng
+Kết quả gồm số câu mới/cập nhật/bỏ qua của từng file, lỗi dạng `file [MÃ] (câu n) mô tả`, bảng
 độ phủ topic × loại × độ khó, và mã thoát `0` (đạt) hoặc `1` (có lỗi). Trong ứng dụng, Admin dùng nút
 **Kiểm tra trước (không lưu)** ở màn **Ngân hàng → Nhập câu hỏi** (API `POST /api/questions/validate`
 và `POST /api/materials/upload?dryRun=true`).
 
-## 10. JSON v2
+## 10. Từ file JSON đến đề thi
 
-Mỗi câu có thể ghi `course`, `topic`, `tags` riêng hoặc kế thừa từ gốc file:
-
-```json
-{
-  "schema": 2,
-  "course": "IT3100",
-  "topic": "OOP-03-TruuTuongDongGoi",
-  "tags": ["midterm"],
-  "questions": [
-    {"id": "oop-20221-q07", "type": "MCQ", "difficulty": 2, "source": "OOP cuối kì 20221, trang 3",
-     "content": "Đề bài (có thể chứa khối ``` như TXT)", "options": ["...", "...", "...", "..."], "answer": 0,
-     "solution": "...", "hint": "...", "explanations": {"B": "vì sao B sai"}},
-    {"type": "TF", "content": "...", "statements": [{"text": "...", "answer": true}, "... đủ 4 ý ..."],
-     "solution": "..."}
-  ]
-}
-```
-
-`answer` của MCQ là chỉ số 0–3. File JSON cũ (v1, không có `id`/`source`/`course`) vẫn đọc được.
-
-## 11. Thay đổi so với TXT v1.1
-
-Các thay đổi có thể làm một file v1.1 cũ báo lỗi, hãy chạy `check_bank` trên thư mục cũ:
-
-- Lựa chọn MCQ phải là chữ **hoa** `A.`–`D.`, mệnh đề TF là chữ **thường** `a.`–`d.` (v1.1 tự đổi
-  hoa/thường). Dòng sai kiểu rơi vào dòng tiếp nối của field trước, nên cho phép viết danh sách `a. b.`
-  ngay trong đề MCQ.
-- Key chỉ hợp lệ khi viết `KEY:`; không còn chấp nhận `Q.`.
-- Dòng tiếp nối giữ xuống dòng (v1.1 nối bằng dấu cách) và có thêm dòng tiếp nối cho lựa chọn.
-- `SOLUTION` bắt buộc (v1.1 ghi nhầm là tùy chọn trong tài liệu nhưng code luôn bắt buộc).
-- Dòng lạ ngoài block, chỉ thị lạ, key chữ hoa lạ, tham số header lạ giờ là lỗi, không còn bị bỏ qua.
-- Bảng đặt tên topic cũ (`OOP-02-DongGoi`, `OOP-03-KeThua`) đã bỏ, dùng mã topic chính thức.
-- `tools/extract_txt.py` đã bỏ: dùng `check_bank --to-json` để chuyển TXT sang JSON bằng đúng bộ đọc của ứng dụng.
-
-## 12. Từ file TXT đến đề thi
-
-1. Soạn file TXT theo đặc tả trên, chạy `check_bank` cho đến khi không còn lỗi.
+1. Soạn file `.json` theo đặc tả trên, chạy `check_bank` cho đến khi không còn lỗi.
 2. Admin mở **Ngân hàng**, chọn **Nhập câu hỏi**, dùng **Kiểm tra trước** rồi **Tải lên và nhập**.
-3. Đọc báo cáo: số câu mới/cập nhật/bỏ qua, lỗi (kèm dòng) và cảnh báo.
+3. Đọc báo cáo: số câu mới/cập nhật/bỏ qua, lỗi (kèm vị trí) và cảnh báo.
 4. Duyệt câu `PENDING` thành `APPROVED`; chỉ câu `APPROVED` được dùng để tạo đề.
 5. Mở **Tạo đề**, chọn loại đề, số câu, thời gian, strategy, topic và tag. Đề được phát hành ngay.
 
 Bản file đã upload được giữ tại `data/materials/` để truy vết nguồn nhập.
+
+## 11. Tương thích ngược với TXT v2
+
+Hệ thống vẫn đọc được file `.txt` theo định dạng dòng-lệnh cũ (TXT v2) qua `TxtExtractor`, dùng chung
+`BankValidator` nên chấp nhận/từ chối đúng cùng tập câu như JSON — không có gì bắt buộc phải chuyển
+đổi file cũ ngay. Tài liệu đặc tả TXT v2 không còn được duy trì riêng; xem Javadoc của `TxtExtractor`
+và các file mẫu trong `src/test/resources/bank/` nếu cần tra lại cú pháp đó. **File câu hỏi mới nên
+soạn trực tiếp bằng JSON** theo đặc tả ở trên.

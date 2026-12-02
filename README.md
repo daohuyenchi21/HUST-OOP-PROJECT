@@ -11,7 +11,7 @@ Tất cả file mô tả, tổng hợp và hướng dẫn đã được gom vào
 | [`README.md`](./docs/README.md) | Hướng dẫn chạy dự án, phân quyền, yêu cầu, API chính |
 | [`PROJECT_SUMMARY.md`](./docs/PROJECT_SUMMARY.md) | Tổng hợp thông tin dự án (cấu trúc, tính năng, API, OOP) |
 | [`plan.md`](./docs/plan.md) | Đặc tả và kiến trúc chi tiết |
-| [`txt_format.md`](./docs/txt_format.md) | Quy chuẩn TXT/JSON và bảng mã lỗi nhập câu hỏi |
+| [`txt_format.md`](./docs/txt_format.md) | Quy chuẩn JSON v2 (định dạng khuyến nghị để nhập câu hỏi) và bảng mã lỗi |
 | [`sample-architecture-structure.md`](./docs/sample-architecture-structure.md) | Đề xuất thiết kế OOP cho BTL (4 trụ cột, design pattern, refactoring) |
 
 ## 🚀 Chạy nhanh

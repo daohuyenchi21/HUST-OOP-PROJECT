@@ -58,7 +58,7 @@ smartexam.db                           SQLite (tự tạo khi chạy đầu tiê
 
 ## 4. TÍNH NĂNG CHÍNH
 
-1. **Quản lý ngân hàng câu hỏi:** Nhập file `.txt`/`.json` (TXT v2, JSON v2, ≤ 2MB), trạng thái `PENDING` → `APPROVED`/`REJECTED`, hỗ trợ khối mã lệnh (```code```), trùng nội dung bị bỏ qua, cập nhật theo ID.
+1. **Quản lý ngân hàng câu hỏi:** Nhập file `.json` (JSON v2, khuyến nghị) hoặc `.txt` cũ (TXT v2, tương thích ngược), ≤ 2MB, trạng thái `PENDING` → `APPROVED`/`REJECTED`, hỗ trợ khối mã lệnh (```code```), trùng nội dung bị bỏ qua, cập nhật theo ID.
 2. **Tạo đề:** Chọn loại đề, số câu, thời gian, chiến lược, topic & tag; tỷ lệ mặc định 65% MCQ / 35% Đúng/Sai.
 3. **Làm bài:** Đồng hồ đếm ngược, mở khóa تدريجي (Phân tích → Hint → Suy nghĩ → Lời giải), nộp bài, chấm điểm tự động.
 4. **Xem kết quả:** Xem điểm, làm lại đề từ danh sách đã nộp.
@@ -137,7 +137,7 @@ Dự án đã áp dụng phân tầng cơ bản (Model – DAO – Service – W
 
 - **Kế thừa:** `Person → User → Admin/Student`; `Question → MultipleChoiceQuestion / TrueFalseQuestion`.
 - **Đóng gói:** Trường nhạy cảm (`passwordHash`, `score`, `status`) để `private`, truy xuất qua getter/setter có validation.
-- **Đa hình:** `Question.calculateScore()` triển khai khác nhau theo loại câu hỏi; `QuestionImporter` hỗ trợ TXT và JSON.
+- **Đa hình:** `Question.calculateScore()` triển khai khác nhau theo loại câu hỏi; `QuestionImporter` hỗ trợ JSON (khuyến nghị) và TXT cũ.
 - **Trừu tượng:** Interface `QuestionDao`, `ExamGenerationStrategy`, `PasswordEncoder`.
 - **Design Pattern:** DAO, Strategy, Factory, Singleton, Observer, Command.
 
@@ -151,6 +151,6 @@ Tài liệu chi tiết xem tại `sample-architecture-structure.md` trong cùng 
 |------|----------|
 | `README.md` | Hướng dẫn người dùng & chạy dự án (file này tóm tắt lại) |
 | `plan.md` | Đặc tả và kiến trúc chi tiết |
-| `txt_format.md` | Quy chuẩn TXT/JSON và bảng mã lỗi nhập câu hỏi |
+| `txt_format.md` | Quy chuẩn JSON v2 (định dạng khuyến nghị để nhập câu hỏi) và bảng mã lỗi |
 | `sample-architecture-structure.md` | Đề xuất thiết kế OOP cho BTL |
 | `pom.xml` | Cấu hình Maven & dependency |

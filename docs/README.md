@@ -77,7 +77,7 @@ Tài khoản mặc định:
 
 1. Đăng nhập bằng tài khoản Admin.
 2. Mở **Ngân hàng**.
-3. Chọn **Nhập câu hỏi**, tải file `.txt`/`.json` hoặc dán nội dung chuẩn.
+3. Chọn **Nhập câu hỏi**, tải file `.json` (khuyến nghị) hoặc `.txt` cũ, hoặc dán nội dung chuẩn.
 4. Kiểm tra các câu `PENDING`, sửa nội dung nếu cần và bấm **Duyệt**.
 5. Mở **Tạo đề** trên thanh điều hướng.
 6. Chọn loại đề, số câu, thời gian, chiến lược, topic và tag.
@@ -108,16 +108,18 @@ cho các thao tác không đúng quyền.
 ## Nhập câu hỏi
 
 - Dung lượng file tối đa: 2 MB.
-- Định dạng hỗ trợ: TXT v2 và JSON v2 (cùng một bộ kiểm tra, cùng kết quả).
-- Câu hợp lệ được lưu ngay cả khi file có block khác bị lỗi; lỗi báo kèm **số dòng và mã lỗi**.
+- Định dạng khuyến nghị: JSON v2. Định dạng dòng-lệnh TXT v2 cũ vẫn được đọc để tương thích
+  ngược (cùng một bộ kiểm tra, cùng kết quả), nhưng không còn tài liệu đặc tả riêng.
+- Câu hợp lệ được lưu ngay cả khi file có câu khác bị lỗi; lỗi báo kèm **vị trí và mã lỗi**.
 - Câu mới luôn ở trạng thái `PENDING`; chỉ câu `APPROVED` được dùng để tạo đề.
-- Nhiều môn học: mỗi môn có mã (`IT3100`, `MAT101`...), file chọn môn bằng `#COURSE:`.
-- Câu hỏi có code: đặt code trong khối ```` ``` ````, giữ nguyên xuống dòng và thụt lề.
-- Nhập lại cùng một file là an toàn: câu có `ID` được cập nhật tại chỗ, câu trùng nội dung bị bỏ qua.
+- Nhiều môn học: mỗi môn có mã (`IT3100`, `MAT101`...); JSON chọn môn bằng field `course`
+  (TXT cũ dùng chỉ thị `#COURSE:`).
+- Câu hỏi có code: đặt khối ```` ``` ```` ngay trong chuỗi nội dung.
+- Nhập lại cùng một file là an toàn: câu có `id` được cập nhật tại chỗ, câu trùng nội dung bị bỏ qua.
 - Admin bấm **Kiểm tra trước (không lưu)** để xem báo cáo mà không ghi DB.
 - Kiểm tra cả thư mục bằng một lệnh trước khi nhập: `tools/check_bank.sh data/samples`
   (Windows: `tools\check_bank.cmd data\samples`). Xem [`txt_format.md`](txt_format.md) §9.
-- Quy chuẩn TXT/JSON đầy đủ và bảng mã lỗi: [`txt_format.md`](txt_format.md).
+- Quy chuẩn JSON v2 đầy đủ và bảng mã lỗi: [`txt_format.md`](txt_format.md).
 - Đặc tả và kiến trúc: [`plan.md`](plan.md).
 
 ## Lưu trữ dữ liệu

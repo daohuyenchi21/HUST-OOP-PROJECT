@@ -8,7 +8,7 @@
 1. **Java thuần:** không Spring Boot. JDK 17+ + `com.sun.net.httpserver.HttpServer` built-in.
 2. **DB:** SQLite file `smartexam.db` – 0 cài đặt, demo local.
 3. **Thời gian:** 5-6 tuần, demo `http://localhost:8080`.
-4. **AI/OCR:** không làm. Chỉ feed file chuẩn `.txt` hoặc `.json` (MCQ 4 đáp án + TF cụm 4 ý a-d).
+4. **AI/OCR:** không làm. Chỉ feed file chuẩn `.json` (khuyến nghị) hoặc `.txt` cũ (MCQ 4 đáp án + TF cụm 4 ý a-d).
 5. **App:** website, frontend HTML/CSS/JS thuần gọi JSON API Java.
 
 Lib ngoài tối thiểu: `sqlite-jdbc-3.x.jar`, `gson-2.x.jar`. Build Maven. Chi phí **0 VNĐ**.
@@ -23,7 +23,7 @@ Browser (public/*.html + app.js, fetch JSON)
   -> SQLite smartexam.db + data/materials/*.{txt,json} (Admin copy file vào project)
 ```
 
-Luồng dữ liệu: `TXT/JSON (soạn tay) -> tools/check_bank (kiểm tra cả thư mục) -> TxtExtractor/JsonExtractor + BankValidator (Java) -> QuestionService (môn/topic, ID, chống trùng) -> DB questions/options -> Admin duyệt -> Admin tạo đề -> Student làm bài -> tutorial sau nộp`.
+Luồng dữ liệu: `JSON (soạn tay, khuyến nghị) hoặc TXT cũ -> tools/check_bank (kiểm tra cả thư mục) -> JsonExtractor/TxtExtractor + BankValidator (Java) -> QuestionService (môn/topic, ID, chống trùng) -> DB questions/options -> Admin duyệt -> Admin tạo đề -> Student làm bài -> tutorial sau nộp`.
 
 ### Phân quyền đã chốt
 
@@ -40,7 +40,7 @@ Luồng dữ liệu: `TXT/JSON (soạn tay) -> tools/check_bank (kiểm tra cả
 ```text
 PROJECT/
 ├── plan.md (file này)
-├── txt_format.md (spec TXT v1.1)
+├── txt_format.md (spec JSON v2, định dạng khuyến nghị; TXT v2 cũ tương thích ngược xem §6.2 bên dưới)
 ├── README.md
 ├── pom.xml
 ├── src/main/resources/schema.sql
@@ -129,9 +129,30 @@ CREATE TABLE answers(id INTEGER PRIMARY KEY AUTOINCREMENT, attempt_id INTEGER NO
   trả lời chỉ được ghi DB khi nộp bài.
 - Backup local: dừng server, sao chép `smartexam.db` và `data/materials/`.
 
-## 6. Quy chuẩn file đầu vào (TXT -> JSON -> DB)
+## 6. Quy chuẩn file đầu vào (JSON khuyến nghị, TXT tương thích ngược -> DB)
 
-### 6.1 TXT v2 (spec đầy đủ và bảng mã lỗi ở `txt_format.md`)
+### 6.1 JSON v2 (chuẩn khuyến nghị; spec đầy đủ và bảng mã lỗi ở `txt_format.md`; thêm `course`, `id`,
+`source`, file JSON v1 vẫn đọc được)
+
+```json
+{
+  "topic": "OOP-03-TruuTuongDongGoi",
+  "tags": ["midterm", "ly-thuyet"],
+  "questions": [
+    {"type": "MCQ", "content": "...", "difficulty": 1, "tags": ["midterm", "code-tracing"],
+     "options": ["...", "...", "...", "..."], "answer": 0,
+     "hint": "...", "solution": "..."},
+    {"type": "TF", "content": "...", "difficulty": 2, "tags": ["midterm"],
+     "statements": [{"text": "...", "answer": true}, {"text": "...", "answer": false},
+                    {"text": "...", "answer": true}, {"text": "...", "answer": false}],
+     "hint": "...", "solution": "..."}
+  ]
+}
+```
+
+Validate chung với TXT (`BankValidator`): MCQ `options==4, answer 0-3`; TF `statements==4`; không trùng lựa chọn; giới hạn độ dài; tags tự tạo nếu chưa có (kèm cảnh báo `NEW_TAG`). Import xong `PENDING`, Admin duyệt `APPROVED` mới public.
+
+### 6.2 TXT v2 (tương thích ngược — `TxtExtractor` vẫn đọc được, không còn spec riêng ở `txt_format.md`)
 
 - `#COURSE` chọn môn (bỏ qua nếu hệ thống chỉ có một môn); `#TOPIC` bắt buộc trước block đầu, khớp mã §6.3
   và chỉ duy nhất trong một môn.
@@ -175,26 +196,6 @@ SOLUTION: a-Đúng, b-Sai, c-Đúng, d-Sai.
 ```
 
 Kiểm tra / convert: `tools/check_bank.sh data/samples` và `tools/check_bank.sh --to-json out.json file.txt` (dùng đúng bộ đọc của ứng dụng, không còn script Python riêng).
-
-### 6.2 JSON v2 (chuẩn lưu trữ; thêm `course`, `id`, `source`, file JSON v1 vẫn đọc được)
-
-```json
-{
-  "topic": "OOP-03-TruuTuongDongGoi",
-  "tags": ["midterm", "ly-thuyet"],
-  "questions": [
-    {"type": "MCQ", "content": "...", "difficulty": 1, "tags": ["midterm", "code-tracing"],
-     "options": ["...", "...", "...", "..."], "answer": 0,
-     "hint": "...", "solution": "..."},
-    {"type": "TF", "content": "...", "difficulty": 2, "tags": ["midterm"],
-     "statements": [{"text": "...", "answer": true}, {"text": "...", "answer": false},
-                    {"text": "...", "answer": true}, {"text": "...", "answer": false}],
-     "hint": "...", "solution": "..."}
-  ]
-}
-```
-
-Validate chung với TXT (`BankValidator`): MCQ `options==4, answer 0-3`; TF `statements==4`; không trùng lựa chọn; giới hạn độ dài; tags tự tạo nếu chưa có (kèm cảnh báo `NEW_TAG`). Import xong `PENDING`, Admin duyệt `APPROVED` mới public.
 
 ### 6.3 Nội dung HUST (theo `OOP23/Slide/Bai 01..12`)
 
@@ -250,7 +251,7 @@ Admin mặc định là `admin/admin123`. Mật khẩu seed có thể đổi b�
 ### Quy trình tạo đề
 
 1. Admin đăng nhập và mở **Ngân hàng**.
-2. Upload/dán TXT hoặc JSON; hệ thống import câu ở trạng thái `PENDING`.
+2. Upload/dán JSON (khuyến nghị) hoặc TXT cũ; hệ thống import câu ở trạng thái `PENDING`.
 3. Admin kiểm tra, sửa và duyệt câu thành `APPROVED`.
 4. Admin mở **Tạo đề**, chọn số câu, thời gian, loại đề, strategy, topic và tag.
 5. Hệ thống lấy câu đã duyệt theo tỷ lệ mặc định 65% MCQ + 35% TF, lưu đề với
@@ -264,7 +265,7 @@ Admin mặc định là `admin/admin123`. Mật khẩu seed có thể đổi b�
 |---|---|---|---|
 | POST | /api/register, /api/login, /api/logout | guest | auth cookie SESSION |
 | GET/POST | /api/courses, /api/topics?courseId= | all/admin | list (all) / tạo (admin) |
-| POST | /api/materials/upload (.txt/.json <2MB) | admin | Admin bỏ file vào project, trả {imported, errors[]} |
+| POST | /api/materials/upload (.json khuyến nghị, .txt cũ <2MB) | admin | Admin bỏ file vào project, trả {imported, errors[]} |
 | GET | /api/questions?topicId=&status=&qtype=&tag= | admin | lọc và quản trị MCQ/TF + tag |
 | POST | /api/questions/import | admin | paste text/JSON |
 | POST | /api/questions/validate | admin | kiểm tra, không ghi DB (`/api/materials/upload?dryRun=true` cho file) |
@@ -289,7 +290,7 @@ course/topic/tag, sửa đáp án + giải thích, tạo/phát hành đề, xem 
 theo tag. Admin không nộp bài.
 
 P1: tự luận, PDF/DOCX, OCR, forum, AI.
-Nghiệm thu: Admin upload TXT+JSON 20 câu (13 MCQ + 7 TF) -> duyệt -> Admin
+Nghiệm thu: Admin upload JSON (hoặc TXT cũ) 20 câu (13 MCQ + 7 TF) -> duyệt -> Admin
 sinh đề 20 câu 65/35 <2s -> đề xuất hiện cho Student -> Student làm và được chấm
 đúng THPT -> dashboard + tutorial hiện đủ.
 
@@ -305,7 +306,7 @@ sinh đề 20 câu 65/35 <2s -> đề xuất hiện cho Student -> Student làm 
 
 ## 11. Rủi ro
 
-- HttpServer multipart thủ công -> giới hạn 2MB, chỉ txt/json, validate trước insert.
+- HttpServer multipart thủ công -> giới hạn 2MB, chỉ json/txt, validate trước insert.
 - SQLite lock -> 1 connection + synchronized DAO.
 - Handler lẫn logic -> Handler chỉ parse JSON + gọi Service.
 - Nhập tutorial 4 nấc tốn công -> MVP chỉ bắt buộc solution.
