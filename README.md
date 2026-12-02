@@ -26,6 +26,38 @@ Tài khoản mặc định: `admin` / `admin123` (Admin), `student` / `student12
 
 Xem chi tiết tại [`docs/README.md`](./docs/README.md).
 
+## 🎯 Cập nhật mới: đề cá nhân theo phần yếu (Hướng B)
+
+**Trước đây:** chiến lược tạo đề "Phần yếu" (`WEAKNESS`) dựa trên lịch sử làm bài của **chính Admin**, vì Admin là người bấm tạo đề. Đề sinh ra vì vậy không phản ánh điểm yếu của sinh viên nào cả.
+
+**Bây giờ:** Admin chọn **một sinh viên cụ thể**, hệ thống sinh đề **tập trung vào các chủ đề sinh viên đó còn yếu**.
+
+### Cách dùng
+
+1. Vào **Tổng quan**. Admin thấy bảng sinh viên, gồm số lượt làm bài và chủ đề yếu nhất của từng người.
+2. Bấm **Tạo đề phần yếu** ở dòng của sinh viên. Trang Tạo đề hiện mức thành thạo theo từng chủ đề của sinh viên đó.
+3. Tạo đề. Đề có nhãn **"Riêng · tên sinh viên"**.
+
+### Quy tắc
+
+- **Chỉ sinh viên được giao và Admin nhìn thấy đề riêng.** Sinh viên khác không thấy đề trong danh sách. Nếu mở thẳng đường link thì nhận lỗi `403`.
+- **Chủ đề càng yếu thì càng nhiều câu.** Số câu được chia theo mức độ yếu của từng chủ đề, không dồn hết vào chủ đề yếu nhất.
+- **Chủ đề sinh viên chưa làm câu nào** được tính ở mức trung bình (50%), nên đề không bị lệch về những phần sinh viên chưa thử.
+- **Sinh viên chưa làm bài nào** thì báo lỗi `400` kèm gợi ý dùng chiến lược Ngẫu nhiên, thay vì âm thầm đổi chiến lược.
+- **Mọi chiến lược đều giao riêng được** cho một sinh viên. Riêng "Phần yếu" thì bắt buộc phải chọn sinh viên.
+- **Tạo lại đề** vẫn giữ nguyên sinh viên được giao, chỉ chọn lại câu hỏi theo dữ liệu mới nhất.
+
+### Điểm OOP minh họa (dùng khi thuyết trình)
+
+| Thành phần | Nội dung môn học |
+|---|---|
+| `ExamAudience` (trừu tượng) với hai lớp con `PublicAudience` (đề chung) và `PrivateAudience` (đề riêng) | Trừu tượng hóa, kế thừa, đa hình |
+| `Admin` / `Student` ghi đè `canTakeExams()` và `canManageExams()` thay cho so sánh chuỗi `role` | Ghi đè phương thức, đa hình |
+| Cây ngoại lệ `SmartExamException`: mỗi lớp con tự trả mã HTTP của mình | Ngoại lệ tự định nghĩa (Bài 10) |
+| `QuotaAllocator`: chia số câu theo trọng số | Phương thức generic (Bài 9) |
+
+CSDL có thêm cột `exams.target_student_id`, tự thêm khi khởi động, dữ liệu cũ không mất. Các đề cũ vẫn là đề chung.
+
 ## 🛠️ Cập nhật mới: sửa lỗi Phần A (12/2026)
 
 Bản cập nhật sửa các lỗi trong **Phần A — Mã nguồn** của báo cáo kiểm tra dự án, chia làm 3 bước.
