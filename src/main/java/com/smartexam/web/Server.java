@@ -8,6 +8,7 @@ import com.smartexam.dao.Database;
 import com.smartexam.dao.ExamDao;
 import com.smartexam.dao.MaterialDao;
 import com.smartexam.dao.QuestionDao;
+import com.smartexam.dao.SessionDao;
 import com.smartexam.dao.TagDao;
 import com.smartexam.dao.TopicDao;
 import com.smartexam.dao.UserDao;
@@ -38,7 +39,7 @@ public final class Server implements AutoCloseable {
     public void start(){server.start();}
     private void wire(){
         UserDao users=new UserDao(database);CourseDao courses=new CourseDao(database);TopicDao topics=new TopicDao(database);TagDao tags=new TagDao(database);QuestionDao questions=new QuestionDao(database,tags);MaterialDao materials=new MaterialDao(database);ExamDao exams=new ExamDao(database,questions);AttemptDao attempts=new AttemptDao(database);
-        SessionStore sessions=new SessionStore(users);QuestionService questionService=new QuestionService(questions,topics,courses,tags,new ExtractorFactory());
+        SessionStore sessions=new SessionStore(users,new SessionDao(database));QuestionService questionService=new QuestionService(questions,topics,courses,tags,new ExtractorFactory());
         AuthHandler auth=new AuthHandler(new AuthService(users),sessions);CourseHandler course=new CourseHandler(new CourseService(courses,topics),sessions);QuestionHandler question=new QuestionHandler(questionService,sessions);TagHandler tag=new TagHandler(tags,sessions);
         ExamService examService=new ExamService(exams,topics,new RandomExamGenerator(questions),new TopicExamGenerator(questions),new WeaknessExamGenerator(questions,attempts));ExamHandler exam=new ExamHandler(examService,new GradingService(exams,attempts),sessions);StatsHandler stats=new StatsHandler(new RecommendationService(attempts),attempts,questionService,sessions);MaterialHandler material=new MaterialHandler(questionService,questions,materials,sessions,Path.of("data/materials"));
         router.add("POST","/api/register",auth::register);router.add("POST","/api/login",auth::login);router.add("POST","/api/logout",auth::logout);router.add("GET","/api/me",auth::me);

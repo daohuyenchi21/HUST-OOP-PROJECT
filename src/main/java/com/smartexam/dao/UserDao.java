@@ -17,7 +17,7 @@ public final class UserDao {
     public Optional<User> findByUsername(String username) {
         return database.use(connection -> {
             try (PreparedStatement statement = connection.prepareStatement(
-                "SELECT * FROM users WHERE username = ?")) {
+                "SELECT * FROM users WHERE lower(username) = lower(?)")) {
                 statement.setString(1, username);
                 try (ResultSet result = statement.executeQuery()) {
                     return result.next() ? Optional.of(map(result)) : Optional.empty();
@@ -38,7 +38,25 @@ public final class UserDao {
     }
 
     public User createStudent(String username, String passwordHash) {
-        long id = database.use(connection -> {
+        long id;
+        try { id = insertStudent(username, passwordHash); }
+        catch (IllegalStateException exception) {
+            if (isUniqueViolation(exception)) throw new IllegalArgumentException("Tên đăng nhập đã tồn tại");
+            throw exception;
+        }
+        return new Student(id, username, passwordHash);
+    }
+
+    private static boolean isUniqueViolation(Throwable error) {
+        for (Throwable t = error; t != null; t = t.getCause()) {
+            if (t instanceof java.sql.SQLException sql
+                && ("23505".equals(sql.getSQLState()) || (sql.getMessage() != null && sql.getMessage().contains("UNIQUE constraint failed")))) return true;
+        }
+        return false;
+    }
+
+    private long insertStudent(String username, String passwordHash) {
+        return database.use(connection -> {
             try (PreparedStatement statement = connection.prepareStatement(
                 "INSERT INTO users(username, password_hash, role) VALUES(?, ?, 'STUDENT')",
                 Statement.RETURN_GENERATED_KEYS)) {
@@ -48,7 +66,6 @@ public final class UserDao {
                 try (ResultSet keys = statement.getGeneratedKeys()) { keys.next(); return keys.getLong(1); }
             }
         });
-        return new Student(id, username, passwordHash);
     }
 
     private User map(ResultSet result) throws java.sql.SQLException {

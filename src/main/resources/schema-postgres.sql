@@ -100,3 +100,12 @@ CREATE TABLE IF NOT EXISTS answers (
 CREATE INDEX IF NOT EXISTS idx_questions_topic_status ON questions(topic_id, status);
 CREATE INDEX IF NOT EXISTS idx_question_tags_tag ON question_tags(tag_id);
 CREATE INDEX IF NOT EXISTS idx_answers_attempt ON answers(attempt_id);
+
+CREATE TABLE IF NOT EXISTS sessions (
+    token_hash TEXT PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    expires_at TEXT NOT NULL
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_lower ON users(lower(username));
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
