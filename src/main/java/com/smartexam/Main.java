@@ -6,6 +6,6 @@ import java.nio.file.Path;
 public final class Main {
     private Main() {}
     public static void main(String[] args)throws Exception{
-        int port=Integer.parseInt(System.getenv().getOrDefault("SMARTEXAM_PORT","8080"));String database=System.getenv().getOrDefault("SMARTEXAM_DB","smartexam.db");Server server=new Server(port,database, Path.of("public"));Runtime.getRuntime().addShutdownHook(new Thread(server::close));server.start();System.out.println("SmartExam đang chạy tại http://localhost:"+port);
+        String env=System.getenv("SMARTEXAM_PORT")!=null?System.getenv("SMARTEXAM_PORT"):System.getenv().getOrDefault("PORT","8080");int port=Integer.parseInt(env);String url=System.getenv("DATABASE_URL");String database=url!=null&&!url.isBlank()?url:System.getenv().getOrDefault("SMARTEXAM_DB","smartexam.db");Server server=new Server(port,database, Path.of("public"));Runtime.getRuntime().addShutdownHook(new Thread(server::close));server.start();System.out.println("SmartExam đang chạy tại http://localhost:"+port);
     }
 }

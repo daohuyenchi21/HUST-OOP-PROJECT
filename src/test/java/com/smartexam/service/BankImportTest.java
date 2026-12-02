@@ -213,7 +213,7 @@ class BankImportTest {
             QuestionDao upgradedQuestions = new QuestionDao(upgraded, new TagDao(upgraded));
             assertEquals("Câu cũ", upgradedQuestions.findById(1).orElseThrow().getContent());
             int examQuestions = upgraded.use(c -> {
-                try (Statement s = c.createStatement(); ResultSet r = s.executeQuery("SELECT COUNT(*) FROM exam_questions")) { return r.getInt(1); }
+                try (Statement s = c.createStatement(); ResultSet r = s.executeQuery("SELECT COUNT(*) FROM exam_questions")) { r.next(); return r.getInt(1); }
             });
             assertEquals(1, examQuestions, "đề đã phát hành không được mất câu hỏi");
             QuestionService upgradedService = new QuestionService(upgradedQuestions, upgradedTopics, upgradedCourses,

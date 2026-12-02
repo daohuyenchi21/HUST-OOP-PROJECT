@@ -185,7 +185,7 @@ public final class QuestionDao implements GenericDao<Question> {
         return database.use(connection -> {
             try (PreparedStatement statement = connection.prepareStatement("SELECT COUNT(*) FROM questions WHERE status=?")) {
                 statement.setString(1, status);
-                try (ResultSet result = statement.executeQuery()) { return result.getLong(1); }
+                try (ResultSet result = statement.executeQuery()) { result.next(); return result.getLong(1); }
             }
         });
     }
@@ -249,7 +249,7 @@ public final class QuestionDao implements GenericDao<Question> {
 
     private void insertTags(Connection connection, long questionId, List<String> tags) throws java.sql.SQLException {
         try (PreparedStatement statement = connection.prepareStatement(
-            "INSERT OR IGNORE INTO question_tags(question_id,tag_id) VALUES(?,?)")) {
+            "INSERT INTO question_tags(question_id,tag_id) VALUES(?,?) ON CONFLICT DO NOTHING")) {
             for (String tag : tags) {
                 String type = tag.equalsIgnoreCase("midterm") || tag.equalsIgnoreCase("final") ? "EXAM" : "SKILL";
                 statement.setLong(1, questionId);

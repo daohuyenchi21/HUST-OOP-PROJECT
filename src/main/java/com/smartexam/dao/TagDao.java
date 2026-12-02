@@ -21,7 +21,7 @@ public final class TagDao implements GenericDao<Tag> {
     public void update(long id,String name,String type){database.use(c->{try(PreparedStatement s=c.prepareStatement("UPDATE tags SET name=?,type=? WHERE id=?")){s.setString(1,normalize(name));s.setString(2,type.toUpperCase(Locale.ROOT));s.setLong(3,id);if(s.executeUpdate()==0)throw new IllegalArgumentException("Không tìm thấy tag");return null;}});}
     public long ensure(java.sql.Connection c, String name, String type) throws java.sql.SQLException {
         String normalized=normalize(name);
-        try(PreparedStatement s=c.prepareStatement("INSERT OR IGNORE INTO tags(name,type) VALUES(?,?)")){s.setString(1,normalized);s.setString(2,type.toUpperCase(Locale.ROOT));s.executeUpdate();}
+        try(PreparedStatement s=c.prepareStatement("INSERT INTO tags(name,type) VALUES(?,?) ON CONFLICT DO NOTHING")){s.setString(1,normalized);s.setString(2,type.toUpperCase(Locale.ROOT));s.executeUpdate();}
         try(PreparedStatement s=c.prepareStatement("SELECT id FROM tags WHERE name=?")){s.setString(1,normalized);try(ResultSet r=s.executeQuery()){r.next();return r.getLong(1);}}
     }
     @Override public void delete(long id) { database.use(c -> {try(PreparedStatement s=c.prepareStatement("DELETE FROM tags WHERE id=?")){s.setLong(1,id);s.executeUpdate();return null;}}); }

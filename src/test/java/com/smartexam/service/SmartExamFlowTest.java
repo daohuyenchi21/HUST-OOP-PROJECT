@@ -30,7 +30,11 @@ class SmartExamFlowTest {
     @TempDir Path tempDir;
 
     @Test void importsGeneratesAndGradesACompleteExam() throws Exception {
-        try (Database database = new Database(tempDir.resolve("flow.db").toString())) {
+        runFlow(new Database(tempDir.resolve("flow.db").toString()));
+    }
+
+    static void runFlow(Database db) throws Exception {
+        try (Database database = db) {
             TagDao tags = new TagDao(database);
             TopicDao topics = new TopicDao(database);
             QuestionDao questions = new QuestionDao(database, tags);

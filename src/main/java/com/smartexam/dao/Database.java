@@ -1,9 +1,13 @@
 package com.smartexam.dao;
 
 import com.smartexam.util.Password;
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
+import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -16,59 +20,130 @@ public final class Database implements AutoCloseable {
     @FunctionalInterface
     public interface SqlWork<T> { T run(Connection connection) throws SQLException; }
 
+    private final boolean postgres;
     private final Connection connection;
+    private final HikariDataSource pool;
+    private final ThreadLocal<Connection> active = new ThreadLocal<>();
 
-    public Database(String path) {
+    public static boolean isPostgres(String target) {
+        return target.startsWith("postgres://") || target.startsWith("postgresql://") || target.startsWith("jdbc:postgresql:");
+    }
+
+    /** Neon/Render cấp chuỗi dạng postgresql://user:pass@host/db?sslmode=require; JDBC cần tách user/pass ra riêng. */
+    static HikariConfig hikariConfig(String target) {
+        HikariConfig config = new HikariConfig();
+        if (target.startsWith("jdbc:postgresql:")) {
+            config.setJdbcUrl(target);
+        } else {
+            URI uri = URI.create(target);
+            if (uri.getHost() == null) throw new IllegalArgumentException("DATABASE_URL không hợp lệ");
+            String info = uri.getRawUserInfo();
+            if (info != null) {
+                String[] pair = info.split(":", 2);
+                config.setUsername(URLDecoder.decode(pair[0], StandardCharsets.UTF_8));
+                if (pair.length == 2) config.setPassword(URLDecoder.decode(pair[1], StandardCharsets.UTF_8));
+            }
+            StringBuilder query = new StringBuilder();
+            if (uri.getRawQuery() != null) {
+                for (String part : uri.getRawQuery().split("&")) {
+                    if (part.isEmpty() || part.startsWith("channel_binding=")) continue; // pgjdbc không nhận tham số này
+                    query.append(query.length() == 0 ? '?' : '&').append(part);
+                }
+            }
+            config.setJdbcUrl("jdbc:postgresql://" + uri.getHost() + ":" + (uri.getPort() < 0 ? 5432 : uri.getPort())
+                + (uri.getRawPath() == null ? "" : uri.getRawPath()) + query);
+        }
+        config.setMaximumPoolSize(Integer.parseInt(System.getenv().getOrDefault("SMARTEXAM_DB_POOL", "5")));
+        config.setConnectionTimeout(30_000);      // Neon thức dậy từ scale-to-zero mất vài giây
+        config.setInitializationFailTimeout(60_000);
+        config.setMaxLifetime(300_000);
+        config.setPoolName("smartexam");
+        return config;
+    }
+
+    public Database(String target) {
+        postgres = isPostgres(target);
         try {
-            connection = DriverManager.getConnection("jdbc:sqlite:" + path);
-            try (Statement statement = connection.createStatement()) {
-                statement.execute("PRAGMA foreign_keys = ON");
-                statement.execute("PRAGMA busy_timeout = 5000");
+            if (postgres) {
+                pool = new HikariDataSource(hikariConfig(target));
+                connection = null;
+            } else {
+                pool = null;
+                connection = DriverManager.getConnection("jdbc:sqlite:" + target);
+                try (Statement statement = connection.createStatement()) {
+                    statement.execute("PRAGMA foreign_keys = ON");
+                    statement.execute("PRAGMA busy_timeout = 5000");
+                }
             }
             initialize();
-            migrate();
+            if (!postgres) migrate();
             seed();
         } catch (SQLException | IOException exception) {
-            throw new IllegalStateException("Không thể khởi tạo SQLite", exception);
+            throw new IllegalStateException("Không thể khởi tạo cơ sở dữ liệu", exception);
         }
     }
 
-    public synchronized <T> T use(SqlWork<T> work) {
-        try {
-            return work.run(connection);
+    public boolean isPostgres() { return postgres; }
+
+    public <T> T use(SqlWork<T> work) {
+        if (!postgres) {
+            synchronized (this) { return run(work, connection); }
+        }
+        Connection current = active.get();
+        if (current != null) return run(work, current);
+        try (Connection c = pool.getConnection()) {
+            return run(work, c);
         } catch (SQLException exception) {
             throw new IllegalStateException("Lỗi truy cập cơ sở dữ liệu", exception);
         }
     }
 
-    public synchronized <T> T transaction(SqlWork<T> work) {
+    public <T> T transaction(SqlWork<T> work) {
+        if (!postgres) {
+            synchronized (this) { return transactionOn(work, connection, false); }
+        }
+        Connection current = active.get();
+        if (current != null) return run(work, current);
+        try (Connection c = pool.getConnection()) {
+            active.set(c);
+            try { return transactionOn(work, c, true); } finally { active.remove(); }
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Lỗi truy cập cơ sở dữ liệu", exception);
+        }
+    }
+
+    private static <T> T run(SqlWork<T> work, Connection c) {
         try {
-            boolean autoCommit = connection.getAutoCommit();
-            connection.setAutoCommit(false);
+            return work.run(c);
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Lỗi truy cập cơ sở dữ liệu", exception);
+        }
+    }
+
+    private static <T> T transactionOn(SqlWork<T> work, Connection c, boolean restoreAutoCommit) {
+        try {
+            boolean autoCommit = c.getAutoCommit();
+            c.setAutoCommit(false);
             try {
-                T result = work.run(connection);
-                connection.commit();
+                T result = work.run(c);
+                c.commit();
                 return result;
             } catch (SQLException | RuntimeException exception) {
-                connection.rollback();
+                c.rollback();
                 throw exception;
             } finally {
-                connection.setAutoCommit(autoCommit);
+                c.setAutoCommit(autoCommit);
             }
         } catch (SQLException exception) {
-            throw new IllegalStateException("Giao dịch SQLite thất bại", exception);
+            throw new IllegalStateException("Giao dịch cơ sở dữ liệu thất bại", exception);
         }
     }
 
     private void initialize() throws IOException, SQLException {
-        try (InputStream stream = Database.class.getResourceAsStream("/schema.sql")) {
-            if (stream == null) throw new IOException("Thiếu schema.sql");
+        try (InputStream stream = Database.class.getResourceAsStream(postgres ? "/schema-postgres.sql" : "/schema.sql")) {
+            if (stream == null) throw new IOException("Thiếu file schema");
             String schema = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
-            try (Statement statement = connection.createStatement()) {
-                for (String sql : schema.split(";")) {
-                    if (!sql.isBlank()) statement.execute(sql);
-                }
-            }
+            executeScript(schema);
         }
     }
 
@@ -179,8 +254,18 @@ public final class Database implements AutoCloseable {
         try (Statement statement = connection.createStatement()) { statement.execute(sql); }
     }
 
-    private void seed() throws SQLException {
-        if (count("users") == 0) {
+    private void executeScript(String script) throws SQLException {
+        for (String sql : script.split(";")) {
+            if (sql.isBlank()) continue;
+            if (postgres) use(c -> { try (Statement statement = c.createStatement()) { statement.execute(sql); } return null; });
+            else execute(sql);
+        }
+    }
+
+    private void seed() { use(c -> { seed(c); return null; }); }
+
+    private void seed(Connection connection) throws SQLException {
+        if (count(connection, "users") == 0) {
             String password = System.getenv().getOrDefault("SMARTEXAM_ADMIN_PASSWORD", "admin123");
             try (PreparedStatement statement = connection.prepareStatement(
                 "INSERT INTO users(username, password_hash, role) VALUES(?, ?, 'ADMIN')")) {
@@ -189,7 +274,7 @@ public final class Database implements AutoCloseable {
                 statement.executeUpdate();
             }
         }
-        if (count("courses") == 0) {
+        if (count(connection, "courses") == 0) {
             long courseId;
             try (PreparedStatement statement = connection.prepareStatement(
                 "INSERT INTO courses(name, code) VALUES(?, ?)", Statement.RETURN_GENERATED_KEYS)) {
@@ -215,7 +300,7 @@ public final class Database implements AutoCloseable {
                 statement.executeBatch();
             }
         }
-        if (count("tags") == 0) {
+        if (count(connection, "tags") == 0) {
             try (PreparedStatement statement = connection.prepareStatement(
                 "INSERT INTO tags(name, type) VALUES(?, ?)")) {
                 String[][] tags = {{"midterm", "EXAM"}, {"final", "EXAM"},
@@ -230,15 +315,17 @@ public final class Database implements AutoCloseable {
         }
     }
 
-    private long count(String table) throws SQLException {
+    private long count(Connection connection, String table) throws SQLException {
         try (Statement statement = connection.createStatement();
              ResultSet result = statement.executeQuery("SELECT COUNT(*) FROM " + table)) {
+            result.next();
             return result.getLong(1);
         }
     }
 
     @Override
     public synchronized void close() {
+        if (pool != null) { pool.close(); return; }
         try { connection.close(); } catch (SQLException ignored) { }
     }
 }
