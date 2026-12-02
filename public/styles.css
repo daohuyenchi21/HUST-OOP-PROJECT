@@ -181,3 +181,7 @@ pre.code { margin: 10px 0; padding: 12px 14px; overflow-x: auto; white-space: pr
 .tutorial-text { white-space: pre-wrap; }
 .issues { margin: 8px 0 0; padding-left: 20px; }
 .issues li { margin: 3px 0; }
+.option.correct { border-color: var(--teal); background: #e9f4f1; }
+.option.wrong { border-color: var(--coral); background: #faece9; }
+.question-card .message { margin: 16px 0 0; }
+

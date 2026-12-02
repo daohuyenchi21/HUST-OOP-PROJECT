@@ -64,6 +64,7 @@ function nav() {
     ["exams", "/exams.html", "Đề thi"]
   ];
   if (me.role === "ADMIN") links.splice(2, 0, ["bank", "/bank.html", "Ngân hàng"], ["exam-new", "/exam-new.html", "Tạo đề"]);
+  else links.push(["review", "/exam-take.html?mode=review", "Cần làm lại"]);
   document.querySelector("#nav").innerHTML = `
     <header class="topbar">
       <a class="brand" href="/dashboard.html">Smart<span>Exam</span></a>
@@ -80,7 +81,7 @@ function examTable(exams) {
   if (!exams.length) return `<div class="empty">Chưa có đề thi nào được Admin phát hành.</div>`;
   return `<div class="table-wrap"><table><thead><tr><th>Đề thi</th><th>Số câu</th><th>Thời gian</th><th>Trạng thái</th><th></th></tr></thead><tbody>${exams.map(exam => {
     const status = me.role === "ADMIN" ? `<span class="badge">Đã phát hành</span>` : exam.attemptId ? `<span class="badge">Đã nộp · ${exam.score.toFixed(2)} điểm</span>` : `<span class="badge pending">Chưa làm</span>`;
-    const actions = me.role === "ADMIN" ? `<a class="btn small secondary" href="/exam-take.html?id=${exam.id}">Xem trước</a>` : `${exam.attemptId ? `<a class="btn small secondary" href="/result.html?attemptId=${exam.attemptId}">Xem kết quả</a>` : ""}<a class="btn small" href="/exam-take.html?id=${exam.id}">${exam.attemptId ? "Làm lại" : "Làm bài"}</a>`;
+    const actions = me.role === "ADMIN" ? `<a class="btn small secondary" href="/exam-take.html?id=${exam.id}">Xem trước</a>` : `${exam.attemptId ? `<a class="btn small secondary" href="/result.html?attemptId=${exam.attemptId}">Xem kết quả</a>` : ""}<a class="btn small secondary" href="/exam-take.html?id=${exam.id}&mode=practice">Ôn tập</a><a class="btn small" href="/exam-take.html?id=${exam.id}&mode=exam">${exam.attemptId ? "Thi lại" : "Thi"}</a>`;
     return `<tr><td><strong>${escapeHtml(exam.title)}</strong><div class="muted">Tạo ngày ${new Date(exam.createdAt).toLocaleDateString("vi-VN")}</div></td><td>${exam.questionCount}</td><td>${Math.round(exam.timeLimitSec / 60)} phút</td><td>${status}</td><td><div style="display:flex;gap:7px;flex-wrap:wrap">${actions}</div></td></tr>`;
   }).join("")}</tbody></table></div>`;
 }
@@ -242,30 +243,64 @@ async function examNewPage() {
 }
 
 async function examTakePage() {
-  const examId = new URLSearchParams(location.search).get("id");
-  if (!examId) throw new Error("Thiếu mã đề");
-  const data = await api(`/api/exams/${examId}`);
-  const adminPreview = me.role === "ADMIN";
-  const answers = new Map(); let current = 0; let submitting = false;
-  const storageKey = `smartexam:deadline:${examId}`;
-  let deadline = adminPreview ? 0 : Number(sessionStorage.getItem(storageKey));
-  if (!adminPreview && !deadline) { deadline = Date.now() + data.exam.timeLimitSec * 1000; sessionStorage.setItem(storageKey, deadline); }
+  const params = new URLSearchParams(location.search);
+  const examId = params.get("id");
+  const admin = me.role === "ADMIN";
+  const mode = admin ? "preview" : (params.get("mode") || "exam");
+  const practice = mode === "practice" || mode === "review";
+  const timed = mode === "exam";
+  let data;
+  if (mode === "review") {
+    const questions = await api("/api/review-set");
+    if (!questions.length) { document.querySelector("#exam-take").innerHTML = `<div class="panel empty">Chưa có câu nào cần làm lại. Câu làm sai hoặc câu bạn đánh dấu sẽ xuất hiện ở đây.</div><a class="btn secondary" href="/exams.html">Về danh sách đề</a>`; return; }
+    data = { exam: { title: "Câu hỏi cần làm lại", examType: "REVIEW" }, questions };
+  } else {
+    if (!examId) throw new Error("Thiếu mã đề");
+    data = await api(`/api/exams/${examId}`);
+  }
+  const flagged = new Set(admin ? [] : (await api("/api/review-set")).filter(item => item.flagged).map(item => item.id));
+  let deadline = 0;
+  if (timed) {
+    const started = await api("/api/attempts/start", { method: "POST", body: JSON.stringify({ examId: Number(examId) }) });
+    deadline = Date.now() + (Date.parse(started.expiresAt) - Date.parse(started.serverNow));
+  }
+  const answers = new Map(); const checked = new Map(); let current = 0; let submitting = false;
+  const label = { preview: "Xem trước · ", practice: "Ôn tập · ", review: "Làm lại · ", exam: "Thi · " }[mode];
   const host = document.querySelector("#exam-take");
-  host.innerHTML = `<header class="page-head"><div><span class="eyebrow">${adminPreview ? "Xem trước · " : ""}${escapeHtml(data.exam.examType)}</span><h1>${escapeHtml(data.exam.title)}</h1></div></header><div class="exam-layout"><aside class="panel exam-sidebar">${adminPreview ? "" : `<div id="timer" class="timer"></div>`}<div class="question-nav" id="question-nav"></div>${adminPreview ? `<a class="btn secondary" href="/exams.html" style="width:100%;margin-top:16px">Về danh sách</a>` : `<button class="btn" id="submit-exam" style="width:100%;margin-top:16px">Nộp bài</button>`}</aside><section id="question"></section></div>`;
-  const isDone = question => { const value = answers.get(question.id); return question.qtype === "MCQ" ? Number.isInteger(value) : Array.isArray(value) && value.every(item => typeof item === "boolean"); };
+  const side = timed
+    ? `<div id="timer" class="timer"></div><div class="question-nav" id="question-nav"></div><button class="btn" id="submit-exam" style="width:100%;margin-top:16px">Nộp bài</button>`
+    : `<div class="question-nav" id="question-nav"></div><a class="btn secondary" href="${mode === "review" ? "/dashboard.html" : "/exams.html"}" style="width:100%;margin-top:16px">${admin ? "Về danh sách" : "Kết thúc"}</a>`;
+  host.innerHTML = `<header class="page-head"><div><span class="eyebrow">${label}${escapeHtml(data.exam.examType)}</span><h1>${escapeHtml(data.exam.title)}</h1></div></header><div class="exam-layout"><aside class="panel exam-sidebar">${side}</aside><section id="question"></section></div>`;
+  const isDone = question => { if (checked.has(question.id)) return true; const value = answers.get(question.id); return question.qtype === "MCQ" ? Number.isInteger(value) : Array.isArray(value) && value.every(item => typeof item === "boolean"); };
+  const isAnswered = question => { const value = answers.get(question.id); return question.qtype === "MCQ" ? Number.isInteger(value) : Array.isArray(value) && value.every(item => typeof item === "boolean"); };
   const renderNav = () => { document.querySelector("#question-nav").innerHTML = data.questions.map((question,index) => `<button class="${index === current ? "current" : ""} ${isDone(question) ? "done" : ""}" data-index="${index}">${index+1}</button>`).join(""); document.querySelectorAll("#question-nav button").forEach(button => button.addEventListener("click", () => { current=Number(button.dataset.index); render(); })); };
+  const feedback = (question, result) => {
+    const full = result.score >= 1;
+    const correct = question.qtype === "MCQ" ? `Đáp án đúng: ${"ABCD"[result.correctAnswer]}` : `Đáp án đúng: ${result.correctAnswer.map((value, index) => `${String.fromCharCode(97 + index)}. ${value ? "Đúng" : "Sai"}`).join(" · ")}`;
+    const notes = [["Phân tích", result.analysis], ["Lời giải", result.solution]].filter(([, text]) => text).map(([title, text]) => `<div class="tutorial-text"><strong>${title}</strong><br>${richText(text)}</div>`).join("");
+    const setNote = result.inReviewSet ? "Câu này đang nằm trong tập cần làm lại." : "Câu này không còn trong tập cần làm lại.";
+    return `<div class="message show ${full ? "" : "error"}" id="feedback"><strong>${full ? "Đúng" : "Chưa đúng"} · ${result.score.toFixed(2)} điểm</strong><div>${escapeHtml(correct)}</div>${notes}<div class="muted">${setNote}</div></div>`;
+  };
   const render = () => {
-    const question = data.questions[current]; const value = answers.get(question.id);
+    const question = data.questions[current]; const value = answers.get(question.id); const done = checked.get(question.id);
+    const lock = done ? "disabled" : "";
     let choices;
-    if (question.qtype === "MCQ") choices = question.options.map((option,index) => `<label class="option"><input type="radio" name="answer" value="${index}" ${value === index ? "checked" : ""}><strong>${"ABCD"[index]}.</strong><span>${richText(option)}</span></label>`).join("");
-    else { const selected = value || [null,null,null,null]; choices = `<div class="tf-grid"><strong>Mệnh đề</strong><strong class="choice">Đúng</strong><strong class="choice">Sai</strong>${question.statements.map((statement,index) => `<span>${String.fromCharCode(97+index)}. ${richText(statement)}</span><label class="choice"><input type="radio" name="tf-${index}" value="true" ${selected[index] === true ? "checked" : ""}></label><label class="choice"><input type="radio" name="tf-${index}" value="false" ${selected[index] === false ? "checked" : ""}></label>`).join("")}</div>`; }
-    document.querySelector("#question").innerHTML = `<article class="question-card"><div style="display:flex;justify-content:space-between"><span class="badge ${question.qtype === "TF" ? "tf" : ""}">${question.qtype}</span><span class="muted">Câu ${current+1} / ${data.questions.length}</span></div><div class="question-content">${richText(question.content)}</div>${choices}<div class="exam-actions"><button class="btn secondary" id="prev" ${current===0?"disabled":""}>← Trước</button><button class="btn" id="next" ${current===data.questions.length-1?"disabled":""}>Tiếp →</button></div></article>`;
-    document.querySelectorAll('input[name="answer"]').forEach(input => input.addEventListener("change", () => { answers.set(question.id,Number(input.value));renderNav(); }));
-    document.querySelectorAll('input[name^="tf-"]').forEach(input => input.addEventListener("change", () => { const index=Number(input.name.split("-")[1]);const currentValue=answers.get(question.id)||[null,null,null,null];currentValue[index]=input.value==="true";answers.set(question.id,currentValue);renderNav(); }));
+    if (question.qtype === "MCQ") choices = question.options.map((option,index) => { const mark = done ? (index === done.correctAnswer ? " correct" : value === index ? " wrong" : "") : ""; return `<label class="option${mark}"><input type="radio" name="answer" value="${index}" ${value === index ? "checked" : ""} ${lock}><strong>${"ABCD"[index]}.</strong><span>${richText(option)}</span></label>`; }).join("");
+    else { const selected = value || [null,null,null,null]; choices = `<div class="tf-grid"><strong>Mệnh đề</strong><strong class="choice">Đúng</strong><strong class="choice">Sai</strong>${question.statements.map((statement,index) => `<span>${String.fromCharCode(97+index)}. ${richText(statement)}</span><label class="choice"><input type="radio" name="tf-${index}" value="true" ${selected[index] === true ? "checked" : ""} ${lock}></label><label class="choice"><input type="radio" name="tf-${index}" value="false" ${selected[index] === false ? "checked" : ""} ${lock}></label>`).join("")}</div>`; }
+    const flagButton = admin ? "" : `<button class="btn small secondary" id="flag" type="button">${flagged.has(question.id) ? "★ Đã đánh dấu" : "☆ Đánh dấu làm lại"}</button>`;
+    const checkButton = practice && !done ? `<button class="btn" id="check" ${isAnswered(question) ? "" : "disabled"}>Kiểm tra</button>` : "";
+    document.querySelector("#question").innerHTML = `<article class="question-card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span class="badge ${question.qtype === "TF" ? "tf" : ""}">${question.qtype}</span><span class="muted">Câu ${current+1} / ${data.questions.length}</span>${flagButton}</div><div class="question-content">${richText(question.content)}</div>${choices}${done ? feedback(question, done) : ""}<div class="exam-actions"><button class="btn secondary" id="prev" ${current===0?"disabled":""}>← Trước</button>${checkButton}<button class="btn" id="next" ${current===data.questions.length-1?"disabled":""}>Tiếp →</button></div></article>`;
+    const touched = () => { renderNav(); const check = document.querySelector("#check"); if (check) check.disabled = !isAnswered(question); };
+    document.querySelectorAll('input[name="answer"]').forEach(input => input.addEventListener("change", () => { answers.set(question.id,Number(input.value));touched(); }));
+    document.querySelectorAll('input[name^="tf-"]').forEach(input => input.addEventListener("change", () => { const index=Number(input.name.split("-")[1]);const currentValue=answers.get(question.id)||[null,null,null,null];currentValue[index]=input.value==="true";answers.set(question.id,currentValue);touched(); }));
+    const flag = document.querySelector("#flag");
+    if (flag) flag.addEventListener("click", async () => { const next = !flagged.has(question.id); try { await api(`/api/review-set/${question.id}`, { method: "PUT", body: JSON.stringify({ flagged: next }) }); if (next) flagged.add(question.id); else flagged.delete(question.id); flag.textContent = next ? "★ Đã đánh dấu" : "☆ Đánh dấu làm lại"; } catch (error) { alert(error.message); } });
+    const check = document.querySelector("#check");
+    if (check) check.addEventListener("click", async () => { check.disabled = true; try { checked.set(question.id, await api("/api/practice/check", { method: "POST", body: JSON.stringify({ questionId: question.id, selected: answers.get(question.id) }) })); render(); } catch (error) { check.disabled = false; alert(error.message); } });
     document.querySelector("#prev").addEventListener("click",()=>{if(current>0){current--;render();}});document.querySelector("#next").addEventListener("click",()=>{if(current<data.questions.length-1){current++;render();}});renderNav();
   };
-  const submit = async auto => { if(submitting)return;if(!auto&&!confirm(`Nộp bài với ${[...answers.keys()].length}/${data.questions.length} câu đã trả lời?`))return;submitting=true;try{const payload={examId:Number(examId),answers:[...answers.entries()].map(([questionId,selected])=>({questionId,selected}))};const result=await api("/api/attempts",{method:"POST",body:JSON.stringify(payload)});sessionStorage.removeItem(storageKey);sessionStorage.setItem("smartexam:last-result",JSON.stringify(result));location.href="/result.html";}catch(error){submitting=false;alert(error.message);}};
-  if (!adminPreview) {
+  const submit = async auto => { if(submitting)return;if(!auto&&!confirm(`Nộp bài với ${[...answers.keys()].length}/${data.questions.length} câu đã trả lời?`))return;submitting=true;try{const payload={examId:Number(examId),answers:[...answers.entries()].map(([questionId,selected])=>({questionId,selected}))};const result=await api("/api/attempts",{method:"POST",body:JSON.stringify(payload)});sessionStorage.setItem("smartexam:last-result",JSON.stringify(result));location.href="/result.html";}catch(error){submitting=false;alert(error.message);if(/hết giờ/i.test(error.message))location.href="/exams.html";}};
+  if (timed) {
     document.querySelector("#submit-exam").addEventListener("click",()=>submit(false));
     const updateTimer=()=>{const remaining=Math.max(0,deadline-Date.now());const minutes=Math.floor(remaining/60000),seconds=Math.floor((remaining%60000)/1000);document.querySelector("#timer").textContent=`${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;if(remaining<=0){clearInterval(timer);submit(true);}};const timer=setInterval(updateTimer,1000);updateTimer();
   }
@@ -286,7 +321,16 @@ async function resultPage() {
     ];
     return `<div class="tutorial" data-tutorial>${steps.map(([title,content],step) => `<section class="tutorial-step"><button class="tutorial-trigger" type="button" data-step="${step}" aria-expanded="false" ${step === 0 ? "" : "disabled"}><span class="tutorial-number">${step + 1}</span><span>${title}</span></button><div class="tutorial-content" hidden><div class="tutorial-text">${richText(content)}</div></div></section>`).join("")}</div>`;
   };
-  document.querySelector("#result").innerHTML = `<section class="score-band"><div class="score-number">${data.attempt.score.toFixed(2)}</div><div><strong>${percent}% · ${data.maxScore} điểm tối đa</strong><div class="muted">${new Date(data.attempt.submittedAt).toLocaleString("vi-VN")}</div></div></section>${data.results.map((item,index) => `<details class="result-item" ${index===0?"open":""}><summary>Câu ${index+1} · ${item.score.toFixed(2)} điểm</summary><div class="result-body"><div class="question-content">${richText(item.content)}</div>${tutorial(item)}</div></details>`).join("")}`;
+  document.querySelector("#result").innerHTML = `<section class="score-band"><div class="score-number">${data.attempt.score.toFixed(2)}</div><div><strong>${percent}% · ${data.maxScore} điểm tối đa</strong><div class="muted">${new Date(data.attempt.submittedAt).toLocaleString("vi-VN")}</div></div></section>${data.results.map((item,index) => `<details class="result-item" ${index===0?"open":""}><summary>Câu ${index+1} · ${item.score.toFixed(2)} điểm</summary><div class="result-body"><div class="question-content">${richText(item.content)}</div>${me.role === "ADMIN" ? "" : `<button class="btn small secondary" type="button" data-flag="${item.questionId}"></button>`}${tutorial(item)}</div></details>`).join("")}`;
+  if (me.role !== "ADMIN") {
+    const flagged = new Set((await api("/api/review-set")).filter(item => item.flagged).map(item => item.id));
+    document.querySelectorAll("[data-flag]").forEach(button => {
+      const id = Number(button.dataset.flag);
+      const paint = () => { button.textContent = flagged.has(id) ? "★ Đã đánh dấu" : "☆ Đánh dấu làm lại"; };
+      paint();
+      button.addEventListener("click", async () => { const next = !flagged.has(id); try { await api(`/api/review-set/${id}`, { method: "PUT", body: JSON.stringify({ flagged: next }) }); if (next) flagged.add(id); else flagged.delete(id); paint(); } catch (error) { alert(error.message); } });
+    });
+  }
   document.querySelectorAll("[data-tutorial]").forEach(group => {
     const buttons = [...group.querySelectorAll(".tutorial-trigger")];
     buttons.forEach((button, step) => button.addEventListener("click", () => {
