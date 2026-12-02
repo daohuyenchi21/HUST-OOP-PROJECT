@@ -6,7 +6,7 @@
 ## 1. Ràng buộc đã chốt
 
 1. **Java thuần:** không Spring Boot. JDK 17+ + `com.sun.net.httpserver.HttpServer` built-in.
-2. **DB:** SQLite file `smartexam.db` – 0 cài đặt, demo local.
+2. **DB:** SQLite file `smartexam.db` cho dev/test; production dùng Postgres (Neon) – xem mục 12.
 3. **Thời gian:** 5-6 tuần, demo `http://localhost:8080`.
 4. **AI/OCR:** không làm. Chỉ feed file chuẩn `.json` (khuyến nghị) hoặc `.txt` cũ (MCQ 4 đáp án + TF cụm 4 ý a-d).
 5. **App:** website, frontend HTML/CSS/JS thuần gọi JSON API Java.
@@ -310,3 +310,94 @@ sinh đề 20 câu 65/35 <2s -> đề xuất hiện cho Student -> Student làm 
 - SQLite lock -> 1 connection + synchronized DAO.
 - Handler lẫn logic -> Handler chỉ parse JSON + gọi Service.
 - Nhập tutorial 4 nấc tốn công -> MVP chỉ bắt buộc solution.
+
+## 12. Giai đoạn 2 (nhánh `03-12-2026`): Neon, chế độ ôn tập/thi, tập "cần làm lại", 10 đề cuối kỳ
+
+Giai đoạn này **mở rộng** các ràng buộc ở mục 1: DB production chuyển sang Postgres
+(Neon), SQLite chỉ còn cho dev/test.
+
+### 12.1 Phát hiện từ việc đọc code hiện tại
+
+1. Phiên đăng nhập nằm trong RAM (`SessionStore`) → mất khi Render Free ngủ/restart. Chuyển sang bảng `sessions`.
+2. Giờ làm bài chỉ tính ở trình duyệt, `started_at == submitted_at` → cần server giữ mốc hết hạn.
+3. Không tách frontend sang GitHub Pages: cookie phải thành cross-site (`SameSite=None` + CORS), nhiều
+   trình duyệt chặn. Java server phục vụ luôn frontend (cùng origin).
+4. Mật khẩu admin mặc định `admin123` → khi chạy production bắt buộc đặt `SMARTEXAM_ADMIN_PASSWORD`
+   khác mặc định, nếu không app từ chối khởi động.
+5. `data/materials/` là đĩa tạm trên Render Free (mất khi restart). Câu hỏi đã được trích vào DB lúc upload nên không mất dữ liệu.
+
+### 12.2 Chuyển sang Neon (Postgres)
+
+- Hai dialect chọn bằng biến môi trường: `DATABASE_URL` (Postgres) hoặc `SMARTEXAM_DB` (SQLite, mặc định). 52 test hiện có
+  tiếp tục chạy trên SQLite; có profile test tùy chọn chạy trên Neon branch (`TEST_DATABASE_URL`).
+- `Database`: Postgres dùng pool HikariCP (~5 kết nối, chuỗi `-pooler`, `sslmode=require`) + retry khi Neon
+  thức dậy từ scale-to-zero (query đầu ~0.5–2 giây). SQLite giữ một connection tuần tự hóa.
+- Schema tách `schema-sqlite.sql` / `schema-postgres.sql` (`AUTOINCREMENT` → `GENERATED ... AS IDENTITY`).
+  `INSERT OR IGNORE` → `ON CONFLICT DO NOTHING` (chạy được cả hai). `migrate()` (PRAGMA, `sqlite_master`) chỉ chạy với SQLite.
+- Không viết tool copy dữ liệu: Postgres mới → seed admin → nhập lại `data/banks/**/*.json` (nguồn gốc) → duyệt.
+- Deploy: `Dockerfile` nhiều tầng (Maven → JRE 17), Render Web Service Free, đọc `PORT` + `DATABASE_URL`, bind `0.0.0.0`.
+- **Kết nối Neon chỉ cần connection string**, không cần API key: Neon Console → Connect → chọn *Pooled connection* →
+  chép chuỗi dạng `postgresql://user:pass@ep-xxx-pooler.region.aws.neon.tech/neondb?sslmode=require`, đặt làm biến môi
+  trường `DATABASE_URL` trên Render (và trong shell khi chạy local). Không commit chuỗi này vào git.
+
+### 12.3 Định nghĩa user và cách ly dữ liệu
+
+- Tên đăng nhập chuẩn hóa chữ thường (`Alice` = `alice`); đăng ký trùng (kể cả đồng thời) trả 400, không phải 500.
+- Phiên lưu DB (`sessions`: hash token, `user_id`, `expires_at`); không lưu token thô.
+- Mọi trạng thái cá nhân khóa theo `user_id` lấy từ phiên, không bao giờ từ body/URL của request.
+- Đã đúng từ trước và giữ nguyên: stats/review chỉ chủ sở hữu hoặc admin; admin không nộp bài; đề chỉ xem được khi do admin tạo.
+
+### 12.4 Tập "Câu hỏi cần làm lại" (logic đã chốt)
+
+Bảng `user_question_state(user_id, question_id, flagged, wrong_pending, updated_at)`, khóa chính `(user_id, question_id)`.
+
+- `flagged`: người dùng tự bấm nút đánh dấu (công tắc bật/tắt), **bám dính** cho tới khi tự bỏ đánh dấu.
+- `wrong_pending`: tự động. Chấm sai → bật; chấm đúng → tắt.
+- Câu thuộc tập khi `flagged OR wrong_pending`. Cả hai false → xóa dòng ("pop").
+- **Đúng** = điểm đầy đủ 1.0 (câu TF đúng 3/4 = 0.5 vẫn tính là sai). Bỏ trống/hết giờ = sai.
+- Quy tắc cập nhật áp dụng cho **mọi lần chấm ở mọi chế độ** (một quy tắc duy nhất).
+- Làm đúng mà vẫn đang `flagged` → giữ trong tập. Làm đúng và không `flagged` → pop. Làm sai → giữ/thêm.
+- Mỗi (user, câu) một dòng. Câu bị xóa → xóa khỏi tập (FK cascade). Câu không còn `APPROVED` → ẩn khỏi phiên làm lại.
+
+### 12.5 Hai chế độ làm bài
+
+| | Ôn tập (`PRACTICE`) | Thi (`EXAM`) |
+|---|---|---|
+| Giờ | không | server giữ `expires_at`; nộp trễ quá 30 giây → 409, lượt làm `EXPIRED` |
+| Phản hồi | chấm từng câu, hiện giải thích ngay | chỉ chấm khi nộp |
+| Điểm | không vào lịch sử điểm | tính điểm, vào lịch sử |
+| Ảnh hưởng | cập nhật tập "cần làm lại" + thống kê chủ đề | như ôn tập |
+
+"Làm lại câu cần ôn" là phiên động lấy từ tập của chính user, dùng chế độ ôn tập.
+Schema: thêm `attempts.mode`, `attempts.status` (`IN_PROGRESS`/`SUBMITTED`/`EXPIRED`), `attempts.expires_at`.
+
+### 12.6 API bổ sung (dự kiến)
+
+| Method | Endpoint | Quyền | Mô tả |
+|---|---|---|---|
+| POST | /api/attempts/start {examId, mode} | student | tạo lượt làm, trả `attemptId`, `expiresAt` (chế độ thi) |
+| POST | /api/practice/check {questionId, selected} | student | chấm 1 câu + giải thích, cập nhật tập |
+| PUT | /api/review-set/:questionId {flagged} | student | bật/tắt đánh dấu |
+| GET | /api/review-set | student | danh sách câu cần làm lại của chính mình |
+
+### 12.7 10 đề cuối kỳ OOP
+
+Ngân hàng OOP ~167 câu (87 trong `data/banks/IT3100-oop` + 80 trong `data/samples`); topic OOP-01 và OOP-12 chưa có câu.
+Bộ chọn theo blueprint: chia theo topic, cân bằng độ khó và 65/35 MCQ/TF, ưu tiên câu ít được dùng nhất để giảm trùng
+giữa các đề. Mặc định 30 câu / 45 phút, dùng mọi topic có câu. Kèm bảng trùng lặp giữa các đề để duyệt.
+Các câu OOP được duyệt `APPROVED` hàng loạt bởi admin trước khi tạo đề.
+
+### 12.8 Kiểm thử hai user (`MultiUserIsolationTest`)
+
+alice/bob cùng làm một đề, nộp song song: điểm và lượt làm tách biệt. alice đánh dấu/làm sai không làm đổi tập của bob.
+alice làm đúng câu chỉ `wrong_pending` → pop; câu đang `flagged` → vẫn giữ. bob đọc stats/review/tập của alice → 403.
+Hết giờ → 409. Tên trùng khác hoa/thường bị từ chối. Phiên còn nguyên sau khi tạo lại `SessionStore`.
+
+### 12.9 Thứ tự thực hiện
+
+1. Commit thay đổi đang treo (`app.js` nhiều file, `pom.xml`, ngân hàng IT3100/IT3080, docs).
+2. Trừu tượng hóa DB (HikariCP, dialect, schema Postgres), chạy lại 52 test.
+3. Bảng `sessions`, chuẩn hóa user, siết khởi động admin.
+4. Chế độ ôn tập/thi + `user_question_state` + API + UI.
+5. Bộ chọn blueprint, tạo và duyệt 10 đề.
+6. `MultiUserIsolationTest`, Dockerfile, hướng dẫn deploy Render + Neon.
