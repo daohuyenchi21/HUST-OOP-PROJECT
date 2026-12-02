@@ -1,0 +1,1095 @@
+{
+  "course": "IT3100",
+  "source": "SmartExam – câu bổ sung cho các chương OOP còn thiếu (12/2026), cần nhóm rà soát",
+  "count": 44,
+  "questions": [
+    {
+      "id": "oop-add-01",
+      "topic": "OOP-01-TongQuan",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Trong lập trình hướng đối tượng, một đối tượng gồm những thành phần nào?",
+      "options": [
+        "Chỉ có dữ liệu",
+        "Chỉ có các hàm xử lý",
+        "Trạng thái (thuộc tính) và hành vi (phương thức)",
+        "Tên lớp và tên gói"
+      ],
+      "answer": 2,
+      "hint": "Nghĩ tới một đối tượng ngoài đời: nó có đặc điểm và có thể làm gì.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Đối tượng đóng gói cả trạng thái (dữ liệu) lẫn hành vi (các thao tác trên dữ liệu đó).",
+      "solution": "Đáp án C. Đối tượng đóng gói cả trạng thái (dữ liệu) lẫn hành vi (các thao tác trên dữ liệu đó)."
+    },
+    {
+      "id": "oop-add-02",
+      "topic": "OOP-01-TongQuan",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Phát biểu nào mô tả đúng quan hệ giữa lớp và đối tượng?",
+      "options": [
+        "Lớp là một thể hiện cụ thể của đối tượng",
+        "Đối tượng là khuôn mẫu, lớp là thể hiện của khuôn mẫu đó",
+        "Lớp là khuôn mẫu, đối tượng là một thể hiện cụ thể của lớp",
+        "Lớp và đối tượng là hai tên gọi của cùng một khái niệm"
+      ],
+      "answer": 2,
+      "hint": "Một lớp có thể tạo ra nhiều đối tượng.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Lớp mô tả cấu trúc và hành vi chung; mỗi đối tượng được tạo từ lớp là một thể hiện (instance) cụ thể.",
+      "solution": "Đáp án C. Lớp mô tả cấu trúc và hành vi chung; mỗi đối tượng được tạo từ lớp là một thể hiện (instance) cụ thể."
+    },
+    {
+      "id": "oop-add-03",
+      "topic": "OOP-01-TongQuan",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Đâu KHÔNG phải là một trong bốn đặc trưng cơ bản của lập trình hướng đối tượng?",
+      "options": [
+        "Đóng gói",
+        "Kế thừa",
+        "Đa hình",
+        "Đệ quy"
+      ],
+      "answer": 3,
+      "hint": "Nhớ lại 4 trụ cột của OOP.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Bốn đặc trưng là trừu tượng hóa, đóng gói, kế thừa và đa hình. Đệ quy là kỹ thuật lập trình chung, không riêng OOP.",
+      "solution": "Đáp án D. Bốn đặc trưng là trừu tượng hóa, đóng gói, kế thừa và đa hình. Đệ quy là kỹ thuật lập trình chung, không riêng OOP."
+    },
+    {
+      "id": "oop-add-04",
+      "topic": "OOP-01-TongQuan",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Ngôn ngữ nào được xem là ngôn ngữ đầu tiên đưa ra khái niệm lớp và đối tượng?",
+      "options": [
+        "Simula 67",
+        "C",
+        "Pascal",
+        "FORTRAN"
+      ],
+      "answer": 0,
+      "hint": "Ba lựa chọn còn lại đều là ngôn ngữ lập trình thủ tục.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Simula 67 (Na Uy, thập niên 1960) lần đầu đưa ra lớp, đối tượng và kế thừa. C, Pascal, FORTRAN là ngôn ngữ thủ tục.",
+      "solution": "Đáp án A. Simula 67 (Na Uy, thập niên 1960) lần đầu đưa ra lớp, đối tượng và kế thừa. C, Pascal, FORTRAN là ngôn ngữ thủ tục."
+    },
+    {
+      "id": "oop-add-05",
+      "topic": "OOP-01-TongQuan",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Lập trình hướng thủ tục tổ chức chương trình xoay quanh (1)…, còn lập trình hướng đối tượng tổ chức xoay quanh (2)…",
+      "options": [
+        "(1) các hàm – (2) các đối tượng",
+        "(1) các đối tượng – (2) các hàm",
+        "(1) các biến toàn cục – (2) các tệp",
+        "(1) các vòng lặp – (2) các lớp con"
+      ],
+      "answer": 0,
+      "hint": "So sánh đơn vị cơ bản của chương trình trong mỗi cách tiếp cận.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Hướng thủ tục chia bài toán thành các hàm; hướng đối tượng chia bài toán thành các đối tượng gồm cả dữ liệu và hành vi.",
+      "solution": "Đáp án A. Hướng thủ tục chia bài toán thành các hàm; hướng đối tượng chia bài toán thành các đối tượng gồm cả dữ liệu và hành vi."
+    },
+    {
+      "id": "oop-add-06",
+      "topic": "OOP-01-TongQuan",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Các đối tượng trong chương trình hướng đối tượng tương tác với nhau chủ yếu bằng cách nào?",
+      "options": [
+        "Truy cập trực tiếp vào thuộc tính của nhau",
+        "Gửi thông điệp, tức là gọi phương thức của nhau",
+        "Dùng lệnh goto để nhảy giữa các đối tượng",
+        "Chia sẻ các biến toàn cục"
+      ],
+      "answer": 1,
+      "hint": "Liên hệ với tính đóng gói.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Đối tượng giao tiếp bằng thông điệp: đối tượng này gọi phương thức công khai của đối tượng kia, không đụng trực tiếp vào dữ liệu bên trong.",
+      "solution": "Đáp án B. Đối tượng giao tiếp bằng thông điệp: đối tượng này gọi phương thức công khai của đối tượng kia, không đụng trực tiếp vào dữ liệu bên trong."
+    },
+    {
+      "id": "oop-add-07",
+      "topic": "OOP-01-TongQuan",
+      "type": "TF",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Xét các nhận định về lập trình hướng đối tượng:",
+      "statements": [
+        {
+          "text": "OOP giúp tăng khả năng tái sử dụng mã nhờ kế thừa và kết tập.",
+          "answer": true,
+          "explanation": "Lớp mới dùng lại lớp có sẵn bằng cách kế thừa (is-a) hoặc chứa nó (has-a)."
+        },
+        {
+          "text": "Mỗi lớp chỉ được tạo ra đúng một đối tượng.",
+          "answer": false,
+          "explanation": "Một lớp có thể tạo ra nhiều đối tượng; chỉ mẫu Singleton mới cố ý giới hạn một đối tượng."
+        },
+        {
+          "text": "Hai đối tượng cùng lớp có thể có trạng thái khác nhau.",
+          "answer": true,
+          "explanation": "Mỗi đối tượng có bản sao thuộc tính riêng, ví dụ hai sinh viên có tên khác nhau."
+        },
+        {
+          "text": "Java là ngôn ngữ hướng đối tượng thuần túy vì không có kiểu dữ liệu nguyên thủy.",
+          "answer": false,
+          "explanation": "Java vẫn có các kiểu nguyên thủy như int, double, boolean không phải là đối tượng."
+        }
+      ],
+      "hint": "Phân biệt lớp (khuôn mẫu) với đối tượng (thể hiện).",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Lớp mới dùng lại lớp có sẵn bằng cách kế thừa (is-a) hoặc chứa nó (has-a).\nb. Sai: Một lớp có thể tạo ra nhiều đối tượng; chỉ mẫu Singleton mới cố ý giới hạn một đối tượng.\nc. Đúng: Mỗi đối tượng có bản sao thuộc tính riêng, ví dụ hai sinh viên có tên khác nhau.\nd. Sai: Java vẫn có các kiểu nguyên thủy như int, double, boolean không phải là đối tượng.",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
+    },
+    {
+      "id": "oop-add-08",
+      "topic": "OOP-01-TongQuan",
+      "type": "TF",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Xét các nhận định về đối tượng:",
+      "statements": [
+        {
+          "text": "Mỗi đối tượng có định danh (identity) riêng, phân biệt với đối tượng khác.",
+          "answer": true,
+          "explanation": "Hai đối tượng có cùng trạng thái vẫn là hai đối tượng khác nhau."
+        },
+        {
+          "text": "Hành vi của đối tượng thường được cài đặt bằng các phương thức.",
+          "answer": true,
+          "explanation": "Phương thức mô tả những gì đối tượng có thể làm."
+        },
+        {
+          "text": "Thuộc tính của đối tượng luôn phải là hằng số, không được thay đổi.",
+          "answer": false,
+          "explanation": "Trạng thái của đối tượng thường thay đổi theo thời gian, ví dụ số dư tài khoản."
+        },
+        {
+          "text": "Đối tượng phần mềm có thể mô phỏng thực thể ngoài đời như sinh viên, tài khoản ngân hàng.",
+          "answer": true,
+          "explanation": "Đây là ý tưởng cốt lõi của mô hình hóa hướng đối tượng."
+        }
+      ],
+      "hint": "Đối tượng = định danh + trạng thái + hành vi.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Hai đối tượng có cùng trạng thái vẫn là hai đối tượng khác nhau.\nb. Đúng: Phương thức mô tả những gì đối tượng có thể làm.\nc. Sai: Trạng thái của đối tượng thường thay đổi theo thời gian, ví dụ số dư tài khoản.\nd. Đúng: Đây là ý tưởng cốt lõi của mô hình hóa hướng đối tượng.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
+    },
+    {
+      "id": "oop-add-09",
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Để bảo đảm tính đóng gói cho thuộc tính balance (số dư) của lớp Account, cách làm phù hợp nhất là:",
+      "options": [
+        "Khai báo public double balance",
+        "Khai báo private double balance và cung cấp các phương thức deposit/withdraw có kiểm tra hợp lệ",
+        "Khai báo static double balance",
+        "Khai báo balance là biến cục bộ trong main"
+      ],
+      "answer": 1,
+      "hint": "Đóng gói = che giấu dữ liệu + cung cấp thao tác hợp lệ.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Thuộc tính private chỉ được thay đổi qua phương thức của lớp, nhờ đó lớp kiểm soát được dữ liệu, ví dụ không cho rút quá số dư.",
+      "solution": "Đáp án B. Thuộc tính private chỉ được thay đổi qua phương thức của lớp, nhờ đó lớp kiểm soát được dữ liệu, ví dụ không cho rút quá số dư."
+    },
+    {
+      "id": "oop-add-10",
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Xét các nhận định về trừu tượng hóa và đóng gói:",
+      "statements": [
+        {
+          "text": "Trừu tượng hóa là chọn ra các đặc điểm quan trọng và bỏ qua chi tiết không cần thiết.",
+          "answer": true,
+          "explanation": "Ví dụ lớp SinhVien chỉ cần mã, tên, điểm, không cần màu tóc."
+        },
+        {
+          "text": "Đóng gói che giấu chi tiết cài đặt và chỉ lộ ra giao diện cần thiết.",
+          "answer": true,
+          "explanation": "Bên ngoài chỉ biết gọi phương thức, không biết bên trong lưu dữ liệu thế nào."
+        },
+        {
+          "text": "Phương thức getter bắt buộc phải tồn tại cho mọi thuộc tính private.",
+          "answer": false,
+          "explanation": "Chỉ tạo getter cho thuộc tính cần đọc từ bên ngoài; có thuộc tính hoàn toàn nội bộ."
+        },
+        {
+          "text": "Thuộc tính private có thể truy cập trực tiếp từ lớp khác trong cùng package.",
+          "answer": false,
+          "explanation": "private chỉ cho phép truy cập bên trong chính lớp khai báo."
+        }
+      ],
+      "hint": "Phân biệt hai khái niệm: chọn lọc đặc điểm và che giấu cài đặt.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Ví dụ lớp SinhVien chỉ cần mã, tên, điểm, không cần màu tóc.\nb. Đúng: Bên ngoài chỉ biết gọi phương thức, không biết bên trong lưu dữ liệu thế nào.\nc. Sai: Chỉ tạo getter cho thuộc tính cần đọc từ bên ngoài; có thuộc tính hoàn toàn nội bộ.\nd. Sai: private chỉ cho phép truy cập bên trong chính lớp khai báo.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Sai."
+    },
+    {
+      "id": "oop-add-11",
+      "topic": "OOP-06-KetTapKeThua",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "midterm",
+        "theory"
+      ],
+      "content": "Lớp Car có một thuộc tính kiểu Engine. Quan hệ giữa Car và Engine là:",
+      "options": [
+        "Kế thừa (is-a)",
+        "Kết tập (has-a)",
+        "Đa hình",
+        "Nạp chồng phương thức"
+      ],
+      "answer": 1,
+      "hint": "Thử đọc thành câu: \"Car là một Engine\" hay \"Car có một Engine\"?",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Car chứa một Engine nên đây là quan hệ has-a (kết tập). Car không phải là một loại Engine nên không phải kế thừa.",
+      "solution": "Đáp án B. Car chứa một Engine nên đây là quan hệ has-a (kết tập). Car không phải là một loại Engine nên không phải kế thừa."
+    },
+    {
+      "id": "oop-add-12",
+      "topic": "OOP-08-DaHinh",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "code-tracing"
+      ],
+      "content": "Cho class Animal { void speak() { System.out.print(\"...\"); } } và class Dog extends Animal { void speak() { System.out.print(\"Gau\"); } }. Đoạn lệnh Animal a = new Dog(); a.speak(); in ra gì?",
+      "options": [
+        "...",
+        "Gau",
+        "Lỗi biên dịch",
+        "Ném ClassCastException"
+      ],
+      "answer": 1,
+      "hint": "Kiểu thực tế của đối tượng được tạo bằng new là gì?",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Nhờ liên kết động, phương thức được chọn theo kiểu thực tế của đối tượng (Dog), không theo kiểu khai báo của biến (Animal).",
+      "solution": "Đáp án B. Nhờ liên kết động, phương thức được chọn theo kiểu thực tế của đối tượng (Dog), không theo kiểu khai báo của biến (Animal)."
+    },
+    {
+      "id": "oop-add-13",
+      "topic": "OOP-08-DaHinh",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "code-tracing"
+      ],
+      "content": "Dog và Cat cùng kế thừa Animal. Đoạn lệnh Animal a = new Cat(); Dog d = (Dog) a; sẽ:",
+      "options": [
+        "Lỗi biên dịch",
+        "Biên dịch được, nhưng khi chạy ném ClassCastException",
+        "Chạy bình thường",
+        "Gán d = null"
+      ],
+      "answer": 1,
+      "hint": "Trình biên dịch chỉ biết kiểu khai báo; JVM mới biết kiểu thực tế.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Ép kiểu từ Animal xuống Dog hợp lệ lúc biên dịch, nhưng lúc chạy đối tượng thực là Cat nên JVM ném ClassCastException.",
+      "solution": "Đáp án B. Ép kiểu từ Animal xuống Dog hợp lệ lúc biên dịch, nhưng lúc chạy đối tượng thực là Cat nên JVM ném ClassCastException."
+    },
+    {
+      "id": "oop-add-14",
+      "topic": "OOP-08-DaHinh",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Xét upcasting và downcasting trong Java:",
+      "statements": [
+        {
+          "text": "Upcasting (gán đối tượng lớp con cho biến kiểu lớp cha) luôn an toàn và không cần ép kiểu tường minh.",
+          "answer": true,
+          "explanation": "Lớp con là một lớp cha nên phép gán luôn hợp lệ."
+        },
+        {
+          "text": "Qua biến kiểu lớp cha có thể gọi trực tiếp phương thức chỉ có ở lớp con.",
+          "answer": false,
+          "explanation": "Trình biên dịch chỉ cho gọi phương thức có trong kiểu khai báo; phải downcast trước."
+        },
+        {
+          "text": "Nên kiểm tra bằng instanceof trước khi downcasting.",
+          "answer": true,
+          "explanation": "instanceof giúp tránh ClassCastException khi kiểu thực tế không phù hợp."
+        },
+        {
+          "text": "Phương thức static cũng được liên kết động giống phương thức thể hiện.",
+          "answer": false,
+          "explanation": "Phương thức static được liên kết tĩnh theo kiểu khai báo, không ghi đè được mà chỉ bị che (hiding)."
+        }
+      ],
+      "hint": "Phân biệt kiểu khai báo và kiểu thực tế của đối tượng.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Lớp con là một lớp cha nên phép gán luôn hợp lệ.\nb. Sai: Trình biên dịch chỉ cho gọi phương thức có trong kiểu khai báo; phải downcast trước.\nc. Đúng: instanceof giúp tránh ClassCastException khi kiểu thực tế không phù hợp.\nd. Sai: Phương thức static được liên kết tĩnh theo kiểu khai báo, không ghi đè được mà chỉ bị che (hiding).",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
+    },
+    {
+      "id": "oop-add-15",
+      "topic": "OOP-09-Generic",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Khai báo nào sau đây gây lỗi biên dịch?",
+      "options": [
+        "List<Integer> a = new ArrayList<>();",
+        "List<int> b = new ArrayList<>();",
+        "Map<String, Integer> c = new HashMap<>();",
+        "List<String> d = new LinkedList<>();"
+      ],
+      "answer": 1,
+      "hint": "Generic có nhận kiểu nguyên thủy không?",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Tham số kiểu của generic phải là kiểu tham chiếu; kiểu nguyên thủy int phải thay bằng lớp bao Integer.",
+      "solution": "Đáp án B. Tham số kiểu của generic phải là kiểu tham chiếu; kiểu nguyên thủy int phải thay bằng lớp bao Integer."
+    },
+    {
+      "id": "oop-add-16",
+      "topic": "OOP-09-Generic",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Trong lớp generic class Box<T>, câu lệnh nào KHÔNG hợp lệ?",
+      "options": [
+        "private T value;",
+        "public T get() { return value; }",
+        "T item = new T();",
+        "public void set(T v) { value = v; }"
+      ],
+      "answer": 2,
+      "hint": "Lúc chạy chương trình, thông tin về T còn không?",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Do cơ chế xoá kiểu (type erasure), lúc chạy không biết T là lớp nào nên không thể tạo đối tượng bằng new T().",
+      "solution": "Đáp án C. Do cơ chế xoá kiểu (type erasure), lúc chạy không biết T là lớp nào nên không thể tạo đối tượng bằng new T()."
+    },
+    {
+      "id": "oop-add-17",
+      "topic": "OOP-09-Generic",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Cho phương thức double sum(List<? extends Number> list). Lời gọi nào hợp lệ?",
+      "options": [
+        "sum(new ArrayList<Integer>())",
+        "sum(new ArrayList<String>())",
+        "sum(new ArrayList<Object>())",
+        "Cả ba lời gọi đều hợp lệ"
+      ],
+      "answer": 0,
+      "hint": "Wildcard có cận trên (upper bound).",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "? extends Number nhận danh sách của Number hoặc lớp con của Number. Integer là lớp con của Number; String và Object thì không.",
+      "solution": "Đáp án A. ? extends Number nhận danh sách của Number hoặc lớp con của Number. Integer là lớp con của Number; String và Object thì không."
+    },
+    {
+      "id": "oop-add-18",
+      "topic": "OOP-09-Generic",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Cơ chế nào khiến thông tin kiểu generic bị xoá khi biên dịch, nên lúc chạy List<String> và List<Integer> dùng chung một lớp?",
+      "options": [
+        "Autoboxing",
+        "Type erasure (xoá kiểu)",
+        "Reflection",
+        "Nạp chồng phương thức"
+      ],
+      "answer": 1,
+      "hint": "Generic trong Java chỉ tồn tại ở thời điểm biên dịch.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Trình biên dịch kiểm tra kiểu generic rồi xoá đi (type erasure); bytecode chỉ còn kiểu thô List.",
+      "solution": "Đáp án B. Trình biên dịch kiểm tra kiểu generic rồi xoá đi (type erasure); bytecode chỉ còn kiểu thô List."
+    },
+    {
+      "id": "oop-add-19",
+      "topic": "OOP-09-Generic",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Muốn sắp xếp danh sách Student theo nhiều tiêu chí khác nhau (theo tên, theo điểm) mà không sửa lớp Student, nên dùng:",
+      "options": [
+        "Cho Student cài đặt Comparable<Student>",
+        "Viết các lớp hoặc biểu thức lambda cài đặt Comparator<Student>",
+        "Ghi đè phương thức equals()",
+        "Ghi đè phương thức toString()"
+      ],
+      "answer": 1,
+      "hint": "Cách nào không cần sửa lớp Student?",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Comparable chỉ định nghĩa một thứ tự tự nhiên và phải sửa lớp Student; Comparator tách tiêu chí so sánh ra ngoài nên có thể có nhiều tiêu chí.",
+      "solution": "Đáp án B. Comparable chỉ định nghĩa một thứ tự tự nhiên và phải sửa lớp Student; Comparator tách tiêu chí so sánh ra ngoài nên có thể có nhiều tiêu chí."
+    },
+    {
+      "id": "oop-add-20",
+      "topic": "OOP-09-Generic",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Cấu trúc dữ liệu nào lưu cặp khóa–giá trị và không cho phép hai khóa trùng nhau?",
+      "options": [
+        "ArrayList",
+        "HashSet",
+        "HashMap",
+        "LinkedList"
+      ],
+      "answer": 2,
+      "hint": "Chỉ một lựa chọn lưu theo cặp.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Map (ví dụ HashMap) ánh xạ khóa tới giá trị; đặt giá trị mới cho khóa đã có sẽ ghi đè giá trị cũ.",
+      "solution": "Đáp án C. Map (ví dụ HashMap) ánh xạ khóa tới giá trị; đặt giá trị mới cho khóa đã có sẽ ghi đè giá trị cũ."
+    },
+    {
+      "id": "oop-add-21",
+      "topic": "OOP-09-Generic",
+      "type": "TF",
+      "difficulty": 3,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Xét wildcard và phương thức generic trong Java:",
+      "statements": [
+        {
+          "text": "List<Object> là kiểu cha của List<String>.",
+          "answer": false,
+          "explanation": "Generic không hiệp biến: List<String> không phải là List<Object> dù String là Object."
+        },
+        {
+          "text": "Biến kiểu List<? super Integer> có thể nhận một List<Number>.",
+          "answer": true,
+          "explanation": "Number là lớp cha của Integer nên thỏa cận dưới ? super Integer."
+        },
+        {
+          "text": "Có thể add một Integer vào biến kiểu List<? extends Number>.",
+          "answer": false,
+          "explanation": "Không biết danh sách thực sự chứa kiểu con nào của Number nên trình biên dịch cấm add."
+        },
+        {
+          "text": "Có thể khai báo phương thức generic static <T> T first(List<T> list).",
+          "answer": true,
+          "explanation": "Tham số kiểu <T> đặt trước kiểu trả về khai báo một phương thức generic."
+        }
+      ],
+      "hint": "Nhớ quy tắc PECS: extends để đọc, super để ghi.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Sai: Generic không hiệp biến: List<String> không phải là List<Object> dù String là Object.\nb. Đúng: Number là lớp cha của Integer nên thỏa cận dưới ? super Integer.\nc. Sai: Không biết danh sách thực sự chứa kiểu con nào của Number nên trình biên dịch cấm add.\nd. Đúng: Tham số kiểu <T> đặt trước kiểu trả về khai báo một phương thức generic.",
+      "solution": "Đáp án: Sai, Đúng, Sai, Đúng."
+    },
+    {
+      "id": "oop-add-22",
+      "topic": "OOP-10-Exception",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Ngoại lệ nào sau đây là checked exception (bắt buộc bắt hoặc khai báo throws)?",
+      "options": [
+        "NullPointerException",
+        "ArithmeticException",
+        "IOException",
+        "ArrayIndexOutOfBoundsException"
+      ],
+      "answer": 2,
+      "hint": "Ngoại lệ nào không phải là lớp con của RuntimeException?",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "IOException kế thừa Exception nhưng không kế thừa RuntimeException nên là checked. Ba lựa chọn còn lại là RuntimeException (unchecked).",
+      "solution": "Đáp án C. IOException kế thừa Exception nhưng không kế thừa RuntimeException nên là checked. Ba lựa chọn còn lại là RuntimeException (unchecked)."
+    },
+    {
+      "id": "oop-add-23",
+      "topic": "OOP-10-Exception",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "code-tracing"
+      ],
+      "content": "Đoạn lệnh sau in ra gì? try { System.out.print(\"A\"); int x = 5 / 0; System.out.print(\"B\"); } catch (ArithmeticException e) { System.out.print(\"C\"); } finally { System.out.print(\"D\"); }",
+      "options": [
+        "ABD",
+        "ACD",
+        "AC",
+        "ABCD"
+      ],
+      "answer": 1,
+      "hint": "Sau khi ngoại lệ xảy ra, các lệnh còn lại trong try có chạy không?",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "In A, phép chia cho 0 ném ArithmeticException nên bỏ qua B, nhảy vào catch in C, cuối cùng finally luôn chạy và in D.",
+      "solution": "Đáp án B. In A, phép chia cho 0 ném ArithmeticException nên bỏ qua B, nhảy vào catch in C, cuối cùng finally luôn chạy và in D."
+    },
+    {
+      "id": "oop-add-24",
+      "topic": "OOP-10-Exception",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Thứ tự các khối catch nào gây lỗi biên dịch?",
+      "options": [
+        "catch (FileNotFoundException e) rồi catch (IOException e)",
+        "catch (IOException e) rồi catch (FileNotFoundException e)",
+        "catch (ArithmeticException e) rồi catch (Exception e)",
+        "catch (NullPointerException e) rồi catch (RuntimeException e)"
+      ],
+      "answer": 1,
+      "hint": "Lớp con phải được bắt trước lớp cha.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "FileNotFoundException là lớp con của IOException. Nếu bắt IOException trước thì khối catch lớp con phía sau không bao giờ tới được, nên trình biên dịch báo lỗi.",
+      "solution": "Đáp án B. FileNotFoundException là lớp con của IOException. Nếu bắt IOException trước thì khối catch lớp con phía sau không bao giờ tới được, nên trình biên dịch báo lỗi."
+    },
+    {
+      "id": "oop-add-25",
+      "topic": "OOP-10-Exception",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Muốn tạo ngoại lệ checked tự định nghĩa InvalidScoreException, lớp này nên:",
+      "options": [
+        "extends Exception",
+        "extends RuntimeException",
+        "implements Throwable",
+        "extends Error"
+      ],
+      "answer": 0,
+      "hint": "Checked hay unchecked phụ thuộc vào lớp cha.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Kế thừa Exception (không qua RuntimeException) tạo ra ngoại lệ checked. Throwable là lớp, không phải interface; Error dành cho lỗi nghiêm trọng của JVM.",
+      "solution": "Đáp án A. Kế thừa Exception (không qua RuntimeException) tạo ra ngoại lệ checked. Throwable là lớp, không phải interface; Error dành cho lỗi nghiêm trọng của JVM."
+    },
+    {
+      "id": "oop-add-26",
+      "topic": "OOP-10-Exception",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Từ khóa nào dùng trong chữ ký phương thức để khai báo phương thức có thể ném ngoại lệ?",
+      "options": [
+        "throw",
+        "throws",
+        "try",
+        "catch"
+      ],
+      "answer": 1,
+      "hint": "Phân biệt throw và throws.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "throws đặt ở chữ ký phương thức để khai báo; throw là câu lệnh ném một đối tượng ngoại lệ cụ thể.",
+      "solution": "Đáp án B. throws đặt ở chữ ký phương thức để khai báo; throw là câu lệnh ném một đối tượng ngoại lệ cụ thể."
+    },
+    {
+      "id": "oop-add-27",
+      "topic": "OOP-10-Exception",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Cấu trúc try-with-resources tự động đóng tài nguyên khi tài nguyên đó:",
+      "options": [
+        "Là lớp final",
+        "Cài đặt interface AutoCloseable (hoặc Closeable)",
+        "Có constructor không tham số",
+        "Được khai báo static"
+      ],
+      "answer": 1,
+      "hint": "Phương thức nào được gọi tự động?",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Mọi đối tượng cài đặt AutoCloseable khai báo trong ngoặc của try sẽ được gọi close() tự động khi khối try kết thúc.",
+      "solution": "Đáp án B. Mọi đối tượng cài đặt AutoCloseable khai báo trong ngoặc của try sẽ được gọi close() tự động khi khối try kết thúc."
+    },
+    {
+      "id": "oop-add-28",
+      "topic": "OOP-10-Exception",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Xét cơ chế xử lý ngoại lệ trong Java:",
+      "statements": [
+        {
+          "text": "Khối finally vẫn được thực thi kể cả khi trong try có lệnh return.",
+          "answer": true,
+          "explanation": "finally chạy trước khi phương thức thực sự trả về (trừ khi gọi System.exit)."
+        },
+        {
+          "text": "Các Error như OutOfMemoryError nên được bắt và xử lý trong chương trình thông thường.",
+          "answer": false,
+          "explanation": "Error báo lỗi nghiêm trọng của môi trường chạy, chương trình thường không xử lý được."
+        },
+        {
+          "text": "RuntimeException và các lớp con của nó là unchecked exception.",
+          "answer": true,
+          "explanation": "Trình biên dịch không bắt buộc bắt hoặc khai báo throws cho chúng."
+        },
+        {
+          "text": "Một khối try luôn phải đi kèm ít nhất một khối catch.",
+          "answer": false,
+          "explanation": "Có thể dùng try-finally hoặc try-with-resources mà không có catch."
+        }
+      ],
+      "hint": "Nhớ cây kế thừa Throwable → Error / Exception → RuntimeException.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: finally chạy trước khi phương thức thực sự trả về (trừ khi gọi System.exit).\nb. Sai: Error báo lỗi nghiêm trọng của môi trường chạy, chương trình thường không xử lý được.\nc. Đúng: Trình biên dịch không bắt buộc bắt hoặc khai báo throws cho chúng.\nd. Sai: Có thể dùng try-finally hoặc try-with-resources mà không có catch.",
+      "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
+    },
+    {
+      "id": "oop-add-29",
+      "topic": "OOP-11-JavaFX",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Lớp chính của một ứng dụng JavaFX phải kế thừa lớp nào và ghi đè phương thức nào?",
+      "options": [
+        "JFrame và main()",
+        "Application và start(Stage)",
+        "Scene và show()",
+        "Stage và init()"
+      ],
+      "answer": 1,
+      "hint": "JFrame thuộc thư viện Swing, không phải JavaFX.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Ứng dụng JavaFX kế thừa javafx.application.Application và ghi đè phương thức trừu tượng start(Stage primaryStage).",
+      "solution": "Đáp án B. Ứng dụng JavaFX kế thừa javafx.application.Application và ghi đè phương thức trừu tượng start(Stage primaryStage)."
+    },
+    {
+      "id": "oop-add-30",
+      "topic": "OOP-11-JavaFX",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Trong JavaFX, quan hệ chứa nhau nào là đúng?",
+      "options": [
+        "Scene chứa Stage, Stage chứa các Node",
+        "Stage chứa Scene, Scene chứa cây các Node (scene graph)",
+        "Node chứa Stage",
+        "Pane chứa Stage"
+      ],
+      "answer": 1,
+      "hint": "Hình dung: sân khấu (Stage) – cảnh diễn (Scene) – diễn viên (Node).",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Stage là cửa sổ, Scene là nội dung đặt trong cửa sổ, còn Scene chứa cây các Node (nút gốc thường là một Pane).",
+      "solution": "Đáp án B. Stage là cửa sổ, Scene là nội dung đặt trong cửa sổ, còn Scene chứa cây các Node (nút gốc thường là một Pane)."
+    },
+    {
+      "id": "oop-add-31",
+      "topic": "OOP-11-JavaFX",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Để xử lý sự kiện khi người dùng bấm vào Button btn, cách viết đúng là:",
+      "options": [
+        "btn.setOnAction(e -> { ... });",
+        "btn.onClick(e -> { ... });",
+        "btn.addListener(\"click\", ...);",
+        "btn.setAction(...);"
+      ],
+      "answer": 0,
+      "hint": "Tên phương thức bắt đầu bằng setOn….",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Button phát ActionEvent khi được bấm; đăng ký bộ xử lý bằng setOnAction(EventHandler<ActionEvent>), có thể viết bằng lambda.",
+      "solution": "Đáp án A. Button phát ActionEvent khi được bấm; đăng ký bộ xử lý bằng setOnAction(EventHandler<ActionEvent>), có thể viết bằng lambda."
+    },
+    {
+      "id": "oop-add-32",
+      "topic": "OOP-11-JavaFX",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Layout nào sắp xếp các Node con thành một hàng ngang?",
+      "options": [
+        "VBox",
+        "HBox",
+        "GridPane",
+        "StackPane"
+      ],
+      "answer": 1,
+      "hint": "H là Horizontal.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "HBox (Horizontal Box) xếp theo hàng ngang; VBox xếp theo cột dọc; GridPane xếp theo lưới; StackPane xếp chồng lên nhau.",
+      "solution": "Đáp án B. HBox (Horizontal Box) xếp theo hàng ngang; VBox xếp theo cột dọc; GridPane xếp theo lưới; StackPane xếp chồng lên nhau."
+    },
+    {
+      "id": "oop-add-33",
+      "topic": "OOP-11-JavaFX",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Layout nào chia vùng hiển thị thành 5 khu vực: top, bottom, left, right, center?",
+      "options": [
+        "FlowPane",
+        "BorderPane",
+        "HBox",
+        "TilePane"
+      ],
+      "answer": 1,
+      "hint": "Nghĩ tới bố cục có viền (border) quanh vùng giữa.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "BorderPane có các phương thức setTop, setBottom, setLeft, setRight, setCenter cho 5 khu vực.",
+      "solution": "Đáp án B. BorderPane có các phương thức setTop, setBottom, setLeft, setRight, setCenter cho 5 khu vực."
+    },
+    {
+      "id": "oop-add-34",
+      "topic": "OOP-11-JavaFX",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Trong ứng dụng JavaFX dùng FXML, mã xử lý sự kiện thường được đặt ở đâu?",
+      "options": [
+        "Ngay trong file FXML",
+        "Trong lớp Controller được gắn với file FXML qua thuộc tính fx:controller",
+        "Trong file CSS",
+        "Trong phương thức main"
+      ],
+      "answer": 1,
+      "hint": "Liên hệ với mô hình MVC.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "FXML mô tả giao diện (view); lớp Controller chứa các trường @FXML và phương thức xử lý sự kiện, tách giao diện khỏi logic.",
+      "solution": "Đáp án B. FXML mô tả giao diện (view); lớp Controller chứa các trường @FXML và phương thức xử lý sự kiện, tách giao diện khỏi logic."
+    },
+    {
+      "id": "oop-add-35",
+      "topic": "OOP-11-JavaFX",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Phương thức nào được gọi trong main() để khởi động một ứng dụng JavaFX?",
+      "options": [
+        "Application.launch(args)",
+        "Stage.show()",
+        "Platform.exit()",
+        "Scene.start()"
+      ],
+      "answer": 0,
+      "hint": "Phương thức này là static của lớp Application.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "launch() khởi tạo môi trường JavaFX, tạo đối tượng Application rồi gọi init() và start(Stage).",
+      "solution": "Đáp án A. launch() khởi tạo môi trường JavaFX, tạo đối tượng Application rồi gọi init() và start(Stage)."
+    },
+    {
+      "id": "oop-add-36",
+      "topic": "OOP-11-JavaFX",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Xét các nhận định về JavaFX:",
+      "statements": [
+        {
+          "text": "Cửa sổ chính (primary Stage) được truyền vào phương thức start().",
+          "answer": true,
+          "explanation": "JavaFX tạo sẵn primary Stage và truyền vào start(Stage)."
+        },
+        {
+          "text": "Phải gọi stage.show() thì cửa sổ mới hiển thị.",
+          "answer": true,
+          "explanation": "Stage chỉ xuất hiện trên màn hình sau khi gọi show()."
+        },
+        {
+          "text": "Một Node có thể đồng thời thuộc nhiều nút cha trong scene graph.",
+          "answer": false,
+          "explanation": "Mỗi Node chỉ có một nút cha; thêm vào cha mới sẽ gỡ khỏi cha cũ."
+        },
+        {
+          "text": "Có thể dùng CSS để định dạng giao diện JavaFX.",
+          "answer": true,
+          "explanation": "JavaFX hỗ trợ CSS với các thuộc tính có tiền tố -fx-."
+        }
+      ],
+      "hint": "Nhớ vòng đời: launch → init → start → stop.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: JavaFX tạo sẵn primary Stage và truyền vào start(Stage).\nb. Đúng: Stage chỉ xuất hiện trên màn hình sau khi gọi show().\nc. Sai: Mỗi Node chỉ có một nút cha; thêm vào cha mới sẽ gỡ khỏi cha cũ.\nd. Đúng: JavaFX hỗ trợ CSS với các thuộc tính có tiền tố -fx-.",
+      "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
+    },
+    {
+      "id": "oop-add-37",
+      "topic": "OOP-12-ClassDiagram",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Trong biểu đồ lớp UML, ký hiệu '-' đặt trước một thuộc tính biểu thị phạm vi truy cập nào?",
+      "options": [
+        "public",
+        "private",
+        "protected",
+        "package"
+      ],
+      "answer": 1,
+      "hint": "Dấu trừ: \"bị giấu đi\".",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Quy ước UML: + là public, - là private, # là protected, ~ là package.",
+      "solution": "Đáp án B. Quy ước UML: + là public, - là private, # là protected, ~ là package."
+    },
+    {
+      "id": "oop-add-38",
+      "topic": "OOP-12-ClassDiagram",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Ký hiệu '#' đặt trước một thành viên của lớp trong UML biểu thị:",
+      "options": [
+        "public",
+        "private",
+        "protected",
+        "static"
+      ],
+      "answer": 2,
+      "hint": "Nhớ bảng ký hiệu + - # ~.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "# là protected. Thành viên static được biểu diễn bằng cách gạch chân, không dùng ký hiệu riêng.",
+      "solution": "Đáp án C. # là protected. Thành viên static được biểu diễn bằng cách gạch chân, không dùng ký hiệu riêng."
+    },
+    {
+      "id": "oop-add-39",
+      "topic": "OOP-12-ClassDiagram",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Quan hệ kế thừa (generalization) giữa lớp con và lớp cha được vẽ bằng:",
+      "options": [
+        "Đường liền nét, đầu mũi tên tam giác rỗng chỉ vào lớp cha",
+        "Đường nét đứt, mũi tên mở",
+        "Đường liền nét, hình thoi đặc",
+        "Đường liền nét không có mũi tên"
+      ],
+      "answer": 0,
+      "hint": "Mũi tên luôn chỉ về phía lớp tổng quát hơn.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Generalization dùng đường liền với tam giác rỗng hướng về lớp cha.",
+      "solution": "Đáp án A. Generalization dùng đường liền với tam giác rỗng hướng về lớp cha."
+    },
+    {
+      "id": "oop-add-40",
+      "topic": "OOP-12-ClassDiagram",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Quan hệ hợp thành (composition), trong đó thành phần không tồn tại độc lập với tổng thể, được ký hiệu bằng:",
+      "options": [
+        "Hình thoi rỗng ở phía tổng thể",
+        "Hình thoi đặc (tô đen) ở phía tổng thể",
+        "Tam giác rỗng",
+        "Mũi tên nét đứt"
+      ],
+      "answer": 1,
+      "hint": "Ràng buộc chặt hơn thì ký hiệu \"đặc\" hơn.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Composition dùng hình thoi đặc, aggregation dùng hình thoi rỗng; hình thoi luôn nằm ở phía lớp tổng thể.",
+      "solution": "Đáp án B. Composition dùng hình thoi đặc, aggregation dùng hình thoi rỗng; hình thoi luôn nằm ở phía lớp tổng thể."
+    },
+    {
+      "id": "oop-add-41",
+      "topic": "OOP-12-ClassDiagram",
+      "type": "MCQ",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Lớp cài đặt một interface (realization) được biểu diễn bằng:",
+      "options": [
+        "Đường liền nét với tam giác rỗng",
+        "Đường nét đứt với tam giác rỗng chỉ vào interface",
+        "Hình thoi rỗng",
+        "Đường liền nét với mũi tên mở"
+      ],
+      "answer": 1,
+      "hint": "So sánh với ký hiệu kế thừa.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Realization giống generalization nhưng dùng đường nét đứt.",
+      "solution": "Đáp án B. Realization giống generalization nhưng dùng đường nét đứt."
+    },
+    {
+      "id": "oop-add-42",
+      "topic": "OOP-12-ClassDiagram",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Bội số (multiplicity) \"1..*\" ở một đầu của liên kết có nghĩa là:",
+      "options": [
+        "Đúng một",
+        "Không hoặc một",
+        "Ít nhất một, có thể nhiều",
+        "Bất kỳ số lượng nào kể cả 0"
+      ],
+      "answer": 2,
+      "hint": "Đọc cận dưới và cận trên.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "1..* có cận dưới là 1 và không giới hạn cận trên. \"Bất kỳ số lượng nào kể cả 0\" được viết là 0..* hoặc *.",
+      "solution": "Đáp án C. 1..* có cận dưới là 1 và không giới hạn cận trên. \"Bất kỳ số lượng nào kể cả 0\" được viết là 0..* hoặc *."
+    },
+    {
+      "id": "oop-add-43",
+      "topic": "OOP-12-ClassDiagram",
+      "type": "MCQ",
+      "difficulty": 1,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Một lớp trong biểu đồ lớp UML thường gồm 3 ngăn. Thứ tự từ trên xuống là:",
+      "options": [
+        "Tên lớp – thuộc tính – phương thức",
+        "Thuộc tính – tên lớp – phương thức",
+        "Phương thức – thuộc tính – tên lớp",
+        "Tên lớp – phương thức – thuộc tính"
+      ],
+      "answer": 0,
+      "hint": "Tên lớp luôn ở trên cùng.",
+      "analysis": "Xác định khái niệm OOP mà câu hỏi kiểm tra, rồi loại dần các lựa chọn sai.",
+      "reasoning": "Ngăn trên cùng là tên lớp, ngăn giữa là thuộc tính, ngăn dưới là phương thức (thao tác).",
+      "solution": "Đáp án A. Ngăn trên cùng là tên lớp, ngăn giữa là thuộc tính, ngăn dưới là phương thức (thao tác)."
+    },
+    {
+      "id": "oop-add-44",
+      "topic": "OOP-12-ClassDiagram",
+      "type": "TF",
+      "difficulty": 2,
+      "tags": [
+        "final",
+        "theory"
+      ],
+      "content": "Xét các ký hiệu trong biểu đồ lớp UML:",
+      "statements": [
+        {
+          "text": "Kết tập (aggregation) được vẽ bằng hình thoi rỗng ở phía lớp tổng thể.",
+          "answer": true,
+          "explanation": "Hình thoi rỗng: thành phần có thể tồn tại độc lập."
+        },
+        {
+          "text": "Tên của lớp trừu tượng thường được viết nghiêng hoặc kèm ghi chú {abstract}.",
+          "answer": true,
+          "explanation": "Đây là quy ước UML cho lớp và phương thức trừu tượng."
+        },
+        {
+          "text": "Thành viên static được biểu diễn bằng cách gạch chân.",
+          "answer": true,
+          "explanation": "UML gạch chân thuộc tính và phương thức có phạm vi lớp (static)."
+        },
+        {
+          "text": "Bội số 0..1 nghĩa là phải có ít nhất một đối tượng.",
+          "answer": false,
+          "explanation": "0..1 nghĩa là không có hoặc có tối đa một đối tượng."
+        }
+      ],
+      "hint": "Ôn lại bảng ký hiệu quan hệ và bội số.",
+      "analysis": "Đánh giá riêng từng mệnh đề, không suy luận đáp án của mệnh đề này từ mệnh đề khác.",
+      "reasoning": "a. Đúng: Hình thoi rỗng: thành phần có thể tồn tại độc lập.\nb. Đúng: Đây là quy ước UML cho lớp và phương thức trừu tượng.\nc. Đúng: UML gạch chân thuộc tính và phương thức có phạm vi lớp (static).\nd. Sai: 0..1 nghĩa là không có hoặc có tối đa một đối tượng.",
+      "solution": "Đáp án: Đúng, Đúng, Đúng, Sai."
+    }
+  ]
+}

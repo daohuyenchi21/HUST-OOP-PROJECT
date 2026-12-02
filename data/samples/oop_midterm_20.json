@@ -3,6 +3,7 @@
   "count": 20,
   "questions": [
     {
+      "id": "oop-mid-01",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 1,
@@ -17,6 +18,7 @@
       "explanations": {"A": "Bắt đầu bằng chữ cái nên hợp lệ.", "B": "Dấu gạch dưới có thể đứng đầu.", "C": "Dấu đô la được Java cho phép trong định danh.", "D": "Định danh không được bắt đầu bằng chữ số."}
     },
     {
+      "id": "oop-mid-02",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 1,
@@ -31,6 +33,7 @@
       "explanations": {"A": "Đúng kiểu char.", "B": "Dấu nháy kép tạo String.", "C": "Literal char chỉ chứa một ký tự.", "D": "char chỉ nhận giá trị từ 0 đến 65535."}
     },
     {
+      "id": "oop-mid-03",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 1,
@@ -45,6 +48,7 @@
       "explanations": {"A": "Dùng giá trị cũ của x là 7.", "B": "Đây sẽ là kết quả nếu dùng ++x.", "C": "Không có phép cộng thêm 1 vào y.", "D": "Không đúng thứ tự đánh giá."}
     },
     {
+      "id": "oop-mid-04",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 2,
@@ -59,6 +63,7 @@
       "explanations": {"A": "byte được nâng kiểu trước phép nhân.", "B": "short cũng được nâng kiểu.", "C": "Đúng theo binary numeric promotion.", "D": "Không có toán hạng long nên chưa cần nâng lên long."}
     },
     {
+      "id": "oop-mid-05",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 1,
@@ -73,6 +78,7 @@
       "explanations": {"A": "Phần dư không mang dấu của số chia.", "B": "Đúng theo quy tắc của Java.", "C": "Đây không phải thương nguyên.", "D": "Đây là thương nguyên chứ không phải phần dư."}
     },
     {
+      "id": "oop-mid-06",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 2,
@@ -87,6 +93,7 @@
       "explanations": {"A": "Hai char không tự nối thành chuỗi.", "B": "Đúng: Ha rồi đến tổng mã ký tự 169.", "C": "Thứ tự hai lệnh bị đảo.", "D": "Không có phép nối tạo ya."}
     },
     {
+      "id": "oop-mid-07",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 1,
@@ -101,6 +108,7 @@
       "explanations": {"A": "Kết quả này xảy ra với \"1\" + 2 + 3.", "B": "Đúng theo thứ tự trái sang phải.", "C": "Chuỗi \"3\" không được chuyển thành số để cộng.", "D": "Không có phép toán tạo 15."}
     },
     {
+      "id": "oop-mid-08",
       "topic": "OOP-03-TruuTuongDongGoi",
       "type": "MCQ",
       "difficulty": 1,
@@ -115,6 +123,7 @@
       "explanations": {"A": "Đúng định nghĩa.", "B": "Đa hình là cùng giao diện nhưng nhiều cách thực thi.", "C": "Kế thừa dùng lại và mở rộng lớp.", "D": "Nạp chồng là nhiều phương thức cùng tên khác tham số."}
     },
     {
+      "id": "oop-mid-09",
       "topic": "OOP-03-TruuTuongDongGoi",
       "type": "MCQ",
       "difficulty": 1,
@@ -129,6 +138,7 @@
       "explanations": {"A": "Đóng gói không đảm bảo tăng tốc.", "B": "Đây là lợi ích cốt lõi.", "C": "Java không hỗ trợ đa kế thừa lớp.", "D": "Đóng gói không thay thế kiểm thử."}
     },
     {
+      "id": "oop-mid-10",
       "topic": "OOP-05-XayDungLop",
       "type": "MCQ",
       "difficulty": 1,
@@ -143,6 +153,7 @@
       "explanations": {"A": "Thiếu cặp ngoặc tham số.", "B": "Đủ thành phần cú pháp.", "C": "Thiếu kiểu trả về.", "D": "Java không dùng void làm danh sách tham số rỗng."}
     },
     {
+      "id": "oop-mid-11",
       "topic": "OOP-05-XayDungLop",
       "type": "MCQ",
       "difficulty": 1,
@@ -157,6 +168,7 @@
       "explanations": {"A": "Đây gần với private.", "B": "Đây là package-private.", "C": "Đúng với public.", "D": "protected mới ưu tiên package và lớp con."}
     },
     {
+      "id": "oop-mid-12",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 2,
@@ -171,6 +183,7 @@
       "explanations": {"A": "Sẽ gây lỗi biên dịch.", "B": "Đúng cấu trúc tệp Java.", "C": "Thứ tự không tùy ý.", "D": "package và import phải đứng trước lớp."}
     },
     {
+      "id": "oop-mid-13",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 2,
@@ -185,6 +198,7 @@
       "explanations": {"A": "Có void nên đây là phương thức.", "B": "Là constructor với chữ ký mới.", "C": "Có kiểu trả về nên là phương thức.", "D": "Trùng chữ ký constructor đã có."}
     },
     {
+      "id": "oop-mid-14",
       "topic": "OOP-02-JavaUML",
       "type": "TF",
       "difficulty": 1,
@@ -202,6 +216,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Sai."
     },
     {
+      "id": "oop-mid-15",
       "topic": "OOP-03-TruuTuongDongGoi",
       "type": "TF",
       "difficulty": 1,
@@ -219,6 +234,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
     },
     {
+      "id": "oop-mid-16",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "TF",
       "difficulty": 2,
@@ -236,6 +252,7 @@
       "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
     },
     {
+      "id": "oop-mid-17",
       "topic": "OOP-06-KetTapKeThua",
       "type": "TF",
       "difficulty": 2,
@@ -253,6 +270,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
     },
     {
+      "id": "oop-mid-18",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "TF",
       "difficulty": 2,
@@ -270,6 +288,7 @@
       "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
     },
     {
+      "id": "oop-mid-19",
       "topic": "OOP-08-DaHinh",
       "type": "TF",
       "difficulty": 2,
@@ -287,6 +306,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
     },
     {
+      "id": "oop-mid-20",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "TF",
       "difficulty": 2,

@@ -3,6 +3,7 @@
   "count": 60,
   "questions": [
     {
+      "id": "oop-src-01",
       "topic": "OOP-05-XayDungLop",
       "type": "MCQ",
       "difficulty": 1,
@@ -24,6 +25,7 @@
       "solution": "Đáp án B. final có thể áp dụng cho field để ngăn gán lại sau khi khởi tạo."
     },
     {
+      "id": "oop-src-02",
       "topic": "OOP-05-XayDungLop",
       "type": "MCQ",
       "difficulty": 1,
@@ -45,6 +47,7 @@
       "solution": "Đáp án D. const là từ khóa dự trữ nhưng không được Java sử dụng để khai báo phương thức."
     },
     {
+      "id": "oop-src-03",
       "topic": "OOP-05-XayDungLop",
       "type": "MCQ",
       "difficulty": 1,
@@ -66,6 +69,7 @@
       "solution": "Đáp án B. private chỉ cho phép truy cập bên trong chính lớp khai báo, kể cả hai lớp cùng package."
     },
     {
+      "id": "oop-src-04",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "MCQ",
       "difficulty": 2,
@@ -87,6 +91,7 @@
       "solution": "Đáp án B. Override được phép mở rộng quyền truy cập từ protected lên public và phải giữ kiểu trả về tương thích."
     },
     {
+      "id": "oop-src-05",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "MCQ",
       "difficulty": 2,
@@ -108,6 +113,7 @@
       "solution": "Đáp án C. Cùng chữ ký getName() nhưng đổi kiểu trả về từ String sang void nên không thể override."
     },
     {
+      "id": "oop-src-06",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "MCQ",
       "difficulty": 1,
@@ -129,6 +135,7 @@
       "solution": "Đáp án B. Phương thức final được kế thừa nhưng không thể override."
     },
     {
+      "id": "oop-src-07",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 2,
@@ -150,6 +157,7 @@
       "solution": "Đáp án B. Student(int, String) là constructor và có danh sách tham số khác constructor ban đầu."
     },
     {
+      "id": "oop-src-08",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 1,
@@ -171,6 +179,7 @@
       "solution": "Đáp án A. this(args) gọi constructor khác của cùng lớp và phải là câu lệnh đầu tiên."
     },
     {
+      "id": "oop-src-09",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 2,
@@ -192,6 +201,7 @@
       "solution": "Đáp án B. super(args) phải là câu lệnh đầu tiên của constructor lớp con."
     },
     {
+      "id": "oop-src-10",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 1,
@@ -213,6 +223,7 @@
       "solution": "Đáp án B. Constructor mặc định chỉ được sinh nếu lớp không có bất kỳ constructor tự khai báo nào."
     },
     {
+      "id": "oop-src-11",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 2,
@@ -234,6 +245,7 @@
       "solution": "Đáp án B. Constructor mặc định của lớp con ngầm gọi super(), nhưng lớp cha không có constructor không tham số."
     },
     {
+      "id": "oop-src-12",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 1,
@@ -255,6 +267,7 @@
       "solution": "Đáp án B. Chuỗi khởi tạo đi từ lớp cha xuống lớp con."
     },
     {
+      "id": "oop-src-13",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 1,
@@ -276,6 +289,7 @@
       "solution": "Đáp án B. Biến local final chỉ được gán một lần."
     },
     {
+      "id": "oop-src-14",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 2,
@@ -297,6 +311,7 @@
       "solution": "Đáp án C. switch hỗ trợ String, nhưng không hỗ trợ long, float hoặc double."
     },
     {
+      "id": "oop-src-15",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 2,
@@ -318,6 +333,7 @@
       "solution": "Đáp án B. Java truyền bản sao giá trị int nên việc gán tham số không đổi biến bên ngoài."
     },
     {
+      "id": "oop-src-16",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 2,
@@ -339,6 +355,7 @@
       "solution": "Đáp án A. Bản sao tham chiếu vẫn trỏ tới cùng đối tượng mảng nên thay đổi phần tử được quan sát bên ngoài."
     },
     {
+      "id": "oop-src-17",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 2,
@@ -360,6 +377,7 @@
       "solution": "Đáp án C. value là biến cục bộ nhận bản sao từng phần tử nguyên thủy."
     },
     {
+      "id": "oop-src-18",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 2,
@@ -381,6 +399,7 @@
       "solution": "Đáp án B. s và t là hằng biểu thức cùng dùng chuỗi trong pool; u là đối tượng mới."
     },
     {
+      "id": "oop-src-19",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 2,
@@ -402,6 +421,7 @@
       "solution": "Đáp án A. a được unbox thành int trước khi so sánh với b."
     },
     {
+      "id": "oop-src-20",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 1,
@@ -423,6 +443,7 @@
       "solution": "Đáp án B. new tạo đối tượng trên heap, khởi tạo nó qua constructor rồi trả về tham chiếu."
     },
     {
+      "id": "oop-src-21",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 1,
@@ -444,6 +465,7 @@
       "solution": "Đáp án B. Field số nguyên mặc định bằng 0 và field tham chiếu mặc định bằng null."
     },
     {
+      "id": "oop-src-22",
       "topic": "OOP-05-XayDungLop",
       "type": "MCQ",
       "difficulty": 2,
@@ -465,6 +487,7 @@
       "solution": "Đáp án B. Ngữ cảnh static không có this nên cần một đối tượng để gọi phương thức instance."
     },
     {
+      "id": "oop-src-23",
       "topic": "OOP-05-XayDungLop",
       "type": "MCQ",
       "difficulty": 1,
@@ -486,6 +509,7 @@
       "solution": "Đáp án B. Field static thuộc lớp và được chia sẻ bởi mọi thể hiện."
     },
     {
+      "id": "oop-src-24",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "MCQ",
       "difficulty": 2,
@@ -507,6 +531,7 @@
       "solution": "Đáp án B. Overload được phân biệt bằng tên cùng danh sách tham số khác nhau; kiểu trả về không đủ."
     },
     {
+      "id": "oop-src-25",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "MCQ",
       "difficulty": 2,
@@ -528,6 +553,7 @@
       "solution": "Đáp án B. Varargs int... được biểu diễn như int[] nên hai khai báo trùng chữ ký."
     },
     {
+      "id": "oop-src-26",
       "topic": "OOP-02-JavaUML",
       "type": "MCQ",
       "difficulty": 2,
@@ -549,6 +575,7 @@
       "solution": "Đáp án B. Các toán hạng được đánh giá từ trái sang phải, dù độ ưu tiên vẫn quyết định cách nhóm phép toán."
     },
     {
+      "id": "oop-src-27",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 1,
@@ -570,6 +597,7 @@
       "solution": "Đáp án B. Có kiểu trả về void nên đây là phương thức, không phải constructor."
     },
     {
+      "id": "oop-src-28",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "MCQ",
       "difficulty": 2,
@@ -591,6 +619,7 @@
       "solution": "Đáp án A. Constructor A(int) in 1, A() in 2; lời gọi phương thức A() tiếp tục in 4 rồi 3."
     },
     {
+      "id": "oop-src-29",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "MCQ",
       "difficulty": 2,
@@ -612,6 +641,7 @@
       "solution": "Đáp án D. Kết quả s1+s2+s3 gồm 1 + 2 + 3 = 6 lần chuỗi JAVA."
     },
     {
+      "id": "oop-src-30",
       "topic": "OOP-03-TruuTuongDongGoi",
       "type": "MCQ",
       "difficulty": 1,
@@ -633,6 +663,7 @@
       "solution": "Đáp án B. Setter tạo điểm kiểm soát để kiểm tra và bảo vệ bất biến của đối tượng."
     },
     {
+      "id": "oop-src-31",
       "topic": "OOP-03-TruuTuongDongGoi",
       "type": "MCQ",
       "difficulty": 1,
@@ -654,6 +685,7 @@
       "solution": "Đáp án A. Giao diện công khai là hợp đồng sử dụng; chi tiết cài đặt được che giấu."
     },
     {
+      "id": "oop-src-32",
       "topic": "OOP-06-KetTapKeThua",
       "type": "MCQ",
       "difficulty": 2,
@@ -675,6 +707,7 @@
       "solution": "Đáp án B. OTo có một DongCo thay vì là một DongCo, nên đây là quan hệ has-a."
     },
     {
+      "id": "oop-src-33",
       "topic": "OOP-06-KetTapKeThua",
       "type": "MCQ",
       "difficulty": 2,
@@ -696,6 +729,7 @@
       "solution": "Đáp án B. Kế thừa có tính bắc cầu: OToTai là một PhuongTien thông qua OTo."
     },
     {
+      "id": "oop-src-34",
       "topic": "OOP-06-KetTapKeThua",
       "type": "MCQ",
       "difficulty": 1,
@@ -717,6 +751,7 @@
       "solution": "Đáp án C. Một lớp có thể implements nhiều interface dù chỉ extends trực tiếp một lớp."
     },
     {
+      "id": "oop-src-35",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "MCQ",
       "difficulty": 1,
@@ -738,6 +773,7 @@
       "solution": "Đáp án B. Abstract class không thể được khởi tạo trực tiếp."
     },
     {
+      "id": "oop-src-36",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "MCQ",
       "difficulty": 1,
@@ -759,6 +795,7 @@
       "solution": "Đáp án B. Mọi field của interface ngầm là public static final."
     },
     {
+      "id": "oop-src-37",
       "topic": "OOP-06-KetTapKeThua",
       "type": "MCQ",
       "difficulty": 2,
@@ -780,6 +817,7 @@
       "solution": "Đáp án A. Field được phân giải theo kiểu tham chiếu A, không dispatch động."
     },
     {
+      "id": "oop-src-38",
       "topic": "OOP-08-DaHinh",
       "type": "MCQ",
       "difficulty": 2,
@@ -801,6 +839,7 @@
       "solution": "Đáp án B. Phương thức instance override được dispatch động theo kiểu thực B."
     },
     {
+      "id": "oop-src-39",
       "topic": "OOP-08-DaHinh",
       "type": "MCQ",
       "difficulty": 1,
@@ -822,6 +861,7 @@
       "solution": "Đáp án B. Tham chiếu lớp cha trỏ tới đối tượng lớp con là upcast an toàn."
     },
     {
+      "id": "oop-src-40",
       "topic": "OOP-08-DaHinh",
       "type": "MCQ",
       "difficulty": 2,
@@ -843,6 +883,7 @@
       "solution": "Đáp án C. Cast qua biên dịch nhưng đối tượng thực là Employee, không phải Manager."
     },
     {
+      "id": "oop-src-41",
       "topic": "OOP-05-XayDungLop",
       "type": "TF",
       "difficulty": 2,
@@ -879,6 +920,7 @@
       "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
     },
     {
+      "id": "oop-src-42",
       "topic": "OOP-03-TruuTuongDongGoi",
       "type": "TF",
       "difficulty": 2,
@@ -915,6 +957,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
     },
     {
+      "id": "oop-src-43",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "TF",
       "difficulty": 2,
@@ -951,6 +994,7 @@
       "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
     },
     {
+      "id": "oop-src-44",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "TF",
       "difficulty": 2,
@@ -987,6 +1031,7 @@
       "solution": "Đáp án: Đúng, Đúng, Đúng, Sai."
     },
     {
+      "id": "oop-src-45",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "TF",
       "difficulty": 2,
@@ -1023,6 +1068,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Sai."
     },
     {
+      "id": "oop-src-46",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "TF",
       "difficulty": 2,
@@ -1059,6 +1105,7 @@
       "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
     },
     {
+      "id": "oop-src-47",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "TF",
       "difficulty": 2,
@@ -1095,6 +1142,7 @@
       "solution": "Đáp án: Đúng, Sai, Đúng, Đúng."
     },
     {
+      "id": "oop-src-48",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "TF",
       "difficulty": 2,
@@ -1131,6 +1179,7 @@
       "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
     },
     {
+      "id": "oop-src-49",
       "topic": "OOP-06-KetTapKeThua",
       "type": "TF",
       "difficulty": 2,
@@ -1167,6 +1216,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
     },
     {
+      "id": "oop-src-50",
       "topic": "OOP-06-KetTapKeThua",
       "type": "TF",
       "difficulty": 2,
@@ -1203,6 +1253,7 @@
       "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
     },
     {
+      "id": "oop-src-51",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "TF",
       "difficulty": 2,
@@ -1239,6 +1290,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
     },
     {
+      "id": "oop-src-52",
       "topic": "OOP-07-KyThuatKeThua",
       "type": "TF",
       "difficulty": 2,
@@ -1275,6 +1327,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
     },
     {
+      "id": "oop-src-53",
       "topic": "OOP-02-JavaUML",
       "type": "TF",
       "difficulty": 2,
@@ -1311,6 +1364,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
     },
     {
+      "id": "oop-src-54",
       "topic": "OOP-02-JavaUML",
       "type": "TF",
       "difficulty": 2,
@@ -1347,6 +1401,7 @@
       "solution": "Đáp án: Đúng, Đúng, Đúng, Sai."
     },
     {
+      "id": "oop-src-55",
       "topic": "OOP-05-XayDungLop",
       "type": "TF",
       "difficulty": 2,
@@ -1383,6 +1438,7 @@
       "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
     },
     {
+      "id": "oop-src-56",
       "topic": "OOP-02-JavaUML",
       "type": "TF",
       "difficulty": 2,
@@ -1419,6 +1475,7 @@
       "solution": "Đáp án: Đúng, Đúng, Đúng, Sai."
     },
     {
+      "id": "oop-src-57",
       "topic": "OOP-04-KhoiTaoDT",
       "type": "TF",
       "difficulty": 2,
@@ -1455,6 +1512,7 @@
       "solution": "Đáp án: Đúng, Sai, Đúng, Sai."
     },
     {
+      "id": "oop-src-58",
       "topic": "OOP-08-DaHinh",
       "type": "TF",
       "difficulty": 2,
@@ -1491,6 +1549,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Sai."
     },
     {
+      "id": "oop-src-59",
       "topic": "OOP-10-Exception",
       "type": "TF",
       "difficulty": 2,
@@ -1527,6 +1586,7 @@
       "solution": "Đáp án: Đúng, Đúng, Sai, Đúng."
     },
     {
+      "id": "oop-src-60",
       "topic": "OOP-09-Generic",
       "type": "TF",
       "difficulty": 2,

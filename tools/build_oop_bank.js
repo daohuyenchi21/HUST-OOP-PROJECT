@@ -215,6 +215,8 @@ const output = process.argv[2] || "data/samples/oop_source_bank_60.json";
 fs.writeFileSync(output, JSON.stringify({
   source: "PROJECT/data/OOP Tests (OOP_20202, OOP_test1, Test 1, Test 2, final exams)",
   count: questions.length,
-  questions
+  // ID cố định (oop-src-01…) để sửa câu bằng cách nhập lại file mà không tạo câu trùng.
+  // Chỉ thêm câu mới vào CUỐI danh sách, không chèn vào giữa, để ID của câu cũ không đổi.
+  questions: questions.map((question, index) => ({ id: `oop-src-${String(index + 1).padStart(2, "0")}`, ...question }))
 }, null, 2) + "\n");
 console.log(`Wrote ${questions.length} questions to ${output}`);
