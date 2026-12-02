@@ -1,0 +1,687 @@
+{
+  "schema": 2,
+  "course": "IT3080",
+  "tags": [
+    "theory"
+  ],
+  "questions": [
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-001",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 1 (lược 1 phương án nhiễu)",
+      "content": "Giá trị BER (Bit Error Rate = tỷ lệ bit lỗi) phản ánh đặc trưng nào sau đây của đường truyền?",
+      "solution": "BER là tỷ lệ bit bị lỗi trên tổng số bit truyền nên phản ánh độ tin cậy của đường truyền.",
+      "options": [
+        "Tốc độ truyền tin tối đa",
+        "Thông lượng",
+        "Độ tin cậy",
+        "Độ suy hao tín hiệu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-002",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 2",
+      "content": "Thông số RTT (Round Trip Time) trong quá trình truyền tin cho biết điều gì?",
+      "solution": "RTT là thời gian từ lúc gửi gói tin đến lúc nhận được phản hồi, tức trễ hai chiều giữa nguồn và đích.",
+      "options": [
+        "Trễ hàng đợi trên các thiết bị chuyển tiếp",
+        "Thời gian chọn đường trên bộ định tuyến (router)",
+        "Trễ lan truyền tín hiệu trên đường truyền",
+        "Trễ 2 chiều giữa nút nguồn và nút đích"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-003",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 3 (lược 1 phương án nhiễu)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Đường đi từ nút A đến nút B qua 3 liên kết có băng thông lần lượt 4 Mbps, 1 Mbps và 2 Mbps. Thời gian để A truyền một file 10 MB đến B là bao nhiêu? (Các kết nối không truyền dữ liệu khác, trễ lan truyền và trễ tại các nút trung gian không đáng kể.)",
+      "solution": "Nút cổ chai là 1 Mbps. 10 MB = 80 Mb nên T = 80 / 1 = 80 s.",
+      "options": [
+        "80 s",
+        "20 s",
+        "40 s",
+        "Xấp xỉ 11.4 s"
+      ],
+      "answer": 0,
+      "hint": "Thông lượng đường đi bị giới hạn bởi liên kết chậm nhất."
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-005",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 5",
+      "content": "Tại sao đường truyền phải có giá trị MTU (Maximum Transmission Unit) để giới hạn kích thước của gói tin được truyền?",
+      "solution": "Gói tin càng lớn thì xác suất chứa ít nhất một bit lỗi càng cao, dẫn đến phải truyền lại cả gói. Giới hạn MTU giảm xác suất này. MTU không làm thay đổi BER của đường truyền.",
+      "options": [
+        "Giảm xác suất đụng độ",
+        "Giảm tỉ lệ lỗi bit (BER)",
+        "Giảm xác suất phải truyền lại dữ liệu",
+        "Tăng tốc độ truyền tin"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-007",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 7 (lược 1 ý; đáp án.txt ghi \"Độ trễ, BER\" là chưa đúng)",
+      "content": "Với mỗi thông số sau, cho biết nó có được dùng để đánh giá độ tin cậy của đường truyền hay không:",
+      "solution": "Độ tin cậy được đánh giá bằng tỉ lệ lỗi bit và tỉ lệ mất gói. Băng thông (dung lượng) và độ trễ (thời gian) không phản ánh độ tin cậy.",
+      "statements": [
+        {
+          "text": "Băng thông",
+          "answer": false
+        },
+        {
+          "text": "Độ trễ",
+          "answer": false
+        },
+        {
+          "text": "Tỉ lệ lỗi bit (BER)",
+          "answer": true
+        },
+        {
+          "text": "Tỉ lệ mất gói tin",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-008",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 8",
+      "content": "Phát biểu nào sau đây là SAI về giao thức truyền thông?",
+      "solution": "Giao thức quy định khuôn dạng, cách xử lý và thứ tự thông điệp (A, B, C đúng). Giao thức không độc lập hoàn toàn mà phối hợp với các giao thức ở tầng trên và tầng dưới.",
+      "options": [
+        "Quy định khuôn dạng dữ liệu khi truyền",
+        "Quy định cách thức xử lý dữ liệu ở mỗi bên",
+        "Quy định thứ tự các thông điệp khi truyền",
+        "Độc lập với các giao thức khác"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "TF",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-009",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 9 (lược 1 ý; đáp án.txt lẫn sang nội dung câu 10)",
+      "content": "Đánh giá từng mô tả về kiến trúc phân tầng trong hệ thống truyền thông:",
+      "solution": "Thứ tự tầng cố định (a sai). Tầng dưới cung cấp dịch vụ cho tầng trên chứ không ngược lại (b sai, c đúng). Nút trung gian như router không cần các tầng giao vận và ứng dụng (d đúng).",
+      "statements": [
+        {
+          "text": "Thứ tự các tầng có thể thay đổi linh hoạt khi triển khai",
+          "answer": false
+        },
+        {
+          "text": "Tầng trên quyết định cách thức cung cấp dịch vụ của tầng dưới",
+          "answer": false
+        },
+        {
+          "text": "Tầng dưới cung cấp dịch vụ cho tầng trên qua điểm truy cập dịch vụ (SAP)",
+          "answer": true
+        },
+        {
+          "text": "Một số tầng không cần triển khai trên tất cả các nút mạng",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-010",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 10 (đáp án.txt ghi \"b, d\" là chưa đúng)",
+      "content": "Đánh giá từng phát biểu về kiến trúc phân tầng của hệ thống truyền thông:",
+      "solution": "Hai thực thể ngang hàng ở cùng tầng phải dùng chung giao thức (a đúng). Dữ liệu được đóng gói từ trên xuống (b đúng). Mỗi tầng có giao thức riêng (c sai). Mỗi tầng dựa vào dịch vụ của tầng dưới nó (d sai).",
+      "statements": [
+        {
+          "text": "Tại mỗi tầng, hai bên tham gia truyền tin phải sử dụng giao thức giống nhau",
+          "answer": true
+        },
+        {
+          "text": "Quá trình đóng gói dữ liệu tại bên gửi được thực hiện từ tầng trên xuống tầng dưới",
+          "answer": true
+        },
+        {
+          "text": "Mỗi mô hình phân tầng chọn một giao thức mạng duy nhất để điều khiển hoạt động của tất cả các tầng",
+          "answer": false
+        },
+        {
+          "text": "Hoạt động của mỗi tầng không phụ thuộc vào dịch vụ của các tầng khác",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-011",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 11",
+      "content": "Khái niệm PDU trong kiến trúc phân tầng là gì?",
+      "solution": "PDU (Protocol Data Unit) là đơn vị dữ liệu của mỗi tầng, gồm tiêu đề của giao thức tầng đó cộng dữ liệu nhận từ tầng trên.",
+      "options": [
+        "Một giao thức truyền thông",
+        "Một tầng trong mô hình OSI",
+        "Đơn vị dữ liệu được đóng gói theo giao thức của mỗi tầng trong kiến trúc phân tầng",
+        "Điểm truy cập dịch vụ của mỗi tầng cung cấp cho tầng trên"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-012",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 12",
+      "content": "Trong kiến trúc phân tầng, khi nhận được dữ liệu từ tầng cao hơn chuyển xuống, tầng dưới xử lý như thế nào?",
+      "solution": "Tầng dưới coi toàn bộ gói của tầng trên là dữ liệu và thêm tiêu đề của mình (đóng gói).",
+      "options": [
+        "Sửa thông tin phần tiêu đề",
+        "Loại bỏ phần tiêu đề của gói tin",
+        "Thêm tiêu đề cho gói tin",
+        "Thay thế tiêu đề của gói tin bằng tiêu đề mới"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-013",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 13",
+      "content": "Đóng gói dữ liệu (encapsulation) trong kiến trúc phân tầng được thực hiện như thế nào?",
+      "solution": "Mỗi tầng thêm tiêu đề riêng vào gói tin nhận từ tầng trên, không thay thế hay nén.",
+      "options": [
+        "Thêm phần tiêu đề mới vào gói tin nhận được ở tầng trên",
+        "Thay thế tiêu đề của gói tin tầng trên bằng tiêu đề mới",
+        "Nén phần dữ liệu trong gói tin nhận được từ tầng trên",
+        "Chỉ thực hiện thêm phần tiêu đề ở tầng dưới cùng"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-014",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 14 (lược 1 phương án nhiễu)",
+      "content": "Tính trong suốt trong kiến trúc phân tầng thể hiện như thế nào?",
+      "solution": "Tính trong suốt nghĩa là tầng trên chỉ dùng dịch vụ qua SAP mà không cần biết tầng dưới triển khai thế nào.",
+      "options": [
+        "Tầng trên sử dụng dịch vụ của tầng dưới qua điểm truy cập dịch vụ (SAP) mà không cần quan tâm cách thức tầng dưới thực hiện",
+        "Mỗi tầng cung cấp nhiều dịch vụ khác nhau",
+        "Dữ liệu được đóng gói theo giao thức điều khiển",
+        "Chức năng trên mỗi tầng là khác nhau"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-015",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 15 (đáp án.txt ghi \"tầng vật lý\" là chưa đúng)",
+      "content": "Trong mô hình TCP/IP, tầng nào thực hiện chức năng điều khiển truyền dữ liệu trên liên kết vật lý?",
+      "solution": "Tầng liên kết dữ liệu điều khiển việc truyền dữ liệu giữa hai nút trên một liên kết (đóng khung, kiểm soát lỗi, truy cập đường truyền). Tầng vật lý chỉ truyền tín hiệu.",
+      "options": [
+        "Tầng vật lý",
+        "Tầng liên kết dữ liệu",
+        "Tầng mạng",
+        "Tầng giao vận"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-016",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 16 (lược 1 ý; đáp án.txt ghi \"ứng dụng, liên kết dữ liệu\" là chưa đúng)",
+      "content": "Với mỗi tầng của mô hình TCP/IP, cho biết chức năng của tầng đó CHỈ được thực hiện trên các hệ thống đầu cuối hay không:",
+      "solution": "Tầng ứng dụng và giao vận chạy end-to-end trên hai đầu cuối. Các thiết bị trung gian (router, switch) vẫn xử lý tầng mạng và liên kết dữ liệu.",
+      "statements": [
+        {
+          "text": "Tầng ứng dụng",
+          "answer": true
+        },
+        {
+          "text": "Tầng giao vận",
+          "answer": true
+        },
+        {
+          "text": "Tầng mạng",
+          "answer": false
+        },
+        {
+          "text": "Tầng liên kết dữ liệu",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-017",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 17 (lược 1 phương án trùng)",
+      "content": "Tầng ứng dụng của mô hình TCP/IP đảm nhận chức năng của những tầng nào khi tham chiếu tới mô hình OSI?",
+      "solution": "Tầng ứng dụng TCP/IP gộp ba tầng trên cùng của OSI: ứng dụng, trình diễn và phiên.",
+      "options": [
+        "Tầng ứng dụng, tầng phiên",
+        "Tầng ứng dụng, tầng trình diễn",
+        "Tầng ứng dụng, tầng phiên, tầng trình diễn",
+        "Tầng ứng dụng, tầng giao vận, tầng mạng"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-018",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 18",
+      "content": "Chức năng của tầng nào dưới đây chỉ thực hiện trên các nút mạng đầu cuối?",
+      "solution": "Tầng giao vận là end-to-end, chỉ chạy trên hai đầu cuối. Các nút trung gian vẫn xử lý tầng mạng, liên kết dữ liệu và vật lý.",
+      "options": [
+        "Tầng giao vận",
+        "Tầng mạng",
+        "Tầng liên kết dữ liệu",
+        "Tầng vật lý"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-019",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 19 (lược 1 phương án đúng)",
+      "content": "Phát biểu nào sau đây là SAI?",
+      "solution": "Kênh đã được thiết lập sẵn nên chuyển tiếp trên mạng chuyển mạch kênh nhanh hơn, không phải chậm hơn; các phát biểu còn lại đều đúng.",
+      "options": [
+        "Mạng chuyển mạch kênh cung cấp dịch vụ theo mô hình hướng kết nối (connection-oriented)",
+        "Chuyển tiếp dữ liệu trên mạng chuyển mạch kênh chậm hơn trên mạng chuyển mạch gói",
+        "Khi chuyển tiếp dữ liệu trong mạng chuyển mạch gói, có thể thiết lập độ ưu tiên cho các gói tin khi xử lý hàng đợi",
+        "Trong chuyển mạch kênh, tài nguyên của mỗi cuộc hội thoại được xác định trong giai đoạn thiết lập kênh và không đổi trong suốt quá trình truyền"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-020",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 20 (lược 1 phương án; đáp án.txt không xác định được đáp án)",
+      "content": "Phát biểu nào sau đây là đúng về chuyển mạch kênh?",
+      "solution": "Chuyển mạch kênh dành riêng tài nguyên cố định cho cuộc hội thoại từ lúc thiết lập đến khi giải phóng. Tài nguyên phụ thuộc yêu cầu của từng liên kết (A sai), tầng trên vẫn có thể hướng kết nối (B sai) và không bắt buộc kênh dự phòng (D sai).",
+      "options": [
+        "Tài nguyên của mỗi kênh là như nhau với mọi liên kết, không phụ thuộc vào yêu cầu chất lượng dịch vụ",
+        "Do kênh truyền đã được thiết lập trước khi truyền dữ liệu nên các giao thức tầng trên luôn là giao thức hướng không kết nối (connectionless)",
+        "Tài nguyên của mỗi kênh được xác định trong giai đoạn thiết lập kênh và không đổi trong suốt quá trình truyền dữ liệu",
+        "Để tăng độ tin cậy, một kênh làm việc và một kênh dự phòng sẽ được thiết lập cho mỗi liên kết"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-021",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 21 (lược 1 ý)",
+      "content": "Đánh giá từng nhận định khi so sánh chuyển mạch gói với chuyển mạch kênh:",
+      "solution": "Chuyển mạch gói dùng chung đường truyền theo nhu cầu nên hiệu suất cao hơn và không cần thiết lập kênh. Nhưng gói phải xếp hàng nên có thể trễ hơn và vẫn có thể tắc nghẽn.",
+      "statements": [
+        {
+          "text": "Thời gian chuyển tiếp dữ liệu ngắn hơn",
+          "answer": false
+        },
+        {
+          "text": "Hiệu suất sử dụng đường truyền cao hơn",
+          "answer": true
+        },
+        {
+          "text": "Không xảy ra tắc nghẽn",
+          "answer": false
+        },
+        {
+          "text": "Không mất thời gian thiết lập kênh truyền",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-nh-022",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 22 (lược 1 ý; đáp án.txt ghi \"c, e\" là chưa đúng)",
+      "content": "Đánh giá từng phát biểu về hoạt động của kỹ thuật chuyển mạch gói:",
+      "solution": "Tải tăng làm hàng đợi dài hơn nên trễ tăng (b sai). Các gói có thể đi theo các tuyến khác nhau (c sai).",
+      "statements": [
+        {
+          "text": "Gói tin của các liên kết khác nhau được truyền trên cùng một đường truyền vật lý",
+          "answer": true
+        },
+        {
+          "text": "Độ trễ trong mạng không phụ thuộc vào tải",
+          "answer": false
+        },
+        {
+          "text": "Các gói tin tới cùng một đích luôn được truyền theo cùng tuyến đường",
+          "answer": false
+        },
+        {
+          "text": "Cho phép thiết lập độ ưu tiên cho các gói tin khi xử lý hàng đợi",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-025",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 25 (thay 2 ý để tránh nhập nhằng)",
+      "content": "Với mỗi giao thức sau, cho biết nó sử dụng TCP ở tầng giao vận hay không (theo cách dùng thông thường):",
+      "solution": "FTP và POP chạy trên TCP. DHCP chạy trên UDP, còn OSPF đóng gói trực tiếp trên IP.",
+      "statements": [
+        {
+          "text": "FTP",
+          "answer": true
+        },
+        {
+          "text": "POP",
+          "answer": true
+        },
+        {
+          "text": "DHCP",
+          "answer": false
+        },
+        {
+          "text": "OSPF",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-026",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 26 (lược 1 phương án)",
+      "content": "Một người dùng trong mạng LAN dùng dịch vụ Web để tải một file lên máy chủ. Theo mô hình TCP/IP, dữ liệu của người dùng có thể được đóng gói lần lượt bằng các giao thức nào?",
+      "solution": "Web dùng HTTP trên TCP, đóng gói từ trên xuống: HTTP, TCP, IP, Ethernet.",
+      "options": [
+        "FTP, UDP, IP, Ethernet",
+        "HTTP, UDP, IP, Ethernet",
+        "HTTP, TCP, IP, Ethernet",
+        "Ethernet, IP, TCP, HTTP"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-027",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 27 (đáp án.txt ghi \"a\" là chưa đúng)",
+      "content": "Đâu là một thứ tự sử dụng các giao thức đóng gói dữ liệu trong mạng TCP/IP?",
+      "solution": "Đóng gói đi từ ứng dụng xuống liên kết dữ liệu. DNS dùng UDP, rồi IP, rồi Ethernet. A sai vì IP phải ở trên Ethernet, B ngược thứ tự, C sai vì SMTP dùng TCP.",
+      "options": [
+        "HTTP, TCP, Ethernet, IP",
+        "Ethernet, IP, TCP, FTP",
+        "SMTP, UDP, IP, Ethernet",
+        "DNS, UDP, IP, Ethernet"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "TF",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-028",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 28 (đáp án.txt gộp cả TCP; ở đây xét tầng ứng dụng)",
+      "content": "Một người dùng gửi email từ user@gmail.com tới user@yahoo.com bằng webmail. Với mỗi giao thức tầng ứng dụng sau, cho biết nó có cần thiết trong quá trình này không:",
+      "solution": "Trình duyệt dùng HTTP để thao tác với webmail, máy chủ Gmail dùng SMTP để chuyển thư sang Yahoo, DNS để phân giải tên miền (kể cả bản ghi MX). POP chỉ dùng khi tải thư về, không cần để gửi.",
+      "statements": [
+        {
+          "text": "SMTP",
+          "answer": true
+        },
+        {
+          "text": "POP",
+          "answer": false
+        },
+        {
+          "text": "DNS",
+          "answer": true
+        },
+        {
+          "text": "HTTP",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-030",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 30 (lược 1 ý)",
+      "content": "Đánh giá từng phát biểu về hệ thống tên miền DNS:",
+      "solution": "Một tên miền có thể có nhiều IP và một IP có thể gắn nhiều tên miền. Máy chủ gốc chỉ biết các máy chủ tên miền cấp cao nhất chứ không lưu toàn bộ. Việc phân giải đi từ gốc xuống.",
+      "statements": [
+        {
+          "text": "Mỗi tên miền chỉ ánh xạ tới một địa chỉ IP",
+          "answer": false
+        },
+        {
+          "text": "Mỗi địa chỉ IP có thể ánh xạ tới nhiều tên miền",
+          "answer": true
+        },
+        {
+          "text": "Hệ thống máy chủ tên miền gốc lưu trữ thông tin của toàn bộ tên miền trên Internet",
+          "answer": false
+        },
+        {
+          "text": "Quá trình tìm kiếm thông tin tên miền được thực hiện từ gốc tới các nút nhánh",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-031",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 31",
+      "content": "Giao thức nào cho phép client lấy riêng tiêu đề và thân email từ server?",
+      "solution": "IMAP cho phép thao tác với thư trên máy chủ, tải tiêu đề trước rồi mới tải thân thư khi cần. POP tải toàn bộ thư về, SMTP chỉ để gửi.",
+      "options": [
+        "HTTP",
+        "SMTP",
+        "POP",
+        "IMAP"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-032",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 32",
+      "content": "Giả sử một máy chủ Web được chuyển sang kết nối vào một mạng khác. Thao tác nào sau đây cần thực hiện để người dùng vẫn truy cập được qua tên miền cũ?",
+      "solution": "Máy chủ có IP mới nên bản ghi DNS của tên miền phải trỏ sang IP mới thì người dùng mới tới đúng máy chủ.",
+      "options": [
+        "Gán địa chỉ IP cho máy chủ theo địa chỉ mạng mới",
+        "Cấu hình lại giao thức định tuyến trên bộ định tuyến",
+        "Thay đổi ánh xạ tên miền sang địa chỉ IP mới",
+        "Cấu hình lại máy chủ DHCP"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-034",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 34",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Có tối thiểu bao nhiêu thông điệp HTTP Request được phát đi khi người dùng truy cập vào một trang web chứa 20 bức ảnh?",
+      "solution": "1 request lấy file HTML và 20 request lấy 20 ảnh, tổng 21.",
+      "options": [
+        "1",
+        "2",
+        "20",
+        "21"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-035",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 35 (lược 1 phương án)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Một trang web có một đoạn văn bản và 10 ảnh minh họa. File HTML và các file ảnh nằm trên 2 máy chủ Web khác nhau. Khi người dùng truy cập, có bao nhiêu kết nối TCP được thiết lập nếu dùng HTTP 1.1 (kết nối bền vững)?",
+      "solution": "HTTP 1.1 dùng kết nối bền vững nên mỗi máy chủ chỉ cần một kết nối TCP cho mọi đối tượng: 2 máy chủ nên có 2 kết nối.",
+      "options": [
+        "11",
+        "1",
+        "2",
+        "Không xác định"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-036",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 36 (lược 1 phương án; đáp án.txt ghi \"5 Request, 1 Response\" là chưa đúng)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Có bao nhiêu thông điệp được trao đổi giữa trình duyệt và máy chủ Web nếu người dùng truy cập vào một trang Web có vài đoạn văn bản và 4 bức ảnh?",
+      "solution": "Mỗi đối tượng (1 file HTML và 4 ảnh) cần 1 request và nhận 1 response, tức 5 request và 5 response.",
+      "options": [
+        "1 HTTP Request, 1 HTTP Response",
+        "1 HTTP Request, 5 HTTP Response",
+        "5 HTTP Request, 5 HTTP Response",
+        "5 HTTP Request, 1 HTTP Response"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-037",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 37 (lược 1 ý)",
+      "content": "Với mỗi số hiệu cổng sau, cho biết nó có được giao thức FTP sử dụng hay không:",
+      "solution": "FTP dùng cổng 21 cho kết nối điều khiển và cổng 20 cho kết nối dữ liệu (chế độ chủ động). Cổng 22 là SSH, cổng 25 là SMTP.",
+      "statements": [
+        {
+          "text": "20",
+          "answer": true
+        },
+        {
+          "text": "21",
+          "answer": true
+        },
+        {
+          "text": "22",
+          "answer": false
+        },
+        {
+          "text": "25",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-038",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 38",
+      "content": "Hai kết nối giữa client và server trong dịch vụ FTP được sử dụng như thế nào?",
+      "solution": "FTP tách riêng kết nối điều khiển (lệnh, phản hồi) và kết nối dữ liệu (nội dung tệp).",
+      "options": [
+        "Một kết nối hoạt động, một kết nối để dự phòng",
+        "Cả 2 kết nối cùng tải tệp tin lên (upload), hoặc cùng tải xuống (download)",
+        "Một kết nối tải tệp tin lên (upload), kết nối còn lại để tải xuống (download)",
+        "Một kết nối để truyền dữ liệu của tệp tin, một kết nối để truyền thông điệp điều khiển"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-nh-039",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 39",
+      "content": "Tại bên nhận, dựa vào thông tin nào dữ liệu được chuyển tới đúng tiến trình trên tầng ứng dụng để xử lý?",
+      "solution": "Số hiệu cổng đích xác định tiến trình nhận. Địa chỉ IP chỉ xác định máy.",
+      "options": [
+        "Số hiệu cổng ứng dụng nguồn",
+        "Số hiệu cổng ứng dụng đích",
+        "Địa chỉ IP đích",
+        "Giao thức tại tầng giao vận"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-040",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 40 (lược 1 ý; đáp án.txt ghi \"b, c\" là chưa đúng)",
+      "content": "Nút A có hai tiến trình cùng trao đổi dữ liệu qua UDP với một tiến trình trên nút B. Đánh giá từng phát biểu:",
+      "solution": "Socket UDP chỉ định danh bằng (IP đích, cổng đích) nên B chỉ cần một socket (a sai). Các gói tới cùng tiến trình trên B đều có cùng cổng đích (b đúng), còn hai tiến trình trên A có cổng khác nhau (c sai). UDP không kiểm soát tắc nghẽn nên gửi liên tục được (d đúng).",
+      "statements": [
+        {
+          "text": "Nút B dùng hai socket khác nhau để trao đổi với hai tiến trình của nút A",
+          "answer": false
+        },
+        {
+          "text": "Các gói tin gửi từ A tới tiến trình trên B có cùng số hiệu cổng đích",
+          "answer": true
+        },
+        {
+          "text": "Các gói tin gửi từ B tới hai tiến trình trên A có cùng số hiệu cổng đích",
+          "answer": false
+        },
+        {
+          "text": "Hai tiến trình trên nút A đều có thể gửi dữ liệu liên tục với tốc độ cao nhất có thể",
+          "answer": true
+        }
+      ]
+    }
+  ]
+}

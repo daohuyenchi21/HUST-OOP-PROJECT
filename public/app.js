@@ -22,6 +22,21 @@ function importReportHtml(report) {
     + (report.warnings.length ? `<details><summary>${report.warnings.length} cảnh báo</summary><ul class="issues">${report.warnings.map(item).join("")}</ul></details>` : "");
 }
 
+// Gộp báo cáo khi nhập nhiều file cùng lúc: tổng số liệu + chi tiết từng file (mỗi file 1 request riêng).
+function multiImportReportHtml(results) {
+  const totals = results.reduce((acc, { report }) => ({
+    imported: acc.imported + report.imported, updated: acc.updated + report.updated, skipped: acc.skipped + report.skipped,
+    errors: acc.errors + report.errors.length, warnings: acc.warnings + report.warnings.length
+  }), { imported: 0, updated: 0, skipped: 0, errors: 0, warnings: 0 });
+  if (results.length === 1) return importReportHtml(results[0].report);
+  const verb = results[0].report.dryRun ? "sẽ nhập" : "đã nhập";
+  const head = `<strong>${results.length} file · ${verb} tổng ${totals.imported} câu mới, cập nhật ${totals.updated}, bỏ qua ${totals.skipped}, ${totals.errors} lỗi, ${totals.warnings} cảnh báo.</strong>`;
+  const perFile = results.map(({ filename, report }) =>
+    `<details ${report.errors.length ? "open" : ""}><summary>${escapeHtml(filename)}: ${report.imported} mới, ${report.updated} cập nhật, ${report.skipped} bỏ qua, ${report.errors.length} lỗi</summary>${importReportHtml(report)}</details>`
+  ).join("");
+  return head + perFile;
+}
+
 async function api(path, options = {}) {
   const response = await fetch(path, {
     credentials: "same-origin",
@@ -153,7 +168,7 @@ async function bankPage() {
       <div class="field" style="margin:0"><label>Trạng thái</label><select name="status"><option value="">Tất cả</option><option value="APPROVED">Đã duyệt</option><option value="PENDING">Chờ duyệt</option></select></div>
       <div class="field" style="margin:0"><label>Dạng câu</label><select name="qtype"><option value="">Tất cả</option><option value="MCQ">MCQ</option><option value="TF">Đúng / Sai</option></select></div>
     </form></section>
-    <section id="import-panel" class="panel" style="display:none;margin-bottom:18px"><h2>Nhập TXT / JSON</h2><div class="grid two"><form id="upload-form"><div class="field"><label>Chọn file</label><input name="file" type="file" accept=".txt,.json" required></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" type="submit" data-dry="1">Kiểm tra trước (không lưu)</button><button class="btn" type="submit">Tải lên và nhập</button></div></form><form id="paste-form"><div class="field"><label>Nội dung chuẩn</label><textarea name="content" required></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" type="submit" data-dry="1">Kiểm tra trước (không lưu)</button><button class="btn" type="submit">Nhập nội dung</button></div></form></div><div id="import-message" class="message"></div></section>
+    <section id="import-panel" class="panel" style="display:none;margin-bottom:18px"><h2>Nhập TXT / JSON</h2><div class="grid two"><form id="upload-form"><div class="field"><label>Chọn file (có thể chọn nhiều file cùng lúc)</label><input name="file" type="file" accept=".txt,.json" multiple required></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" type="submit" data-dry="1">Kiểm tra trước (không lưu)</button><button class="btn" type="submit">Tải lên và nhập</button></div></form><form id="paste-form"><div class="field"><label>Nội dung chuẩn</label><textarea name="content" required></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" type="submit" data-dry="1">Kiểm tra trước (không lưu)</button><button class="btn" type="submit">Nhập nội dung</button></div></form></div><div id="import-message" class="message"></div></section>
     <section class="panel"><div id="question-list"></div></section>
     <dialog id="edit-dialog"><div class="dialog-head"><h2>Sửa câu hỏi</h2><button class="icon-btn" id="close-edit" type="button" title="Đóng">×</button></div><form id="edit-form" class="dialog-body"><div class="field"><label>JSON câu hỏi</label><textarea name="question" style="min-height:420px" required></textarea></div><div id="edit-message" class="message"></div><button class="btn" type="submit">Lưu thay đổi</button></form></dialog>`;
   const topicNames = new Map(topics.map(topic => [topic.id, topic.name]));
@@ -177,10 +192,27 @@ async function bankPage() {
     document.querySelector("#edit-form").addEventListener("submit",async event=>{event.preventDefault();const message=document.querySelector("#edit-message");try{const question=JSON.parse(new FormData(event.target).get("question"));await api(`/api/questions/${document.querySelector("#edit-dialog").dataset.id}`,{method:"PUT",body:JSON.stringify({question})});document.querySelector("#edit-dialog").close();load();}catch(error){showMessage(message,error.message,true);}});
     document.querySelector("#open-import").addEventListener("click", () => { const panel = document.querySelector("#import-panel"); panel.style.display = panel.style.display === "none" ? "block" : "none"; });
     const showReport = (message, report) => { message.innerHTML = importReportHtml(report); message.className = `message show${report.errors.length ? " error" : ""}`; };
+    const showMultiReport = (message, results) => { message.innerHTML = multiImportReportHtml(results); message.className = `message show${results.some(({ report }) => report.errors.length) ? " error" : ""}`; };
     document.querySelector("#upload-form").addEventListener("submit", async event => {
       event.preventDefault(); const message = document.querySelector("#import-message");
       const dry = event.submitter?.dataset.dry === "1";
-      try { const result = await api(`/api/materials/upload${dry ? "?dryRun=true" : ""}`, { method: "POST", body: new FormData(event.target) }); showReport(message, result); if (!dry) load(); } catch (error) { showMessage(message, error.message, true); }
+      const files = [...event.target.querySelector('input[name="file"]').files];
+      if (!files.length) { showMessage(message, "Chưa chọn file", true); return; }
+      // Mỗi file được gửi một request riêng (API chỉ nhận 1 file/lần); chạy tuần tự để tránh
+      // nhiều request cùng ghi DB một lúc, rồi gộp báo cáo lại khi xong.
+      const results = [];
+      for (const [index, file] of files.entries()) {
+        showMessage(message, `Đang xử lý ${index + 1}/${files.length}: ${file.name}...`);
+        const body = new FormData(); body.append("file", file);
+        try {
+          const report = await api(`/api/materials/upload${dry ? "?dryRun=true" : ""}`, { method: "POST", body });
+          results.push({ filename: file.name, report });
+        } catch (error) {
+          results.push({ filename: file.name, report: { dryRun: dry, imported: 0, updated: 0, skipped: 0, errors: [{ code: "REQUEST_FAILED", reason: error.message }], warnings: [] } });
+        }
+      }
+      showMultiReport(message, results);
+      if (!dry) load();
     });
     document.querySelector("#paste-form").addEventListener("submit", async event => {
       event.preventDefault(); const message = document.querySelector("#import-message");

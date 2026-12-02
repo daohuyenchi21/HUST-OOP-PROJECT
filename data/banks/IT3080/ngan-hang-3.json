@@ -1,0 +1,1052 @@
+{
+  "schema": 2,
+  "course": "IT3080",
+  "tags": [
+    "theory"
+  ],
+  "questions": [
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-098",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 98 (đáp án.txt chọn b, d; ý d không đúng vì mỗi nút tự tính vector của mình rồi gửi cho hàng xóm)",
+      "content": "Đánh giá từng phát biểu về định tuyến theo vector khoảng cách:",
+      "solution": "Vector khoảng cách chỉ trao đổi với hàng xóm trực tiếp (không phải mọi nút), dùng Bellman-Ford nên tìm được đường ngắn nhất. Chống lặp dùng split horizon, poison reverse chứ không trao đổi toàn bộ; hội tụ phụ thuộc cấu trúc mạng.",
+      "statements": [
+        {
+          "text": "Mỗi nút thu thập thông tin định tuyến từ tất cả các nút trong mạng",
+          "answer": false
+        },
+        {
+          "text": "Cho phép tìm đường đi ngắn nhất giữa mọi cặp nút",
+          "answer": true
+        },
+        {
+          "text": "Để tránh lỗi lặp vô hạn, các nút trao đổi toàn bộ vector khoảng cách với nhau",
+          "answer": false
+        },
+        {
+          "text": "Tốc độ hội tụ không phụ thuộc vào số liên kết giữa các nút",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-099",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 99",
+      "content": "Đánh giá từng mô tả hoạt động của định tuyến theo vector khoảng cách:",
+      "solution": "Mỗi router chỉ gửi vector của chính mình cho hàng xóm và cập nhật bảng bằng Bellman-Ford. Việc xây dựng topology đầy đủ là của định tuyến trạng thái liên kết.",
+      "statements": [
+        {
+          "text": "Trao đổi thông tin vector khoảng cách với các router hàng xóm",
+          "answer": true
+        },
+        {
+          "text": "Lan truyền nguyên vẹn vector nhận được tới các router khác trong mạng",
+          "answer": false
+        },
+        {
+          "text": "Tính toán và cập nhật đường đi mới khi nhận được vector khoảng cách",
+          "answer": true
+        },
+        {
+          "text": "Xây dựng sơ đồ mạng (topology) từ các vector khoảng cách nhận được",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-100",
+      "difficulty": 3,
+      "source": "Ngân hàng trắc nghiệm, câu 100 (lược 1 ý)",
+      "content": "Cho biết yếu tố sau có ảnh hưởng đến tốc độ hội tụ của định tuyến theo vector khoảng cách hay không:",
+      "solution": "Theo đáp án của môn học, tốc độ hội tụ phụ thuộc quy mô và độ phức tạp của đồ thị mạng (số nút, số liên kết); băng thông và độ trễ không phải yếu tố quyết định.",
+      "statements": [
+        {
+          "text": "Số lượng nút định tuyến",
+          "answer": true
+        },
+        {
+          "text": "Số kết nối giữa các nút định tuyến",
+          "answer": true
+        },
+        {
+          "text": "Băng thông đường truyền",
+          "answer": false
+        },
+        {
+          "text": "Độ trễ truyền tin",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-101",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 101 (đáp án.txt hedged, đáp án đúng là b)",
+      "content": "Phát biểu nào sau đây là SAI về định tuyến theo trạng thái liên kết?",
+      "solution": "Định tuyến trạng thái liên kết dùng thuật toán Dijkstra. Bellman-Ford là thuật toán của vector khoảng cách.",
+      "options": [
+        "Thông tin trạng thái liên kết được lan truyền cho tất cả các nút trong mạng",
+        "Sử dụng thuật toán Bellman-Ford để tìm đường đi ngắn nhất",
+        "Mỗi nút tự xây dựng hình trạng (topology) của mạng",
+        "Số lượng bản tin trao đổi tăng nhanh theo số liên kết trong mạng"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-103",
+      "difficulty": 3,
+      "source": "Ngân hàng trắc nghiệm, câu 103",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Trong mạng dùng định tuyến trạng thái liên kết, router A thu thập được các thông tin liên kết (link, cost): (BA, 8), (CA, 1), (BC, 1), (CB, 1), (BD, 15), (DB, 15). Với mỗi đường đi từ A, cho biết nó có phải là đường đi ngắn nhất tới đích của nó hay không:",
+      "solution": "Tới B: A-B tốn 8, A-C-B tốn 1 + 1 = 2 nên A-C-B ngắn nhất. Tới D: A-B-D tốn 8 + 15 = 23, A-C-B-D tốn 1 + 1 + 15 = 17 nên A-C-B-D ngắn nhất.",
+      "statements": [
+        {
+          "text": "A-B",
+          "answer": false
+        },
+        {
+          "text": "A-C-B",
+          "answer": true
+        },
+        {
+          "text": "A-B-D",
+          "answer": false
+        },
+        {
+          "text": "A-C-B-D",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-104",
+      "difficulty": 3,
+      "source": "Ngân hàng trắc nghiệm, câu 104 (đáp án.txt hedged, đáp án đúng là d)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Trong mạng dùng định tuyến theo vector khoảng cách, router A có các hàng xóm B, C, D với khoảng cách lần lượt 3, 5, 3. A nhận được thông tin (đích, chi phí) từ B là (C, 1) và (E, 5); từ C là (D, 8) và (E, 4); từ D là (E, 4) và (C, 8). Đường đi nào sau đây KHÔNG phải là đường đi mà A lựa chọn?",
+      "solution": "Tới B: 3. Tới C: min(5, 3 + 1 = 4 qua B, 3 + 8 = 11 qua D) = 4. Tới D: min(3, 5 + 8 = 13) = 3. Tới E: min(3 + 5 = 8 qua B, 5 + 4 = 9 qua C, 3 + 4 = 7 qua D) = 7. Vậy (E, 8) không được chọn, chi phí tối ưu tới E là 7.",
+      "options": [
+        "(B, 3)",
+        "(C, 4)",
+        "(D, 3)",
+        "(E, 8)"
+      ],
+      "answer": 3,
+      "hint": "Với mỗi đích, chọn tổng chi phí nhỏ nhất qua các hàng xóm."
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-105",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 105 (lược 1 phương án)",
+      "content": "Giao thức định tuyến nào được sử dụng để tìm đường đi giữa các vùng tự trị (AS - Autonomous System)?",
+      "solution": "BGP là giao thức định tuyến liên miền (EGP) giữa các AS; RIP, OSPF, EIGRP là giao thức nội miền (IGP).",
+      "options": [
+        "RIP",
+        "OSPF",
+        "EIGRP",
+        "BGP"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-106",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 106 (lược 1 phương án)",
+      "content": "Giao thức nào sau đây không nằm cùng nhóm với các giao thức còn lại?",
+      "solution": "OSPF, RIP, EIGRP là giao thức định tuyến nội miền (IGP). BGP là giao thức định tuyến giữa các AS (EGP).",
+      "options": [
+        "OSPF",
+        "RIP",
+        "EIGRP",
+        "BGP"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-107",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 107 (lược 1 phương án)",
+      "content": "Phát biểu nào sau đây là SAI về giao thức định tuyến OSPF?",
+      "solution": "OSPF dùng thuật toán Dijkstra (SPF). Bellman-Ford dùng trong RIP.",
+      "options": [
+        "Thông tin trạng thái liên kết của một nút được lan truyền tới tất cả các nút trong miền",
+        "Có cơ chế định tuyến phân cấp",
+        "Sử dụng thuật toán Bellman-Ford để tìm đường đi ngắn nhất",
+        "Mỗi nút tự xây dựng hình trạng (topology) của toàn mạng"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-108",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 108",
+      "content": "Phát biểu nào sau đây là SAI về giao thức OSPF?",
+      "solution": "OSPF là giao thức trạng thái liên kết (link-state), không phải vector khoảng cách.",
+      "options": [
+        "Là giao thức định tuyến theo vector khoảng cách",
+        "Được thực hiện trên các bộ định tuyến (router)",
+        "Là giao thức định tuyến nội vùng",
+        "Hỗ trợ định tuyến phân cấp"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-109",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 109",
+      "content": "Giao thức định tuyến RIPv2 tính chi phí đường đi dựa trên thông số nào?",
+      "solution": "Chi phí của RIP là số chặng (hop count), tối đa 15; 16 được coi là không tới được.",
+      "options": [
+        "Băng thông",
+        "Số chặng (hop)",
+        "Độ trễ",
+        "Tải"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-110",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 110 (lược 1 phương án)",
+      "content": "Giao thức định tuyến nào phù hợp để cài đặt cho các router trong vùng tự trị (AS) có 40 router?",
+      "solution": "OSPF hội tụ nhanh và mở rộng tốt cho mạng cỡ vừa và lớn. RIP bị giới hạn 15 chặng và hội tụ chậm; BGP dùng giữa các AS.",
+      "options": [
+        "RIPv1",
+        "RIPv2",
+        "OSPF",
+        "BGP"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-111",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 111",
+      "content": "Ưu thế của giao thức định tuyến RIP so với OSPF là gì?",
+      "solution": "RIP cấu hình và cập nhật bảng đơn giản hơn OSPF, nhưng hội tụ chậm, tốn băng thông do gửi định kỳ cả bảng, và kém phù hợp mạng lớn.",
+      "options": [
+        "Đơn giản hơn khi thực hiện cập nhật bảng định tuyến",
+        "Tốc độ hội tụ nhanh hơn",
+        "Tiết kiệm băng thông",
+        "Triển khai trên mạng có số lượng nút định tuyến lớn"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-114",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 114",
+      "content": "Giao thức BGP thực hiện chức năng nào?",
+      "solution": "BGP trao đổi thông tin định tuyến giữa các AS trên Internet.",
+      "options": [
+        "Điều khiển truyền dữ liệu giữa các tiến trình trên hệ thống cuối",
+        "Thiết lập kênh trong mạng chuyển mạch kênh",
+        "Định tuyến giữa các vùng tự trị (Autonomous System) trên Internet",
+        "Điều khiển truy nhập đường truyền trong mạng đa truy nhập"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-116",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 116",
+      "content": "Phát biểu nào sau đây là SAI về giao thức định tuyến BGP?",
+      "solution": "eBGP là phiên giữa các router thuộc các AS khác nhau; iBGP là phiên giữa các router trong cùng một AS.",
+      "options": [
+        "Là giao thức định tuyến giữa các AS (Autonomous System)",
+        "Phiên eBGP thực hiện giữa các router cùng một AS",
+        "Các thông điệp của phiên iBGP được định tuyến bởi các giao thức định tuyến nội vùng",
+        "Hai phiên iBGP và eBGP sử dụng giao thức giống nhau"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-117",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 117",
+      "content": "Phát biểu nào sau đây là SAI về giao thức BGP?",
+      "solution": "BGP chủ yếu chạy trên các router biên (border router) của AS, không cần cài trên mọi router. BGP chạy trên TCP cổng 179 và dùng path-vector.",
+      "options": [
+        "Được cài đặt trên tất cả các bộ định tuyến trong AS",
+        "Tìm đường đi tới các AS",
+        "Truyền thông tin định tuyến giữa các bộ định tuyến qua liên kết TCP",
+        "Sử dụng thuật toán định tuyến vector đường đi (path-vector)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-118",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 118 (đáp án.txt ghi a là sai; b mới là chức năng của tầng vật lý)",
+      "content": "Tầng liên kết dữ liệu KHÔNG thực hiện chức năng nào?",
+      "solution": "Tầng liên kết dữ liệu làm các việc: đóng khung, kiểm soát lỗi, kiểm soát luồng (đồng bộ tốc độ giữa hai nút) và điều khiển truy cập đường truyền. Biểu diễn bit thành tín hiệu là chức năng của tầng vật lý.",
+      "options": [
+        "Đồng bộ tốc độ truyền dữ liệu giữa 2 nút mạng trên liên kết",
+        "Biểu diễn các bit thành tín hiệu",
+        "Kiểm soát lỗi",
+        "Điều khiển truy nhập đường truyền"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-119",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 119",
+      "content": "Với mỗi hình trạng mạng sau, cho biết sự cố trên một đoạn đường truyền vật lý có thể cản trở truyền dữ liệu trên toàn mạng hay không:",
+      "solution": "Bus và ring có đường truyền dùng chung nên đứt một đoạn gây gián đoạn toàn mạng. Ở hình sao, đứt dây chỉ ảnh hưởng một nút, ở lưới còn nhiều đường dự phòng.",
+      "statements": [
+        {
+          "text": "Hình trục (bus)",
+          "answer": true
+        },
+        {
+          "text": "Hình sao (star)",
+          "answer": false
+        },
+        {
+          "text": "Hình vòng (ring)",
+          "answer": true
+        },
+        {
+          "text": "Hình lưới (mesh)",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-120",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 120",
+      "content": "Mạng nào sau đây là mạng điểm-điểm (point-to-point)?",
+      "solution": "Router tạo liên kết riêng giữa từng nút và router. Bus và hub phát tín hiệu tới mọi nút (điểm-đa điểm).",
+      "options": [
+        "Mạng hình trục (bus)",
+        "Mạng hình sao (star) sử dụng bộ chia mạng (hub)",
+        "Mạng hình sao sử dụng bộ định tuyến (router)",
+        "Cả 3 mạng trên"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-121",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 121 (đáp án.txt ghi switch là sai)",
+      "content": "Với mỗi mạng sau, cho biết nó có lan truyền tín hiệu theo phương thức điểm-đa điểm hay không:",
+      "solution": "Bus, hub và sóng vô tuyến đều là môi trường chia sẻ nên tín hiệu tới mọi nút. Switch chuyển khung ra đúng cổng đích nên là điểm-điểm.",
+      "statements": [
+        {
+          "text": "Mạng hình trục (bus)",
+          "answer": true
+        },
+        {
+          "text": "Mạng hình sao (star) sử dụng hub",
+          "answer": true
+        },
+        {
+          "text": "Mạng hình sao (star) sử dụng switch",
+          "answer": false
+        },
+        {
+          "text": "Mạng LAN không dây sử dụng chuẩn IEEE 802.11",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-122",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 122 (đề chọn 3 nhưng chỉ có 2 phương pháp ngẫu nhiên; chuyển sang đúng/sai)",
+      "content": "Với mỗi phương pháp điều khiển truy nhập đường truyền sau, cho biết nó có thuộc nhóm điều khiển ngẫu nhiên hay không:",
+      "solution": "CSMA và Aloha là truy cập ngẫu nhiên. TDMA là phân kênh, Token Passing là điều khiển có trật tự.",
+      "statements": [
+        {
+          "text": "CSMA",
+          "answer": true
+        },
+        {
+          "text": "TDMA",
+          "answer": false
+        },
+        {
+          "text": "Slotted Aloha",
+          "answer": true
+        },
+        {
+          "text": "Token Passing",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-123",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 123",
+      "content": "Xác suất xảy ra đụng độ trong phương pháp điều khiển truy nhập đường truyền nào sau đây là cao nhất?",
+      "solution": "Pure Aloha không đồng bộ và không kiểm tra đường truyền nên vùng dễ bị va chạm gấp đôi Slotted Aloha. Hiệu suất tối đa chỉ khoảng 18% so với 37% của Slotted Aloha.",
+      "options": [
+        "Pure Aloha",
+        "Slotted Aloha",
+        "CSMA/CD",
+        "Token Passing"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-124",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 124",
+      "content": "Phương pháp điều khiển truy nhập đường truyền nào dưới đây không nằm cùng nhóm với các phương pháp khác?",
+      "solution": "Aloha và CSMA/CD thuộc nhóm truy cập ngẫu nhiên, Token Passing là điều khiển theo lượt (có trật tự).",
+      "options": [
+        "Pure Aloha",
+        "Slotted Aloha",
+        "CSMA/CD",
+        "Token Passing"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-125",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 125",
+      "content": "Phương pháp điều khiển truy nhập đường truyền nào dưới đây không nằm cùng nhóm với các phương pháp khác?",
+      "solution": "FDMA, CDMA, TDMA là các phương pháp phân kênh (channelization), còn CSMA là truy cập ngẫu nhiên.",
+      "options": [
+        "FDMA",
+        "CDMA",
+        "CSMA",
+        "TDMA"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-126",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 126",
+      "content": "Phát biểu nào sau đây là đúng về phương pháp điều khiển truy nhập đường truyền Pure Aloha?",
+      "solution": "Pure Aloha là truy cập ngẫu nhiên: nút gửi ngay khi có dữ liệu, không nghe đường truyền, không đồng bộ thời gian.",
+      "options": [
+        "Thuộc nhóm phương pháp điều khiển truy nhập ngẫu nhiên",
+        "Kiểm tra trạng thái đường truyền trước khi gửi dữ liệu",
+        "Đồng bộ thời gian giữa các nút",
+        "Truyền nhiều khung tin nhất có thể trong một khung thời gian (frame time)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-128",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 128",
+      "content": "Điều gì làm cho phương pháp điều khiển truy nhập Slotted Aloha có hiệu quả cao hơn Pure Aloha?",
+      "solution": "Slotted Aloha chia thời gian thành các khe và các nút chỉ bắt đầu truyền ở đầu khe nên va chạm xảy ra trọn vẹn hoặc không, giảm vùng dễ va chạm một nửa.",
+      "options": [
+        "Kiểm tra trạng thái đường truyền trước khi đưa dữ liệu lên",
+        "Thiết lập mức ưu tiên truyền của các nút",
+        "Đồng bộ thời gian giữa các nút",
+        "Truyền nhiều hơn một khung tin trong một khe thời gian"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-129",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 129 (lược 2 phương án)",
+      "content": "Đặc điểm nào trong hoạt động của Pure Aloha làm cho nó kém hiệu quả hơn Slotted Aloha?",
+      "solution": "Cả hai phương pháp đều không nghe đường truyền; điểm khác biệt là Slotted Aloha đồng bộ khe thời gian còn Pure Aloha thì không.",
+      "options": [
+        "Truyền dữ liệu ngay khi có thể mà không kiểm tra trạng thái đường truyền",
+        "Chỉ gửi 1 gói tin trong mỗi frame-time",
+        "Không đồng bộ thời gian giữa các nút",
+        "Không thiết lập thứ tự truy cập đường truyền giữa các nút"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-130",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 130",
+      "content": "Đánh giá từng mô tả về hoạt động của CSMA/CD:",
+      "solution": "CSMA/CD nghe trước khi nói, nghe khi nói, phát jam khi đụng độ rồi lùi ngẫu nhiên. Nó không có cơ chế ưu tiên.",
+      "statements": [
+        {
+          "text": "Cảm nhận sóng mang trên đường truyền trước khi truyền",
+          "answer": true
+        },
+        {
+          "text": "Tiếp tục cảm nhận đường truyền trong khi truyền khung để phát hiện đụng độ",
+          "answer": true
+        },
+        {
+          "text": "Duy trì phát tín hiệu báo đụng độ (jam) một khoảng thời gian để các nút khác nhận biết",
+          "answer": true
+        },
+        {
+          "text": "Thiết lập độ ưu tiên truy nhập đường truyền cho các nút mạng",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-131",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 131",
+      "content": "Trong hoạt động của CSMA/CD, nút mạng KHÔNG thực hiện thao tác nào?",
+      "solution": "Sau khi lùi ngẫu nhiên (backoff), nút phải kiểm tra lại đường truyền theo CSMA rồi mới truyền lại.",
+      "options": [
+        "Kiểm tra sự có mặt của tín hiệu sóng mang trên đường truyền",
+        "Kiểm tra đụng độ trong quá trình truyền",
+        "Phát tín hiệu JAM để duy trì đụng độ",
+        "Sau khi đụng độ được vãn hồi, truyền lại ngay mà không kiểm tra trạng thái đường truyền"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-132",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 132 (lược 1 ý)",
+      "content": "Đánh giá từng phát biểu về thẻ bài (token) trong phương pháp Token Passing:",
+      "solution": "Token Passing là truy cập có điều khiển: thẻ bài đi theo vòng logic, nút giữ thẻ mới được truyền và có thể gán mức ưu tiên. Không có đụng độ nên không cần phát hiện đụng độ.",
+      "statements": [
+        {
+          "text": "Thẻ bài được luân chuyển tuần tự qua các nút mạng",
+          "answer": true
+        },
+        {
+          "text": "Mỗi nút được phép dùng thẻ bài trong một khe thời gian xác định",
+          "answer": false
+        },
+        {
+          "text": "Thẻ bài được dùng để phát hiện đụng độ trong mạng",
+          "answer": false
+        },
+        {
+          "text": "Cho phép thiết lập mức độ ưu tiên truyền dữ liệu",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-133",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 133",
+      "content": "Đánh giá từng mô tả về hoạt động của Token Passing:",
+      "solution": "Chính nút nguồn đặt thẻ về trạng thái rỗi và chuyển cho nút kế tiếp. Không có trung tâm phân phối thẻ bài.",
+      "statements": [
+        {
+          "text": "Chỉ tồn tại duy nhất một thẻ bài trong mạng để xác định quyền đưa dữ liệu lên đường truyền",
+          "answer": true
+        },
+        {
+          "text": "Nút muốn truyền dữ liệu phải đợi đến khi nhận được thẻ bài có trạng thái rỗi",
+          "answer": true
+        },
+        {
+          "text": "Khi kết thúc truyền, nút nguồn gửi thông báo để nút đích đặt thẻ bài về trạng thái rỗi",
+          "answer": false
+        },
+        {
+          "text": "Sau khi truyền xong, nút mạng trả thẻ bài về trung tâm phân phối thẻ bài",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-134",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 134 (đáp án.txt chọn \"cả 3\" là chưa đúng vì Token không đơn giản hơn; ý d được bổ sung)",
+      "content": "Đánh giá từng ưu thế của Token Passing so với điều khiển truy nhập ngẫu nhiên:",
+      "solution": "Token Passing gần như không có đụng độ, hiệu suất ổn định khi tải cao và có thể gán độ ưu tiên. Nhưng nó phức tạp hơn truy cập ngẫu nhiên (phải quản lý thẻ bài, mất thẻ, thêm bớt nút).",
+      "statements": [
+        {
+          "text": "Xác suất đụng độ thấp hơn",
+          "answer": true
+        },
+        {
+          "text": "Đơn giản hơn",
+          "answer": false
+        },
+        {
+          "text": "Hiệu suất sử dụng đường truyền cao hơn khi tải lớn",
+          "answer": true
+        },
+        {
+          "text": "Cho phép thiết lập mức độ ưu tiên truyền",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-135",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 135 (đáp án.txt chọn \"tất cả\" là chưa đúng)",
+      "content": "Đánh giá từng ưu điểm của CSMA/CD so với Token Passing:",
+      "solution": "CSMA/CD cài đặt đơn giản, không cần duy trì thẻ bài. Tuy nhiên đụng độ nhiều hơn và không hỗ trợ ưu tiên.",
+      "statements": [
+        {
+          "text": "Đơn giản hơn",
+          "answer": true
+        },
+        {
+          "text": "Xác suất đụng độ thấp hơn",
+          "answer": false
+        },
+        {
+          "text": "Có cơ chế thiết lập thứ tự ưu tiên truyền",
+          "answer": false
+        },
+        {
+          "text": "Không cần quản lý thẻ bài (không cần duy trì vòng logic)",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-136",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 136 (lược 1 ý)",
+      "content": "Đánh giá từng điểm khác biệt của chuyển tiếp dữ liệu ở tầng 2 (switch) so với chuyển tiếp ở tầng 3 (router):",
+      "solution": "Switch tự học bảng MAC mà không cần giao thức định tuyến và chỉ chuyển khung trong cùng một mạng. Switch vẫn dùng bảng chuyển tiếp và cũng xử lý từng khung độc lập như router xử lý từng gói.",
+      "statements": [
+        {
+          "text": "Không cần giao thức xác định trước đường đi",
+          "answer": true
+        },
+        {
+          "text": "Không cần bảng chuyển tiếp",
+          "answer": false
+        },
+        {
+          "text": "Nút đích phải cùng một mạng với nút nguồn",
+          "answer": true
+        },
+        {
+          "text": "Gói tin của các nút được xử lý độc lập, khác với router",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-137",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 137",
+      "content": "Khi nhận được một khung tin, đánh giá từng thao tác switch có thể thực hiện:",
+      "solution": "Switch học địa chỉ nguồn, tra địa chỉ đích, và flood nếu chưa biết. Phân mảnh là chức năng của tầng IP trên router.",
+      "statements": [
+        {
+          "text": "Tìm cổng ra trên bảng chuyển tiếp theo địa chỉ đích",
+          "answer": true
+        },
+        {
+          "text": "Phân mảnh khung tin",
+          "answer": false
+        },
+        {
+          "text": "Bổ sung địa chỉ nguồn vào bảng chuyển tiếp nếu chưa biết",
+          "answer": true
+        },
+        {
+          "text": "Quảng bá khung tin nếu chưa biết địa chỉ đích",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-138",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 138",
+      "content": "Switch xây dựng bảng MAC Table như thế nào?",
+      "solution": "Switch tự học (backward learning): ghi lại cặp (địa chỉ MAC nguồn, cổng nhận) cho mỗi khung nhận được.",
+      "options": [
+        "Nếu chưa biết địa chỉ nguồn trên khung tin, thêm vào bảng MAC Table",
+        "Nếu chưa biết địa chỉ đích trên khung tin, thêm vào bảng MAC Table",
+        "Quảng bá một thông điệp tìm kiếm địa chỉ các nút mạng, bổ sung thông tin từ thông điệp trả lời vào bảng",
+        "Sử dụng bảng MAC Table từ các switch khác gửi tới"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-140",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 140 (đề ghi thiếu một byte trong địa chỉ quảng bá; đáp án.txt ghi d, e là chưa đúng)",
+      "content": "Switch hoạt động ở chế độ \"store and forward\" nhận được khung tin có địa chỉ MAC đích là FF-FF-FF-FF-FF-FF. Đánh giá từng thao tác:",
+      "solution": "Chế độ store-and-forward nhận hết khung và kiểm tra lỗi (FCS) trước khi chuyển tiếp. Địa chỉ quảng bá không bao giờ có trong bảng và khung được flood ra mọi cổng trừ cổng vào.",
+      "statements": [
+        {
+          "text": "Tìm cổng tương ứng trong bảng chuyển tiếp và chuyển khung ra cổng đó",
+          "answer": false
+        },
+        {
+          "text": "Bổ sung địa chỉ FF-FF-FF-FF-FF-FF vào bảng chuyển tiếp",
+          "answer": false
+        },
+        {
+          "text": "Kiểm tra lỗi trên khung tin",
+          "answer": true
+        },
+        {
+          "text": "Chuyển khung tin ra tất cả các cổng trừ cổng nhận khung",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-141",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 141",
+      "content": "Khi một nút mạng nhận được yêu cầu gửi gói tin tới một nút khác cùng mạng, nếu chưa biết địa chỉ MAC của nút đích, nó sẽ thực hiện như thế nào?",
+      "solution": "Nút quảng bá ARP Request hỏi \"IP này có địa chỉ MAC nào\" rồi nhận ARP Reply từ nút đích.",
+      "options": [
+        "Gửi gói tin tới gateway mặc định",
+        "Gửi gói tin với địa chỉ quảng bá",
+        "Gửi thông điệp ARP Request tìm kiếm địa chỉ MAC của nút đích",
+        "Từ chối yêu cầu gửi dữ liệu và báo lỗi"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-142",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 142",
+      "content": "Giao thức ARP (Address Resolution Protocol) thực hiện chức năng nào?",
+      "solution": "ARP ánh xạ địa chỉ IP sang địa chỉ MAC trong cùng mạng. Chức năng ở lựa chọn A là của NAT.",
+      "options": [
+        "Chuyển đổi giữa địa chỉ IP cục bộ và địa chỉ IP công cộng",
+        "Tìm kiếm địa chỉ MAC khi biết địa chỉ IP",
+        "Tìm kiếm địa chỉ IP khi biết địa chỉ MAC",
+        "Tìm kiếm địa chỉ mạng của một mạng"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-143",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 143 (lược 1 ý)",
+      "content": "Đánh giá từng mô tả về địa chỉ MAC:",
+      "solution": "Địa chỉ MAC dài 48 bit, gắn với giao diện mạng và không đổi theo thời gian. Địa chỉ quảng bá là toàn bit 1 (FF-FF-FF-FF-FF-FF).",
+      "statements": [
+        {
+          "text": "Có 32 bit giá trị",
+          "answer": false
+        },
+        {
+          "text": "Địa chỉ quảng bá duy nhất là FF-FF-FF-FF-FF-FF",
+          "answer": true
+        },
+        {
+          "text": "Thay đổi định kỳ theo thời gian",
+          "answer": false
+        },
+        {
+          "text": "Được dùng để định danh nút mạng tại tầng liên kết dữ liệu",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-145",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 145 (đáp án.txt chưa xác định)",
+      "content": "Phát biểu nào sau đây là SAI về chuẩn Ethernet 1000BASE-T?",
+      "solution": "1000BASE-T chạy 1 Gbps trên cáp xoắn đôi UTP, khoảng cách tối đa 100 m, không phải 1000 m (số 1000 là tốc độ Mbps).",
+      "options": [
+        "Sử dụng cáp xoắn đôi",
+        "Điều khiển truy nhập đường truyền bằng phương pháp CSMA/CD",
+        "Khoảng cách kết nối tối đa là 1000 mét",
+        "Tốc độ truyền tối đa là 1 Gbps"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-146",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 146",
+      "content": "Loại mã phát hiện lỗi nào sau đây cho phép phát hiện nhiều vị trí lỗi nhất trên gói dữ liệu?",
+      "solution": "CRC-32 dùng đa thức bậc 32 nên phát hiện được các chuỗi lỗi dài và nhiều lỗi nhất trong các mã đã cho.",
+      "options": [
+        "Parity",
+        "Checksum",
+        "CRC-16",
+        "CRC-32"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-147",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 147",
+      "content": "Chuẩn nào sau đây dùng cho mạng LAN không dây (WLAN)?",
+      "solution": "IEEE 802.11 là chuẩn WLAN (Wi-Fi). 802.3 là Ethernet, 802.5 là Token Ring.",
+      "options": [
+        "IEEE 802.3",
+        "IEEE 802.5",
+        "IEEE 802.11",
+        "IEEE 802.13"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-148",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 148 (lược 1 phương án)",
+      "content": "Các chuẩn Fast Ethernet có tốc độ truyền tin tối đa là bao nhiêu?",
+      "solution": "Fast Ethernet (IEEE 802.3u) có tốc độ 100 Mbps.",
+      "options": [
+        "10 Mbps",
+        "100 Mbps",
+        "10 Gbps",
+        "1 Gbps"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-149",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 149 (lược 1 ý)",
+      "content": "Đánh giá từng mô tả về chuẩn Ethernet 1000BASE-T:",
+      "solution": "1000BASE-T dùng cáp UTP, đầu nối RJ-45, khoảng cách 100 m, theo chuẩn Ethernet nên mô tả có CSMA/CD (chế độ bán song công).",
+      "statements": [
+        {
+          "text": "Mạng dùng cáp xoắn đôi",
+          "answer": true
+        },
+        {
+          "text": "Khoảng cách truyền dẫn tối đa là 1000 m",
+          "answer": false
+        },
+        {
+          "text": "Điều khiển truy nhập đường truyền bằng CSMA/CD",
+          "answer": true
+        },
+        {
+          "text": "Sử dụng đầu nối RJ-45",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-150",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 150 (lược 2 ý)",
+      "content": "Với mỗi chuẩn sau, cho biết nó có phải chuẩn Fast Ethernet hay không:",
+      "solution": "Fast Ethernet có tốc độ 100 Mbps: 100BASE-T (cáp xoắn đôi) và 100BASE-F (cáp quang). 10BASE-2 là Ethernet 10 Mbps, 1000BASE-T là Gigabit Ethernet.",
+      "statements": [
+        {
+          "text": "10BASE-2",
+          "answer": false
+        },
+        {
+          "text": "100BASE-T",
+          "answer": true
+        },
+        {
+          "text": "100BASE-F",
+          "answer": true
+        },
+        {
+          "text": "1000BASE-T",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-nh-151",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 151 (đáp án.txt ghi a, b, c là sai; 10BASE2/10BASE5 dùng cáp đồng trục)",
+      "content": "Với mỗi chuẩn sau, cho biết nó có sử dụng cáp xoắn đôi hay không:",
+      "solution": "10BASE2 và 10BASE5 dùng cáp đồng trục, 100BASE-FX dùng cáp quang, chỉ 100BASE-T dùng cáp xoắn đôi.",
+      "statements": [
+        {
+          "text": "10BASE2",
+          "answer": false
+        },
+        {
+          "text": "10BASE5",
+          "answer": false
+        },
+        {
+          "text": "100BASE-T",
+          "answer": true
+        },
+        {
+          "text": "100BASE-FX",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-06-TangVatLy",
+      "id": "mmt-nh-152",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 152 (lược 1 ý; đáp án.txt lẫn mã phát hiện lỗi)",
+      "content": "Với mỗi mã sau, cho biết nó có dùng để mã hóa dữ liệu số thành tín hiệu số ở tầng vật lý hay không:",
+      "solution": "NRZ và Manchester là mã đường truyền (line coding) biểu diễn bit thành mức điện áp. Parity và CRC là mã phát hiện lỗi.",
+      "statements": [
+        {
+          "text": "Mã parity",
+          "answer": false
+        },
+        {
+          "text": "Mã vòng CRC",
+          "answer": false
+        },
+        {
+          "text": "Mã NRZ",
+          "answer": true
+        },
+        {
+          "text": "Mã Manchester",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-06-TangVatLy",
+      "id": "mmt-nh-153",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 153 (đáp án.txt ghi b, d là chưa đúng; đó là đặc điểm của AMI/B8ZS)",
+      "content": "Phát biểu nào sau đây là đúng về mã Manchester?",
+      "solution": "Manchester là mã đường truyền ở tầng vật lý, luôn có chuyển mức ở giữa mỗi bit (để đồng bộ). Phương án B là AMI, phương án D là B8ZS/HDB3, phương án C không đúng.",
+      "options": [
+        "Được sử dụng tại tầng vật lý",
+        "Bit 1 được biểu diễn luân phiên bởi các xung âm và xung dương",
+        "Chuyển về mức điện áp 0 ở giữa xung",
+        "Thay thế chuỗi các bit 0 liên tiếp bằng mẫu bit đặc biệt để tránh mất đồng bộ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-06-TangVatLy",
+      "id": "mmt-nh-154",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 154 (lược 1 phương án)",
+      "content": "Mã chống nhiễu nào sau đây có thể phát hiện được nhiều lỗi nhất?",
+      "solution": "CRC-32 có độ dài sinh lớn nhất nên phát hiện được nhiều lỗi nhất.",
+      "options": [
+        "Mã parity chẵn",
+        "Mã checksum",
+        "Mã CRC-16",
+        "Mã CRC-32"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-06-TangVatLy",
+      "id": "mmt-nh-155",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 155",
+      "content": "Phương pháp mã hóa Manchester có thể được sử dụng tại tầng nào trong mô hình OSI?",
+      "solution": "Mã hóa đường truyền (Manchester, NRZ) biểu diễn bit bằng tín hiệu nên thuộc tầng vật lý.",
+      "options": [
+        "Tầng ứng dụng",
+        "Tầng giao vận",
+        "Tầng liên kết dữ liệu",
+        "Tầng vật lý"
+      ],
+      "answer": 3
+    }
+  ]
+}

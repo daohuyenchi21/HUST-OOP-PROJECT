@@ -47,6 +47,13 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.0</version>
+                <configuration>
+                    <!-- sqlite-jdbc dùng System.load(); JDK 21+ in cảnh báo ra stderr của
+                         JVM test (forked) nếu không có cờ này. Trên PowerShell, dòng cảnh báo
+                         đó bị coi là lỗi khi lệnh build dùng "2>&1", khiến build "có vẻ" fail
+                         dù Maven vẫn báo BUILD SUCCESS. -->
+                    <argLine>--enable-native-access=ALL-UNNAMED</argLine>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>

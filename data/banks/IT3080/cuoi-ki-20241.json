@@ -1,0 +1,1943 @@
+{
+  "schema": 2,
+  "course": "IT3080",
+  "tags": [
+    "final,",
+    "term-20241,",
+    "theory"
+  ],
+  "questions": [
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-ck241-010",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"Lượng dữ liệu vận chuyển thành công...\"",
+      "content": "Lượng dữ liệu vận chuyển thành công từ nguồn đến đích trong một đơn vị thời gian được gọi là gì?",
+      "solution": "Thông lượng (throughput) là lượng dữ liệu thực tế truyền thành công trong một đơn vị thời gian. Băng thông là dung lượng tối đa của đường truyền.",
+      "options": [
+        "Thông lượng",
+        "Băng tần",
+        "Độ trễ",
+        "Băng thông"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-ck241-017",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"gói tin ở cổng vào được chuyển tiếp tới vài cổng ra\"",
+      "content": "Quan sát bộ định tuyến, quản trị mạng thấy gói tin ở cổng vào được chuyển tiếp tới một số cổng ra (không phải tất cả). Đây là cơ chế hoạt động gì?",
+      "solution": "Multicast gửi tới một nhóm các nút nhận; unicast chỉ tới một nút, broadcast tới tất cả.",
+      "options": [
+        "multicast",
+        "unicast",
+        "broadcast",
+        "Các đáp án đều sai"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-ck241-018",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"phương thức Unicast\"",
+      "content": "Trong mạng máy tính, phương thức truyền dữ liệu Unicast là gì?",
+      "solution": "Unicast là truyền một-một. Broadcast là một-tất cả, multicast là một-nhóm.",
+      "options": [
+        "Dữ liệu từ 1 máy tính đi đến 1 máy tính khác",
+        "Dữ liệu từ 1 máy tính đi đến tất cả các máy tính khác trong mạng",
+        "Dữ liệu từ 1 máy tính đi đến một nhóm các máy tính trong mạng",
+        "Dữ liệu từ 1 máy tính đi đến 1 máy tính ngẫu nhiên nào đó trong mạng"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-ck241-023",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"tại bên nhận, hoạt động nào ... ở mỗi tầng\"",
+      "content": "Trong kiến trúc phân tầng, tại bên nhận, hoạt động nào sau đây có thể được thực hiện khi xử lý ở mỗi tầng?",
+      "solution": "Bên nhận thực hiện giải đóng gói: mỗi tầng bóc tiêu đề của mình và chuyển phần dữ liệu lên tầng trên. Thêm tiêu đề là việc của bên gửi.",
+      "options": [
+        "Thêm tiêu đề mới và chuyển xuống tầng dưới",
+        "Bóc tách tiêu đề và chuyển phần thân của gói tin lên tầng trên",
+        "Phân nhỏ gói tin",
+        "Thay thế tiêu đề của gói tin bằng tiêu đề mới và chuyển lên tầng trên"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-ck241-053",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"yếu tố ảnh hưởng đến trễ khứ hồi\"",
+      "content": "Các yếu tố nào sau đây ảnh hưởng đến trễ khứ hồi (Round Trip Time) trong mạng?",
+      "solution": "RTT gồm trễ truyền (phụ thuộc băng thông), trễ xử lý ở thiết bị và nút nhận, và trễ hàng đợi (phụ thuộc tải). Tất cả đều ảnh hưởng.",
+      "options": [
+        "Băng thông đường truyền và tốc độ xử lý của các thiết bị mạng",
+        "Chỉ tải trên đường truyền",
+        "Chỉ tốc độ xử lý của nút nhận",
+        "Tất cả các yếu tố nêu trong A, tải trên đường truyền và tốc độ xử lý của nút nhận"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-ck241-098",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"Kiến trúc mạng là\"",
+      "content": "Kiến trúc mạng là gì?",
+      "solution": "Kiến trúc mạng gồm hình trạng (cách nối) và tập các giao thức (quy tắc, quy ước truyền thông).",
+      "options": [
+        "Cách nối các máy tính",
+        "Cách nối các máy tính và tập hợp các quy tắc, quy ước truyền thông",
+        "Mô hình OSI",
+        "Hình dạng mạng máy tính"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-ck241-111",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu sắp xếp các tầng OSI (chuyển từ dạng ghép số thứ tự)",
+      "content": "Thứ tự các tầng trong mô hình OSI khi liệt kê từ dưới lên là gì?",
+      "solution": "Từ dưới lên: 1 vật lý, 2 liên kết dữ liệu, 3 mạng, 4 giao vận, 5 phiên, 6 trình diễn, 7 ứng dụng.",
+      "options": [
+        "Vật lý, liên kết dữ liệu, mạng, giao vận, phiên, trình diễn, ứng dụng",
+        "Vật lý, liên kết dữ liệu, mạng, giao vận, trình diễn, phiên, ứng dụng",
+        "Liên kết dữ liệu, vật lý, mạng, giao vận, phiên, trình diễn, ứng dụng",
+        "Vật lý, liên kết dữ liệu, giao vận, mạng, phiên, trình diễn, ứng dụng"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-ck241-112",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"gói tin đi qua 13 router, số cạc mạng\"",
+      "content": "Khi truyền dữ liệu từ máy A đến máy B, giả thiết gói tin đi qua 13 router. Số card mạng (giao diện) mà gói tin đi qua là bao nhiêu?",
+      "solution": "Mỗi router có 2 giao diện được đi qua (vào và ra): 13 x 2 = 26, cộng thêm card mạng của máy A và máy B là 28.",
+      "options": [
+        "1",
+        "24",
+        "13",
+        "28"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "TF",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-ck241-134",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"đặc điểm của mạng chuyển mạch kênh\" (lược 1 ý)",
+      "content": "Đánh giá từng đặc điểm của mạng sử dụng chuyển mạch kênh:",
+      "solution": "Chuyển mạch kênh thiết lập đường đi và tài nguyên riêng trước khi truyền, dữ liệu theo cùng một đường nên đến đúng thứ tự.",
+      "statements": [
+        {
+          "text": "Thiết lập kênh trước khi truyền",
+          "answer": true
+        },
+        {
+          "text": "Các gói tin có thể tới đích không đúng thứ tự",
+          "answer": false
+        },
+        {
+          "text": "Các gói tin trong mỗi kênh giữa 2 nút luôn đi theo cùng một tuyến đường",
+          "answer": true
+        },
+        {
+          "text": "Tài nguyên được cấp phát riêng cho mỗi kênh truyền giữa 2 nút",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-01-TongQuan",
+      "id": "mmt-ck241-140",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"thông lượng trung bình qua 3 đoạn 5, 10, 15 Mbps\"",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Một đường truyền từ A đến B đi qua 3 đoạn có băng thông lần lượt 5 Mbps, 10 Mbps và 15 Mbps. Giả sử các đoạn chỉ phục vụ truyền dữ liệu từ A đến B, trễ trên thiết bị không đáng kể, tỷ lệ lỗi và mất gói bằng 0. Thông lượng trung bình từ A đến B là bao nhiêu?",
+      "solution": "Thông lượng bị giới hạn bởi đoạn có băng thông nhỏ nhất (nút cổ chai) là 5 Mbps.",
+      "options": [
+        "5 Mbps",
+        "10 Mbps",
+        "Không thể xác định được",
+        "15 Mbps"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-002",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"DNS là viết tắt của gì\"",
+      "content": "DNS là viết tắt của cụm từ nào?",
+      "solution": "DNS là Domain Name System, hệ thống phân giải tên miền thành địa chỉ IP.",
+      "options": [
+        "Domain Name System",
+        "Digital Naming Service",
+        "Data Network Security",
+        "Dynamic Network Service"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-015",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"giao thức tầng ứng dụng để truyền email\"",
+      "content": "Giao thức tầng ứng dụng nào được sử dụng để truyền email?",
+      "solution": "SMTP (Simple Mail Transfer Protocol) dùng để gửi thư giữa các máy chủ thư và từ client lên server.",
+      "options": [
+        "SNMP",
+        "DHCP",
+        "FTP",
+        "SMTP"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-022",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"cổng tiêu chuẩn của HTTP\"",
+      "content": "Dịch vụ Web sử dụng giao thức HTTP có số hiệu cổng ứng dụng tiêu chuẩn là bao nhiêu?",
+      "solution": "HTTP dùng cổng 80 (HTTPS dùng cổng 443). Cổng 20/21 là FTP, cổng 25 là SMTP.",
+      "options": [
+        "20",
+        "21",
+        "80",
+        "25"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-028",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"khác biệt HTTP/1.0 và HTTP/1.1 về kết nối liên tục\"",
+      "content": "Sự khác biệt chính giữa HTTP/1.0 và HTTP/1.1 liên quan đến kết nối liên tục là gì?",
+      "solution": "HTTP/1.0 mặc định đóng kết nối sau mỗi đối tượng (non-persistent). HTTP/1.1 mặc định dùng kết nối bền vững (persistent).",
+      "options": [
+        "HTTP/1.0 hỗ trợ duy trì sử dụng 1 kết nối TCP, còn HTTP/1.1 thì không",
+        "Cả HTTP/1.0 và HTTP/1.1 đều hỗ trợ duy trì sử dụng 1 kết nối TCP",
+        "Cả HTTP/1.0 và HTTP/1.1 đều không hỗ trợ duy trì sử dụng 1 kết nối TCP",
+        "HTTP/1.1 hỗ trợ duy trì sử dụng 1 kết nối TCP, còn HTTP/1.0 thì không"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-031",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"nhiều máy chủ DHCP\" (đáp án.txt ghi \"máy trạm quyết định\", giữ nguyên)",
+      "content": "Nếu có nhiều máy chủ DHCP cùng cấp phát địa chỉ IP trong một mạng thì việc máy trạm được cấp phát địa chỉ IP của máy chủ DHCP nào do cái gì quyết định?",
+      "solution": "Máy trạm quảng bá DHCP Discover, có thể nhận nhiều DHCP Offer và tự chọn một Offer bằng cách gửi DHCP Request cho máy chủ đó.",
+      "options": [
+        "Do dải địa chỉ IP được cấp phát bởi máy chủ DHCP",
+        "Do máy trạm quyết định",
+        "Do các máy chủ DHCP trao đổi và đưa ra quyết định",
+        "Do địa chỉ IP của máy chủ DHCP"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-041",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"ưu điểm phân giải đệ quy so với tương tác\"",
+      "content": "Đâu là ưu điểm của phân giải tên đệ quy so với phân giải tên tương tác (iterative)?",
+      "solution": "Trong phân giải đệ quy, client chỉ gửi một yêu cầu cho máy chủ cục bộ và nhận một trả lời, còn việc hỏi các máy chủ khác do máy chủ đó thực hiện nên giảm số thông điệp phía client. Đổi lại máy chủ bị tải nhiều hơn.",
+      "options": [
+        "Tiết kiệm bộ nhớ của các máy chủ tên miền",
+        "Tăng tốc phân giải tên miền",
+        "Giảm bớt số cặp thông điệp yêu cầu/trả lời giữa máy client và cụm máy chủ tên miền",
+        "Giảm tải cho máy chủ tên miền gốc"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-042",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"HTTP stateless\"",
+      "content": "Khi nói về HTTP, thuật ngữ \"không trạng thái\" (stateless) có nghĩa là gì?",
+      "solution": "HTTP coi mỗi yêu cầu độc lập, máy chủ không nhớ trạng thái của các yêu cầu trước (dùng cookie để bù).",
+      "options": [
+        "Máy chủ không lưu giữ thông tin về các yêu cầu trước đó của khách hàng",
+        "Kết nối giữa máy khách và máy chủ luôn được mã hóa",
+        "Máy khách không lưu giữ thông tin về phản hồi của máy chủ",
+        "Cả máy khách và máy chủ đều lưu giữ thông tin về nhau"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "TF",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-056",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"thông điệp DHCP server gửi\"",
+      "content": "Với mỗi thông điệp DHCP sau, cho biết nó có do máy chủ DHCP gửi trong quá trình cấp phát địa chỉ IP mới hay không:",
+      "solution": "Quy trình DORA: client gửi Discover và Request, server gửi Offer và ACK.",
+      "statements": [
+        {
+          "text": "DHCP Discover",
+          "answer": false
+        },
+        {
+          "text": "DHCP Offer",
+          "answer": true
+        },
+        {
+          "text": "DHCP Request",
+          "answer": false
+        },
+        {
+          "text": "DHCP ACK",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-058",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"mục đích của trình phân giải tên miền\"",
+      "content": "Mục đích của trình phân giải tên miền (name resolver) là gì?",
+      "solution": "Name resolver nhận tên miền và trả về địa chỉ IP tương ứng bằng cách truy vấn hệ thống DNS.",
+      "options": [
+        "Phân giải tên miền thành địa chỉ IP",
+        "Quản lý đăng ký tên miền",
+        "Bảo mật thông tin liên lạc trên mạng Internet",
+        "Lưu trữ các trang web"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "TF",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-066",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"giao thức điều khiển dịch vụ email\" (lược 1 ý)",
+      "content": "Với mỗi giao thức sau, cho biết nó có điều khiển hoạt động của dịch vụ email hay không:",
+      "solution": "SMTP gửi thư, POP và IMAP lấy thư từ máy chủ. ICMP là giao thức báo lỗi tầng mạng.",
+      "statements": [
+        {
+          "text": "SMTP",
+          "answer": true
+        },
+        {
+          "text": "POP",
+          "answer": true
+        },
+        {
+          "text": "IMAP",
+          "answer": true
+        },
+        {
+          "text": "ICMP",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-073",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"chức năng chính của HTTP\"",
+      "content": "Chức năng chính của giao thức truyền siêu văn bản (HTTP) trong dịch vụ web là gì?",
+      "solution": "HTTP là giao thức yêu cầu/đáp ứng để lấy và gửi tài liệu siêu văn bản. Cấu trúc trang do HTML đảm nhiệm, bảo mật do HTTPS/TLS.",
+      "options": [
+        "Cung cấp liên lạc an toàn giữa máy chủ web và máy khách",
+        "Xác định cấu trúc của các trang web bằng ngôn ngữ đánh dấu",
+        "Quản lý cơ sở dữ liệu và lưu trữ dữ liệu người dùng trên máy chủ web",
+        "Tạo điều kiện thuận lợi cho việc truyền tải các tài liệu siêu văn bản qua Internet"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-077",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"mục đích của URL\"",
+      "content": "Điều nào sau đây mô tả đúng nhất mục đích của địa chỉ URL trong các dịch vụ web?",
+      "solution": "URL (Uniform Resource Locator) xác định tài nguyên và cách truy cập nó (giao thức, tên máy chủ, đường dẫn).",
+      "options": [
+        "URL xác định định dạng và kiểu dáng của trang web",
+        "URL là địa chỉ của tài nguyên trên web",
+        "URL chỉ định ngôn ngữ lập trình được sử dụng trong phát triển web",
+        "URL xác định vị trí vật lý của máy chủ web trên Internet"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-079",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"phương thức HTTP truy xuất dữ liệu\"",
+      "content": "Phương thức HTTP nào sau đây được sử dụng để truy xuất dữ liệu từ máy chủ?",
+      "solution": "GET yêu cầu máy chủ trả về tài nguyên. POST gửi dữ liệu, PUT cập nhật/tạo, DELETE xóa.",
+      "options": [
+        "POST",
+        "PUT",
+        "DELETE",
+        "GET"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-080",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"DHCP nằm ở tầng nào\"",
+      "content": "Giao thức DHCP nằm ở tầng nào trong mô hình TCP/IP?",
+      "solution": "DHCP là giao thức tầng ứng dụng, chạy trên UDP (cổng 67/68).",
+      "options": [
+        "Tầng liên kết dữ liệu",
+        "Tầng ứng dụng",
+        "Tầng liên mạng",
+        "Tầng giao vận"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-082",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"DNS resolver bộ đệm trống hỏi máy chủ nào đầu tiên\"",
+      "content": "Khi nhận yêu cầu phân giải tên miền hust.edu.vn, máy chủ phân giải tên miền (DNS Resolver) có bộ đệm trống và chưa biết thông tin gì về tên miền này. Thông điệp yêu cầu phân giải được gửi tới máy chủ nào trước tiên?",
+      "solution": "Khi bộ đệm trống, resolver bắt đầu từ máy chủ gốc, sau đó đi xuống TLD (.vn), rồi .edu.vn, rồi máy chủ của trường.",
+      "options": [
+        "Máy chủ gốc (root server)",
+        "Máy chủ tên miền cấp 1 của zone .vn",
+        "Máy chủ tên miền của sub-zone .edu.vn",
+        "Máy chủ tên miền của Đại học Bách khoa Hà Nội"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-085",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"đặc điểm mô hình peer to peer\"",
+      "content": "Đặc điểm của các ứng dụng sử dụng mô hình peer-to-peer là gì?",
+      "solution": "Trong P2P, các nút (peer) liên lạc trực tiếp với nhau và không cần máy chủ luôn hoạt động.",
+      "options": [
+        "Các ứng dụng client trao đổi dữ liệu trực tiếp với nhau",
+        "Client luôn phải online",
+        "Server luôn phải online",
+        "Các ứng dụng client trao đổi dữ liệu không trực tiếp với nhau"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-094",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"chế độ FTP client khởi tạo cả hai kết nối\"",
+      "content": "Chế độ FTP nào được sử dụng khi máy client khởi tạo cả kết nối điều khiển và kết nối dữ liệu đến máy chủ?",
+      "solution": "Ở chế độ chủ động server kết nối ngược lại client cho kết nối dữ liệu. Ở chế độ thụ động client khởi tạo cả hai kết nối, thuận lợi khi client nằm sau tường lửa/NAT.",
+      "options": [
+        "Chế độ bảo mật",
+        "Chế độ nhị phân",
+        "Chế độ thụ động (passive)",
+        "Chế độ chủ động (active)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-095",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"khác biệt truy vấn DNS đệ quy và tương tác\"",
+      "content": "Điều gì mô tả chính xác sự khác biệt giữa truy vấn DNS đệ quy và truy vấn tương tác (iterative)?",
+      "solution": "Truy vấn tương tác: resolver tự lần lượt hỏi root, TLD, authoritative theo các tham chiếu trả về. Truy vấn đệ quy: resolver chỉ hỏi một máy chủ, máy chủ đó chịu trách nhiệm tìm hết câu trả lời.",
+      "options": [
+        "Truy vấn đệ quy là khi DNS Resolver truy vấn nhiều máy chủ tên miền đến khi có địa chỉ IP, còn truy vấn tương tác chỉ truy vấn một máy chủ duy nhất",
+        "Truy vấn đệ quy nhanh hơn truy vấn tương tác do dùng được bộ đệm",
+        "Truy vấn tương tác là khi DNS Resolver truy vấn nhiều máy chủ tên miền đến khi có địa chỉ IP, còn truy vấn đệ quy chỉ truy vấn một máy chủ duy nhất",
+        "Truy vấn đệ quy và truy vấn tương tác là hai thuật ngữ dùng thay thế cho nhau"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-113",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"khác biệt khi triển khai P2P so với client-server\"",
+      "content": "Đánh giá từng đặc điểm khi triển khai dịch vụ theo mô hình P2P so với mô hình client-server:",
+      "solution": "P2P phân tán, không có máy chủ trung tâm nên không có nút cổ chai tập trung (đó là nhược điểm của client-server).",
+      "statements": [
+        {
+          "text": "Không cần tất cả các nút thành phần duy trì kết nối liên tục",
+          "answer": true
+        },
+        {
+          "text": "Không cần quản lý tài nguyên tập trung",
+          "answer": true
+        },
+        {
+          "text": "Các nút vừa gửi yêu cầu dịch vụ vừa cung cấp dịch vụ cho nút khác",
+          "answer": true
+        },
+        {
+          "text": "Có điểm thắt nút cổ chai",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-114",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"máy chủ tên miền gốc\"",
+      "content": "Đánh giá từng phát biểu về máy chủ tên miền gốc (root server) trong hệ thống DNS:",
+      "solution": "Root server biết địa chỉ các máy chủ TLD và được nhân bản (anycast) ở nhiều nơi trên thế giới. Nó không lưu mọi tên miền và vẫn trả lời truy vấn bằng tham chiếu tới TLD.",
+      "statements": [
+        {
+          "text": "Quản lý thông tin các máy chủ tên miền cấp 1 (TLD server)",
+          "answer": true
+        },
+        {
+          "text": "Lưu trữ thông tin của toàn bộ tên miền trên Internet",
+          "answer": false
+        },
+        {
+          "text": "Không trả lời các thông điệp DNS Query",
+          "answer": false
+        },
+        {
+          "text": "Được triển khai ở nhiều vị trí khác nhau trên Internet",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-120",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"chương trình trên tầng ứng dụng\" (lược 2 ý)",
+      "content": "Đánh giá từng phát biểu về các chương trình trên tầng ứng dụng:",
+      "solution": "Ứng dụng chạy trên các đầu cuối và truy cập mạng qua socket. Độ tin cậy do TCP đảm bảo, tìm đường là việc của tầng mạng.",
+      "statements": [
+        {
+          "text": "Sử dụng socket để truyền dữ liệu",
+          "answer": true
+        },
+        {
+          "text": "Chỉ cần triển khai trên hệ thống đầu cuối",
+          "answer": true
+        },
+        {
+          "text": "Phải tự cài đặt các cơ chế đảm bảo truyền tin cậy",
+          "answer": false
+        },
+        {
+          "text": "Chọn đường đi tốt nhất để truyền dữ liệu",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-129",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"cổng dịch vụ DNS\" (chuyển từ điền số)",
+      "content": "Dịch vụ phân giải tên miền (DNS) đăng ký sử dụng số hiệu cổng dịch vụ nào?",
+      "solution": "DNS dùng cổng 53 (UDP cho truy vấn thông thường, TCP cho truyền zone và bản tin lớn).",
+      "options": [
+        "25",
+        "53",
+        "80",
+        "110"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-137",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"thay đổi của HTTP/1.1 so với HTTP/1.0\"",
+      "content": "Đánh giá từng thay đổi của HTTP/1.1 so với HTTP/1.0:",
+      "solution": "HTTP/1.1 thêm kết nối bền vững, pipelining và các phương thức như PUT, DELETE, OPTIONS. Độ tin cậy do TCP đảm bảo chứ không phải HTTP.",
+      "statements": [
+        {
+          "text": "Chỉ thiết lập 1 liên kết TCP để truyền nhiều thông điệp khác nhau",
+          "answer": true
+        },
+        {
+          "text": "Có cơ chế pipeline để tăng tốc độ truyền tin",
+          "answer": true
+        },
+        {
+          "text": "Bổ sung thêm các phương thức mới cho thông điệp HTTP Request",
+          "answer": true
+        },
+        {
+          "text": "Sử dụng cơ chế truyền tin cậy riêng của HTTP để luôn đảm bảo truyền thành công",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-02-TangUngDung",
+      "id": "mmt-ck241-139",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"mã trả lời khi không tìm thấy tài nguyên\" (chuyển từ điền số)",
+      "content": "Khi không tìm thấy tài nguyên được yêu cầu, máy chủ Web gửi thông điệp HTTP Response với mã trả lời nào?",
+      "solution": "404 Not Found. 200 OK, 301 Moved Permanently, 500 Internal Server Error.",
+      "options": [
+        "200",
+        "301",
+        "404",
+        "500"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-005",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"gói tin TCP đóng liên kết\" (đáp án.txt ghi SYN và SYN/ACK là sai: đó là gói mở liên kết)",
+      "content": "Với mỗi gói tin TCP sau, cho biết nó có được dùng khi đóng liên kết hay không:",
+      "solution": "Đóng liên kết dùng FIN để báo kết thúc gửi và ACK để xác nhận. SYN và SYN/ACK dùng ở giai đoạn thiết lập liên kết (bắt tay ba bước).",
+      "statements": [
+        {
+          "text": "SYN",
+          "answer": false
+        },
+        {
+          "text": "ACK",
+          "answer": true
+        },
+        {
+          "text": "FIN",
+          "answer": true
+        },
+        {
+          "text": "SYN/ACK",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-006",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"đặc điểm giao thức TCP\"",
+      "content": "Giao thức TCP có đặc điểm nào sau đây?",
+      "solution": "TCP hướng kết nối, tin cậy, có kiểm soát luồng và kiểm soát tắc nghẽn.",
+      "options": [
+        "Hỗ trợ kiểm soát tắc nghẽn",
+        "Không hỗ trợ truyền tin cậy",
+        "Là giao thức không hướng kết nối",
+        "Không có cơ chế kiểm soát luồng"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-008",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"hạn chế của UDP\"",
+      "content": "Hạn chế của giao thức UDP là gì?",
+      "solution": "UDP không có báo nhận hay phát lại, không có kiểm soát luồng nên có thể làm quá tải bên nhận và không kiểm soát tắc nghẽn nên có thể làm mạng tắc nghẽn.",
+      "options": [
+        "Không có cơ chế truyền lại gói tin khi bị mất mát trên đường truyền",
+        "Có thể làm quá tải phía nhận",
+        "Tắc nghẽn trong mạng xảy ra thường xuyên hơn so với giao thức TCP",
+        "Tất cả các đáp án trên đều đúng"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-009",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"SAI về kiểm soát luồng trong TCP\" (đáp án suy từ nội dung, không có trong đáp án.txt)",
+      "content": "Phát biểu nào là SAI về việc kiểm soát luồng trong TCP?",
+      "solution": "Receive window trong gói đến cho biết bộ đệm còn trống của đầu bên kia, dùng để giới hạn lượng gửi. Bộ đệm nhận của chính mình do mình quản lý và quảng bá qua receive window của gói gửi đi.",
+      "options": [
+        "Một máy dựa vào trường \"receive window\" từ gói tin đến để biết có thể gửi thêm tối đa bao nhiêu byte cho máy còn lại",
+        "Khi receive window bằng 0, máy gửi sẽ không gửi thêm dữ liệu",
+        "Một máy tính dựa vào trường \"receive window\" từ gói tin đến để kiểm soát bộ đệm nhận dữ liệu của chính mình",
+        "Kiểm soát luồng là cơ chế để máy gửi không gửi quá khả năng xử lý của máy nhận"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-025",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"hoạt động ở tầng giao vận\" (lược 1 phương án)",
+      "content": "Hoạt động nào sau đây diễn ra ở tầng giao vận?",
+      "solution": "Tầng giao vận cung cấp truyền thông giữa các tiến trình ứng dụng (end-to-end). Chuyển tiếp và tìm đường là tầng mạng, truyền trên liên kết là tầng liên kết dữ liệu.",
+      "options": [
+        "Chuyển tiếp gói tin sang mạng khác",
+        "Vận chuyển dữ liệu từ ứng dụng tới ứng dụng",
+        "Tìm đường đi tốt nhất để truyền dữ liệu",
+        "Vận chuyển dữ liệu từ nút mạng tới nút mạng trên liên kết vật lý"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-030",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"kỹ thuật yêu cầu phát lại khi có lỗi\"",
+      "content": "Với mỗi kỹ thuật sau, cho biết nó có thể được dùng để yêu cầu phía gửi phát lại dữ liệu khi có lỗi hay không:",
+      "solution": "Stop-and-wait và Go-back-N là các cơ chế ARQ (phát lại tự động). Checksum chỉ phát hiện lỗi, Slow Start thuộc điều khiển tắc nghẽn.",
+      "statements": [
+        {
+          "text": "Dừng và chờ (Stop-and-wait)",
+          "answer": true
+        },
+        {
+          "text": "Go back N",
+          "answer": true
+        },
+        {
+          "text": "Checksum",
+          "answer": false
+        },
+        {
+          "text": "Slow Start",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-033",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"cơ chế nút B truyền phù hợp khả năng xử lý nút A\"",
+      "content": "Cơ chế nào sau đây khiến cho nút B truyền dữ liệu ở tốc độ phù hợp với khả năng xử lý của nút A?",
+      "solution": "Kiểm soát luồng điều chỉnh tốc độ gửi theo khả năng nhận của bên nhận. Kiểm soát tắc nghẽn bảo vệ mạng.",
+      "options": [
+        "Kiểm soát lỗi",
+        "Kiểm soát tắc nghẽn",
+        "Điều khiển truy nhập đường truyền",
+        "Kiểm soát luồng"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-036",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"stop-and-wait truyền file 10000 byte\" (chuyển từ điền số; đáp án.txt: 1080 ms)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Hai tiến trình truyền tin bằng giao thức tin cậy dùng cơ chế stop-and-wait. File cần truyền 10000 byte, mỗi gói có payload 1000 byte, header bằng 0. RTT giữa hai máy là 100 ms, băng thông cố định 1 Mbps. Thời gian hoàn thành việc truyền hết file là bao nhiêu ms? (Bỏ qua thời gian truyền gói báo nhận.)",
+      "solution": "Có 10000 / 1000 = 10 gói. Thời gian truyền mỗi gói = 8000 bit / 10^6 bit/s = 8 ms. Mỗi gói tốn 8 + 100 = 108 ms nên tổng = 10 x 108 = 1080 ms.",
+      "options": [
+        "80",
+        "1000",
+        "1080",
+        "1800"
+      ],
+      "answer": 2,
+      "hint": "Mỗi gói mất thời gian truyền + 1 RTT trước khi gửi gói kế tiếp."
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-046",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"cờ TCP cho dữ liệu khẩn cấp\"",
+      "content": "Khi có dữ liệu được đánh dấu là khẩn cấp trong gói tin TCP, cờ (flag) nào sau đây sẽ được kích hoạt?",
+      "solution": "Cờ URG báo trường Urgent Pointer có hiệu lực, chỉ vị trí dữ liệu khẩn cấp.",
+      "options": [
+        "SYN",
+        "RST",
+        "URG",
+        "FIN"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-047",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"video streaming dùng giao thức tầng giao vận nào\"",
+      "content": "Ứng dụng video streaming có thể sử dụng giao thức nào ở tầng giao vận trong quá trình truyền video?",
+      "solution": "Streaming thời gian thực thường dùng UDP, nhưng nhiều dịch vụ (như HTTP streaming/DASH) chạy trên TCP. Cả hai đều có thể.",
+      "options": [
+        "Có thể sử dụng TCP hoặc UDP",
+        "Chỉ UDP",
+        "Chỉ TCP",
+        "Có thể không sử dụng giao thức nào trong hai giao thức TCP và UDP"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-051",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"sliding windows kiểm soát luồng bằng cách\"",
+      "content": "Cửa sổ trượt (sliding window) kiểm soát luồng bằng cách nào?",
+      "solution": "Kích thước cửa sổ gửi bị giới hạn bởi vùng đệm còn trống của bên nhận (receive window).",
+      "options": [
+        "Không cho trạm gửi phát dữ liệu cùng lúc với trạm nhận",
+        "Không cho trạm gửi phát lượng dữ liệu nhiều hơn vùng đệm của trạm nhận",
+        "Không cho trạm gửi phát lượng dữ liệu nhiều hơn vùng đệm còn trống của trạm nhận",
+        "Không cho trạm gửi phát lượng dữ liệu nhiều hơn vùng đệm của chính nó"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-070",
+      "difficulty": 3,
+      "source": "Cuối kì 20241, câu \"trạng thái TCP server sau ESTABLISHED\"",
+      "content": "Trong chu trình trạng thái của TCP, TCP server đang ở trạng thái ESTABLISHED thì chuyển sang trạng thái nào tiếp theo (khi đóng kết nối thông thường)?",
+      "solution": "Khi nhận FIN từ client, server gửi ACK và chuyển sang CLOSE_WAIT, sau đó gửi FIN rồi sang LAST_ACK và CLOSED. SYN_RCVD đứng trước ESTABLISHED, LISTEN là trạng thái chờ kết nối.",
+      "options": [
+        "SYN_RCVD",
+        "CLOSE_WAIT",
+        "CLOSED",
+        "LISTEN"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-078",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"giao thức tầng giao vận\" (lược 1 ý)",
+      "content": "Với mỗi giao thức sau, cho biết nó có nằm ở tầng giao vận hay không:",
+      "solution": "TCP và UDP là giao thức tầng giao vận. IP ở tầng mạng, HTTP ở tầng ứng dụng.",
+      "statements": [
+        {
+          "text": "IP",
+          "answer": false
+        },
+        {
+          "text": "TCP",
+          "answer": true
+        },
+        {
+          "text": "UDP",
+          "answer": true
+        },
+        {
+          "text": "HTTP",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-083",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"bên nhận TCP KHÔNG thực hiện\" (lược 1 phương án)",
+      "content": "Trong hoạt động của giao thức TCP, bên nhận KHÔNG thực hiện hoạt động nào?",
+      "solution": "TCP chỉ phát hiện lỗi bằng checksum và hủy gói lỗi; không sửa lỗi bit. Nó gửi ACK và lưu tạm các gói đến không đúng thứ tự.",
+      "options": [
+        "Sửa lỗi bit trên gói tin",
+        "Gửi báo nhận",
+        "Đưa các gói tin không đúng thứ tự vào bộ đệm",
+        "Kiểm tra lỗi bit trên gói tin"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-089",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"cửa sổ nhận 100, cửa sổ tắc nghẽn 150\"",
+      "content": "Máy A cần gửi dữ liệu cho máy B. Kích thước cửa sổ nhận là 100 byte và kích thước cửa sổ tắc nghẽn là 150 byte. Để tránh máy B bị quá tải thì điều gì cần đảm bảo?",
+      "solution": "Lượng gửi tối đa = min(cwnd, rwnd) = min(150, 100) = 100 byte. Cửa sổ nhận bảo vệ bên nhận, cửa sổ tắc nghẽn bảo vệ mạng.",
+      "options": [
+        "Lượng dữ liệu gửi từ máy A cần nhỏ hơn 150 byte",
+        "Lượng dữ liệu phản hồi từ máy B cần nhỏ hơn 150 byte",
+        "Lượng dữ liệu phản hồi từ máy B cần nhỏ hơn 50 byte",
+        "Lượng dữ liệu gửi từ máy A cần không vượt quá 100 byte"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-099",
+      "difficulty": 3,
+      "source": "Cuối kì 20241, câu \"Go-back-N khẳng định SAI\"",
+      "content": "Hai máy A (gửi) và B (nhận) dùng ARQ Go-back-N với cửa sổ 5. A gửi pk0, pk1, pk2, pk3, pk4 và pk2 bị lỗi trên đường truyền. Đánh giá từng khẳng định (Đúng hay Sai):",
+      "solution": "Go-back-N không chấp nhận gói không đúng thứ tự nên pk3, pk4 bị bỏ và bên nhận chỉ lặp lại ack1. Bên gửi phát lại từ pk2 đến hết cửa sổ.",
+      "statements": [
+        {
+          "text": "Máy nhận gửi lại ack0, ack1, ack3 và ack4 tương ứng với các gói nhận thành công",
+          "answer": false
+        },
+        {
+          "text": "Máy nhận chỉ gửi lại ack0 và (nhiều lần) ack1",
+          "answer": true
+        },
+        {
+          "text": "Máy gửi chỉ gửi lại gói pk2 bị lỗi",
+          "answer": false
+        },
+        {
+          "text": "Máy gửi A gửi lại các gói pk2, pk3, pk4",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-102",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"vì sao streaming video dùng UDP\"",
+      "content": "Đánh giá từng lý do các ứng dụng truyền dòng video có xu hướng dùng UDP thay vì TCP:",
+      "solution": "Video thời gian thực chấp nhận mất vài gói nhưng cần độ trễ thấp, nên không cần phát lại của TCP. UDP không làm tăng băng thông đường truyền.",
+      "statements": [
+        {
+          "text": "UDP đơn giản hơn nên cho phép truyền dữ liệu nhanh hơn TCP",
+          "answer": true
+        },
+        {
+          "text": "Dữ liệu video không cần độ chính xác truyền thông tuyệt đối 100%",
+          "answer": true
+        },
+        {
+          "text": "UDP truyền được dữ liệu với băng thông lớn hơn trên cùng đường truyền",
+          "answer": false
+        },
+        {
+          "text": "TCP phức tạp hơn nên dễ sinh lỗi hơn",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-123",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"hoạt động của bên gửi TCP\" (lược 1 ý)",
+      "content": "Đánh giá từng hoạt động của bên gửi trong giao thức TCP:",
+      "solution": "TCP hướng kết nối, dùng báo nhận và phát lại. Tốc độ gửi bị giới hạn bởi cửa sổ kiểm soát luồng và cửa sổ tắc nghẽn.",
+      "statements": [
+        {
+          "text": "Yêu cầu thiết lập liên kết trước khi gửi",
+          "answer": true
+        },
+        {
+          "text": "Chờ báo nhận",
+          "answer": true
+        },
+        {
+          "text": "Phát lại dữ liệu khi có lỗi",
+          "answer": true
+        },
+        {
+          "text": "Gửi dữ liệu với tốc độ nhanh nhất, không bị giới hạn",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-124",
+      "difficulty": 3,
+      "source": "Cuối kì 20241, câu \"cwnd 14000, ssthresh 11200\" (chuyển từ điền số)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Hai tiến trình truyền tin theo giao thức TCP. Tiến trình gửi đang có cửa sổ kiểm soát tắc nghẽn (cwnd) 14.000 byte và ngưỡng ssthresh 11.200 byte. Tiến trình gửi nhận được ACK báo thành công cho tất cả các gói đã gửi, giá trị Receive Window là 65.535. Giả sử 1 MSS = 1.400 byte. Trong lượt tiếp theo, tiến trình gửi có thể gửi tối đa bao nhiêu byte?",
+      "solution": "cwnd 14.000 lớn hơn ssthresh 11.200 nên TCP đang ở giai đoạn tránh tắc nghẽn: mỗi RTT tăng cwnd thêm 1 MSS. cwnd mới = 14.000 + 1.400 = 15.400, nhỏ hơn Receive Window nên gửi tối đa 15.400 byte.",
+      "options": [
+        "14.000",
+        "15.400",
+        "28.000",
+        "65.535"
+      ],
+      "answer": 1,
+      "hint": "So sánh cwnd với ssthresh để biết đang ở giai đoạn nào."
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-131",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"SAI về số hiệu cổng ứng dụng\"",
+      "content": "Phát biểu nào sau đây là SAI về số hiệu cổng ứng dụng?",
+      "solution": "Số hiệu cổng chỉ dùng để phân biệt tiến trình ở tầng giao vận. Đường đi khi chuyển tiếp được xác định bằng địa chỉ IP.",
+      "options": [
+        "Được sử dụng để xác định đường đi khi chuyển tiếp gói tin",
+        "Các chương trình ứng dụng trên một nút mạng phải đăng ký số hiệu cổng khác nhau",
+        "Được sử dụng trong quá trình truyền tin giữa các ứng dụng tại tầng giao vận",
+        "Là một số nguyên 16 bit"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-ck241-110",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu ghép mô tả với kỹ thuật (chuyển từ ghép sang Đúng/Sai)",
+      "content": "Với mỗi mô tả, cho biết kỹ thuật được ghép có đúng hay không:",
+      "solution": "Chỉ gửi một gói rồi chờ báo nhận là Stop-and-wait; gửi lại đúng gói lỗi là Selective Reject (Selective Repeat).",
+      "statements": [
+        {
+          "text": "\"Phía gửi được phép gửi nhiều gói tin mà không cần chờ báo nhận\" - Cửa sổ trượt (Sliding window)",
+          "answer": true
+        },
+        {
+          "text": "\"Phía gửi chỉ được gửi một gói tin và phải chờ báo nhận\" - Loại bỏ chọn lọc (Selective Reject)",
+          "answer": false
+        },
+        {
+          "text": "\"Phía gửi phải gửi lại đúng gói tin bị lỗi\" - Dừng và chờ (Stop-and-wait)",
+          "answer": false
+        },
+        {
+          "text": "\"Phía gửi phải gửi lại một số gói tin gồm cả gói không bị lỗi\" - Go-back-N",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-001",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"bộ 3 địa chỉ IP gán cho 3 cổng router\" (thêm ý d)",
+      "content": "Một router có 3 cổng ra (interface). Với mỗi bộ 3 địa chỉ sau, cho biết có thể gán cho 3 cổng của router đó hay không:",
+      "solution": "Mỗi cổng phải thuộc một mạng khác nhau và địa chỉ cổng phải là địa chỉ máy trạm hợp lệ. Bộ a dùng địa chỉ mạng (host bits = 0), bộ b có hai cổng cùng mạng 192.168.1.0/24.",
+      "statements": [
+        {
+          "text": "192.168.1.0/24, 192.168.2.0/24, 192.168.3.0/24",
+          "answer": false
+        },
+        {
+          "text": "192.168.1.1/24, 192.168.1.2/24, 192.168.2.3/24",
+          "answer": false
+        },
+        {
+          "text": "192.168.1.2/24, 192.168.2.3/24, 192.168.3.3/24",
+          "answer": true
+        },
+        {
+          "text": "192.168.1.1/24, 192.168.2.1/24, 192.168.3.1/24",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-011",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"không phải thông báo của ICMP\"",
+      "content": "Thông báo nào sau đây KHÔNG phải là thông báo của giao thức ICMP?",
+      "solution": "ICMP có các loại Destination unreachable, Source quench (đã lỗi thời), Time exceeded, Echo request/reply... Không có loại \"Router error\".",
+      "options": [
+        "Destination unreachable",
+        "Router error",
+        "Source quench",
+        "Time exceeded"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-021",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"PAT còn được hiểu là gì\" (thêm phương án D)",
+      "content": "PAT (Port Address Translation) còn được hiểu là gì?",
+      "solution": "PAT là NAT Overload: nhiều địa chỉ riêng dùng chung một địa chỉ công cộng, phân biệt bằng số hiệu cổng.",
+      "options": [
+        "NAT Fast",
+        "NAT Overload",
+        "NAT Static",
+        "NAT Passive"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-024",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"6 mạng kết nối bằng 5 router, bao nhiêu bảng định tuyến\"",
+      "content": "Có 6 mạng đang kết nối với nhau sử dụng 5 router. Có bao nhiêu bảng định tuyến (của các router) được sử dụng?",
+      "solution": "Mỗi router có một bảng định tuyến riêng nên có 5 bảng.",
+      "options": [
+        "5",
+        "6",
+        "1",
+        "11"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-026",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"địa chỉ KHÔNG phải IP công cộng\" (đáp án.txt thiếu 172.20.10.1)",
+      "content": "Với mỗi địa chỉ sau, cho biết nó có KHÔNG phải là địa chỉ IP công cộng hay không:",
+      "solution": "Dải riêng gồm 10.0.0.0/8, 172.16.0.0-172.31.255.255 và 192.168.0.0/16. 172.20.10.1 thuộc dải 172.16/12 nên là địa chỉ riêng; 31.13.77.35 là địa chỉ công cộng.",
+      "statements": [
+        {
+          "text": "172.20.10.1",
+          "answer": true
+        },
+        {
+          "text": "31.13.77.35",
+          "answer": false
+        },
+        {
+          "text": "192.168.10.1",
+          "answer": true
+        },
+        {
+          "text": "10.20.10.1",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-029",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"vai trò của tầng mạng trong TCP/IP\"",
+      "content": "Đâu là vai trò của tầng mạng trong mô hình TCP/IP?",
+      "solution": "Tầng mạng định địa chỉ logic, định tuyến và chuyển tiếp gói IP. Phân giải tên miền là DNS ở tầng ứng dụng.",
+      "options": [
+        "Phân giải tên miền thành địa chỉ IP",
+        "Định tuyến và chuyển gói tin giữa các mạng",
+        "Quản lý tình trạng kết nối của các máy tính",
+        "Tất cả các đáp án trên đều đúng"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-034",
+      "difficulty": 3,
+      "source": "Cuối kì 20241, câu \"vì sao OSPF phân cấp\" (đáp án.txt ghi A, C; đã xem lại: phân cấp không làm giảm độ phức tạp cấu hình)",
+      "content": "Đánh giá từng lý do OSPF dùng cơ chế phân cấp (chia vùng) trong mạng có kích thước lớn:",
+      "solution": "Chia vùng giới hạn phạm vi lan truyền LSA và kích thước cơ sở dữ liệu trạng thái liên kết, nên giảm lưu lượng định tuyến, giảm khối lượng tính toán SPF và hội tụ nhanh hơn. Cấu hình phân cấp thực ra phức tạp hơn.",
+      "statements": [
+        {
+          "text": "Để giảm độ phức tạp khi cấu hình các router",
+          "answer": false
+        },
+        {
+          "text": "Để tăng tốc độ hội tụ",
+          "answer": true
+        },
+        {
+          "text": "Để giảm lưu lượng thông tin định tuyến cần trao đổi",
+          "answer": true
+        },
+        {
+          "text": "Để giảm độ trễ truyền tin của dữ liệu người dùng",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-052",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"gói IP 1000 byte, MTU 100, số phân mảnh\"",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Một gói tin IP có kích thước 1000 byte (gồm tiêu đề 20 byte) được gửi đến router R. Router phải chuyển tiếp gói này tới đường truyền có MTU = 100 byte. Số phân mảnh của gói tin IP này là bao nhiêu?",
+      "solution": "Dữ liệu = 1000 - 20 = 980 byte. Mỗi mảnh chứa tối đa 100 - 20 = 80 byte dữ liệu (là bội của 8). 980 / 80 = 12,25 nên cần 13 mảnh.",
+      "options": [
+        "10",
+        "12",
+        "13",
+        "50"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-055",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"giao thức BGP liên vùng\"",
+      "content": "Đánh giá từng phát biểu về giao thức định tuyến liên vùng BGP:",
+      "solution": "BGP chọn đường theo chính sách của nhà quản trị AS; thông tin AS-path cho phép phát hiện và tránh vòng lặp.",
+      "statements": [
+        {
+          "text": "Định tuyến BGP ưu tiên chính sách hơn là hiệu năng",
+          "answer": true
+        },
+        {
+          "text": "Không có cơ chế tự tránh gói tin lặp vòng",
+          "answer": false
+        },
+        {
+          "text": "Sử dụng định tuyến path-vector thay vì link-state hay distance-vector",
+          "answer": true
+        },
+        {
+          "text": "Việc chọn đường dựa vào tiêu chí băng thông để đạt hiệu năng tối đa",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-063",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"vai trò không phải của tầng mạng\"",
+      "content": "Vai trò nào sau đây KHÔNG phải của tầng mạng?",
+      "solution": "Tầng mạng định địa chỉ, định tuyến và chuyển tiếp. IP không sửa lỗi; việc phát hiện lỗi/sửa lỗi thuộc tầng liên kết dữ liệu hoặc giao vận.",
+      "options": [
+        "Định địa chỉ logic",
+        "Chuyển tiếp gói tin",
+        "Sửa lỗi",
+        "Định tuyến"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-064",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu bảng \"switch hay router\" (chuyển từ chọn 1 trong 2)",
+      "content": "Với mỗi đặc điểm sau, cho biết nó là của SWITCH (Đúng) hay của ROUTER (Sai):",
+      "solution": "Switch (tầng 2) chuyển theo địa chỉ MAC trong cùng mạng và tự học bảng MAC. Router (tầng 3) chuyển theo địa chỉ IP giữa các mạng và xây dựng bảng bằng định tuyến.",
+      "statements": [
+        {
+          "text": "Chuyển dữ liệu tới nút đích trong cùng mạng",
+          "answer": true
+        },
+        {
+          "text": "Chuyển dữ liệu tới nút đích trên một mạng khác",
+          "answer": false
+        },
+        {
+          "text": "Chuyển dữ liệu theo địa chỉ IP",
+          "answer": false
+        },
+        {
+          "text": "Xây dựng bảng chuyển tiếp bằng hoạt động tự học",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-067",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"kích thước tiêu đề ICMP\"",
+      "content": "Kích thước phần tiêu đề của gói tin ICMP là bao nhiêu?",
+      "solution": "Tiêu đề ICMP dài 8 byte: Type (1), Code (1), Checksum (2) và 4 byte phụ thuộc loại thông điệp.",
+      "options": [
+        "8 bit",
+        "8 byte",
+        "16 bit",
+        "16 byte"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-075",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"ICMP nằm ở đâu trong mô hình TCP/IP\"",
+      "content": "ICMP nằm ở đâu trong mô hình TCP/IP?",
+      "solution": "Thông điệp ICMP được đóng gói trong gói IP (Protocol = 1), nên ICMP thuộc tầng mạng nhưng nằm trên IP.",
+      "options": [
+        "Tầng mạng, phía dưới giao thức IP",
+        "Tầng liên kết dữ liệu",
+        "Tầng mạng, phía trên giao thức IP",
+        "Tầng giao vận"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-092",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"giao thức IP không có vai trò nào\"",
+      "content": "Giao thức IP KHÔNG có vai trò nào sau đây?",
+      "solution": "IP định địa chỉ, đóng gói và chuyển tiếp theo bảng. Việc tìm tuyến đường (xây dựng bảng) do các giao thức định tuyến như RIP, OSPF, BGP đảm nhiệm.",
+      "options": [
+        "Định danh các nút mạng",
+        "Chuyển tiếp các gói tin trong mạng",
+        "Đóng gói dữ liệu",
+        "Tìm tuyến đường để gửi dữ liệu từ nguồn tới đích"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-097",
+      "difficulty": 3,
+      "source": "Cuối kì 20241, câu \"8880 byte UDP, Ethernet 1500, số mảnh IP và offset mảnh cuối\"",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Máy A gửi 8880 byte dữ liệu bằng UDP đến máy B trong mạng Ethernet LAN. Khung Ethernet có kích thước tối đa 1500 byte. Tiêu đề UDP dài 8 byte, tiêu đề IP dài 20 byte. Dữ liệu bị phân thành bao nhiêu mảnh IP và giá trị Fragment Offset của mảnh cuối cùng bằng bao nhiêu?",
+      "solution": "Payload IP = 8880 + 8 = 8888 byte. Mỗi mảnh chứa tối đa 1500 - 20 = 1480 byte (là bội của 8). 8888 / 1480 = 6,005 nên 7 mảnh, mảnh cuối chứa 8 byte. Offset mảnh cuối = 6 x 1480 / 8 = 1110.",
+      "options": [
+        "6 và 7400",
+        "6 và 925",
+        "7 và 1110",
+        "7 và 8880"
+      ],
+      "answer": 2,
+      "hint": "Payload của IP gồm cả tiêu đề UDP. Offset tính theo đơn vị 8 byte."
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-107",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"kiểm tra IP có nằm trong mạng cục bộ không\"",
+      "content": "Làm thế nào để kiểm tra xem địa chỉ IP của gói tin có nằm trong mạng cục bộ không?",
+      "solution": "Nút thực hiện phép AND bit địa chỉ đích với mặt nạ mạng và so với địa chỉ mạng của mình; nếu trùng thì đích cùng mạng cục bộ.",
+      "options": [
+        "Gửi bản tin RARP với địa chỉ IP của gói tin",
+        "Không có cách nào đúng",
+        "Kiểm tra địa chỉ IP cùng mặt nạ mạng",
+        "Gửi gói tin đến Default Gateway"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-118",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"trường trong tiêu đề IP xác định loại payload\"",
+      "content": "Trường nào trong tiêu đề của gói tin IP được dùng để xác định loại dữ liệu (payload) mà gói tin IP đang vận chuyển?",
+      "solution": "Trường Protocol cho biết giao thức tầng trên (6 = TCP, 17 = UDP, 1 = ICMP).",
+      "options": [
+        "Type of service",
+        "Checksum",
+        "Identification",
+        "Protocol"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-127",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"mạng cung cấp địa chỉ cho 109 máy, mặt nạ nào\" (chuyển từ điền số)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Mạng cần cung cấp địa chỉ cho 109 máy. Dùng mặt nạ mạng nào để hạn chế dư thừa địa chỉ IP?",
+      "solution": "Cần ít nhất 109 + 2 = 111 địa chỉ nên cần 7 bit máy trạm (128 địa chỉ): /25 = 255.255.255.128. Mặt nạ /26 chỉ có 62 địa chỉ máy trạm, không đủ.",
+      "options": [
+        "255.255.255.0",
+        "255.255.255.128",
+        "255.255.255.192",
+        "255.255.255.224"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-132",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"địa chỉ quảng bá của mạng 208.139.245.0/26\" (chuyển từ điền số)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Địa chỉ quảng bá của mạng 208.139.245.0/26 là địa chỉ nào?",
+      "solution": "/26 có 6 bit máy trạm nên mạng có 64 địa chỉ (0-63). Địa chỉ quảng bá là địa chỉ cuối: 208.139.245.63.",
+      "options": [
+        "208.139.245.63",
+        "208.139.245.255",
+        "208.139.245.127",
+        "208.139.245.62"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-133",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"giao thức link-state đúng\" (thay ý D)",
+      "content": "Đánh giá từng phát biểu về giao thức định tuyến dạng link-state:",
+      "solution": "Link-state quảng bá trạng thái liên kết tới mọi router (flooding); mỗi router xây dựng bản đồ mạng và tự tính đường đi ngắn nhất bằng Dijkstra. Trao đổi vector khoảng cách là của distance-vector.",
+      "statements": [
+        {
+          "text": "Các router trao đổi với nhau thông tin khoảng cách đường đi",
+          "answer": false
+        },
+        {
+          "text": "Các router trao đổi với nhau thông tin về các liên kết (link)",
+          "answer": true
+        },
+        {
+          "text": "Mỗi router có thể nhận thông tin từ tất cả các router khác",
+          "answer": true
+        },
+        {
+          "text": "Mỗi router tự chạy thuật toán Dijkstra trên cơ sở dữ liệu trạng thái liên kết của nó",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-135",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"gói có TTL = 0, nút báo lỗi bằng thông điệp nào\"",
+      "content": "Khi nhận được một gói tin có TTL = 0 (hết hạn), nút mạng báo lỗi bằng thông điệp nào?",
+      "solution": "Khi TTL về 0, router hủy gói và gửi ICMP Time Exceeded cho nút nguồn (cơ chế mà traceroute sử dụng).",
+      "options": [
+        "ICMP Time exceeded",
+        "ICMP Destination Network Unknown",
+        "ICMP Echo Request",
+        "ICMP Echo Reply"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-138",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"172.29.0.0/16 với mặt nạ 255.255.255.192, bao nhiêu mạng con\" (chuyển từ điền số)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Mạng đang dùng địa chỉ 172.29.0.0/16 có thể có bao nhiêu mạng con nếu dùng mặt nạ 255.255.255.192?",
+      "solution": "255.255.255.192 là /26. Mượn thêm 26 - 16 = 10 bit nên có 2^10 = 1024 mạng con.",
+      "options": [
+        "4",
+        "64",
+        "256",
+        "1024"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-ck241-141",
+      "difficulty": 3,
+      "source": "Cuối kì 20241, câu \"payload 4723 byte, MTU 968, lượng dữ liệu mảnh cuối\" (chuyển từ điền số)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Một gói tin IP có payload 4723 byte đi vào mạng có MTU = 968 byte, tiêu đề IP 20 byte. Lượng dữ liệu ở mảnh IP cuối cùng là bao nhiêu byte?",
+      "solution": "Dữ liệu tối đa mỗi mảnh = 968 - 20 = 948, làm tròn xuống bội của 8 là 944. 4723 = 5 x 944 + 3 nên có 6 mảnh, mảnh cuối chứa 3 byte.",
+      "options": [
+        "3",
+        "51",
+        "931",
+        "944"
+      ],
+      "answer": 0,
+      "hint": "Dữ liệu mỗi mảnh (trừ mảnh cuối) phải là bội của 8 byte."
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-004",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"mạng có thể có topo hình sao\" (thêm ý d; đáp án.txt: A, B)",
+      "content": "Với mỗi mạng sau, cho biết nó có thể có topo hình sao hay không:",
+      "solution": "Wifi có AP và Ethernet có switch tạo hình sao quanh thiết bị trung tâm. Internet là mạng lưới nhiều mạng, cáp đồng trục chung là hình trục (bus).",
+      "statements": [
+        {
+          "text": "Mạng Wifi (có access point)",
+          "answer": true
+        },
+        {
+          "text": "Mạng Ethernet sử dụng switch",
+          "answer": true
+        },
+        {
+          "text": "Mạng Internet",
+          "answer": false
+        },
+        {
+          "text": "Mạng Ethernet dùng cáp đồng trục chung cho mọi máy",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-007",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"thiết bị hoạt động chính ở tầng liên kết dữ liệu\" (đáp án.txt ghi Repeater, Hub là chưa đúng)",
+      "content": "Với mỗi thiết bị sau, cho biết nó có hoạt động chính ở tầng liên kết dữ liệu hay không:",
+      "solution": "Repeater và hub là thiết bị tầng vật lý (khuếch đại và phát lại tín hiệu). Switch và bridge chuyển khung theo địa chỉ MAC ở tầng liên kết dữ liệu.",
+      "statements": [
+        {
+          "text": "Repeater",
+          "answer": false
+        },
+        {
+          "text": "Hub",
+          "answer": false
+        },
+        {
+          "text": "Switch",
+          "answer": true
+        },
+        {
+          "text": "Bridge",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-013",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"chia dải phổ thành các dải tần số\"",
+      "content": "Phương pháp chia kênh nào chia dải phổ của kênh truyền thành từng dải tần số khác nhau cho từng người dùng chung kênh truyền?",
+      "solution": "FDMA (Frequency Division Multiple Access) chia theo tần số. TDMA chia theo thời gian, CDMA dùng mã.",
+      "options": [
+        "TDMA",
+        "CDMA",
+        "FDMA",
+        "Các phương pháp khác được đề cập đều đúng"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-014",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"chỉ cần chức năng tầng liên kết dữ liệu\" (chọn 3)",
+      "content": "Để vận chuyển dữ liệu giữa hai nút mạng, với mỗi trường hợp sau cho biết có chỉ cần dùng chức năng của tầng liên kết dữ liệu hay không:",
+      "solution": "Khi hai nút ở cùng một mạng (cùng miền liên kết) thì chuyển khung theo MAC là đủ. Qua router phải dùng tầng mạng để định tuyến giữa các mạng.",
+      "statements": [
+        {
+          "text": "Hai nút nối trực tiếp với nhau bằng một đường cáp",
+          "answer": true
+        },
+        {
+          "text": "Hai nút nối với nhau thông qua một router",
+          "answer": false
+        },
+        {
+          "text": "Hai nút nối không dây qua cùng một access point",
+          "answer": true
+        },
+        {
+          "text": "Hai nút nối chung vào cùng một switch",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-016",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"hình trạng mọi nút kết nối thiết bị trung tâm\"",
+      "content": "Hình trạng mạng nào mà tất cả các nút kết nối với một thiết bị trung tâm?",
+      "solution": "Hình sao có thiết bị trung tâm (hub/switch) nối tới mọi nút.",
+      "options": [
+        "Hình lưới (Mesh)",
+        "Hình trục (Bus)",
+        "Hình vòng (Ring)",
+        "Hình sao (Star)"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-037",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"chuẩn Ethernet nhanh nhất\"",
+      "content": "Tiêu chuẩn Ethernet nào sau đây cho phép truyền dữ liệu với tốc độ nhanh nhất?",
+      "solution": "1000BASE-T đạt 1 Gbps, 100BASE-T 100 Mbps, 10BASE5/10BASE2 chỉ 10 Mbps.",
+      "options": [
+        "100BASE-T",
+        "1000BASE-T",
+        "10BASE5",
+        "10BASE2"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-057",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"khi nào cần kiểm soát truy nhập trong tầng liên kết\"",
+      "content": "Khi nào cần chức năng kiểm soát truy nhập (media access control) trong tầng liên kết dữ liệu?",
+      "solution": "Khi nhiều nút dùng chung một đường truyền (điểm-đa điểm) thì cần quy tắc quyết định ai được truyền. Với liên kết điểm-điểm không có tranh chấp.",
+      "options": [
+        "Các nút nối với nhau theo topology điểm-đa điểm",
+        "Các nút nối với nhau theo topology điểm-điểm",
+        "Các nút mạng sử dụng địa chỉ MAC",
+        "Các nút mạng nối với nhau bởi các nút trung gian"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-059",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"chức năng chính của Hub\"",
+      "content": "Chức năng chính của Hub trong mạng LAN là gì?",
+      "solution": "Hub là thiết bị tầng vật lý, lặp lại tín hiệu nhận được ra mọi cổng khác.",
+      "options": [
+        "Chuyển mạch gói/khung tin",
+        "Chọn đường giữa những thiết bị khác nhau",
+        "Quản lý địa chỉ IP",
+        "Quảng bá dữ liệu đến tất cả các thiết bị có kết nối đến Hub"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-061",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"cơ chế đa truy nhập cho IEEE 802.11\"",
+      "content": "Cơ chế kiểm soát đa truy nhập nào được sử dụng cho chuẩn IEEE 802.11 trong mạng LAN không dây?",
+      "solution": "Trong WLAN không thể phát hiện đụng độ khi đang truyền nên dùng CSMA/CA (tránh đụng độ).",
+      "options": [
+        "CSMA/CD",
+        "CSMA/CA",
+        "ALOHA",
+        "CDMA"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-071",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"Slotted Aloha đúng\" (lược 2 ý; đáp án.txt không có)",
+      "content": "Đánh giá từng phát biểu về Slotted Aloha:",
+      "solution": "Slotted Aloha là truy cập ngẫu nhiên có đồng bộ khe thời gian, các nút không nghe đường truyền và không có khe riêng (đó là TDMA).",
+      "statements": [
+        {
+          "text": "Kiểm tra trạng thái đường truyền trước khi gửi dữ liệu",
+          "answer": false
+        },
+        {
+          "text": "Đồng bộ thời gian giữa các nút",
+          "answer": true
+        },
+        {
+          "text": "Thuộc nhóm phương pháp điều khiển truy cập ngẫu nhiên",
+          "answer": true
+        },
+        {
+          "text": "Mỗi nút mạng được phép truyền trong khe thời gian dành riêng cho nút đó",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-074",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"mạng có thể có topo hình trục\"",
+      "content": "Chọn mạng có thể có topo hình trục (bus):",
+      "solution": "Wifi (có AP) và Ethernet dùng switch là hình sao, Internet là mạng lưới. Hình trục cần cáp dùng chung như Ethernet đồng trục.",
+      "options": [
+        "Mạng Wifi",
+        "Mạng Ethernet sử dụng switch",
+        "Mạng Internet",
+        "Không có đáp án đúng"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-086",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"vấn đề mà MAC giải quyết\"",
+      "content": "Vấn đề mà kiểm soát đa truy nhập đường truyền (media access control) giải quyết là gì?",
+      "solution": "MAC giải quyết tranh chấp khi nhiều nút dùng chung một môi trường truyền. Phương án C là kiểm soát luồng.",
+      "options": [
+        "Điều khiển hai nút truyền theo thứ tự của giao thức mạng",
+        "Điều khiển truyền dữ liệu giữa các nút mạng nối với nhau bằng switch",
+        "Điều khiển nút gửi không truyền quá nhanh, làm quá tải nút nhận",
+        "Điều khiển việc sử dụng đường truyền chung khi có nhiều nút cùng muốn truyền tin"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-090",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"switch nhận gói có MAC nguồn chưa có trong bảng\"",
+      "content": "Switch xử lý như thế nào khi nhận được một khung tin mà địa chỉ MAC nguồn chưa có trong bảng MAC/CAM?",
+      "solution": "Switch tự học: mỗi khung đến cho phép ghi cặp (MAC nguồn, cổng nhận). Việc chuyển khung còn tùy địa chỉ đích đã biết hay chưa.",
+      "options": [
+        "Hủy khung tin",
+        "Thêm địa chỉ MAC nguồn cùng cổng nhận vào bảng MAC/CAM",
+        "Gửi ngược lại nút nguồn",
+        "Chỉ quảng bá khung ra các cổng trừ cổng nhận"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-100",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"ARP reply gửi theo phương thức nào\"",
+      "content": "Thông điệp ARP Reply được gửi theo phương thức nào?",
+      "solution": "ARP Request được quảng bá, còn ARP Reply gửi unicast thẳng tới nút đã hỏi (nút đích đã biết MAC nguồn từ Request).",
+      "options": [
+        "Multicast",
+        "Tất cả đều đúng",
+        "Broadcast",
+        "Unicast"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-115",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"bảng MAC, khung vào e2, nguồn 55-..-ee, đích 11-..-aa\" (lược 2 ý)",
+      "content": "Bảng MAC/CAM của switch: 11-11-11-aa-aa-aa ở e1; 22-22-22-bb-bb-bb ở e2; 33-33-33-cc-cc-cc ở e3; 44-44-44-dd-dd-dd ở e1. Cổng e2 nhận được khung có địa chỉ nguồn 55-55-55-ee-ee-ee và địa chỉ đích 11-11-11-aa-aa-aa. Đánh giá từng xử lý của switch:",
+      "solution": "Địa chỉ đích đã có trong bảng ở cổng e1 nên chuyển ra e1. Địa chỉ nguồn chưa có nên được học với cổng e2.",
+      "statements": [
+        {
+          "text": "Hủy khung tin",
+          "answer": false
+        },
+        {
+          "text": "Gửi khung tin ra cổng e1",
+          "answer": true
+        },
+        {
+          "text": "Gửi khung ra tất cả các cổng trừ cổng vào e2",
+          "answer": false
+        },
+        {
+          "text": "Thêm địa chỉ 55-55-55-ee-ee-ee vào bảng với cổng e2",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-116",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"đặc điểm của CSMA\" (thay ý D)",
+      "content": "Đánh giá từng đặc điểm của phương pháp CSMA:",
+      "solution": "CSMA là truy cập ngẫu nhiên có nghe sóng mang trước khi gửi. Dùng mã riêng là CDMA, phát hiện đụng độ khi đang truyền là bổ sung của CSMA/CD.",
+      "statements": [
+        {
+          "text": "Các nút sử dụng đường truyền một cách ngẫu nhiên",
+          "answer": true
+        },
+        {
+          "text": "Lắng nghe tín hiệu sóng mang (carrier) trên đường truyền trước khi gửi",
+          "answer": true
+        },
+        {
+          "text": "Các nút sử dụng đường truyền đồng thời, mỗi nút dùng một mã riêng để truyền tin",
+          "answer": false
+        },
+        {
+          "text": "Phát hiện đụng độ ngay trong khi truyền khung (với CSMA thuần, không có CD)",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-119",
+      "difficulty": 3,
+      "source": "Cuối kì 20241, câu \"tính checksum 4 bit cho 101000110111\" (chuyển từ điền nhị phân)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Dữ liệu gửi đi là 101000110111 (nhị phân). Hệ thống dùng mã checksum 4 bit (tổng bù một của các từ 4 bit). Mã checksum đính kèm là gì?",
+      "solution": "Các từ: 1010, 0011, 0111. Cộng: 1010 + 0011 = 1101; 1101 + 0111 = 10100, cộng nhớ vòng 0100 + 1 = 0101. Bù 1 của 0101 là 1010.",
+      "options": [
+        "0101",
+        "1010",
+        "1111",
+        "0000"
+      ],
+      "answer": 1,
+      "hint": "Chia dữ liệu thành các từ 4 bit, cộng có nhớ vòng (wrap-around) rồi lấy bù 1."
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-122",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"hình trạng một đường truyền dùng chung cho mọi nút\"",
+      "content": "Hình trạng mạng nào sử dụng một đường truyền dùng chung cho mọi nút?",
+      "solution": "Trong hình trục, mọi nút gắn vào một đường truyền chung (bus).",
+      "options": [
+        "Hình sao (Star)",
+        "Hình trục (Bus)",
+        "Hình lưới (Mesh)",
+        "Hình vòng (Ring)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-05-TangLienKet",
+      "id": "mmt-ck241-128",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu ghép phương pháp với loại (chuyển từ ghép sang Đúng/Sai)",
+      "content": "Với mỗi phương pháp điều khiển truy nhập, cho biết loại được ghép có đúng hay không:",
+      "solution": "TDMA và FDMA là chia kênh (channelization), CSMA là truy nhập ngẫu nhiên, Token Ring là truy nhập tuần tự (có điều khiển).",
+      "statements": [
+        {
+          "text": "TDMA - Chia kênh",
+          "answer": true
+        },
+        {
+          "text": "FDMA - Truy nhập ngẫu nhiên",
+          "answer": false
+        },
+        {
+          "text": "CSMA - Truy nhập ngẫu nhiên",
+          "answer": true
+        },
+        {
+          "text": "Token Ring - Truy nhập tuần tự",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-06-TangVatLy",
+      "id": "mmt-ck241-105",
+      "difficulty": 2,
+      "source": "Cuối kì 20241, câu \"đặc điểm của Manchester giúp tự đồng bộ\"",
+      "content": "Đặc điểm nào sau đây trong thiết kế của mã Manchester làm cho bên truyền và bên nhận có thể tự đồng bộ?",
+      "solution": "Mã Manchester luôn có chuyển mức điện áp ở giữa mỗi bit, nên tín hiệu nhận mang cả thông tin đồng hồ để đồng bộ.",
+      "options": [
+        "Mỗi bit được duy trì ở một mức điện áp",
+        "Sử dụng 2 mức điện áp +V và -V",
+        "Bit 1 được biểu diễn luân phiên bởi 2 xung +V và -V",
+        "Luôn có chuyển mức điện áp ở giữa thời gian một bit"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-06-TangVatLy",
+      "id": "mmt-ck241-121",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"mục đích của Manchester, NRZ-L, AMI\"",
+      "content": "Các phương pháp mã hóa như Manchester, NRZ-L, AMI Bipolar được sử dụng để làm gì?",
+      "solution": "Đây là các mã đường truyền (line coding) ở tầng vật lý, biểu diễn bit thành mức điện áp.",
+      "options": [
+        "Biểu diễn dữ liệu thành tín hiệu",
+        "Kiểm soát luồng",
+        "Kiểm soát lỗi khi truyền dữ liệu trên đường truyền",
+        "Bảo mật cho dữ liệu"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-06-TangVatLy",
+      "id": "mmt-ck241-136",
+      "difficulty": 1,
+      "source": "Cuối kì 20241, câu \"tầng vật lý thực hiện chức năng nào\"",
+      "content": "Tầng vật lý thực hiện chức năng nào sau đây?",
+      "solution": "Tầng vật lý chuyển bit thành tín hiệu (và ngược lại) trên môi trường truyền. Đánh số, đóng gói và kiểm lỗi là của các tầng cao hơn.",
+      "options": [
+        "Đánh số các gói dữ liệu gửi đi",
+        "Biểu diễn các bit thành tín hiệu và ngược lại",
+        "Đóng gói dữ liệu thành các gói tin",
+        "Kiểm tra dữ liệu nhận được có bị lỗi không"
+      ],
+      "answer": 1
+    }
+  ]
+}

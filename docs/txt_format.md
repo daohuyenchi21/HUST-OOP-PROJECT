@@ -1,8 +1,9 @@
-# JSON v2 – Giao thức nhập câu hỏi cho SmartExam
+# Định dạng file câu hỏi SmartExam (JSON) — bản chính thức
 
-File `.json` dùng UTF-8. SmartExam đọc trực tiếp JSON qua `JsonExtractor`; dữ liệu đọc được đi qua
-**cùng một bộ kiểm tra ngữ nghĩa** (`BankValidator`) như mọi nguồn nhập khác, nên quy tắc hợp lệ ở
-dưới áp dụng chung. Chỉ Admin có quyền nhập và duyệt câu hỏi.
+Đây là **định dạng duy nhất và chính thức** để soạn và upload câu hỏi vào SmartExam: file `.json`,
+mã hóa UTF-8. SmartExam đọc file qua `JsonExtractor`; dữ liệu đọc được đi qua **cùng một bộ kiểm tra
+ngữ nghĩa** (`BankValidator`) nên mọi đường nhập (upload file, dán nội dung, dòng lệnh) đều chấp nhận
+và từ chối đúng cùng một tập câu. Chỉ Admin có quyền nhập và duyệt câu hỏi.
 
 Nguyên tắc: **đọc chặt, báo lỗi rõ**. Field sai kiểu, thiếu field bắt buộc, giá trị ngoài phạm vi đều
 bị báo lỗi kèm số thứ tự câu (`block`) và mã lỗi, không bị bỏ qua âm thầm. Một câu lỗi chỉ làm mất câu
@@ -59,11 +60,14 @@ Dạng ngắn — file chỉ chứa một **mảng** câu hỏi, không có obje
 ]
 ```
 
+Một file có thể chứa **bao nhiêu câu hỏi cũng được** (không giới hạn số câu, chỉ giới hạn dung
+lượng file — xem §9); đây là cách chuẩn để nhập hàng loạt câu hỏi trong một lần.
+
 ## 2. Trường cấp gốc (chỉ áp dụng cho dạng object)
 
 | Trường | Ý nghĩa |
 |---|---|
-| `schema` | Ghi chú phiên bản định dạng (`2`). Chỉ mang tính thông tin, **không bị kiểm tra** khi nhập. |
+| `schema` | Hằng số `2`, chỉ mang tính ghi chú. **Không bị kiểm tra** khi nhập. |
 | `course` | Môn của các câu không tự khai `course` riêng. Bỏ qua nếu hệ thống chỉ có một môn. |
 | `topic` | Topic của các câu không tự khai `topic` riêng. |
 | `tags` | Mảng tag dùng chung, gộp với `tags` riêng của từng câu; chuẩn hóa chữ thường. |
@@ -104,8 +108,6 @@ kế thừa từ gốc.
 | `statements[i].answer` | **có** | Giá trị đúng/sai (boolean), không chấp nhận chuỗi |
 | `statements[i].explanation` | không | Giải thích riêng cho mệnh đề đó |
 
-File JSON cũ (v1, không có `id`/`source`/`course`) vẫn đọc được.
-
 ## 4. Code trong câu hỏi
 
 Khối mã nằm ngay trong chuỗi `content` (hoặc `hint`/`analysis`/`reasoning`/`solution`/lựa chọn/mệnh
@@ -115,14 +117,13 @@ Khối mã nằm ngay trong chuỗi `content` (hoặc `hint`/`analysis`/`reasoni
 {"content": "Đoạn code sau in ra gì?\n```java\nclass Counter { static int count = 0; }\nSystem.out.println(Counter.count);\n```"}
 ```
 
-- Vì JSON đã escape chuỗi, không có khái niệm "dòng `---` kết thúc block" hay "field tiếp nối" như
-  khi gõ tay dạng dòng — toàn bộ nội dung một trường luôn là một chuỗi duy nhất.
+- Toàn bộ nội dung một trường luôn là một chuỗi JSON duy nhất (escape `\n`, `\"`...).
 - Giao diện hiển thị khối nằm giữa hai dòng ` ``` ` bằng phông đơn cách, giữ nguyên xuống dòng và thụt
   lề bên trong.
 
 ## 5. Kiểm tra ngữ nghĩa
 
-Áp dụng chung cho mọi câu hỏi sau khi đọc xong, không phân biệt nguồn nhập:
+Áp dụng cho mọi câu hỏi sau khi đọc xong:
 
 - `content` và `solution` không rỗng; đủ 4 lựa chọn/mệnh đề, không rỗng.
 - Các lựa chọn/mệnh đề không trùng nhau (so sánh không phân biệt hoa thường, bỏ khoảng trắng thừa):
@@ -176,10 +177,25 @@ Lỗi (câu bị bỏ):
 Cảnh báo (không chặn): `NEW_TAG`, `TOO_MANY_TAGS`, `DUPLICATE_CONTENT`, `REAPPROVAL`, và
 `LOW_COVERAGE` (chỉ do `check_bank`).
 
-## 9. Kiểm tra trước khi nhập: `check_bank`
+## 9. Upload vào hệ thống
 
-Một lệnh kiểm tra cả thư mục, chạy đúng quy trình nhập của ứng dụng nhưng trên DB tạm (hoặc bản sao
-DB), nên không bao giờ làm đổi dữ liệu thật. Chạy tại `PROJECT` (cần JDK 17+ và Maven):
+### Qua giao diện web
+
+1. Đăng nhập Admin, mở **Ngân hàng** → bấm **"+ Nhập câu hỏi"**.
+2. Ô **Chọn file**: có thể chọn **một hoặc nhiều** file `.json` cùng lúc (giữ Ctrl/Shift khi chọn
+   trong hộp thoại hệ điều hành). Mỗi file được xử lý độc lập — file nào lỗi không chặn các file khác,
+   báo cáo gộp lại hiển thị theo từng file.
+3. Bấm **Kiểm tra trước (không lưu)** để xem trước số câu mới/cập nhật/bỏ qua và lỗi/cảnh báo, chưa
+   ghi DB.
+4. Sửa file nếu còn lỗi, chọn lại rồi bấm **Kiểm tra trước** lần nữa cho tới khi sạch lỗi.
+5. Bấm **Tải lên và nhập** để ghi thật. Câu mới luôn ở trạng thái `PENDING`.
+6. Cũng có thể dán nội dung JSON trực tiếp vào ô **Nội dung chuẩn** (không cần file) ở cùng panel.
+
+Giới hạn: mỗi file ≤ 2MB.
+
+### Qua dòng lệnh (kiểm tra, không ghi DB)
+
+Chạy tại thư mục `PROJECT` (cần JDK 17+ và Maven):
 
 ```bash
 tools/check_bank.sh data/samples                        # Linux/macOS/Git Bash
@@ -194,9 +210,19 @@ tools/check_bank.sh --db smartexam.db --strict bank/    # kiểm tra trên bản
 | `--strict` | Coi cảnh báo là lỗi |
 
 Kết quả gồm số câu mới/cập nhật/bỏ qua của từng file, lỗi dạng `file [MÃ] (câu n) mô tả`, bảng
-độ phủ topic × loại × độ khó, và mã thoát `0` (đạt) hoặc `1` (có lỗi). Trong ứng dụng, Admin dùng nút
-**Kiểm tra trước (không lưu)** ở màn **Ngân hàng → Nhập câu hỏi** (API `POST /api/questions/validate`
-và `POST /api/materials/upload?dryRun=true`).
+độ phủ topic × loại × độ khó, và mã thoát `0` (đạt) hoặc `1` (có lỗi). Lệnh này **không bao giờ ghi
+vào DB thật đang chạy** — chỉ dùng để kiểm tra trước khi upload qua web.
+
+### Qua API (script/curl)
+
+| Endpoint | Dùng khi |
+|---|---|
+| `POST /api/materials/upload` (`?dryRun=true` để chỉ kiểm tra) | Upload 1 file `.json` (đi kèm cookie session Admin) |
+| `POST /api/questions/import` | Import nội dung JSON dán trực tiếp (JSON body `{"content": "..."}`) |
+| `POST /api/questions/validate` | Kiểm tra nội dung dán trực tiếp, không ghi DB |
+
+Mỗi request chỉ nhận 1 file; upload nhiều file nghĩa là gọi API nhiều lần (giao diện web đã tự làm
+việc này khi chọn nhiều file ở bước trên).
 
 ## 10. Từ file JSON đến đề thi
 
@@ -207,11 +233,3 @@ và `POST /api/materials/upload?dryRun=true`).
 5. Mở **Tạo đề**, chọn loại đề, số câu, thời gian, strategy, topic và tag. Đề được phát hành ngay.
 
 Bản file đã upload được giữ tại `data/materials/` để truy vết nguồn nhập.
-
-## 11. Tương thích ngược với TXT v2
-
-Hệ thống vẫn đọc được file `.txt` theo định dạng dòng-lệnh cũ (TXT v2) qua `TxtExtractor`, dùng chung
-`BankValidator` nên chấp nhận/từ chối đúng cùng tập câu như JSON — không có gì bắt buộc phải chuyển
-đổi file cũ ngay. Tài liệu đặc tả TXT v2 không còn được duy trì riêng; xem Javadoc của `TxtExtractor`
-và các file mẫu trong `src/test/resources/bank/` nếu cần tra lại cú pháp đó. **File câu hỏi mới nên
-soạn trực tiếp bằng JSON** theo đặc tả ở trên.

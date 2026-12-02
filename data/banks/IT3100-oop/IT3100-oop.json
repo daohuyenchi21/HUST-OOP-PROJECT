@@ -1,0 +1,2941 @@
+{
+  "schema": 2,
+  "course": "IT3100",
+  "tags": [
+    "oop",
+    "final"
+  ],
+  "questions": [
+    {
+      "id": "oop-img-q01",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "question-img, Câu 1",
+      "tags": [
+        "code-tracing",
+        "kieu-du-lieu"
+      ],
+      "content": "Kết quả của đoạn code sau là gì?\n```java\npublic class Test {\n    public static void main(String[] args) {\n        byte b = 6;\n        b += 8;\n        System.out.println(b);\n        b = b + 7;\n        System.out.println(b);\n    }\n}\n```",
+      "options": [
+        "14 21",
+        "14 13",
+        "Lỗi biên dịch tại dòng 6",
+        "Lỗi biên dịch tại dòng 4"
+      ],
+      "answer": 2,
+      "solution": "Dòng b += 8 hợp lệ nhờ cơ chế ép kiểu ngầm định của phép gán mở rộng. Dòng b = b + 7 gây lỗi biên dịch vì b + 7 có kiểu int, không thể gán cho byte mà không ép kiểu tường minh.",
+      "hint": "Phân biệt phép gán mở rộng += với phép gán thường = khi toán hạng có kiểu hẹp hơn int.",
+      "analysis": "b += 8 tương đương b = (byte)(b + 8) nên được biên dịch. Còn b = b + 7 tương đương b = (int)(...) rồi gán cho byte, Java không tự thu hẹp kiểu nên báo lỗi.",
+      "reasoning": "b = 6; b += 8 đưa b về 14 và in ra 14. Sang dòng b = b + 7, biểu thức b + 7 là int, gán trực tiếp cho byte là lỗi biên dịch. Vì lỗi biên dịch nên chương trình không chạy và không in gì.",
+      "explanations": {
+        "A": "Sai: chương trình không biên dịch được nên không thể in 14 21.",
+        "B": "Sai: cùng lý do, không có kết quả chạy.",
+        "C": "Đúng: dòng b = b + 7 gây lỗi biên dịch do int không gán được cho byte.",
+        "D": "Sai: dòng b += 8 hợp lệ, lỗi nằm ở dòng b = b + 7."
+      }
+    },
+    {
+      "id": "oop-img-q02",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "question-img, Câu 2",
+      "tags": [
+        "inheritance",
+        "override",
+        "access-modifier"
+      ],
+      "content": "Cho 3 lớp Person, Employee và Manager như sau:\n```java\nabstract class Person {\n    protected String name;\n    public abstract String print();\n}\nabstract class Employee extends Person {\n    public String print() {\n        return name;\n    }\n}\nclass Manager extends Employee {\n    protected String print() {\n        return \"Manager\" + name;\n    }\n}\n```\nNhững lớp nào sẽ bị lỗi biên dịch?",
+      "options": [
+        "Lớp Person",
+        "Lớp Employee",
+        "Lớp Manager",
+        "Không lớp nào bị lỗi biên dịch"
+      ],
+      "answer": 2,
+      "solution": "Manager ghi đè print() của Employee nhưng đổi phạm vi truy cập từ public xuống protected, tức là thu hẹp quyền truy cập, nên bị lỗi biên dịch.",
+      "hint": "Khi ghi đè, lớp con không được giảm phạm vi truy cập của phương thức lớp cha.",
+      "analysis": "Person khai báo abstract print() nên hợp lệ. Employee cài đặt public print() nên hợp lệ. Manager khai báo protected print() trong khi phương thức bị ghi đè là public, vi phạm quy tắc không thu hẹp access modifier.",
+      "reasoning": "Person là abstract và có phương thức abstract nên đúng. Employee override đúng với public. Manager cố override nhưng dùng protected, hẹp hơn public của Employee, nên trình biên dịch báo lỗi tại lớp Manager.",
+      "explanations": {
+        "A": "Sai: Person là lớp abstract hợp lệ.",
+        "B": "Sai: Employee cài đặt đúng phương thức abstract với phạm vi public.",
+        "C": "Đúng: Manager thu hẹp quyền truy cập từ public xuống protected khi override.",
+        "D": "Sai: có lỗi tại lớp Manager."
+      }
+    },
+    {
+      "id": "oop-img-q03",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "question-img, Câu 3",
+      "tags": [
+        "access-modifier",
+        "package"
+      ],
+      "content": "Cho chương trình sau, lưu toàn bộ trong file B.java (số dòng đánh ngoài lề):\n```java\n1.  class A {\n2.      int a = 5;\n3.      protected int b = 6;\n4.      public int c = 7;\n5.  }\n6.\n7.  public class B {\n8.      public static void main(String[] args) {\n9.          A a = new A();\n10.         System.out.print(\" \" + a.a);\n11.         System.out.print(\" \" + a.b);\n12.         System.out.println(\" \" + a.c);\n13.     }\n14. }\n```\nLựa chọn nào là chính xác?",
+      "options": [
+        "Lỗi khi biên dịch ở dòng 10",
+        "Lỗi khi biên dịch ở dòng 11",
+        "Chương trình không lỗi biên dịch nhưng khi chạy xuất hiện exception",
+        "Chương trình chạy thành công và in ra màn hình 5 6 7"
+      ],
+      "answer": 3,
+      "solution": "A và B nằm cùng một package (không khai báo package). Vì vậy B truy cập được a (package-private), b (protected) và c (public). Chương trình in ra 5 6 7.",
+      "hint": "Xác định package của A và B trước khi xét quyền truy cập.",
+      "analysis": "int a không có modifier nên là package-private; protected b truy cập được trong cùng package; public c truy cập được ở mọi nơi. Cả ba đều hợp lệ khi A và B cùng package.",
+      "reasoning": "Không có khai báo package nên A và B cùng package mặc định. Lần lượt in a.a = 5, a.b = 6, a.c = 7, không có lỗi biên dịch hay ngoại lệ.",
+      "explanations": {
+        "A": "Sai: a là package-private, cùng package nên truy cập được.",
+        "B": "Sai: b là protected, cùng package nên truy cập được.",
+        "C": "Sai: không có ngoại lệ nào xảy ra.",
+        "D": "Đúng: cả ba lần truy cập hợp lệ và in ra 5 6 7."
+      }
+    },
+    {
+      "id": "oop-img-q04",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "question-img, Câu 4",
+      "tags": [
+        "code-tracing",
+        "toan-tu"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\npublic class Main {\n    public Main(int i, int j) {\n        System.out.println(method(i, j));\n    }\n    int method(int i, int j) {\n        return i++ + ++j;\n    }\n    public static void main(String[] ss) {\n        Main main = new Main(123, 456);\n    }\n}\n```",
+      "options": [
+        "581",
+        "579",
+        "580",
+        "Không có đáp án đúng"
+      ],
+      "answer": 2,
+      "solution": "i++ trả về 123 rồi tăng i; ++j tăng j lên 457 rồi trả về 457. Tổng 123 + 457 = 580.",
+      "hint": "Phân biệt hậu tố i++ và tiền tố ++j.",
+      "analysis": "i++ là post-increment: giá trị dùng trong biểu thức là 123. ++j là pre-increment: j thành 457 và giá trị dùng là 457. Biểu thức cộng là 123 + 457.",
+      "reasoning": "123 + 457 = 580 nên chương trình in ra 580.",
+      "explanations": {
+        "A": "Sai: 581 không khớp cách tính.",
+        "B": "Sai: 579 không khớp cách tính.",
+        "C": "Đúng: i++ trả 123, ++j trả 457, tổng là 580.",
+        "D": "Sai: 580 là đáp án đúng."
+      }
+    },
+    {
+      "id": "oop-img-q05",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-08-DaHinh",
+      "course": "IT3100",
+      "source": "question-img, Câu 5",
+      "tags": [
+        "overload",
+        "method-resolution"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\nclass X {\n    int method(int i) { return i *= i; }\n}\nclass Y extends X {\n    double method(double d) { return d /= d; }\n}\nclass Z extends Y {\n    float method(float f) { return f += f; }\n}\npublic class Test {\n    public static void main(String[] ss) {\n        Z z = new Z();\n        System.out.println(z.method(210.2));\n    }\n}\n```",
+      "options": [
+        "1.0",
+        "Báo lỗi biên dịch",
+        "210.2",
+        "420.4"
+      ],
+      "answer": 0,
+      "solution": "210.2 là double. Trình biên dịch chọn phương thức method(double) trong lớp Y vì phù hợp chính xác nhất. method(double) trả về d /= d = 1.0.",
+      "hint": "Xác định kiểu của đối số 210.2 và tìm phương thức phù hợp nhất trong cây kế thừa.",
+      "analysis": "Z có method(float), Y có method(double), X có method(int). Đối số 210.2 là double nên method(double) được chọn; không có ép kiểu thu hẹp tự động sang float.",
+      "reasoning": "z.method(210.2) gọi method(double) của Y. Trong thân phương thức d = 210.2, d /= d tức d = 210.2 / 210.2 = 1.0, in ra 1.0.",
+      "explanations": {
+        "A": "Đúng: chọn method(double), kết quả 210.2/210.2 = 1.0.",
+        "B": "Sai: có phương thức method(double) phù hợp nên biên dịch thành công.",
+        "C": "Sai: 210.2 không phải kết quả của d /= d.",
+        "D": "Sai: 420.4 là kết quả của phép cộng, không phải phép chia."
+      }
+    },
+    {
+      "id": "oop-img-q06",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "question-img, Câu 6",
+      "tags": [
+        "abstract-class"
+      ],
+      "content": "Chọn các phát biểu đúng về lớp trừu tượng (abstract class).",
+      "statements": [
+        {
+          "text": "Không thể tạo thể hiện trực tiếp của lớp trừu tượng.",
+          "answer": true,
+          "explanation": "Đúng: phải tạo đối tượng của lớp con cụ thể kế thừa lớp trừu tượng."
+        },
+        {
+          "text": "Lớp trừu tượng thường chưa hoàn thiện, được dùng làm cơ sở để các lớp khác kế thừa.",
+          "answer": true,
+          "explanation": "Đúng: lớp trừu tượng có thể chứa phương thức chưa cài đặt để lớp con hoàn thiện."
+        },
+        {
+          "text": "Lớp trừu tượng phải có ít nhất một phương thức trừu tượng.",
+          "answer": false,
+          "explanation": "Sai: một lớp vẫn có thể khai báo abstract dù không có phương thức abstract nào."
+        },
+        {
+          "text": "Lớp trừu tượng không cần có phương thức khởi dựng.",
+          "answer": true,
+          "explanation": "Đúng: constructor không bắt buộc; nếu có thì lớp con gọi qua super()."
+        }
+      ],
+      "solution": "Các phát biểu 1, 2, 4 đúng; phát biểu 3 sai vì lớp abstract không bắt buộc phải có phương thức abstract.",
+      "hint": "Nhớ rằng abstract class có thể không chứa phương thức abstract nào.",
+      "analysis": "Tính chất của abstract class: không thể new trực tiếp, dùng làm lớp cơ sở, có thể có hoặc không có phương thức abstract, có thể có hoặc không có constructor.",
+      "reasoning": "1 đúng theo quy tắc khởi tạo. 2 đúng theo mục đích thiết kế. 3 sai vì Java cho phép abstract class rỗng. 4 đúng vì constructor là tùy chọn."
+    },
+    {
+      "id": "oop-img-q07",
+      "type": "TF",
+      "difficulty": 1,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "question-img, Câu 7",
+      "tags": [
+        "constructor",
+        "access-modifier"
+      ],
+      "content": "Có thể dùng những chỉ định truy cập nào với phương thức khởi tạo?",
+      "statements": [
+        {
+          "text": "public",
+          "answer": true,
+          "explanation": "Đúng: constructor public được dùng từ mọi nơi."
+        },
+        {
+          "text": "package (default)",
+          "answer": true,
+          "explanation": "Đúng: không ghi modifier thì constructor có phạm vi package."
+        },
+        {
+          "text": "protected",
+          "answer": true,
+          "explanation": "Đúng: protected cho phép lớp con và cùng package gọi constructor."
+        },
+        {
+          "text": "private",
+          "answer": true,
+          "explanation": "Đúng: private thường dùng cho singleton hoặc factory trong cùng lớp."
+        }
+      ],
+      "solution": "Cả bốn chỉ định public, package (default), protected và private đều có thể dùng cho constructor.",
+      "hint": "Constructor là thành viên của lớp nên nhận đủ bốn mức truy cập.",
+      "analysis": "Không giống phương thức thường bị hạn chế trong một số ngữ cảnh, constructor có thể mang bất kỳ access modifier nào trong bốn mức của Java.",
+      "reasoning": "public, protected, private và default đều hợp lệ về cú pháp cho constructor; mỗi mức quy định ai được phép gọi new tương ứng."
+    },
+    {
+      "id": "oop-img-q08",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "question-img, Câu 8",
+      "tags": [
+        "constructor",
+        "inheritance",
+        "code-tracing"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\nclass M {\n    int i = 50;\n    public M(int j) {\n        System.out.print(i);\n        this.i = j * 10;\n    }\n}\nclass N extends M {\n    public N(int j) {\n        super(j);\n        System.out.print(i);\n        this.i = j * 20;\n    }\n}\npublic class Test {\n    public static void main(String[] ss) {\n        N n = new N(25);\n        System.out.print(n.i);\n    }\n}\n```",
+      "options": [
+        "02500500",
+        "20500",
+        "505050",
+        "50250500"
+      ],
+      "answer": 3,
+      "solution": "M(25) in i = 50 rồi gán i = 250. N(25) in i = 250 rồi gán i = 500. main in n.i = 500. Kết quả là 50250500.",
+      "hint": "Theo dõi giá trị của i sau từng constructor và nhớ constructor lớp cha chạy trước.",
+      "analysis": "Trường i của M được khởi tạo 50 trước khi constructor M chạy. super(25) in 50, đặt i = 250. Sau đó N in 250, đặt i = 500. Cuối cùng in 500.",
+      "reasoning": "new N(25) → M(25) in 50, i=250 → N in 250, i=500 → main in 500. Ghép lại thành 50250500.",
+      "explanations": {
+        "A": "Sai: không có số 0 ở đầu và các giá trị không khớp.",
+        "B": "Sai: thiếu giá trị 50 và 250.",
+        "C": "Sai: 505050 không khớp thứ tự thực thi.",
+        "D": "Đúng: lần lượt in 50, 250, 500."
+      }
+    },
+    {
+      "id": "oop-img-q09",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-06-KetTapKeThua",
+      "course": "IT3100",
+      "source": "question-img, Câu 9",
+      "tags": [
+        "field-hiding",
+        "inheritance"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\nclass A {\n    int i = 200;\n}\nclass B extends A {\n    int i = 100;\n}\npublic class Test {\n    public static void main(String[] ss) {\n        B a = new B();\n        System.out.println(a.i);\n    }\n}\n```",
+      "options": [
+        "100",
+        "Báo lỗi biên dịch",
+        "200",
+        "Không in ra gì"
+      ],
+      "answer": 0,
+      "solution": "Lớp B khai báo lại trường i (field hiding). Biến a có kiểu B nên a.i lấy trường i của B, bằng 100.",
+      "hint": "Trường không bị ghi đè như phương thức mà bị che khuất (hiding).",
+      "analysis": "A có i = 200, B khai báo lại i = 100. Khi truy cập qua biến kiểu B, trường của B được chọn. Không có lỗi biên dịch.",
+      "reasoning": "a là B nên a.i = 100. Nếu khai báo A a = new B() thì a.i mới là 200.",
+      "explanations": {
+        "A": "Đúng: a có kiểu B nên truy cập trường i của B.",
+        "B": "Sai: che khuất trường là hợp lệ trong Java.",
+        "C": "Sai: 200 là giá trị của A.i, chỉ dùng khi biến có kiểu A.",
+        "D": "Sai: chương trình in ra 100."
+      }
+    },
+    {
+      "id": "oop-img-q10",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "question-img, Câu 10",
+      "tags": [
+        "equals",
+        "reference"
+      ],
+      "content": "Kết quả in ra màn hình khi thực thi đoạn code sau là gì?\n```java\npublic class Person {\n    private int age;\n    private String name;\n    public Person(int age, String name) {\n        this.age = age;\n        this.name = name;\n    }\n    public static void main(String[] args) {\n        Person p1 = new Person(20, \"Hung\");\n        Person p2 = new Person(20, \"Hung\");\n        Person p3 = p2;\n        System.out.print((p1 == p2) + \" \");\n        System.out.print(p1.equals(p2) + \" \");\n        System.out.print((p1 == p3) + \" \");\n        System.out.print((p2 == p3) + \" \");\n    }\n}\n```",
+      "options": [
+        "false false false true",
+        "true true false true",
+        "true true true true",
+        "false false false false"
+      ],
+      "answer": 0,
+      "solution": "p1 và p2 là hai đối tượng khác nhau nên p1 == p2 sai; equals chưa được ghi đè nên cũng sai. p1 và p3 khác đối tượng nên p1 == p3 sai. p2 và p3 cùng tham chiếu một đối tượng nên p2 == p3 đúng.",
+      "hint": "== so sánh tham chiếu; equals mặc định của Object cũng so sánh tham chiếu nếu không override.",
+      "analysis": "p3 = p2 sao chép tham chiếu. Vì Person không override equals, equals hoạt động như ==. Do đó chỉ p2 == p3 là true.",
+      "reasoning": "p1 == p2 false; p1.equals(p2) false; p1 == p3 false; p2 == p3 true. Chuỗi kết quả là false false false true.",
+      "explanations": {
+        "A": "Đúng: chỉ p2 và p3 trỏ cùng một đối tượng.",
+        "B": "Sai: p1 và p2 không cùng tham chiếu và equals cũng chưa được override.",
+        "C": "Sai: không có cặp nào ngoài p2/p3 bằng nhau.",
+        "D": "Sai: p2 == p3 phải là true."
+      }
+    },
+    {
+      "id": "oop-img-q11",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "question-img, Câu 11",
+      "tags": [
+        "upcasting"
+      ],
+      "content": "Cho chương trình Java sau, lưu toàn bộ trong file Test.java:\n```java\nclass A {}\nclass B extends A {}\npublic class Test {\n    public static void main(String[] args) {\n        A a = new A();\n        B b = new B();\n        a = b;\n    }\n}\n```\nNhận định nào sau đây đúng:",
+      "options": [
+        "Câu lệnh a=b; là chuyển đổi kiểu dữ liệu tham chiếu upcasting",
+        "Câu lệnh a=b; là chuyển đổi kiểu dữ liệu tham chiếu downcasting",
+        "Câu lệnh a=b; là chuyển đổi kiểu dữ liệu tham chiếu clientservercasting",
+        "Câu lệnh a=b; là chuyển đổi kiểu dữ liệu tham chiếu peertopeercasting"
+      ],
+      "answer": 0,
+      "solution": "Gán đối tượng lớp con B cho biến lớp cha A là upcasting, không cần ép kiểu tường minh.",
+      "hint": "Đi từ lớp con lên lớp cha là upcasting.",
+      "analysis": "A là lớp cha, B là lớp con. a = b chuyển tham chiếu B thành kiểu A, tức đi lên trong cây kế thừa.",
+      "reasoning": "Upcasting an toàn và tự động; downcasting mới cần ép kiểu và có thể gây ClassCastException.",
+      "explanations": {
+        "A": "Đúng: gán B (lớp con) cho A (lớp cha) là upcasting.",
+        "B": "Sai: downcasting là gán lớp cha xuống lớp con, cần ép kiểu.",
+        "C": "Sai: clientservercasting không phải khái niệm ép kiểu trong Java.",
+        "D": "Sai: peertopeercasting không phải khái niệm ép kiểu trong Java."
+      }
+    },
+    {
+      "id": "oop-img-q12",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-08-DaHinh",
+      "course": "IT3100",
+      "source": "question-img, Câu 12",
+      "tags": [
+        "overload",
+        "method-resolution"
+      ],
+      "content": "Cho 4 hàm f là nạp chồng của nhau:\n```java\npublic static void f(int i) { p(\"int\"); }\npublic static void f(long l) { p(\"long\"); }\npublic static void f(char c) { p(\"char\"); }\npublic static void f(float f) { p(\"float\"); }\npublic static void p(String s) { System.out.print(s + \" \"); }\n```\nKết quả khi lần lượt thực hiện các lệnh sau là gì?\nf((byte)5);   f(6);   f('c');   f(5.5);   f(7L);",
+      "options": [
+        "int, int, char, float, long",
+        "int, int, char, lỗi biên dịch, long",
+        "char, int, char, float, long",
+        "char, int, char, lỗi biên dịch, long"
+      ],
+      "answer": 1,
+      "solution": "byte được nâng cấp thành int; 6 là int; 'c' khớp char; 5.5 là double nhưng không có f(double) và không tự thu hẹp về float nên lỗi biên dịch; 7L khớp long.",
+      "hint": "Java chỉ nâng cấp kiểu tự động, không tự hạ cấp double xuống float.",
+      "analysis": "f((byte)5) chọn f(int) nhờ widening. f(6) chọn f(int). f('c') chọn f(char) chính xác. f(5.5) là double, không có hàm f(double), không thể chuyển thành float mà không ép kiểu. f(7L) chọn f(long).",
+      "reasoning": "Kết quả lần lượt: int, int, char, lỗi biên dịch, long. Vì có một lời gọi lỗi nên toàn bộ chương trình không biên dịch được.",
+      "explanations": {
+        "A": "Sai: f(5.5) không thể chọn f(float) một cách tự động.",
+        "B": "Đúng: byte→int, int, char, double gây lỗi, long.",
+        "C": "Sai: f((byte)5) chọn int chứ không phải char.",
+        "D": "Sai: f((byte)5) chọn int, không phải char."
+      }
+    },
+    {
+      "id": "oop-img-q13",
+      "type": "TF",
+      "difficulty": 3,
+      "topic": "OOP-09-Generic",
+      "course": "IT3100",
+      "source": "question-img, Câu 13",
+      "tags": [
+        "generics",
+        "casting"
+      ],
+      "content": "Biết rằng lớp B kế thừa lớp A, lớp C kế thừa lớp B. Chọn những phát biểu đúng về đoạn code sau:\n```java\n1. ArrayList<B> list1 = new ArrayList<B>();\n2. ArrayList<A> list2 = (ArrayList<A>) list1;\n3. ArrayList<C> list3 = (ArrayList<C>) list1;\n```",
+      "statements": [
+        {
+          "text": "Dòng 2 không có lỗi biên dịch, nhưng có lỗi thực thi (runtime error).",
+          "answer": false,
+          "explanation": "Sai: dòng 2 bị lỗi ngay khi biên dịch."
+        },
+        {
+          "text": "Dòng 3 không có lỗi biên dịch, nhưng có lỗi thực thi (runtime error).",
+          "answer": false,
+          "explanation": "Sai: dòng 3 cũng bị lỗi biên dịch."
+        },
+        {
+          "text": "Dòng 2 có lỗi biên dịch.",
+          "answer": true,
+          "explanation": "Đúng: không thể ép ArrayList<B> thành ArrayList<A> do generic bất biến."
+        },
+        {
+          "text": "Dòng 3 có lỗi biên dịch.",
+          "answer": true,
+          "explanation": "Đúng: không thể ép ArrayList<B> thành ArrayList<C> dù C là lớp con của B."
+        }
+      ],
+      "solution": "Cả dòng 2 và dòng 3 đều lỗi biên dịch vì Java không cho ép trực tiếp giữa các kiểu generic khác đối số kiểu.",
+      "hint": "Generic trong Java là bất biến (invariant), không có quan hệ kế thừa giữa ArrayList<B> và ArrayList<A>.",
+      "analysis": "ArrayList<B> và ArrayList<A> là hai kiểu khác nhau, không thể ép qua lại nếu không dùng wildcard. Tương tự với ArrayList<C>.",
+      "reasoning": "Dòng 1 hợp lệ. Dòng 2 báo lỗi incompatible types. Dòng 3 cũng báo lỗi. Vì vậy hai phát biểu về lỗi biên dịch là đúng."
+    },
+    {
+      "id": "oop-img-q14",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "question-img, Câu 14",
+      "tags": [
+        "exception",
+        "try-catch"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\npublic class Demo {\n    public static void main(String[] s) {\n        try {\n            nestedTry();\n        } catch (Exception ex) {\n            System.out.println(\"AAA\");\n        }\n    }\n    static void nestedTry() {\n        try {\n            int i = Integer.parseInt(\"abc\");\n        } catch (NullPointerException ex) {\n            System.out.println(\"BBB \");\n        }\n    }\n}\n```",
+      "options": [
+        "BBB",
+        "Không in ra gì",
+        "AAA",
+        "BBBAAA"
+      ],
+      "answer": 2,
+      "solution": "Integer.parseInt(\"abc\") ném NumberFormatException. Khối catch chỉ bắt NullPointerException nên ngoại lệ lan ra ngoài và được catch(Exception) ở main bắt, in ra AAA.",
+      "hint": "NumberFormatException không phải lớp con của NullPointerException.",
+      "analysis": "NumberFormatException kế thừa IllegalArgumentException, không liên quan NullPointerException. Do đó catch bên trong không bắt được, ngoại lệ truyền lên main và được catch(Exception) xử lý.",
+      "reasoning": "parseInt(\"abc\") ném NumberFormatException → không khớp catch(NullPointerException) → lan ra main → catch(Exception) in AAA.",
+      "explanations": {
+        "A": "Sai: catch NullPointerException không bắt NumberFormatException.",
+        "B": "Sai: main có catch(Exception) nên vẫn in AAA.",
+        "C": "Đúng: ngoại lệ lan lên và bị catch(Exception) ở main bắt.",
+        "D": "Sai: không có BBB vì catch bên trong không chạy."
+      }
+    },
+    {
+      "id": "oop-img-q15",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "question-img, Câu 15",
+      "tags": [
+        "array"
+      ],
+      "content": "Những khai báo mảng nào trong Java bị lỗi?\n```java\n1. boolean bit[] = new boolean[5];\n2. float[] value = new float[2*3];\n3. int[] number1 = {10, 9, 8, 7, 6};\n4. int number2[] = new int[]{10, 9};\n5. int[][] number3 = { {1,2}, {1,2}, {1,2} };\n6. int number4 [][] = { {1,2}, {1,2}, {1,2} };\n```",
+      "options": [
+        "boolean bit[] = new boolean[5];",
+        "float[] value = new float[2*3];",
+        "int[] number1 = {10, 9, 8, 7, 6};",
+        "Tất cả khai báo đều đúng"
+      ],
+      "answer": 3,
+      "solution": "Tất cả sáu khai báo đều hợp lệ trong Java: đặt [] sau tên biến hoặc sau kiểu đều được, khởi tạo bằng new hoặc bằng literal đều được.",
+      "hint": "Java cho phép đặt dấu [] ở cả trước và sau tên biến.",
+      "analysis": "Các cú pháp new boolean[5], new float[2*3], literal {...}, new int[]{...}, mảng hai chiều với literal đều hợp lệ.",
+      "reasoning": "Không có khai báo nào vi phạm cú pháp, nên đáp án là tất cả đều đúng.",
+      "explanations": {
+        "A": "Không phải đáp án: khai báo này hợp lệ, nhưng câu hỏi cần kết luận cho cả sáu khai báo.",
+        "B": "Không phải đáp án: new float[2*3] hợp lệ, nhưng chưa bao quát cả sáu khai báo.",
+        "C": "Không phải đáp án: literal {...} hợp lệ, nhưng chưa bao quát cả sáu khai báo.",
+        "D": "Đúng: cả sáu khai báo đều hợp lệ."
+      }
+    },
+    {
+      "id": "oop-img-q16",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "question-img, Câu 16",
+      "tags": [
+        "override"
+      ],
+      "content": "Chọn những phát biểu đúng về kỹ thuật ghi đè (overriding).",
+      "statements": [
+        {
+          "text": "Phương thức ở lớp con hoàn toàn giống về chữ ký với phương thức kế thừa ở lớp cha.",
+          "answer": true,
+          "explanation": "Đúng: overriding yêu cầu cùng tên và cùng danh sách tham số."
+        },
+        {
+          "text": "Phương thức lớp con KHÔNG bắt buộc có cùng kiểu trả về với phương thức kế thừa trong lớp cha.",
+          "answer": false,
+          "explanation": "Sai theo ngữ cảnh môn học: kiểu trả về phải giống hệt hoặc là kiểu con (covariant) của kiểu trả về lớp cha."
+        },
+        {
+          "text": "Chỉ định truy cập của phương thức ở lớp con KHÔNG giới hạn chặt hơn chỉ định truy cập của phương thức kế thừa trong lớp cha.",
+          "answer": true,
+          "explanation": "Đúng: không được thu hẹp phạm vi truy cập khi override."
+        },
+        {
+          "text": "Phương thức lớp con KHÔNG tung ra kiểu ngoại lệ mới so với phương thức kế thừa trong lớp cha.",
+          "answer": true,
+          "explanation": "Đúng: không được ném checked exception mới/rộng hơn lớp cha."
+        }
+      ],
+      "solution": "Các phát biểu 1, 3, 4 đúng; phát biểu 2 sai vì kiểu trả về phải tương thích (giống hoặc covariant).",
+      "hint": "Overriding có 4 ràng buộc: chữ ký, kiểu trả về, phạm vi truy cập, ngoại lệ.",
+      "analysis": "Quy tắc override: cùng chữ ký; kiểu trả về giống hoặc kiểu con; không thu hẹp access; không ném checked exception rộng hơn.",
+      "reasoning": "1 đúng, 3 đúng, 4 đúng. 2 sai vì kiểu trả về không được tùy ý khác, chỉ được covariant."
+    },
+    {
+      "id": "oop-img-q17",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "question-img, Câu 17",
+      "tags": [
+        "memory",
+        "object"
+      ],
+      "content": "Đối tượng trong chương trình Java thông thường sẽ được cấp phát trong loại bộ nhớ nào?",
+      "options": [
+        "Bộ nhớ RAM",
+        "Bộ nhớ ROM",
+        "Bộ nhớ Cache",
+        "Các đáp án đưa ra ở đây đều không đúng"
+      ],
+      "answer": 0,
+      "solution": "Đối tượng được cấp phát trong heap, và heap nằm trong bộ nhớ RAM.",
+      "hint": "Heap memory nằm trong RAM.",
+      "analysis": "JVM cấp phát đối tượng trên heap; heap là một vùng của RAM. ROM và cache không dùng để cấp phát đối tượng.",
+      "reasoning": "new tạo đối tượng trên heap → heap thuộc RAM → đáp án là bộ nhớ RAM.",
+      "explanations": {
+        "A": "Đúng: heap nằm trong RAM.",
+        "B": "Sai: ROM là bộ nhớ chỉ đọc, không cấp phát đối tượng.",
+        "C": "Sai: cache là bộ nhớ đệm tốc độ cao, không phải nơi cấp phát đối tượng.",
+        "D": "Sai: RAM là đáp án đúng."
+      }
+    },
+    {
+      "id": "oop-img-q18",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "question-img, Câu 18",
+      "tags": [
+        "interface"
+      ],
+      "content": "Chọn phát biểu đúng về giao diện (interface).",
+      "statements": [
+        {
+          "text": "Là kiểu dữ liệu trừu tượng, được dùng để đặc tả các hành vi mà các lớp phải thực thi.",
+          "answer": true,
+          "explanation": "Đúng: interface mô tả hợp đồng hành vi."
+        },
+        {
+          "text": "Giao diện chỉ chứa các phương thức public (từ Java 8 có thể thêm static và default).",
+          "answer": true,
+          "explanation": "Đúng: phương thức interface mặc định là public; Java 8 bổ sung default/static, Java 9 bổ sung private method."
+        },
+        {
+          "text": "Giao diện giúp mô phỏng đa thừa kế.",
+          "answer": true,
+          "explanation": "Đúng: một lớp có thể implements nhiều interface."
+        },
+        {
+          "text": "Sử dụng giao diện giúp mã nguồn ít bị phụ thuộc vào nhau hơn.",
+          "answer": true,
+          "explanation": "Đúng: giảm phụ thuộc nhờ lập trình theo hợp đồng."
+        }
+      ],
+      "solution": "Cả bốn phát biểu đều đúng theo đặc điểm của interface trong Java.",
+      "hint": "Interface là hợp đồng hành vi, hỗ trợ đa kế thừa kiểu và giảm coupling.",
+      "analysis": "Interface định nghĩa hành vi, cho phép một lớp thực thi nhiều interface, và giúp giảm phụ thuộc giữa các lớp.",
+      "reasoning": "Cả 4 mệnh đề phản ánh đúng vai trò và đặc điểm của interface."
+    },
+    {
+      "id": "oop-img-q19",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "question-img, Câu 19",
+      "tags": [
+        "array",
+        "command-line"
+      ],
+      "content": "Chương trình Java sau được lưu toàn bộ trong file Test.java sẽ cho kết quả gì?\n```java\npublic class Test {\n    public static void main(String args[]) {\n        if (args.length > 0)\n            System.out.println(args.length);\n    }\n}\n```",
+      "options": [
+        "Chương trình chạy thành công, không in gì hoặc một số nguyên > 0 ra màn hình",
+        "Chương trình chạy thành công và in ra xâu kí tự Infinity",
+        "Chương trình chạy thành công và in ra xâu kí tự NaN",
+        "Chương trình biên dịch thành công nhưng xuất hiện exception khi chạy"
+      ],
+      "answer": 0,
+      "solution": "Nếu không truyền tham số dòng lệnh, args.length = 0 nên không in gì. Nếu truyền n tham số, chương trình in n (số nguyên > 0).",
+      "hint": "args.length là số tham số dòng lệnh, không phải nội dung tham số.",
+      "analysis": "Điều kiện args.length > 0 chỉ đúng khi có ít nhất một tham số. Khi đó println in độ dài mảng args.",
+      "reasoning": "java Test → args.length = 0 → không in. java Test a b → args.length = 2 → in 2. Vậy đáp án mô tả đúng là không in gì hoặc in số nguyên dương.",
+      "explanations": {
+        "A": "Đúng: tùy số tham số truyền vào.",
+        "B": "Sai: không có xâu Infinity nào ở đây.",
+        "C": "Sai: không có xâu NaN nào ở đây.",
+        "D": "Sai: không có ngoại lệ khi chạy với mảng args hợp lệ."
+      }
+    },
+    {
+      "id": "oop-img-q20",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "question-img, Câu 20",
+      "tags": [
+        "final",
+        "compile-error"
+      ],
+      "content": "Chương trình Java dưới đây được lưu toàn bộ trong file Test.java:\n```java\nfinal class A {\n    int i;\n}\nclass B extends A {\n    int j;\n    void display() {\n        System.out.println(j + \" \" + i);\n    }\n}\npublic class Test {\n    public static void main(String args[]) {\n        B obj = new B();\n        B.i = 2;\n        B.j = 3;\n        obj.display();\n    }\n}\n```",
+      "options": [
+        "Chương trình chạy thành công và in ra màn hình 2 3",
+        "Chương trình chạy thành công và in ra màn hình 3 2",
+        "Lỗi khi chạy chương trình",
+        "Lỗi khi biên dịch chương trình"
+      ],
+      "answer": 3,
+      "solution": "final class A không thể bị kế thừa nên class B extends A gây lỗi biên dịch. Ngoài ra B.i và B.j là truy cập biến instance qua tên lớp nên cũng sai.",
+      "hint": "final class không cho phép kế thừa; biến instance không truy cập được qua tên lớp.",
+      "analysis": "Có hai lỗi biên dịch: extends một final class, và truy cập i, j (instance field) thông qua B.i, B.j thay vì obj.i, obj.j.",
+      "reasoning": "Trình biên dịch báo lỗi ngay tại class B extends A, nên chương trình không chạy được.",
+      "explanations": {
+        "A": "Sai: không thể biên dịch do A là final.",
+        "B": "Sai: cùng lý do, không có kết quả chạy.",
+        "C": "Sai: lỗi xảy ra khi biên dịch, không phải khi chạy.",
+        "D": "Đúng: final class không thể kế thừa và truy cập B.i/B.j sai."
+      }
+    },
+    {
+      "id": "oop-img-q21",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "question-img, Câu 21",
+      "tags": [
+        "pass-by-value",
+        "reference"
+      ],
+      "content": "Kết quả khi thực thi lớp Test là gì?\n```java\nclass Person {\n    private int age;\n    public Person(int age) { this.age = age; }\n    public int getAge() { return age; }\n    public void setAge(int age) { this.age = age; }\n}\nclass Test {\n    public static void increaseAge(Person p) {\n        p.setAge(p.getAge() + 1);\n    }\n    public static void swap(Person p1, Person p2) {\n        Person tmp = p1;\n        p1 = p2;\n        p2 = tmp;\n    }\n    public static void main(String[] args) {\n        Person p1 = new Person(15);\n        Person p2 = new Person(20);\n        increaseAge(p1);\n        swap(p1, p2);\n        System.out.print(p1.getAge() + \" \");\n        System.out.print(p2.getAge() + \" \");\n    }\n}\n```",
+      "options": [
+        "15 20",
+        "16 20",
+        "20 15",
+        "20 16"
+      ],
+      "answer": 1,
+      "solution": "increaseAge thay đổi tuổi của đối tượng p1 thành 16. swap chỉ hoán đổi hai tham chiếu cục bộ nên không ảnh hưởng p1, p2 bên ngoài. Kết quả là 16 20.",
+      "hint": "Java truyền tham chiếu theo giá trị: thay đổi đối tượng thì thấy được, đổi tham chiếu cục bộ thì không.",
+      "analysis": "p.setAge(...) tác động lên đối tượng mà p trỏ tới nên p1 đổi tuổi. Trong swap, p1 và p2 là bản sao tham chiếu, hoán đổi chúng không làm thay đổi biến p1, p2 ở main.",
+      "reasoning": "p1: 15 → increaseAge → 16. swap không đổi gì. In p1.getAge() = 16, p2.getAge() = 20.",
+      "explanations": {
+        "A": "Sai: increaseAge đã tăng tuổi p1 lên 16.",
+        "B": "Đúng: p1 = 16, p2 = 20.",
+        "C": "Sai: swap không hoán đổi được biến tham chiếu bên ngoài.",
+        "D": "Sai: p1 không thể thành 20 và p2 không thành 16."
+      }
+    },
+    {
+      "id": "oop-20202-q01",
+      "type": "TF",
+      "difficulty": 3,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 1",
+      "tags": [
+        "override",
+        "compile-error"
+      ],
+      "content": "Cho đoạn mã sau:\n```java\nclass Super {\n    public String getName() { return \"Super\"; }\n}\npublic class Sub extends Super {\n    // dòng 5\n}\n```\nChọn (các) phương thức khi đặt vào dòng 5 gây ra lỗi biên dịch.",
+      "statements": [
+        {
+          "text": "public String getTen() { }",
+          "answer": true,
+          "explanation": "Có kiểu trả về String nhưng thân rỗng, thiếu return nên lỗi biên dịch."
+        },
+        {
+          "text": "public void getName(String str) { }",
+          "answer": false,
+          "explanation": "Đây là nạp chồng hợp lệ vì khác danh sách tham số."
+        },
+        {
+          "text": "public String getName() { return \"Sub\"; }",
+          "answer": false,
+          "explanation": "Ghi đè hợp lệ: cùng tên, cùng tham số, cùng kiểu trả về String."
+        },
+        {
+          "text": "public void getName() { }",
+          "answer": true,
+          "explanation": "Trùng chữ ký với getName() của lớp cha nhưng đổi kiểu trả về thành void nên lỗi biên dịch."
+        }
+      ],
+      "solution": "Hai phương án gây lỗi là public String getTen() { } (thiếu return) và public void getName() { } (kiểu trả về không tương thích khi ghi đè).",
+      "hint": "Kiểm tra cả lỗi thiếu return và lỗi kiểu trả về khi override.",
+      "analysis": "getTen() khai báo String nhưng không trả về giá trị nào. getName() trùng chữ ký với phương thức lớp cha, trong khi Java đòi kiểu trả về phải giống hoặc covariant.",
+      "reasoning": "getTen thiếu return → lỗi. getName(String) là overload → hợp lệ. getName() trả String là override hợp lệ. getName() trả void vi phạm quy tắc override → lỗi."
+    },
+    {
+      "id": "oop-20202-q02",
+      "type": "TF",
+      "difficulty": 1,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 2",
+      "tags": [
+        "access-modifier",
+        "field"
+      ],
+      "content": "Chỉ định nào có thể dùng để khai báo một trường (thuộc tính) của lớp trong Java?",
+      "statements": [
+        {
+          "text": "final",
+          "answer": true,
+          "explanation": "Hợp lệ: tạo trường không thể gán lại sau khi khởi tạo."
+        },
+        {
+          "text": "public",
+          "answer": true,
+          "explanation": "Hợp lệ: trường công khai."
+        },
+        {
+          "text": "private",
+          "answer": true,
+          "explanation": "Hợp lệ: trường riêng tư, thường dùng để đóng gói."
+        },
+        {
+          "text": "const",
+          "answer": false,
+          "explanation": "Java không dùng từ khóa const để khai báo hằng; hằng dùng static final."
+        }
+      ],
+      "solution": "final, public và private đều là chỉ định hợp lệ cho trường; const không phải từ khóa khai báo trong Java.",
+      "hint": "Java dùng final chứ không dùng const như C++.",
+      "analysis": "Trường có thể mang các access modifier public/protected/private hoặc không ghi (package-private), và có thể thêm final/static/transient/volatile. const chỉ là từ khóa dự trữ, không dùng để khai báo.",
+      "reasoning": "final, public, private đều biên dịch được. const không được Java hỗ trợ nên phương án này sai."
+    },
+    {
+      "id": "oop-20202-q03",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-06-KetTapKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 3",
+      "tags": [
+        "inheritance",
+        "aggregation"
+      ],
+      "content": "Cho đoạn mã sau:\n```java\nclass BanhXe {}\nclass DongCo {}\nabstract class PhuongTien {\n    public abstract void di();\n    public abstract void dungLai();\n}\nclass OTo extends PhuongTien {\n    BanhXe banhTraiTruoc = new BanhXe(), banhPhaiTruoc = new BanhXe();\n    BanhXe banhTraiSau = new BanhXe(), banhPhaiSau = new BanhXe();\n    DongCo dc = new DongCo();\n    public DongCo getDongCo() { return dc; }\n    public void lenGa() {}\n    public void tangToc() {}\n}\nclass OToTai extends OTo {\n    private int trongLuongMax;\n}\n```\nChọn các phát biểu đúng.",
+      "statements": [
+        {
+          "text": "OToTai và PhuongTien có quan hệ kế thừa.",
+          "answer": true,
+          "explanation": "OToTai extends OTo, OTo extends PhuongTien nên OToTai là lớp con của PhuongTien."
+        },
+        {
+          "text": "Đối tượng OToTai kế thừa một thể hiện DongCo và bốn thể hiện BanhXe từ OTo.",
+          "answer": true,
+          "explanation": "Các trường thành phần của OTo được kế thừa và khởi tạo cùng đối tượng OToTai."
+        },
+        {
+          "text": "Đối tượng OToTai có thể gọi lenGa() và tangToc().",
+          "answer": true,
+          "explanation": "Hai phương thức public này được kế thừa từ OTo."
+        },
+        {
+          "text": "OToTai và DongCo có quan hệ kế thừa.",
+          "answer": false,
+          "explanation": "DongCo là thành phần (quan hệ kết tập/thành phần), không nằm trong cây kế thừa của OToTai."
+        }
+      ],
+      "solution": "A, B, C đúng; D sai vì DongCo chỉ là thuộc tính của OTo, không phải lớp cha.",
+      "hint": "Phân biệt quan hệ kế thừa (is-a) với quan hệ thành phần (has-a).",
+      "analysis": "OToTai là một PhuongTien (is-a) nên có kế thừa. DongCo là bộ phận của xe (has-a) nên không có quan hệ kế thừa.",
+      "reasoning": "Cây kế thừa: PhuongTien → OTo → OToTai. DongCo đứng ngoài cây này, chỉ được chứa trong OTo."
+    },
+    {
+      "id": "oop-20202-q05",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 5",
+      "tags": [
+        "encapsulation"
+      ],
+      "content": "Chọn các phát biểu đúng về đóng gói dữ liệu.",
+      "statements": [
+        {
+          "text": "Đóng gói dữ liệu giúp chương trình chạy nhanh hơn.",
+          "answer": false,
+          "explanation": "Đóng gói không làm tăng tốc độ thực thi; mục tiêu là che giấu và bảo vệ dữ liệu."
+        },
+        {
+          "text": "Đóng gói cho phép thay đổi thiết kế bên trong của lớp mà giao diện bên ngoài không đổi.",
+          "answer": true,
+          "explanation": "Đây là lợi ích chính của việc che giấu cài đặt sau các phương thức public."
+        },
+        {
+          "text": "Đóng gói bảo vệ dữ liệu không bị thay đổi tùy tiện.",
+          "answer": true,
+          "explanation": "Dữ liệu private chỉ được sửa qua phương thức kiểm soát."
+        },
+        {
+          "text": "Đóng gói là một dạng của che giấu dữ liệu.",
+          "answer": true,
+          "explanation": "Đóng gói gắn dữ liệu với thao tác và che giấu trạng thái bên trong."
+        }
+      ],
+      "solution": "B, C, D đúng; A sai vì đóng gói không nhằm tăng tốc độ chạy.",
+      "hint": "Đóng gói hướng tới bảo vệ dữ liệu và giảm phụ thuộc, không phải tối ưu tốc độ.",
+      "analysis": "Encapsulation che giấu trạng thái, buộc truy cập qua giao diện, giúp đổi cài đặt bên trong mà không ảnh hưởng bên ngoài.",
+      "reasoning": "A sai. B, C, D lần lượt nêu lợi ích về khả năng bảo trì, bảo vệ dữ liệu và bản chất che giấu thông tin."
+    },
+    {
+      "id": "oop-20202-q06",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-06-KetTapKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 6",
+      "tags": [
+        "reuse",
+        "inheritance"
+      ],
+      "content": "Kỹ thuật nào được hỗ trợ trong Java giúp tái sử dụng mã nguồn?",
+      "statements": [
+        {
+          "text": "Đa kế thừa (multiple inheritance) giữa các lớp.",
+          "answer": false,
+          "explanation": "Java không hỗ trợ đa kế thừa lớp; chỉ hỗ trợ đa kế thừa giao diện."
+        },
+        {
+          "text": "Kết tập (aggregation).",
+          "answer": true,
+          "explanation": "Kết tập cho phép tái sử dụng đối tượng của lớp khác như thành phần."
+        },
+        {
+          "text": "Đơn kế thừa (single inheritance).",
+          "answer": true,
+          "explanation": "Lớp con thừa hưởng mã nguồn của lớp cha."
+        },
+        {
+          "text": "Nạp chồng phương thức (method overloading).",
+          "answer": false,
+          "explanation": "Nạp chồng chủ yếu tăng khả đọc, không phải cơ chế tái sử dụng mã nguồn điển hình."
+        }
+      ],
+      "solution": "Kết tập và đơn kế thừa là hai kỹ thuật tái sử dụng mã nguồn được hỗ trợ; đa kế thừa lớp không có trong Java.",
+      "hint": "Java chỉ cho phép một lớp cha trực tiếp nhưng cho phép nhiều interface.",
+      "analysis": "Tái sử dụng mã nguồn trong Java chủ yếu qua kế thừa đơn và composition/aggregation. Overloading không chia sẻ thân phương thức.",
+      "reasoning": "A sai, B đúng, C đúng, D không phải cơ chế tái sử dụng mã nguồn nên chọn sai."
+    },
+    {
+      "id": "oop-20202-q07",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 7",
+      "tags": [
+        "constructor",
+        "this",
+        "super"
+      ],
+      "content": "Chọn các phát biểu đúng về phương thức khởi tạo.",
+      "statements": [
+        {
+          "text": "Số lời gọi constructor trong thân lớp phải nhỏ hơn hoặc bằng số constructor của lớp.",
+          "answer": false,
+          "explanation": "Trong thân phương thức có thể gọi new nhiều lần tùy ý, không bị giới hạn bởi số constructor."
+        },
+        {
+          "text": "Constructor có thể gọi constructor khác cùng lớp bằng this(danh_sách_tham_số);",
+          "answer": true,
+          "explanation": "Đúng cú pháp, và phải là câu lệnh đầu tiên trong constructor."
+        },
+        {
+          "text": "Constructor có thể gọi constructor của lớp cha bằng super(danh_sách_tham_số);",
+          "answer": true,
+          "explanation": "Đúng cú pháp, và phải là câu lệnh đầu tiên trong constructor."
+        },
+        {
+          "text": "Constructor có thể gọi constructor của lớp cha bằng this(danh_sách_tham_số);",
+          "answer": false,
+          "explanation": "this(...) gọi constructor cùng lớp, không gọi lớp cha."
+        }
+      ],
+      "solution": "B và C đúng; A sai vì không có giới hạn đó, D sai vì this() gọi constructor cùng lớp.",
+      "hint": "this(...) → cùng lớp; super(...) → lớp cha; cả hai phải đứng đầu constructor.",
+      "analysis": "this() và super() là hai lời gọi constructor đặc biệt, chỉ được xuất hiện ở câu lệnh đầu tiên. Không có quy định giới hạn số lần new trong thân lớp.",
+      "reasoning": "A sai. B đúng với this(). C đúng với super(). D sai vì this() không gọi lớp cha."
+    },
+    {
+      "id": "oop-20202-q08",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 8",
+      "tags": [
+        "constructor",
+        "overload"
+      ],
+      "content": "Cho lớp:\n```java\npublic class Student {\n    public Student(String name, int age) {}\n}\n```\nPhương án nào là nạp chồng hợp lệ cho constructor Student?",
+      "statements": [
+        {
+          "text": "Student() {}",
+          "answer": true,
+          "explanation": "Khác danh sách tham số nên là constructor nạp chồng hợp lệ."
+        },
+        {
+          "text": "protected int Student() { }",
+          "answer": false,
+          "explanation": "Có kiểu trả về nên trở thành phương thức thường, không phải constructor."
+        },
+        {
+          "text": "private Student(int age, String name) { }",
+          "answer": true,
+          "explanation": "Constructor hợp lệ, khác thứ tự/kiểu tham số."
+        },
+        {
+          "text": "public Object Student(String name, int age) {}",
+          "answer": false,
+          "explanation": "Có kiểu trả về Object nên là phương thức, không phải constructor."
+        }
+      ],
+      "solution": "A và C là constructor nạp chồng hợp lệ; B và D có kiểu trả về nên không phải constructor.",
+      "hint": "Constructor không có kiểu trả về, kể cả void.",
+      "analysis": "Tên constructor phải trùng tên lớp và không có kiểu trả về. Chỉ cần khác danh sách tham số là nạp chồng được.",
+      "reasoning": "A không tham số, C đảo thứ tự tham số → hợp lệ. B và D có kiểu trả về → là method, không phải constructor."
+    },
+    {
+      "id": "oop-20202-q09",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 9",
+      "tags": [
+        "constructor",
+        "default-constructor"
+      ],
+      "content": "Cho đoạn mã:\n```java\nclass A {\n    A() { }\n}\nclass B extends A { }\n```\nChọn các phát biểu đúng.",
+      "statements": [
+        {
+          "text": "A có 2 constructor: một do JVM cung cấp và một do lập trình viên viết.",
+          "answer": false,
+          "explanation": "A đã có constructor A() nên trình biên dịch không sinh thêm constructor mặc định."
+        },
+        {
+          "text": "Constructor của B là public.",
+          "answer": false,
+          "explanation": "Constructor mặc định của B có cùng phạm vi với lớp B; B không khai báo public nên constructor là package-private."
+        },
+        {
+          "text": "Constructor của B không có tham số.",
+          "answer": true,
+          "explanation": "Trình biên dịch sinh constructor mặc định không tham số cho B."
+        },
+        {
+          "text": "Constructor của B có chứa lời gọi super().",
+          "answer": true,
+          "explanation": "Constructor mặc định của B tự động gọi super() để khởi tạo phần A."
+        }
+      ],
+      "solution": "C và D đúng; A sai vì không có constructor JVM thứ hai, B sai vì constructor mặc định không public khi lớp không public.",
+      "hint": "Constructor mặc định có cùng access modifier với lớp và gọi super() đầu tiên.",
+      "analysis": "Vì A đã có constructor nên không có constructor mặc định nào được thêm. B không có constructor nên được sinh constructor mặc định, phạm vi package, gọi super().",
+      "reasoning": "A: sai. B: B là class package-private nên constructor mặc định cũng package-private, không public. C, D: đúng."
+    },
+    {
+      "id": "oop-20202-q10",
+      "type": "TF",
+      "difficulty": 3,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 10",
+      "tags": [
+        "override",
+        "overload",
+        "access-modifier"
+      ],
+      "content": "Cho lớp cha:\n```java\nclass A {\n    protected int method1(int a, int b) { return 0; }\n}\n```\nPhương án nào là phương thức hợp lệ trong lớp con kế thừa A?",
+      "statements": [
+        {
+          "text": "public int method1(int a, int b) { return 0; }",
+          "answer": true,
+          "explanation": "Ghi đè hợp lệ: mở rộng phạm vi protected thành public, cùng kiểu trả về."
+        },
+        {
+          "text": "private int method1(int a, int b) { return 0; }",
+          "answer": false,
+          "explanation": "Thu hẹp phạm vi truy cập khi ghi đè nên lỗi biên dịch."
+        },
+        {
+          "text": "private int method1(int a, long b) { return 0; }",
+          "answer": true,
+          "explanation": "Khác danh sách tham số nên là nạp chồng, không bị ràng buộc quyền truy cập của lớp cha."
+        },
+        {
+          "text": "public short method1(int a, int b) { return 0; }",
+          "answer": false,
+          "explanation": "Cùng chữ ký nhưng đổi kiểu trả về từ int sang short, không phải covariant nên lỗi."
+        }
+      ],
+      "solution": "A và C đúng; B thu hẹp quyền truy cập, D đổi kiểu trả về không tương thích.",
+      "hint": "Khác tham số → nạp chồng; cùng tham số → phải tuân quy tắc ghi đè.",
+      "analysis": "Ghi đè không được thu hẹp access và kiểu trả về phải giống/covariant. Nạp chồng chỉ cần khác danh sách tham số.",
+      "reasoning": "A: public rộng hơn protected, int khớp → đúng. B: private hẹp hơn → sai. C: khác tham số → nạp chồng hợp lệ. D: short không covariant với int → sai."
+    },
+    {
+      "id": "oop-20202-q11",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 11",
+      "tags": [
+        "override",
+        "final",
+        "static"
+      ],
+      "content": "Trong lớp con, thành viên nào không thể bị ghi đè (override)?",
+      "statements": [
+        {
+          "text": "Phương thức private của lớp cha.",
+          "answer": true,
+          "explanation": "Private không được kế thừa nên lớp con không thể ghi đè."
+        },
+        {
+          "text": "Phương thức static của lớp cha.",
+          "answer": true,
+          "explanation": "Static thuộc về lớp, chỉ có thể bị che khuất (hiding), không ghi đè."
+        },
+        {
+          "text": "Phương thức final của lớp cha.",
+          "answer": true,
+          "explanation": "final cấm ghi đè."
+        },
+        {
+          "text": "Constructor của lớp cha là một phương thức nên có thể bị ghi đè.",
+          "answer": false,
+          "explanation": "Sai: constructor không phải phương thức và không được kế thừa nên không có khái niệm ghi đè."
+        }
+      ],
+      "solution": "private, static và final không thể bị ghi đè; constructor không phải phương thức nên cũng không có ghi đè.",
+      "hint": "Chỉ phương thức instance không private/final mới ghi đè được; constructor không phải phương thức.",
+      "analysis": "Override chỉ áp dụng cho phương thức instance được kế thừa. private không kế thừa, static bị hiding, final bị cấm. Constructor không phải phương thức nên không có override.",
+      "reasoning": "Ba mệnh đề đầu đúng; mệnh đề cuối sai vì constructor không phải phương thức."
+    },
+    {
+      "id": "oop-20202-q12",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 12",
+      "tags": [
+        "access-modifier",
+        "package"
+      ],
+      "content": "Cho đoạn mã trong file D.java:\n```java\npackage com.dan.chisholm;\npublic class D {\n    protected void m1() { System.out.print(\"D.m1, \"); }\n    private void m2() { System.out.print(\"D.m2, \"); }\n    void m3() { System.out.print(\"D.m3, \"); }\n    public void m4() { System.out.print(\"D.m4, \"); }\n}\nclass E {\n    public static void main(String[] args) {\n        D d = new D();\n        d.m1(); // 1\n        d.m2(); // 2\n        d.m3(); // 3\n        d.m4(); // 4\n    }\n}\n```\nChọn kết quả khi dịch và chạy chương trình.",
+      "options": [
+        "Hiển thị: D.m1, D.m2, D.m3, D.m4,",
+        "Lỗi biên dịch tại dòng 1",
+        "Lỗi biên dịch tại dòng 2",
+        "Lỗi biên dịch tại dòng 3"
+      ],
+      "answer": 2,
+      "solution": "D và E cùng package nên m1 (protected), m3 (package-private), m4 (public) truy cập được; m2 là private nên d.m2() lỗi biên dịch tại dòng 2.",
+      "hint": "Private chỉ truy cập được trong chính lớp khai báo.",
+      "analysis": "m2 private chỉ dùng được bên trong lớp D. Lớp E là lớp khác nên không thể gọi d.m2().",
+      "reasoning": "d.m1(), d.m3(), d.m4() hợp lệ trong cùng package. d.m2() là lỗi biên dịch tại dòng 2.",
+      "explanations": {
+        "A": "Sai: không thể gọi phương thức private từ lớp khác.",
+        "B": "Sai: m1 protected truy cập được vì cùng package.",
+        "C": "Đúng: m2 private nên d.m2() gây lỗi biên dịch.",
+        "D": "Sai: m3 package-private truy cập được vì cùng package."
+      }
+    },
+    {
+      "id": "oop-20202-q13",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-08-DaHinh",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 13",
+      "tags": [
+        "overload"
+      ],
+      "content": "Nạp chồng phương thức (method overloading) giúp gì?",
+      "options": [
+        "Chương trình chạy nhanh hơn",
+        "Chương trình nhỏ gọn hơn",
+        "Đơn giản hóa các đối tượng phức tạp để ta hiểu chúng hơn",
+        "Lý do khác"
+      ],
+      "answer": 1,
+      "solution": "Nạp chồng cho phép dùng một tên cho nhiều biến thể xử lý, nhờ đó mã nguồn gọn và dễ đọc hơn.",
+      "hint": "Nạp chồng là đa hình tĩnh, giúp mã nguồn dễ đọc và gọn.",
+      "analysis": "Overloading không tăng tốc độ và không phải công cụ trừu tượng hóa đối tượng phức tạp; lợi ích chính là tên gọi thống nhất, mã gọn.",
+      "reasoning": "Đáp án đúng là 'Chương trình nhỏ gọn hơn'.",
+      "explanations": {
+        "A": "Sai: không liên quan đến tốc độ thực thi.",
+        "B": "Đúng: một tên phương thức dùng cho nhiều biến thể giúp mã gọn hơn.",
+        "C": "Sai: đó là vai trò của trừu tượng hóa.",
+        "D": "Sai: đã có đáp án đúng."
+      }
+    },
+    {
+      "id": "oop-20202-q16",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 16",
+      "tags": [
+        "switch",
+        "kieu-du-lieu"
+      ],
+      "content": "Cho đoạn mã:\n```java\nswitch (x) {\n    default: System.out.println(\"Hello\");\n}\n```\nKiểu nào có thể dùng để khai báo cho x?",
+      "options": [
+        "float",
+        "boolean",
+        "long",
+        "short"
+      ],
+      "answer": 3,
+      "solution": "switch nhận byte, short, char, int, String và enum; short hợp lệ, còn float, long, Long không hợp lệ.",
+      "hint": "Switch không nhận số thực và không nhận long/Long.",
+      "analysis": "Java cho phép switch với các kiểu tích phân nhỏ hơn hoặc bằng int (byte, short, char, int), String và enum. float, long, Long đều bị loại.",
+      "reasoning": "short hợp lệ; float, Long, long không hợp lệ. Đáp án là short.",
+      "explanations": {
+        "A": "Sai: float là số thực, không dùng cho switch.",
+        "B": "Sai: boolean không được dùng trong switch.",
+        "C": "Sai: long không được dùng cho switch.",
+        "D": "Đúng: short là kiểu tích phân hợp lệ."
+      }
+    },
+    {
+      "id": "oop-20202-q17",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 17",
+      "tags": [
+        "encapsulation",
+        "access-modifier"
+      ],
+      "content": "Chọn các phát biểu đúng về đóng gói dữ liệu và che giấu thông tin.",
+      "statements": [
+        {
+          "text": "Các thành viên dữ liệu không có chỉ định truy cập.",
+          "answer": false,
+          "explanation": "Che giấu thông tin đòi hỏi dữ liệu nên private, không để package-private mặc định."
+        },
+        {
+          "text": "Dữ liệu thành viên có thể được thay đổi trực tiếp từ bên ngoài.",
+          "answer": false,
+          "explanation": "Đóng gói ngăn thay đổi trực tiếp, buộc dùng phương thức truy cập."
+        },
+        {
+          "text": "Chỉ định truy cập cho dữ liệu là private.",
+          "answer": true,
+          "explanation": "Đây là cách thực hiện che giấu dữ liệu."
+        },
+        {
+          "text": "Các phương thức cung cấp việc truy cập và chỉnh sửa dữ liệu.",
+          "answer": true,
+          "explanation": "Getter/setter là giao diện kiểm soát truy cập dữ liệu."
+        }
+      ],
+      "solution": "C và D đúng; A và B mô tả trạng thái không đóng gói.",
+      "hint": "Đóng gói = dữ liệu private + truy cập qua phương thức.",
+      "analysis": "Dữ liệu private, thao tác qua getter/setter giúp kiểm soát và bảo vệ trạng thái đối tượng.",
+      "reasoning": "A sai, B sai, C đúng, D đúng."
+    },
+    {
+      "id": "oop-20202-q18",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 18",
+      "tags": [
+        "constructor",
+        "inheritance"
+      ],
+      "content": "Khi tạo một đối tượng của lớp con, điều gì được thực hiện trước tiên?",
+      "options": [
+        "Constructor của lớp con",
+        "Constructor của lớp cha",
+        "Constructor của lớp cha và lớp con cùng lúc",
+        "Không có đáp án đúng"
+      ],
+      "answer": 1,
+      "solution": "Constructor lớp cha chạy trước (qua super() ngầm định hoặc tường minh), sau đó mới đến constructor lớp con.",
+      "hint": "Thứ tự khởi tạo đi từ gốc cây kế thừa xuống.",
+      "analysis": "Java luôn khởi tạo phần lớp cha trước để đối tượng con có đủ trạng thái kế thừa.",
+      "reasoning": "new lớp con → gọi constructor lớp cha → gọi constructor lớp con. Đáp án là constructor lớp cha.",
+      "explanations": {
+        "A": "Sai: constructor lớp con chạy sau lớp cha.",
+        "B": "Đúng: lớp cha được khởi tạo trước.",
+        "C": "Sai: không chạy đồng thời.",
+        "D": "Sai: đã có đáp án đúng."
+      }
+    },
+    {
+      "id": "oop-20202-q19",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 19",
+      "tags": [
+        "access-modifier",
+        "package"
+      ],
+      "content": "Cho đoạn mã trong file A.java:\n```java\npackage com.dan.chisholm;\npublic class A {\n    protected void m1() { System.out.print(\"A.m1, \"); }\n    void m2() { System.out.print(\"A.m2, \"); }\n    public void m3() { System.out.print(\"A.m3, \"); }\n    private void m4() { System.out.print(\"A.m4, \"); }\n}\nclass Test {\n    public static void main(String[] args) {\n        A a = new A();\n        a.m1(); // 1\n        a.m2(); // 2\n        a.m3(); // 3\n        a.m4(); // 4\n    }\n}\n```\nChọn kết quả khi dịch và chạy chương trình.",
+      "options": [
+        "Lỗi biên dịch tại dòng 1",
+        "Lỗi biên dịch tại dòng 2",
+        "Lỗi biên dịch tại dòng 3",
+        "Lỗi biên dịch tại dòng 4"
+      ],
+      "answer": 3,
+      "solution": "m1, m2, m3 truy cập được trong cùng package; m4 private nên a.m4() lỗi biên dịch tại dòng 4.",
+      "hint": "Private không truy cập được từ lớp khác dù cùng file.",
+      "analysis": "Cùng package nên protected và package-private đều hợp lệ. m4 private chỉ dùng trong lớp A.",
+      "reasoning": "a.m1(), a.m2(), a.m3() hợp lệ. a.m4() lỗi tại dòng 4.",
+      "explanations": {
+        "A": "Sai: m1 protected cùng package nên hợp lệ.",
+        "B": "Sai: m2 package-private cùng package nên hợp lệ.",
+        "C": "Sai: m3 public nên hợp lệ.",
+        "D": "Đúng: m4 private nên không gọi được từ lớp Test."
+      }
+    },
+    {
+      "id": "oop-20202-q20",
+      "type": "TF",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 20",
+      "tags": [
+        "oop",
+        "inheritance"
+      ],
+      "content": "Kỹ thuật nào được hỗ trợ trong lập trình hướng đối tượng Java?",
+      "statements": [
+        {
+          "text": "Đa hình (polymorphism).",
+          "answer": true,
+          "explanation": "Java hỗ trợ đa hình qua ghi đè và giao diện."
+        },
+        {
+          "text": "Kết tập (aggregation).",
+          "answer": true,
+          "explanation": "Java hỗ trợ quan hệ thành phần giữa các đối tượng."
+        },
+        {
+          "text": "Đóng gói (encapsulation).",
+          "answer": true,
+          "explanation": "Java hỗ trợ đóng gói qua access modifier."
+        },
+        {
+          "text": "Đa kế thừa lớp (multiple class inheritance).",
+          "answer": false,
+          "explanation": "Java không hỗ trợ đa kế thừa lớp, chỉ đa kế thừa giao diện."
+        }
+      ],
+      "solution": "A, B, C đúng; D sai vì Java không cho một lớp kế thừa nhiều lớp.",
+      "hint": "Java: một lớp cha, nhiều interface.",
+      "analysis": "Các trụ cột OOP đều có trong Java. Đa kế thừa lớp bị cấm để tránh nhập nhằng diamond.",
+      "reasoning": "Đa hình, kết tập, đóng gói đều được hỗ trợ; đa kế thừa lớp thì không."
+    },
+    {
+      "id": "oop-20202-q22",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 22",
+      "tags": [
+        "constructor",
+        "default-constructor"
+      ],
+      "content": "Chọn các phát biểu đúng về constructor mặc định.",
+      "statements": [
+        {
+          "text": "Constructor mặc định gọi constructor không tham số của lớp cha.",
+          "answer": true,
+          "explanation": "Nếu không có super(...) tường minh, constructor mặc định gọi super()."
+        },
+        {
+          "text": "Trình biên dịch chỉ tạo constructor khi lớp không có bất kỳ constructor nào.",
+          "answer": true,
+          "explanation": "Chỉ cần một constructor do người viết là trình biên dịch không sinh thêm."
+        },
+        {
+          "text": "Constructor mặc định khởi tạo các biến cục bộ trong phương thức.",
+          "answer": false,
+          "explanation": "Constructor không liên quan đến biến cục bộ; biến cục bộ phải được gán trước khi dùng."
+        },
+        {
+          "text": "Constructor mặc định có chỉ định truy cập giống như lớp của nó.",
+          "answer": true,
+          "explanation": "Constructor mặc định cùng access modifier với lớp."
+        }
+      ],
+      "solution": "A, B, D đúng; C sai vì constructor không khởi tạo biến cục bộ.",
+      "hint": "Constructor mặc định = không tham số + cùng phạm vi lớp + gọi super().",
+      "analysis": "Constructor mặc định chỉ được sinh khi lớp chưa có constructor nào; nó gọi super() và có cùng access với lớp.",
+      "reasoning": "A đúng, B đúng, C sai, D đúng."
+    },
+    {
+      "id": "oop-20202-q24",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 24",
+      "tags": [
+        "final",
+        "override"
+      ],
+      "content": "Chỉ định truy cập nào được dùng cho phương thức mà bạn không muốn lớp con ghi đè?",
+      "options": [
+        "protected",
+        "subclass",
+        "final",
+        "public"
+      ],
+      "answer": 2,
+      "solution": "final cấm ghi đè phương thức.",
+      "hint": "final = không thể thay đổi/ghi đè.",
+      "analysis": "protected và public vẫn cho phép ghi đè; subclass không phải từ khóa; final chặn ghi đè.",
+      "reasoning": "Đáp án là final.",
+      "explanations": {
+        "A": "Sai: protected vẫn bị ghi đè được.",
+        "B": "Sai: subclass không phải access modifier.",
+        "C": "Đúng: final ngăn ghi đè.",
+        "D": "Sai: public vẫn bị ghi đè được."
+      }
+    },
+    {
+      "id": "oop-20202-q25",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 25",
+      "tags": [
+        "override",
+        "return-type"
+      ],
+      "content": "Cho đoạn mã:\n```java\nclass BaseClass {\n    private float x = 1.0f;\n    float getVar() { return x; }\n}\nclass SubClass extends BaseClass {\n    private float x = 2.0f;\n    // insert code here\n}\n```\nPhương án nào là ghi đè (override) hợp lệ khi chèn vào SubClass?",
+      "statements": [
+        {
+          "text": "public double getVar() { return x; }",
+          "answer": false,
+          "explanation": "Kiểu trả về double không tương thích với float của lớp cha nên không phải override hợp lệ."
+        },
+        {
+          "text": "public float getVar(float f) { return f; }",
+          "answer": false,
+          "explanation": "Khác danh sách tham số nên là nạp chồng, không phải ghi đè."
+        },
+        {
+          "text": "float getVar() { return x; }",
+          "answer": true,
+          "explanation": "Cùng chữ ký, cùng kiểu trả về, cùng phạm vi package nên ghi đè hợp lệ."
+        },
+        {
+          "text": "public float getVar() { return x; }",
+          "answer": true,
+          "explanation": "Mở rộng phạm vi từ package lên public và giữ nguyên kiểu trả về nên ghi đè hợp lệ."
+        }
+      ],
+      "solution": "C và D là ghi đè hợp lệ; A sai kiểu trả về, B là nạp chồng.",
+      "hint": "Override cần cùng tham số, kiểu trả về tương thích, không thu hẹp quyền truy cập.",
+      "analysis": "getVar() của lớp cha là package-private, trả float. Lớp con có thể giữ nguyên hoặc mở rộng access, nhưng phải giữ kiểu trả về float.",
+      "reasoning": "A: double ≠ float → sai. B: thêm tham số → nạp chồng. C, D: đúng chữ ký và kiểu trả về."
+    },
+    {
+      "id": "oop-20202-q26",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 26",
+      "tags": [
+        "encapsulation"
+      ],
+      "content": "Chọn các phát biểu đúng về đóng gói dữ liệu.",
+      "statements": [
+        {
+          "text": "Đóng gói bảo vệ dữ liệu không bị thay đổi tùy tiện.",
+          "answer": true,
+          "explanation": "Dữ liệu private chỉ thay đổi qua phương thức được kiểm soát."
+        },
+        {
+          "text": "Đóng gói cho phép thay đổi thiết kế bên trong mà giao diện ngoài không đổi.",
+          "answer": true,
+          "explanation": "Che giấu cài đặt giúp thay đổi nội bộ mà không phá vỡ người dùng lớp."
+        },
+        {
+          "text": "Đóng gói là một dạng của che giấu thông tin.",
+          "answer": true,
+          "explanation": "Đóng gói che giấu trạng thái và chi tiết cài đặt."
+        },
+        {
+          "text": "Đóng gói giúp chương trình ít mã nguồn hơn.",
+          "answer": false,
+          "explanation": "Đóng gói có thể cần thêm getter/setter, không nhằm giảm số dòng mã."
+        }
+      ],
+      "solution": "A, B, C đúng; D sai vì đóng gói không nhằm giảm mã nguồn.",
+      "hint": "Lợi ích của đóng gói là bảo vệ, bảo trì, che giấu — không phải giảm mã.",
+      "analysis": "Encapsulation tập trung vào kiểm soát truy cập và che giấu cài đặt, không tối ưu số dòng mã.",
+      "reasoning": "A, B, C đúng; D sai."
+    },
+    {
+      "id": "oop-20202-q27",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-05-XayDungLop",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 27",
+      "tags": [
+        "method",
+        "modifier"
+      ],
+      "content": "Chỉ định nào KHÔNG thể dùng để khai báo một phương thức trong Java?",
+      "options": [
+        "abstract",
+        "protected",
+        "private",
+        "const"
+      ],
+      "answer": 3,
+      "solution": "const không phải từ khóa khai báo trong Java; abstract, protected, private đều hợp lệ.",
+      "hint": "Java không có const.",
+      "analysis": "abstract, protected, private đều là modifier hợp lệ cho phương thức. const chỉ là từ khóa dự trữ.",
+      "reasoning": "Đáp án là const.",
+      "explanations": {
+        "A": "Sai: abstract hợp lệ cho phương thức trừu tượng.",
+        "B": "Sai: protected hợp lệ.",
+        "C": "Sai: private hợp lệ.",
+        "D": "Đúng: const không dùng để khai báo phương thức trong Java."
+      }
+    },
+    {
+      "id": "oop-20202-q28",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 28",
+      "tags": [
+        "constructor",
+        "overload"
+      ],
+      "content": "Cho lớp:\n```java\npublic class Animal {\n    public Animal(String color, double weight) {}\n}\n```\nPhương án nào là nạp chồng hợp lệ cho constructor Animal?",
+      "statements": [
+        {
+          "text": "public Object Animal(String color, double weight) { }",
+          "answer": false,
+          "explanation": "Có kiểu trả về Object nên là phương thức, không phải constructor."
+        },
+        {
+          "text": "private double Animal() {}",
+          "answer": false,
+          "explanation": "Có kiểu trả về double nên không phải constructor."
+        },
+        {
+          "text": "protected Animal() {}",
+          "answer": true,
+          "explanation": "Constructor không tham số hợp lệ, khác danh sách tham số."
+        },
+        {
+          "text": "Animal(double weight, String color) { }",
+          "answer": true,
+          "explanation": "Constructor hợp lệ, đảo thứ tự tham số."
+        }
+      ],
+      "solution": "C và D là constructor nạp chồng hợp lệ; A và B có kiểu trả về.",
+      "hint": "Constructor không có kiểu trả về.",
+      "analysis": "Chỉ cần tên trùng lớp, không có kiểu trả về và khác danh sách tham số là nạp chồng hợp lệ.",
+      "reasoning": "C, D đúng; A, B sai vì có kiểu trả về."
+    },
+    {
+      "id": "oop-20202-q29",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 29",
+      "tags": [
+        "default-constructor"
+      ],
+      "content": "Trường hợp nào trình biên dịch cung cấp constructor mặc định cho lớp A?",
+      "statements": [
+        {
+          "text": "class A {}",
+          "answer": true,
+          "explanation": "Lớp không có constructor nào nên được sinh constructor mặc định."
+        },
+        {
+          "text": "class A { public A(int x) {} }",
+          "answer": false,
+          "explanation": "Đã có constructor nên không sinh thêm constructor mặc định."
+        },
+        {
+          "text": "class Z {} class A extends Z { void A() {} }",
+          "answer": true,
+          "explanation": "void A() là phương thức, không phải constructor, nên A vẫn chưa có constructor và được sinh mặc định."
+        },
+        {
+          "text": "class A { public A() {} }",
+          "answer": false,
+          "explanation": "Đã có constructor tường minh nên không sinh thêm."
+        }
+      ],
+      "solution": "A và C được sinh constructor mặc định; B và D đã có constructor.",
+      "hint": "Chỉ khi lớp không có bất kỳ constructor nào.",
+      "analysis": "Trình biên dịch chỉ sinh constructor mặc định khi lớp không khai báo constructor nào. Một phương thức trùng tên lớp nhưng có kiểu trả về không tính là constructor.",
+      "reasoning": "A: chưa có constructor → có mặc định. B: có constructor → không. C: void A() là method → vẫn có mặc định. D: có constructor → không."
+    },
+    {
+      "id": "oop-20202-q30",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 30",
+      "tags": [
+        "constructor",
+        "compile-error"
+      ],
+      "content": "Cho đoạn mã:\n```java\nclass TestSuper {\n    TestSuper(int i) {}\n}\nclass TestSub extends TestSuper {}\nclass TestAll {\n    public static void main(String[] args) {\n        new TestSub();\n    }\n}\n```\nChọn lựa chọn đúng.",
+      "options": [
+        "Lỗi biên dịch",
+        "Đoạn mã chạy không có ngoại lệ",
+        "Một ngoại lệ bị ném ra ở dòng 5",
+        "Một ngoại lệ bị ném ra ở dòng 2"
+      ],
+      "answer": 0,
+      "solution": "TestSub không có constructor nên được sinh constructor mặc định gọi super(), nhưng TestSuper không có constructor không tham số nên lỗi biên dịch.",
+      "hint": "Constructor mặc định của lớp con gọi super() không tham số.",
+      "analysis": "TestSuper chỉ có TestSuper(int). TestSub's default constructor cố gọi super() → không tìm thấy → lỗi biên dịch.",
+      "reasoning": "Lỗi xảy ra khi biên dịch, không phải ngoại lệ khi chạy.",
+      "explanations": {
+        "A": "Đúng: không có constructor không tham số ở lớp cha.",
+        "B": "Sai: chương trình không biên dịch được.",
+        "C": "Sai: đây là lỗi biên dịch, không phải ngoại lệ lúc chạy.",
+        "D": "Sai: cùng lý do."
+      }
+    },
+    {
+      "id": "oop-20202-q31",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 31",
+      "tags": [
+        "constructor",
+        "super"
+      ],
+      "content": "Nếu lớp cha A chỉ có constructor có tham số, lựa chọn nào đúng với constructor của lớp con?",
+      "options": [
+        "Mọi constructor của lớp con phải gọi constructor của lớp cha ở câu lệnh đầu tiên",
+        "Mọi constructor của lớp con phải gọi constructor của lớp cha ở câu lệnh cuối cùng",
+        "Mọi constructor của lớp con phải gọi constructor của lớp cha nhiều lần nếu có nhiều tham số",
+        "Mọi constructor của lớp con phải gọi constructor của lớp cha một vài lần"
+      ],
+      "answer": 0,
+      "solution": "Lời gọi super(...) phải là câu lệnh đầu tiên trong constructor lớp con.",
+      "hint": "super()/this() luôn đứng đầu constructor.",
+      "analysis": "Java yêu cầu khởi tạo phần lớp cha trước khi thân constructor lớp con chạy, nên super(...) phải đứng đầu.",
+      "reasoning": "Đáp án là câu lệnh đầu tiên.",
+      "explanations": {
+        "A": "Đúng: super(...) phải là câu lệnh đầu tiên.",
+        "B": "Sai: không phải cuối cùng.",
+        "C": "Sai: chỉ gọi một lần, không phụ thuộc số tham số.",
+        "D": "Sai: phải gọi đúng một lần ở đầu constructor."
+      }
+    },
+    {
+      "id": "oop-20202-q32",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 32",
+      "tags": [
+        "switch",
+        "kieu-du-lieu"
+      ],
+      "content": "Cho đoạn mã:\n```java\nswitch (x) {\n    default: System.out.println(\"Hello\");\n}\n```\nKiểu nào có thể dùng để khai báo cho x?",
+      "statements": [
+        {
+          "text": "Long",
+          "answer": false,
+          "explanation": "Long là wrapper class, không được dùng trong switch."
+        },
+        {
+          "text": "char",
+          "answer": true,
+          "explanation": "char là kiểu tích phân hợp lệ trong switch."
+        },
+        {
+          "text": "byte",
+          "answer": true,
+          "explanation": "byte là kiểu tích phân hợp lệ trong switch."
+        },
+        {
+          "text": "String",
+          "answer": true,
+          "explanation": "String được hỗ trợ trong switch từ Java 7."
+        }
+      ],
+      "solution": "char, byte và String hợp lệ; Long không hợp lệ.",
+      "hint": "Switch nhận byte, short, char, int, String, enum.",
+      "analysis": "Java hỗ trợ switch với kiểu tích phân ≤ int, String và enum; không hỗ trợ long/Long, float, double, boolean.",
+      "reasoning": "Long sai; char, byte, String đúng."
+    },
+    {
+      "id": "oop-20202-q35",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20202, câu 35",
+      "tags": [
+        "jvm",
+        "bytecode"
+      ],
+      "content": "Tại sao Java có thể 'viết một lần, chạy mọi nơi'?",
+      "options": [
+        "Vì Java có cộng đồng phát triển rất lớn trên khắp thế giới",
+        "Vì Java hỗ trợ đóng gói, nạp chồng, kết tập, kế thừa, đa hình",
+        "Vì Java vừa biên dịch vừa thông dịch, JVM tạo mã máy cho từng nền tảng",
+        "Vì sau khi biên dịch ta thu được bytecode và bytecode được hiểu trên mọi nền tảng có JVM"
+      ],
+      "answer": 3,
+      "solution": "Java biên dịch thành bytecode trung lập; JVM trên từng nền tảng thực thi bytecode đó.",
+      "hint": "Bytecode + JVM là cơ chế của 'write once, run anywhere'.",
+      "analysis": "Bytecode không phụ thuộc nền tảng; JVM chịu trách nhiệm chuyển bytecode thành mã máy tương ứng.",
+      "reasoning": "Đáp án đúng là bytecode được hiểu trên mọi nền tảng có JVM.",
+      "explanations": {
+        "A": "Sai: cộng đồng lớn không phải lý do kỹ thuật.",
+        "B": "Sai: các kỹ thuật OOP không tạo ra tính đa nền tảng.",
+        "C": "Sai: JVM thông dịch/compile bytecode, nhưng cách diễn đạt 'tạo mã máy từng nền tảng' chưa nêu đúng vai trò bytecode.",
+        "D": "Đúng: bytecode trung lập chạy trên JVM của mọi nền tảng."
+      }
+    },
+    {
+      "id": "oop-20221-q01",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 1",
+      "tags": [
+        "exception",
+        "try-catch-finally"
+      ],
+      "content": "Kết quả in ra màn hình khi thực thi đoạn mã sau là gì?\n```java\nSystem.out.print(\"Begin \");\ntry {\n    int i = 5/0;\n    System.out.print(\"Try \");\n} catch (Exception ex) {\n    System.out.print(\"Catch \");\n} finally {\n    System.out.print(\"Finally \");\n}\nSystem.out.print(\"End \");\n```",
+      "options": [
+        "Begin End",
+        "Begin Try Catch Finally End",
+        "Begin Catch Finally End",
+        "Begin Catch End"
+      ],
+      "answer": 2,
+      "solution": "5/0 ném ArithmeticException nên bỏ qua Try, vào Catch, luôn chạy Finally, rồi in End: 'Begin Catch Finally End'.",
+      "hint": "Phép chia cho 0 ném ArithmeticException; finally luôn chạy.",
+      "analysis": "Khối try dừng ngay tại 5/0 nên 'Try ' không được in. catch(Exception) bắt ArithmeticException, in 'Catch '. finally in 'Finally '. Sau đó in 'End '.",
+      "reasoning": "Begin → Catch → Finally → End.",
+      "explanations": {
+        "A": "Sai: thiếu Catch và Finally.",
+        "B": "Sai: 'Try ' không được in vì lỗi xảy ra trước.",
+        "C": "Đúng: Begin Catch Finally End.",
+        "D": "Sai: thiếu Finally."
+      }
+    },
+    {
+      "id": "oop-20221-q02",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 1",
+      "tags": [
+        "final",
+        "compile-error"
+      ],
+      "content": "Đoạn mã sau nằm trong hàm main. Nó in ra gì?\n```java\nint x = 7;\nint mssv = 10;\nfinal int z = x + mssv;\nz =- 1;\nSystem.out.println(\"Value of z : \" + z);\n```",
+      "options": [
+        "Value of z : 16",
+        "Value of z : 17",
+        "Báo lỗi biên dịch",
+        "Value of z : -1"
+      ],
+      "answer": 2,
+      "solution": "z là biến final đã được gán 17, dòng z =- 1 gán lại nên bị lỗi biên dịch.",
+      "hint": "z =- 1 tương đương z = -1, không phải z -= 1.",
+      "analysis": "final cấm gán lại sau lần khởi tạo. Vì vậy chương trình không biên dịch được, không in gì.",
+      "reasoning": "z = 17 là lần gán đầu; z =- 1 là lần gán thứ hai → lỗi biên dịch.",
+      "explanations": {
+        "A": "Sai: chương trình không biên dịch được.",
+        "B": "Sai: cùng lý do.",
+        "C": "Đúng: gán lại biến final gây lỗi biên dịch.",
+        "D": "Sai: không có kết quả chạy."
+      }
+    },
+    {
+      "id": "oop-20221-q03",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-06-KetTapKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 2",
+      "tags": [
+        "multiple-inheritance"
+      ],
+      "content": "Ngôn ngữ lập trình nào hỗ trợ đa thừa kế giữa các lớp?",
+      "options": [
+        "Java",
+        "C#",
+        "C++",
+        "Không ngôn ngữ nào trong Java, C#, C++ hỗ trợ đa thừa kế"
+      ],
+      "answer": 2,
+      "solution": "C++ hỗ trợ đa kế thừa lớp; Java và C# chỉ hỗ trợ đơn kế thừa lớp (kèm đa kế thừa giao diện).",
+      "hint": "Nhớ đặc trưng đa kế thừa của C++.",
+      "analysis": "Java và C# cấm một lớp có nhiều lớp cha trực tiếp; C++ cho phép.",
+      "reasoning": "Đáp án là C++.",
+      "explanations": {
+        "A": "Sai: Java chỉ đơn kế thừa lớp.",
+        "B": "Sai: C# chỉ đơn kế thừa lớp.",
+        "C": "Đúng: C++ hỗ trợ đa kế thừa.",
+        "D": "Sai: C++ có hỗ trợ."
+      }
+    },
+    {
+      "id": "oop-20221-q04",
+      "type": "TF",
+      "difficulty": 1,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 2",
+      "tags": [
+        "exception"
+      ],
+      "content": "Chọn các phát biểu đúng về xử lý ngoại lệ trong Java.",
+      "statements": [
+        {
+          "text": "Xử lý ngoại lệ giúp chương trình đáng tin cậy hơn, tránh kết thúc bất thường.",
+          "answer": true,
+          "explanation": "Đúng: ngoại lệ được bắt và xử lý thay vì làm sập chương trình."
+        },
+        {
+          "text": "Mô hình try-catch tách biệt khối lệnh có thể xảy ra ngoại lệ và khối xử lý ngoại lệ.",
+          "answer": true,
+          "explanation": "Đúng: try chứa mã nguy hiểm, catch chứa mã xử lý."
+        },
+        {
+          "text": "Khi xảy ra ngoại lệ, đối tượng ngoại lệ được tạo ra và truyền đến khối catch.",
+          "answer": true,
+          "explanation": "Đúng: JVM tạo đối tượng ngoại lệ và chuyển cho catch phù hợp."
+        },
+        {
+          "text": "Khi xảy ra ngoại lệ, ngoại lệ bắt buộc phải được xử lý ngay tại phương thức xảy ra ngoại lệ.",
+          "answer": false,
+          "explanation": "Sai: có thể dùng throws để chuyển ngoại lệ lên phương thức gọi."
+        }
+      ],
+      "solution": "Ba phát biểu đầu đúng; phát biểu cuối sai vì ngoại lệ có thể được ném tiếp bằng throws.",
+      "hint": "Ngoại lệ có thể được bắt tại chỗ hoặc lan truyền lên trên.",
+      "analysis": "Java cho phép xử lý tại chỗ hoặc khai báo throws để bên gọi xử lý, nên không bắt buộc xử lý ngay.",
+      "reasoning": "1, 2, 3 đúng; 4 sai."
+    },
+    {
+      "id": "oop-20221-q05",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 2",
+      "tags": [
+        "constructor",
+        "finalize",
+        "object-lifecycle"
+      ],
+      "content": "Chọn các phát biểu đúng về khởi tạo và hủy bỏ đối tượng trong Java.",
+      "statements": [
+        {
+          "text": "Trong Java không có phương thức hủy (destructor).",
+          "answer": true,
+          "explanation": "Đúng: Java không cung cấp destructor như C++."
+        },
+        {
+          "text": "Java có phương thức finalize có thể dùng thay thế phương thức hủy.",
+          "answer": true,
+          "explanation": "Đúng: finalize từng được dùng trước khi bị đánh dấu deprecated, nhưng vẫn tồn tại."
+        },
+        {
+          "text": "Một lớp luôn luôn có ít nhất một phương thức khởi tạo.",
+          "answer": true,
+          "explanation": "Đúng: nếu không viết constructor, trình biên dịch sinh constructor mặc định."
+        },
+        {
+          "text": "Các thuộc tính kiểu dữ liệu nguyên thủy của đối tượng bắt buộc phải được lập trình viên khởi tạo trước khi sử dụng.",
+          "answer": false,
+          "explanation": "Sai: thuộc tính (field) có giá trị mặc định 0/false; chỉ biến cục bộ mới bắt buộc gán trước khi dùng."
+        }
+      ],
+      "solution": "Ba phát biểu đầu đúng; phát biểu cuối sai vì field nguyên thủy có giá trị mặc định.",
+      "hint": "Field có default value, biến cục bộ thì không.",
+      "analysis": "Java không có destructor, có finalize; lớp luôn có constructor; field nguyên thủy mặc định 0/false.",
+      "reasoning": "1, 2, 3 đúng; 4 sai."
+    },
+    {
+      "id": "oop-20221-q06",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 3",
+      "tags": [
+        "access-modifier",
+        "package",
+        "inheritance"
+      ],
+      "content": "Cho lớp Person trong package p1:\n```java\npackage p1;\npublic class Person {\n    private int a1;\n    int a2;\n    protected int a3;\n    public int a4;\n}\n```\nLớp Employee trong package p2:\n```java\npackage p2;\nimport p1.Person;\npublic class Employee extends Person {\n    public void print() {\n        System.out.println(a1); // dòng 5\n        System.out.println(a2); // dòng 6\n        System.out.println(a3); // dòng 7\n        System.out.println(a4); // dòng 8\n    }\n}\n```\nDòng nào gây lỗi biên dịch?",
+      "statements": [
+        {
+          "text": "Dòng 5 gây lỗi biên dịch.",
+          "answer": true,
+          "explanation": "a1 là private, chỉ truy cập được trong lớp Person."
+        },
+        {
+          "text": "Dòng 6 gây lỗi biên dịch.",
+          "answer": true,
+          "explanation": "a2 là package-private, Employee ở package p2 nên không truy cập được."
+        },
+        {
+          "text": "Dòng 7 gây lỗi biên dịch.",
+          "answer": false,
+          "explanation": "a3 protected, Employee là lớp con nên truy cập được qua this."
+        },
+        {
+          "text": "Dòng 8 gây lỗi biên dịch.",
+          "answer": false,
+          "explanation": "a4 public nên truy cập được từ mọi nơi."
+        }
+      ],
+      "solution": "Dòng 5 và 6 lỗi; dòng 7 và 8 hợp lệ.",
+      "hint": "Private → không; package-private → chỉ cùng package; protected → lớp con được dùng qua this.",
+      "analysis": "Employee kế thừa Person nên a3 protected truy cập được qua ngữ cảnh this. a4 public luôn truy cập được. a1 private và a2 package-private (khác package) thì không.",
+      "reasoning": "5, 6 lỗi; 7, 8 không lỗi."
+    },
+    {
+      "id": "oop-20221-q07",
+      "type": "TF",
+      "difficulty": 1,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 3",
+      "tags": [
+        "access-modifier"
+      ],
+      "content": "Chỉ định truy cập nào có thể dùng cho thành viên lớp trong Java?",
+      "statements": [
+        {
+          "text": "public",
+          "answer": true,
+          "explanation": "Hợp lệ: truy cập từ mọi nơi."
+        },
+        {
+          "text": "default (không ghi chỉ định)",
+          "answer": true,
+          "explanation": "Hợp lệ: phạm vi package."
+        },
+        {
+          "text": "protected",
+          "answer": true,
+          "explanation": "Hợp lệ: cùng package và lớp con."
+        },
+        {
+          "text": "private",
+          "answer": true,
+          "explanation": "Hợp lệ: chỉ trong lớp."
+        }
+      ],
+      "solution": "Cả bốn mức public, default, protected, private đều dùng được cho thành viên lớp.",
+      "hint": "Java có đúng bốn mức truy cập.",
+      "analysis": "Java hỗ trợ public, protected, private và package-private (default). internal/protected internal là của C#.",
+      "reasoning": "Cả bốn đều đúng."
+    },
+    {
+      "id": "oop-20221-q08",
+      "type": "TF",
+      "difficulty": 3,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 4",
+      "tags": [
+        "checked-exception",
+        "throws"
+      ],
+      "content": "Cho các phương thức:\n```java\npublic void check1(int n) throws Exception {\n    if (n <= 0) throw new Exception(\"Number should be greater than 0\");\n}\npublic void check2(int n) throws RuntimeException {\n    if (n == 5) throw new RuntimeException(\"Number should not be 5\");\n}\npublic void check3(int n) throws Exception, RuntimeException {\n    check1(n);\n    check2(n);\n}\npublic void test() {\n    int n = 4;\n    check1(n);\n    check2(n);\n    check3(n);\n}\n```\nPhương thức test bị lỗi biên dịch ở đâu?",
+      "statements": [
+        {
+          "text": "Lời gọi check1(n) trong test gây lỗi biên dịch.",
+          "answer": true,
+          "explanation": "check1 ném checked Exception, test không bắt và không khai báo throws nên lỗi."
+        },
+        {
+          "text": "Lời gọi check2(n) trong test gây lỗi biên dịch.",
+          "answer": false,
+          "explanation": "RuntimeException là unchecked nên không bắt buộc xử lý."
+        },
+        {
+          "text": "Lời gọi check3(n) trong test gây lỗi biên dịch.",
+          "answer": true,
+          "explanation": "check3 khai báo throws Exception nên cũng là checked, test phải bắt hoặc khai báo."
+        },
+        {
+          "text": "Phương thức test không có lỗi biên dịch.",
+          "answer": false,
+          "explanation": "Có hai lời gọi checked exception chưa xử lý."
+        }
+      ],
+      "solution": "check1(n) và check3(n) gây lỗi; check2(n) không vì RuntimeException là unchecked.",
+      "hint": "Checked exception phải được catch hoặc khai báo throws.",
+      "analysis": "Exception (không phải RuntimeException) là checked. check1 và check3 đều có thể ném checked exception, còn check2 chỉ ném RuntimeException.",
+      "reasoning": "check1 lỗi, check2 không, check3 lỗi, nên 'không lỗi' sai."
+    },
+    {
+      "id": "oop-20221-q10",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 5",
+      "tags": [
+        "try-finally",
+        "exception"
+      ],
+      "content": "Kết quả in ra màn hình khi thực thi đoạn mã sau là gì?\n```java\nSystem.out.print(\"Begin \");\ntry {\n    int i = 5/0;\n    System.out.print(\"Try \");\n} finally {\n    System.out.print(\"Finally \");\n}\nSystem.out.print(\"End \");\n```",
+      "options": [
+        "Begin End",
+        "Begin Finally End",
+        "Begin Try Finally End",
+        "Begin Finally + thông báo kết thúc chương trình"
+      ],
+      "answer": 3,
+      "solution": "5/0 ném ArithmeticException, không có catch nên finally vẫn chạy rồi ngoại lệ lan ra ngoài làm chương trình kết thúc bất thường.",
+      "hint": "Không có catch thì ngoại lệ vẫn lan ra sau khi finally chạy.",
+      "analysis": "Try dừng tại 5/0, finally in 'Finally ', sau đó ArithmeticException không được bắt nên JVM in stack trace và kết thúc chương trình. 'End ' không được in.",
+      "reasoning": "Begin → Finally → thông báo lỗi kết thúc chương trình.",
+      "explanations": {
+        "A": "Sai: finally vẫn chạy và End không được in.",
+        "B": "Sai: thiếu thông báo ngoại lệ và End không được in.",
+        "C": "Sai: 'Try ' không được in.",
+        "D": "Đúng: Begin Finally rồi ngoại lệ làm chương trình dừng."
+      }
+    },
+    {
+      "id": "oop-20221-q11",
+      "type": "TF",
+      "difficulty": 3,
+      "topic": "OOP-08-DaHinh",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 5",
+      "tags": [
+        "overload",
+        "duplicate-method"
+      ],
+      "content": "Đoạn mã sau bị lỗi biên dịch ở những dòng nào?\n```java\n1.  class A {\n2.      public int check(double a) {\n3.          return (int) a;\n4.      }\n5.      public double check(double a) {\n6.          return a;\n7.      }\n8.  }\n9.  class B {\n10.     private int check(double a, int b) {\n11.         return (int) a + b;\n12.     }\n13.     private double check(double a, int b) {\n14.         return a + b;\n15.     }\n16. }\n```\nChọn các phát biểu đúng.",
+      "statements": [
+        {
+          "text": "Dòng 2 gây lỗi biên dịch.",
+          "answer": false,
+          "explanation": "Dòng 2 là khai báo đầu tiên, hợp lệ; lỗi trùng phương thức được báo ở dòng 5."
+        },
+        {
+          "text": "Dòng 5 gây lỗi biên dịch.",
+          "answer": true,
+          "explanation": "Trùng chữ ký check(double) với dòng 2, chỉ khác kiểu trả về nên lỗi."
+        },
+        {
+          "text": "Dòng 10 gây lỗi biên dịch.",
+          "answer": false,
+          "explanation": "Dòng 10 là khai báo đầu tiên của check(double,int), hợp lệ."
+        },
+        {
+          "text": "Dòng 13 gây lỗi biên dịch.",
+          "answer": true,
+          "explanation": "Trùng chữ ký check(double,int) với dòng 10, chỉ khác kiểu trả về nên lỗi."
+        }
+      ],
+      "solution": "Dòng 5 và 13 lỗi vì trùng chữ ký với phương thức đã khai báo trước đó, chỉ khác kiểu trả về.",
+      "hint": "Java không cho hai phương thức cùng tên, cùng tham số mà chỉ khác kiểu trả về.",
+      "analysis": "Chữ ký phương thức gồm tên và danh sách tham số, không gồm kiểu trả về. Vì vậy check(double) ở dòng 5 và check(double,int) ở dòng 13 là trùng lặp.",
+      "reasoning": "Dòng 2, 10 là khai báo đầu tiên nên không lỗi; dòng 5, 13 là khai báo trùng nên lỗi."
+    },
+    {
+      "id": "oop-20221-q12",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 6",
+      "tags": [
+        "override"
+      ],
+      "content": "Chọn các phát biểu đúng về kỹ thuật ghi đè (overriding).",
+      "statements": [
+        {
+          "text": "Phương thức lớp con hoàn toàn giống về chữ ký với phương thức kế thừa ở lớp cha.",
+          "answer": true,
+          "explanation": "Đúng: override cần cùng tên và cùng danh sách tham số."
+        },
+        {
+          "text": "Phương thức lớp con KHÔNG bắt buộc có cùng kiểu trả về với phương thức lớp cha.",
+          "answer": false,
+          "explanation": "Sai: kiểu trả về phải giống hoặc covariant (kiểu con)."
+        },
+        {
+          "text": "Chỉ định truy cập ở lớp con KHÔNG được giới hạn chặt hơn chỉ định truy cập của lớp cha.",
+          "answer": true,
+          "explanation": "Đúng: không được thu hẹp phạm vi truy cập."
+        },
+        {
+          "text": "Phương thức lớp con KHÔNG được ném ra kiểu ngoại lệ mới/rộng hơn so với lớp cha.",
+          "answer": true,
+          "explanation": "Đúng: không được ném checked exception mới hoặc rộng hơn."
+        }
+      ],
+      "solution": "Các phát biểu 1, 3, 4 đúng; phát biểu 2 sai vì kiểu trả về phải tương thích.",
+      "hint": "Bốn ràng buộc override: chữ ký, kiểu trả về, access, ngoại lệ.",
+      "analysis": "Override yêu cầu cùng chữ ký; kiểu trả về giống hoặc covariant; không thu hẹp access; không mở rộng checked exception.",
+      "reasoning": "1 đúng, 2 sai, 3 đúng, 4 đúng."
+    },
+    {
+      "id": "oop-20221-q13",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-08-DaHinh",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 6",
+      "tags": [
+        "overload",
+        "method-resolution"
+      ],
+      "content": "Kết quả thực thi chương trình sau là gì?\n```java\npublic class Test {\n    public static void p(String s) { System.out.print(s + \" \"); }\n    public static void f(int i) { p(\"int\"); }\n    public static void f(short h) { p(\"short\"); }\n    public static void f(char c) { p(\"char\"); }\n    public static void f(long l) { p(\"long\"); }\n    public static void f(double l) { p(\"double\"); }\n    public static void f(float f) { p(\"float\"); }\n    public static void main(String[] args) {\n        f(5);\n        f('c');\n        f(5.5);\n        f(7L);\n    }\n}\n```",
+      "options": [
+        "int char double long",
+        "int int float long",
+        "short char float long",
+        "Lỗi biên dịch ở một trong các lời gọi f"
+      ],
+      "answer": 0,
+      "solution": "f(5) chọn int, f('c') chọn char, f(5.5) chọn double, f(7L) chọn long.",
+      "hint": "Chọn phương thức khớp chính xác nhất trước khi xét nới rộng kiểu.",
+      "analysis": "5 là int, 'c' là char, 5.5 là double, 7L là long; mỗi kiểu đều có phiên bản f tương ứng nên khớp chính xác.",
+      "reasoning": "Kết quả lần lượt: int, char, double, long.",
+      "explanations": {
+        "A": "Đúng: mỗi lời gọi khớp đúng kiểu.",
+        "B": "Sai: 'c' khớp char và 5.5 khớp double, không phải int/float.",
+        "C": "Sai: 5 khớp int chính xác, không cần nới rộng thành short.",
+        "D": "Sai: mọi lời gọi đều có phương thức phù hợp."
+      }
+    },
+    {
+      "id": "oop-20221-q14",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 7",
+      "tags": [
+        "array",
+        "pass-by-value"
+      ],
+      "content": "Kết quả khi thực thi chương trình sau là gì?\n```java\nclass Test {\n    public static void increase1(int[] arr) {\n        for (int a : arr)\n            a += 1;\n    }\n    public static void increase2(int[] arr) {\n        for (int i = 0; i < arr.length; ++i)\n            arr[i]++;\n    }\n    public static void main(String[] args) {\n        int arr[] = {5, 6, 7};\n        increase1(arr);\n        increase2(arr);\n        for (int a : arr)\n            System.out.print(a + \" \");\n    }\n}\n```",
+      "options": [
+        "5 6 7",
+        "6 7 8",
+        "7 8 9",
+        "4 5 6"
+      ],
+      "answer": 1,
+      "solution": "increase1 chỉ tăng bản sao biến a nên không đổi mảng; increase2 tăng trực tiếp arr[i] nên mảng thành 6 7 8.",
+      "hint": "Biến lặp trong for-each là bản sao giá trị phần tử.",
+      "analysis": "for (int a : arr) sao chép giá trị từng phần tử vào a, nên a += 1 không ảnh hưởng mảng. increase2 sửa arr[i] trực tiếp.",
+      "reasoning": "Mảng ban đầu 5 6 7 → increase1 không đổi → increase2 thành 6 7 8.",
+      "explanations": {
+        "A": "Sai: increase2 có thay đổi mảng.",
+        "B": "Đúng: chỉ increase2 có hiệu lực.",
+        "C": "Sai: mỗi phần tử chỉ tăng 1.",
+        "D": "Sai: mảng tăng chứ không giảm."
+      }
+    },
+    {
+      "id": "oop-20221-q15",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-09-Generic",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 7",
+      "tags": [
+        "generics"
+      ],
+      "content": "Chọn các phát biểu đúng về lập trình tổng quát (generics) trong Java.",
+      "statements": [
+        {
+          "text": "Có thể lập trình tổng quát cho lớp.",
+          "answer": true,
+          "explanation": "Đúng: khai báo class Box<T>."
+        },
+        {
+          "text": "Có thể lập trình tổng quát cho phương thức.",
+          "answer": true,
+          "explanation": "Đúng: khai báo <T> void method(T x)."
+        },
+        {
+          "text": "Một lớp có thể khai báo số lượng kiểu dữ liệu tổng quát tùy ý.",
+          "answer": true,
+          "explanation": "Đúng: class Map<K, V, ...> với nhiều tham số kiểu."
+        },
+        {
+          "text": "Một phương thức chỉ có thể khai báo tối đa một kiểu dữ liệu tổng quát.",
+          "answer": false,
+          "explanation": "Sai: phương thức có thể có nhiều tham số kiểu, ví dụ <K, V> void f(K k, V v)."
+        }
+      ],
+      "solution": "Ba phát biểu đầu đúng; phát biểu cuối sai vì phương thức có thể có nhiều tham số kiểu.",
+      "hint": "Generics áp dụng cho cả lớp, phương thức và có thể có nhiều tham số kiểu.",
+      "analysis": "Java cho phép nhiều type parameter ở cả lớp và phương thức, và cho phép ràng buộc kiểu (bounded type).",
+      "reasoning": "1, 2, 3 đúng; 4 sai."
+    },
+    {
+      "id": "oop-20221-q16",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 7-8",
+      "tags": [
+        "casting",
+        "upcasting",
+        "downcasting"
+      ],
+      "content": "Cho Person, Employee kế thừa Person, Manager kế thừa Employee. Xét đoạn mã:\n```java\nPerson p1 = new Manager();\nEmployee e = (Employee) p1;\nPerson p2 = new Employee();\nManager m = (Manager) p2;\n```\nChọn các phát biểu đúng.",
+      "statements": [
+        {
+          "text": "Dòng 1 là upcasting.",
+          "answer": true,
+          "explanation": "Gán Manager (lớp con) cho Person (lớp cha) là upcasting."
+        },
+        {
+          "text": "Dòng 2 là downcasting.",
+          "answer": true,
+          "explanation": "Ép từ Person xuống Employee là downcasting."
+        },
+        {
+          "text": "Dòng 3 là upcasting.",
+          "answer": true,
+          "explanation": "Gán Employee cho Person là upcasting."
+        },
+        {
+          "text": "Dòng 4 là downcasting.",
+          "answer": true,
+          "explanation": "Ép từ Person xuống Manager là downcasting."
+        }
+      ],
+      "solution": "Cả bốn phát biểu đều đúng: dòng 1, 3 là upcasting; dòng 2, 4 là downcasting.",
+      "hint": "Đi lên cây kế thừa = upcasting, đi xuống = downcasting.",
+      "analysis": "Upcasting an toàn và ngầm định. Downcasting cần ép kiểu tường minh và có thể gây ClassCastException khi chạy.",
+      "reasoning": "1 lên, 2 xuống, 3 lên, 4 xuống → tất cả đúng."
+    },
+    {
+      "id": "oop-20221-q17",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 8",
+      "tags": [
+        "reference",
+        "object"
+      ],
+      "content": "Đoạn mã sau in ra gì?\n```java\npublic class A {\n    String s;\n    A a;\n    public A(String s) { this.s = s; }\n    public static void main(String[] args) {\n        A a1 = new A(\"first\");\n        A a2 = new A(\"second\");\n        a1.a = a2;\n        a2.a = a1;\n        System.out.print(a1.a.s);\n        System.out.print(a2.a.s);\n    }\n}\n```",
+      "options": [
+        "Báo lỗi",
+        "secondfirst",
+        "nullnull",
+        "firstsecond"
+      ],
+      "answer": 1,
+      "solution": "a1.a trỏ tới a2 nên a1.a.s = 'second'; a2.a trỏ tới a1 nên a2.a.s = 'first'. In ra 'secondfirst'.",
+      "hint": "Theo dõi tham chiếu sau hai phép gán a1.a = a2 và a2.a = a1.",
+      "analysis": "Sau khi gán, a1.a là a2 và a2.a là a1. Do đó lần lượt lấy s của a2 rồi s của a1.",
+      "reasoning": "a1.a.s = a2.s = 'second'; a2.a.s = a1.s = 'first' → 'secondfirst'.",
+      "explanations": {
+        "A": "Sai: các phép gán tham chiếu hợp lệ.",
+        "B": "Đúng: second rồi first.",
+        "C": "Sai: cả hai tham chiếu đều đã được gán.",
+        "D": "Sai: thứ tự bị ngược."
+      }
+    },
+    {
+      "id": "oop-20221-q18",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 9",
+      "tags": [
+        "interface",
+        "inheritance"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\ninterface P {\n    String p = \"PPPP\";\n    String methodP();\n}\ninterface Q extends P {\n    String q = \"QQQQ\";\n    String methodQ();\n}\nclass R implements P, Q {\n    public String methodP() { return q + p; }\n    public String methodQ() { return p + q; }\n}\npublic class Demo {\n    public static void main(String[] ss) {\n        R r = new R();\n        System.out.print(r.methodP());\n        System.out.print(r.methodQ());\n    }\n}\n```",
+      "options": [
+        "QQQQPPPPPPPPQQQQ",
+        "PPPPQQQQPPPPQQQQ",
+        "Báo lỗi biên dịch",
+        "QQQQPPPPQQQQPPPP"
+      ],
+      "answer": 0,
+      "solution": "methodP trả q+p = QQQQPPPP; methodQ trả p+q = PPPPQQQQ. Ghép lại thành QQQQPPPPPPPPQQQQ.",
+      "hint": "q = QQQQ, p = PPPP; chú ý thứ tự cộng chuỗi trong từng phương thức.",
+      "analysis": "R thực thi cả P và Q nên truy cập được hằng p và q. methodP = q+p, methodQ = p+q.",
+      "reasoning": "QQQQPPPP + PPPPQQQQ = QQQQPPPPPPPPQQQQ.",
+      "explanations": {
+        "A": "Đúng: ghép q+p rồi p+q.",
+        "B": "Sai: đảo thứ tự p và q.",
+        "C": "Sai: R cài đặt đủ phương thức của cả hai interface.",
+        "D": "Sai: không khớp thứ tự cộng chuỗi."
+      }
+    },
+    {
+      "id": "oop-20221-q19",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 10",
+      "tags": [
+        "exception",
+        "try-catch"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\npublic class Test {\n    public static void main(String[] ss) {\n        String[] s = {\"abc\", \"123\", null};\n        for (int i = 0; i < s.length; i++) {\n            try {\n                int a = s[i].length();\n                try {\n                    a = Integer.parseInt(s[i]);\n                } catch (NumberFormatException ex) {\n                    System.out.print(\"NumberFormatException \");\n                }\n            } catch (NullPointerException ex) {\n                System.out.print(\"NullPointerException \");\n            }\n        }\n    }\n}\n```",
+      "options": [
+        "NullPointerException NumberFormatException",
+        "abc 123 null",
+        "NumberFormatException NullPointerException",
+        "abc 123"
+      ],
+      "answer": 2,
+      "solution": "Phần tử 'abc' gây NumberFormatException ở parseInt; phần tử null gây NullPointerException ở s[i].length(). Thứ tự là NumberFormatException rồi NullPointerException.",
+      "hint": "Xét lần lượt từng phần tử: 'abc', '123', null.",
+      "analysis": "i=0: parseInt('abc') ném NumberFormatException, bắt ở catch trong. i=1: '123' hợp lệ. i=2: s[2].length() ném NullPointerException, bắt ở catch ngoài.",
+      "reasoning": "In 'NumberFormatException ' rồi 'NullPointerException '.",
+      "explanations": {
+        "A": "Sai: thứ tự ngược.",
+        "B": "Sai: chương trình in tên ngoại lệ, không in phần tử.",
+        "C": "Đúng: NumberFormatException trước, NullPointerException sau.",
+        "D": "Sai: có ngoại lệ xảy ra."
+      }
+    },
+    {
+      "id": "oop-20221-q20",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-05-XayDungLop",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 10",
+      "tags": [
+        "static",
+        "compile-error"
+      ],
+      "content": "Kết quả thực thi đoạn chương trình sau là gì?\n```java\npublic class Test {\n    static int index = 0;\n    void increase() { index++; }\n    public static void main(String[] args) {\n        increase();\n        System.out.println(index);\n    }\n}\n```",
+      "options": [
+        "In ra 1",
+        "In ra 0",
+        "Lỗi biên dịch ở lời gọi hàm increase trong hàm main",
+        "Lỗi biên dịch ở lệnh in ra giá trị index trong hàm main"
+      ],
+      "answer": 2,
+      "solution": "increase() là phương thức instance, không thể gọi trực tiếp từ main static mà không có đối tượng.",
+      "hint": "Static context không gọi trực tiếp được instance method.",
+      "analysis": "main là static nên không có this. Muốn gọi increase() phải tạo new Test().increase().",
+      "reasoning": "Lỗi biên dịch tại lời gọi increase().",
+      "explanations": {
+        "A": "Sai: chương trình không biên dịch.",
+        "B": "Sai: cùng lý do.",
+        "C": "Đúng: gọi instance method từ static context là lỗi.",
+        "D": "Sai: index là static nên in được."
+      }
+    },
+    {
+      "id": "oop-20221-q21",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 11",
+      "tags": [
+        "pass-by-value",
+        "primitive"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\npublic class Test {\n    public static void tryPrimitives(int i, double f, char c, boolean test) {\n        i += 10;\n        c = 'z';\n        if (test) test = false;\n        else test = true;\n    }\n    public static void main(String[] args) {\n        int ii = 1;\n        double ff = 1.0;\n        char cc = 'a';\n        boolean bb = false;\n        tryPrimitives(ii, ff, cc, bb);\n        System.out.println(\"ii = \" + ii + \", ff = \" + ff + \", cc = \" + cc + \", bb = \" + bb);\n    }\n}\n```",
+      "options": [
+        "ii = 11, ff = 0.0, cc = z, bb = true",
+        "ii = 1, ff = 1.0, cc = a, bb = false",
+        "ii = 1, ff = 0, cc = z, bb = true",
+        "ii = 11, ff = 1.0, cc = a, bb = false"
+      ],
+      "answer": 1,
+      "solution": "Java truyền tham số nguyên thủy theo giá trị; thay đổi trong tryPrimitives chỉ tác động bản sao nên biến ngoài giữ nguyên.",
+      "hint": "Primitive truyền theo giá trị (copy).",
+      "analysis": "i, f, c, test bên trong là bản sao. Mọi thay đổi không lan ra main.",
+      "reasoning": "ii = 1, ff = 1.0, cc = a, bb = false.",
+      "explanations": {
+        "A": "Sai: cho rằng thay đổi ảnh hưởng bên ngoài.",
+        "B": "Đúng: giá trị gốc không đổi.",
+        "C": "Sai: ff và cc không đổi.",
+        "D": "Sai: ii không đổi."
+      }
+    },
+    {
+      "id": "oop-20221-q22",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 12",
+      "tags": [
+        "override",
+        "access-modifier",
+        "return-type"
+      ],
+      "content": "Cho lớp Person:\n```java\nclass Person {\n    protected String name;\n    private String print1() { return name; }\n    protected String print2() { return name.toUpperCase(); }\n    protected String print3() { return name.toLowerCase(); }\n}\n```\nLớp Employee:\n```java\nclass Employee extends Person {\n    private void print1() { System.out.println(name); }\n    protected void print2() { System.out.println(\"Name: \" + name.toUpperCase()); }\n    String print3() { return \"Name: \" + name.toLowerCase(); }\n}\n```\nPhương thức nào gây lỗi biên dịch?",
+      "statements": [
+        {
+          "text": "print1 gây lỗi biên dịch.",
+          "answer": false,
+          "explanation": "print1 của lớp cha là private nên không được kế thừa; print1 ở lớp con là phương thức mới, không phải override."
+        },
+        {
+          "text": "print2 gây lỗi biên dịch.",
+          "answer": true,
+          "explanation": "print2 đổi kiểu trả về từ String sang void khi ghi đè nên lỗi."
+        },
+        {
+          "text": "print3 gây lỗi biên dịch.",
+          "answer": true,
+          "explanation": "print3 thu hẹp phạm vi từ protected xuống package-private khi ghi đè nên lỗi."
+        },
+        {
+          "text": "Không phương thức nào gây lỗi biên dịch.",
+          "answer": false,
+          "explanation": "Có lỗi ở print2 và print3."
+        }
+      ],
+      "solution": "print2 và print3 lỗi; print1 không lỗi vì phương thức private của lớp cha không bị ghi đè.",
+      "hint": "Private ở lớp cha → lớp con tạo phương thức mới, không bị ràng buộc override.",
+      "analysis": "print2 vi phạm kiểu trả về; print3 vi phạm quy tắc không thu hẹp access. print1 không phải override nên hợp lệ.",
+      "reasoning": "print1 không lỗi; print2, print3 lỗi."
+    },
+    {
+      "id": "oop-20221-q23",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 12",
+      "tags": [
+        "javafx",
+        "event"
+      ],
+      "content": "Chọn các phát biểu đúng về xử lý sự kiện trong JavaFX.",
+      "statements": [
+        {
+          "text": "JavaFX hỗ trợ xử lý sự kiện chuột, bàn phím với MouseEvent và KeyEvent.",
+          "answer": true,
+          "explanation": "Đúng: đây là hai lớp sự kiện cơ bản của JavaFX."
+        },
+        {
+          "text": "JavaFX cung cấp cả handler và filter để xử lý sự kiện.",
+          "answer": true,
+          "explanation": "Đúng: EventHandler và EventFilter."
+        },
+        {
+          "text": "Một node có thể đăng ký nhiều handler/filter.",
+          "answer": true,
+          "explanation": "Đúng: có thể add nhiều handler cho cùng loại sự kiện."
+        },
+        {
+          "text": "Khi xử lý sự kiện, handler được gọi trước filter.",
+          "answer": false,
+          "explanation": "Sai: filter chạy trước trong giai đoạn capturing, handler chạy sau ở bubbling."
+        }
+      ],
+      "solution": "Ba phát biểu đầu đúng; phát biểu cuối sai vì filter chạy trước handler.",
+      "hint": "Filter (capturing) → target → handler (bubbling).",
+      "analysis": "JavaFX xử lý sự kiện theo ba giai đoạn: capturing (filter), target, bubbling (handler).",
+      "reasoning": "1, 2, 3 đúng; 4 sai."
+    },
+    {
+      "id": "oop-20221-q24",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-09-Generic",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 12",
+      "tags": [
+        "generics",
+        "wildcard"
+      ],
+      "content": "Cho hai phương thức:\n```java\npublic void print1(ArrayList<Employee> list) { }\npublic void print2(ArrayList<? extends Employee> list) { }\n```\nChọn các phát biểu đúng.",
+      "statements": [
+        {
+          "text": "Hai phương thức hoàn toàn tương đương nhau.",
+          "answer": false,
+          "explanation": "Sai: print1 cho phép thêm Employee, print2 thì không."
+        },
+        {
+          "text": "Trong print1 không thể thêm phần tử, còn print2 có thể thêm phần tử.",
+          "answer": false,
+          "explanation": "Sai: ngược lại; print1 thêm được, print2 không."
+        },
+        {
+          "text": "Trong print2 không thể thêm phần tử, còn print1 có thể thêm phần tử.",
+          "answer": true,
+          "explanation": "Đúng: ? extends Employee chỉ cho đọc, không cho ghi (trừ null)."
+        },
+        {
+          "text": "Để gọi print2, danh sách chỉ được chứa lớp con của Employee, không nhận chính Employee.",
+          "answer": false,
+          "explanation": "Sai: ? extends Employee bao gồm cả Employee."
+        }
+      ],
+      "solution": "Chỉ phát biểu 3 đúng: print2 không thêm được, print1 thêm được.",
+      "hint": "? extends T là wildcard chỉ đọc (covariant).",
+      "analysis": "ArrayList<Employee> biết chắc phần tử là Employee nên add được. ArrayList<? extends Employee> có thể thực chất là ArrayList<Manager> nên không add được.",
+      "reasoning": "1 sai, 2 sai, 3 đúng, 4 sai."
+    },
+    {
+      "id": "oop-20221-q26",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 14",
+      "tags": [
+        "constructor",
+        "inheritance"
+      ],
+      "content": "Kết quả in ra màn hình khi thực thi lớp Employee là gì?\n```java\nclass Person {\n    protected int age;\n    protected String name;\n    public Person() {\n        System.out.print(age + \" \" + name + \" \");\n    }\n    public Person(int age, String name) {\n        this.age = age;\n        this.name = name;\n    }\n}\nclass Employee extends Person {\n    public Employee() { }\n    public Employee(int age, String name) { super(age, name); }\n    public static void main(String[] args) {\n        Employee e1 = new Employee();\n        Employee e2 = new Employee(16, \"Huy\");\n        System.out.print(e2.age + \" \" + e2.name);\n    }\n}\n```",
+      "options": [
+        "16 Huy",
+        "0 null 16 Huy",
+        "Lỗi biên dịch ở hàm main",
+        "16 Huy 16 Huy"
+      ],
+      "answer": 1,
+      "solution": "new Employee() gọi ngầm Person() in '0 null '; new Employee(16,\"Huy\") gọi super(16,\"Huy\") không in; cuối cùng in '16 Huy'.",
+      "hint": "Constructor mặc định của lớp con luôn gọi super() trước.",
+      "analysis": "Employee() không gọi super tường minh nên gọi Person() → in age=0, name=null. Employee(16,\"Huy\") gọi Person(int,String) không in gì.",
+      "reasoning": "'0 null ' + '16 Huy' = '0 null 16 Huy'.",
+      "explanations": {
+        "A": "Sai: thiếu phần in của Person().",
+        "B": "Đúng: 0 null 16 Huy.",
+        "C": "Sai: chương trình hợp lệ.",
+        "D": "Sai: Person() chỉ chạy một lần cho e1."
+      }
+    },
+    {
+      "id": "oop-20221-q27",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-08-DaHinh",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 15",
+      "tags": [
+        "overload",
+        "override",
+        "method-resolution"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\nclass A {\n    String myMethod(String s) { return s + s; }\n}\nclass B extends A {\n    String myMethod(String s, double d) { return myMethod(s + d); }\n}\nclass C extends B {\n    String myMethod(String s, double d, int i) { return myMethod(s, d + i); }\n}\npublic class Test {\n    public static void main(String[] ss) {\n        C x = new C();\n        System.out.println(x.myMethod(\"CHECK\", 12.34, 56));\n    }\n}\n```",
+      "options": [
+        "CHECK68.34CHECK68.34",
+        "CHECK12.34+56CHECK12.34+56",
+        "CHECK12.34+56",
+        "CHECK68.34"
+      ],
+      "answer": 0,
+      "solution": "C.myMethod gọi B.myMethod với d+i = 68.34; B.myMethod gọi A.myMethod với s+d = 'CHECK68.34'; A nhân đôi chuỗi thành 'CHECK68.34CHECK68.34'.",
+      "hint": "Theo dõi từng lời gọi: C → B → A.",
+      "analysis": "12.34 + 56 = 68.34. Chuỗi 'CHECK' + 68.34 = 'CHECK68.34'. A.myMethod trả s+s.",
+      "reasoning": "CHECK → CHECK68.34 → CHECK68.34CHECK68.34.",
+      "explanations": {
+        "A": "Đúng: chuỗi được nhân đôi sau khi cộng số.",
+        "B": "Sai: không có phép cộng chuỗi '12.34+56'.",
+        "C": "Sai: thiếu lần nhân đôi của A.",
+        "D": "Sai: thiếu lần nhân đôi của A."
+      }
+    },
+    {
+      "id": "oop-20221-q28",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-08-DaHinh",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 16",
+      "tags": [
+        "overload",
+        "method-resolution"
+      ],
+      "content": "Đoạn mã sau in ra gì?\n```java\nclass A {}\nclass B extends A {}\nclass C extends B {}\npublic class Test {\n    static void method(A a) { System.out.println(\"Method A\"); }\n    static void method(B b) { System.out.println(\"Method B\"); }\n    static void method(Object obj) { System.out.println(\"Method C\"); }\n    public static void main(String[] ss) {\n        C c = new C();\n        method(c);\n    }\n}\n```",
+      "options": [
+        "Method C",
+        "Method B",
+        "Method A",
+        "Lỗi biên dịch"
+      ],
+      "answer": 1,
+      "solution": "C là lớp con của B nên method(B) là phương thức phù hợp nhất (gần nhất trong cây kế thừa).",
+      "hint": "Chọn phương thức có kiểu tham số gần nhất với kiểu đối số.",
+      "analysis": "C → B → A → Object. Ứng viên hợp lệ gồm B, A, Object; B là cụ thể nhất.",
+      "reasoning": "method(c) chọn method(B).",
+      "explanations": {
+        "A": "Sai: Object ở xa nhất.",
+        "B": "Đúng: B gần C nhất trong các phương thức nạp chồng.",
+        "C": "Sai: A xa hơn B.",
+        "D": "Sai: có phương thức phù hợp."
+      }
+    },
+    {
+      "id": "oop-20221-q29",
+      "type": "TF",
+      "difficulty": 2,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kì 20221, trang 16-17",
+      "tags": [
+        "interface",
+        "compile-error"
+      ],
+      "content": "Cho hai interface và lớp Person:\n```java\ninterface Printable { public void print(); }\ninterface Stringable { String stringify(); }\nclass Person implements Printable, Stringable {\n    protected String name;\n    public String stringify() { return name; }\n    public void print() { System.out.println(name); }\n    public static void main(String[] args) {\n        Printable p1 = new Printable();\n        Printable p2 = new Person();\n        String name = p2.stringify();\n    }\n}\n```\nDòng nào gây lỗi biên dịch?",
+      "statements": [
+        {
+          "text": "Dòng 1 gây lỗi biên dịch.",
+          "answer": false,
+          "explanation": "Khai báo interface Printable hợp lệ."
+        },
+        {
+          "text": "Dòng 10 gây lỗi biên dịch.",
+          "answer": true,
+          "explanation": "Không thể tạo đối tượng trực tiếp từ interface Printable."
+        },
+        {
+          "text": "Dòng 11 gây lỗi biên dịch.",
+          "answer": false,
+          "explanation": "Person implements Printable nên gán new Person() cho Printable hợp lệ."
+        },
+        {
+          "text": "Dòng 12 gây lỗi biên dịch.",
+          "answer": true,
+          "explanation": "p2 có kiểu Printable, không có phương thức stringify() nên lỗi."
+        }
+      ],
+      "solution": "Dòng 10 và 12 lỗi; dòng 1 và 11 hợp lệ.",
+      "hint": "Interface không thể new; biến kiểu interface chỉ gọi được phương thức trong interface đó.",
+      "analysis": "new Printable() sai vì Printable là interface. p2.stringify() sai vì kiểu tĩnh Printable không khai báo stringify().",
+      "reasoning": "1 không lỗi; 10 lỗi; 11 không lỗi; 12 lỗi."
+    },
+    {
+      "id": "oop-test1-q02",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 2",
+      "tags": [
+        "char",
+        "kieu-du-lieu",
+        "compile-error"
+      ],
+      "content": "Câu lệnh nào dưới đây KHÔNG sinh ra lỗi biên dịch?",
+      "options": [
+        "char my_char = 'c';",
+        "char your_char = 'int';",
+        "char what = 'Hello';",
+        "char what_char = \"L\";"
+      ],
+      "answer": 0,
+      "solution": "Ký tự char dùng nháy đơn và chỉ chứa đúng một ký tự, nên 'c' hợp lệ.",
+      "hint": "char là một ký tự đơn trong nháy đơn.",
+      "analysis": "'int' và 'Hello' chứa nhiều ký tự nên không phải char literal hợp lệ. \"L\" là String (nháy kép), không gán cho char được.",
+      "reasoning": "Chỉ 'c' là char literal đúng.",
+      "explanations": {
+        "A": "Đúng: 'c' là một ký tự, gán cho char hợp lệ.",
+        "B": "Sai: 'int' có ba ký tự, không phải char literal.",
+        "C": "Sai: 'Hello' có năm ký tự.",
+        "D": "Sai: \"L\" là String, không gán được cho char."
+      }
+    },
+    {
+      "id": "oop-test1-q03",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 3",
+      "tags": [
+        "toan-tu",
+        "code-tracing"
+      ],
+      "content": "Cho đoạn mã:\n```java\npublic class Unary {\n    public static void main(String[] args) {\n        int x = 7;\n        int y = 6 * x++;\n        System.out.println(\"y=\" + y);\n        int a = 7;\n        int b = 6 * ++a;\n        System.out.println(\"b=\" + b);\n    }\n}\n```\nKết quả nhận được khi thực thi đoạn mã này?",
+      "options": [
+        "y=48 b=48",
+        "y=42 b=48",
+        "y=48 b=42",
+        "y=42 b=42"
+      ],
+      "answer": 1,
+      "solution": "x++ dùng giá trị 7 rồi tăng, nên y = 6*7 = 42. ++a tăng a lên 8 rồi dùng, nên b = 6*8 = 48.",
+      "hint": "x++ là hậu tố, ++a là tiền tố.",
+      "analysis": "Hậu tố trả giá trị cũ; tiền tố trả giá trị sau khi tăng. y = 42, b = 48.",
+      "reasoning": "y=42, b=48.",
+      "explanations": {
+        "A": "Sai: y phải là 42.",
+        "B": "Đúng: y=42, b=48.",
+        "C": "Sai: b phải là 48.",
+        "D": "Sai: b phải là 48."
+      }
+    },
+    {
+      "id": "oop-test1-q04",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 4",
+      "tags": [
+        "kieu-du-lieu",
+        "promotion"
+      ],
+      "content": "Cho đoạn mã:\n```java\nbyte a = 7;\nshort b = 3;\nc = a * ++b;\n```\nGiả sử đoạn mã hoạt động chính xác, kiểu dữ liệu nào có thể của biến c?",
+      "options": [
+        "short, int, long, float, double",
+        "short, char, int, float, double",
+        "byte, short, int, long, float, double",
+        "int, long, float, double"
+      ],
+      "answer": 3,
+      "solution": "a * ++b được nâng lên int, nên c chỉ có thể là int hoặc kiểu rộng hơn: long, float, double.",
+      "hint": "byte và short khi tính toán nhị phân đều được nâng lên int.",
+      "analysis": "Binary numeric promotion đưa byte và short về int trước khi nhân. Kết quả int không gán được cho short/byte/char nếu không ép kiểu.",
+      "reasoning": "c ∈ {int, long, float, double}.",
+      "explanations": {
+        "A": "Sai: không thể là short vì kết quả là int.",
+        "B": "Sai: không thể là short/char.",
+        "C": "Sai: không thể là byte/short.",
+        "D": "Đúng: int và các kiểu rộng hơn."
+      }
+    },
+    {
+      "id": "oop-test1-q05",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 5",
+      "tags": [
+        "toan-tu",
+        "chia-du"
+      ],
+      "content": "Cho đoạn mã:\n```java\nint x = 9;\nint y = -2;\nSystem.out.println(\"output: \" + x % y);\n```\nKết quả nhận được khi thực thi đoạn mã này?",
+      "options": [
+        "output: -1",
+        "output: 1",
+        "output: 4.5",
+        "output: 4"
+      ],
+      "answer": 1,
+      "solution": "Trong Java, dấu của phép % theo số bị chia: 9 % -2 = 1.",
+      "hint": "Phần dư cùng dấu với số bị chia.",
+      "analysis": "9 = (-2)*(-4) + 1 nên 9 % -2 = 1; kiểu int nên không có phần thập phân.",
+      "reasoning": "Kết quả là output: 1.",
+      "explanations": {
+        "A": "Sai: dấu phần dư theo số bị chia dương.",
+        "B": "Đúng: 9 % -2 = 1.",
+        "C": "Sai: đây là phép chia lấy dư trên int.",
+        "D": "Sai: 4 là thương, không phải phần dư."
+      }
+    },
+    {
+      "id": "oop-test1-q06",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 6",
+      "tags": [
+        "char",
+        "string",
+        "code-tracing"
+      ],
+      "content": "Cho biết kết quả thực hiện của đoạn mã sau:\n```java\npublic class LastLaugh {\n    public static void main(String args[]) {\n        System.out.print(\"H\" + \"a\");\n        System.out.print('H' + 'a');\n    }\n}\n```",
+      "options": [
+        "Ha169",
+        "HaHa",
+        "169",
+        "Ha169169"
+      ],
+      "answer": 0,
+      "solution": "'H' + 'a' cộng mã Unicode 72 + 97 = 169, còn \"H\" + \"a\" là nối chuỗi \"Ha\". Kết quả \"Ha169\".",
+      "hint": "Cộng hai char cho ra int, không phải chuỗi.",
+      "analysis": "Toán tử + với hai toán hạng char thực hiện cộng số. Với String thì nối chuỗi.",
+      "reasoning": "In 'Ha' rồi '169' → 'Ha169'.",
+      "explanations": {
+        "A": "Đúng: Ha169.",
+        "B": "Sai: 'H'+'a' là số 169, không phải 'Ha'.",
+        "C": "Sai: thiếu phần 'Ha'.",
+        "D": "Sai: không lặp lại 169."
+      }
+    },
+    {
+      "id": "oop-test1-q07",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 7",
+      "tags": [
+        "string",
+        "code-tracing"
+      ],
+      "content": "Cho biết kết quả thực hiện của đoạn mã sau:\n```java\npublic class MyClass {\n    public static void main(String[] args) {\n        System.out.println(1 + 2 + \"3\");\n        System.out.println(\"1\" + 2 + 3);\n    }\n}\n```",
+      "options": [
+        "33\n123",
+        "123\n33",
+        "123\n123",
+        "33\n33"
+      ],
+      "answer": 0,
+      "solution": "1 + 2 + \"3\" tính 1+2=3 rồi nối \"3\" → \"33\". \"1\" + 2 + 3 nối chuỗi → \"123\".",
+      "hint": "Toán tử + được đánh giá từ trái sang phải.",
+      "analysis": "Khi gặp String, các phép + sau đó thành nối chuỗi. Dòng đầu cộng số trước vì String ở cuối.",
+      "reasoning": "Dòng 1 in 33, dòng 2 in 123.",
+      "explanations": {
+        "A": "Đúng: 33 rồi 123.",
+        "B": "Sai: thứ tự ngược.",
+        "C": "Sai: dòng đầu là 33.",
+        "D": "Sai: dòng hai là 123."
+      }
+    },
+    {
+      "id": "oop-test1-q11",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 11",
+      "tags": [
+        "abstraction"
+      ],
+      "content": "Chú trọng đến các tính chất quan trọng trong khi bỏ qua các chi tiết ít quan trọng được gọi là:",
+      "options": [
+        "Trừu tượng hóa",
+        "Đa hình",
+        "Đóng gói",
+        "Che giấu thông tin"
+      ],
+      "answer": 0,
+      "solution": "Trừu tượng hóa tập trung vào đặc điểm cốt lõi và bỏ qua chi tiết cài đặt.",
+      "hint": "Abstract = rút ra cái cốt lõi.",
+      "analysis": "Đa hình là nhiều hình thức; đóng gói/che giấu là bảo vệ trạng thái. Mô tả trong đề là trừu tượng hóa.",
+      "reasoning": "Đáp án là trừu tượng hóa.",
+      "explanations": {
+        "A": "Đúng: mô tả đúng trừu tượng hóa.",
+        "B": "Sai: đa hình là cùng giao diện, nhiều cách thực hiện.",
+        "C": "Sai: đóng gói là gom dữ liệu và phương thức.",
+        "D": "Sai: che giấu thông tin là ẩn chi tiết truy cập."
+      }
+    },
+    {
+      "id": "oop-test1-q12",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 12",
+      "tags": [
+        "encapsulation"
+      ],
+      "content": "\"Che đi các chi tiết cài đặt và chỉ cho thấy giao diện của mô-đun\" là đặc điểm của khái niệm nào?",
+      "options": [
+        "Trừu tượng hóa",
+        "Đa hình",
+        "Đóng gói",
+        "Tái sử dụng"
+      ],
+      "answer": 2,
+      "solution": "Đóng gói che giấu cài đặt bên trong và chỉ công bố giao diện truy cập.",
+      "hint": "Che chi tiết cài đặt sau giao diện = encapsulation.",
+      "analysis": "Trừu tượng hóa tập trung vào cái cốt lõi; đóng gói che giấu trạng thái/cài đặt và cung cấp giao diện.",
+      "reasoning": "Đáp án là đóng gói.",
+      "explanations": {
+        "A": "Sai: trừu tượng hóa nhấn mạnh lược bỏ chi tiết, không nhất thiết che cài đặt sau giao diện.",
+        "B": "Sai: đa hình là nhiều cách thực hiện.",
+        "C": "Đúng: mô tả đúng đóng gói.",
+        "D": "Sai: tái sử dụng là dùng lại mã."
+      }
+    },
+    {
+      "id": "oop-test1-q13",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-05-XayDungLop",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 13",
+      "tags": [
+        "method",
+        "syntax"
+      ],
+      "content": "Phương án nào là khai báo phương thức hợp lệ?",
+      "options": [
+        "void method1 {/*....*/}",
+        "void method2() {/*....*/}",
+        "void method3(void) {/*....*/}",
+        "method4() { /* ... */ }"
+      ],
+      "answer": 1,
+      "solution": "Khai báo phương thức cần kiểu trả về, tên, cặp ngoặc tròn và thân: void method2() { }.",
+      "hint": "Phương thức phải có kiểu trả về và cặp ().",
+      "analysis": "method1 thiếu (); method3 dùng void làm tham số (không hợp lệ); method4 thiếu kiểu trả về.",
+      "reasoning": "Chỉ method2 đúng cú pháp.",
+      "explanations": {
+        "A": "Sai: thiếu cặp ngoặc tròn sau tên.",
+        "B": "Đúng: đủ kiểu trả về, tên, tham số rỗng và thân.",
+        "C": "Sai: void không dùng làm kiểu tham số.",
+        "D": "Sai: thiếu kiểu trả về."
+      }
+    },
+    {
+      "id": "oop-test1-q14",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 14",
+      "tags": [
+        "access-modifier",
+        "package"
+      ],
+      "content": "Cho định nghĩa lớp:\n```java\npackage my.project;\npublic class MyClass {\n    int i;\n    public int j;\n    private int k;\n}\n```\nThuộc tính nào có thể truy cập từ bên ngoài package my.project?",
+      "options": [
+        "i",
+        "j",
+        "k",
+        "Không thuộc tính nào"
+      ],
+      "answer": 1,
+      "solution": "j là public nên truy cập được từ ngoài package; i là package-private, k là private.",
+      "hint": "Chỉ public mới mở ra ngoài package.",
+      "analysis": "i không có modifier → package-private. k private. j public.",
+      "reasoning": "Đáp án là j.",
+      "explanations": {
+        "A": "Sai: i chỉ truy cập trong package.",
+        "B": "Đúng: j public.",
+        "C": "Sai: k private.",
+        "D": "Sai: j truy cập được."
+      }
+    },
+    {
+      "id": "oop-test1-q15",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP Test 1, câu 15",
+      "tags": [
+        "package",
+        "import",
+        "compile-error"
+      ],
+      "content": "Đoạn mã sau có biên dịch thành công không?\n```java\nimport java.util.*;\npackage com.cnpm.hust;\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(\"Hello world\");\n    }\n}\n```",
+      "options": [
+        "Có, chương trình biên dịch bình thường",
+        "Không, vì lệnh import phải đứng sau khai báo package",
+        "Có, vì Java tự sắp xếp lại các lệnh import",
+        "Không, vì lớp Test phải nằm trong package com.cnpm.hust"
+      ],
+      "answer": 1,
+      "solution": "Trong một file Java, khai báo package phải đứng đầu (sau comment), trước các lệnh import. Đặt import trước package là lỗi cú pháp.",
+      "hint": "Thứ tự bắt buộc: package → import → class.",
+      "analysis": "JLS yêu cầu package declaration là thành phần đầu tiên của compilation unit. import đứng trước package gây lỗi biên dịch.",
+      "reasoning": "Chương trình không biên dịch được vì sai thứ tự package/import.",
+      "explanations": {
+        "A": "Sai: thứ tự package/import sai.",
+        "B": "Đúng: package phải đứng trước import.",
+        "C": "Sai: Java không tự sắp xếp lại.",
+        "D": "Sai: file đã khai báo đúng package; lỗi nằm ở thứ tự import."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1077 @@
+{
+  "schema": 2,
+  "course": "IT3080",
+  "tags": [
+    "theory"
+  ],
+  "questions": [
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-041",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 41 (lược 1 ý)",
+      "content": "Với mỗi ứng dụng sau, cho biết giao thức UDP có phù hợp để xây dựng ứng dụng đó hay không:",
+      "solution": "UDP phù hợp với dữ liệu cảm biến gửi liên tục và video thời gian thực, chấp nhận mất vài gói nhưng cần độ trễ thấp. Điều khiển từ xa và sao lưu đồng bộ cần độ tin cậy nên dùng TCP.",
+      "statements": [
+        {
+          "text": "Truyền dữ liệu từ các trạm quan trắc môi trường về trung tâm dữ liệu",
+          "answer": true
+        },
+        {
+          "text": "Điều khiển máy tính từ xa",
+          "answer": false
+        },
+        {
+          "text": "Truyền dữ liệu video trong hội nghị trực tuyến",
+          "answer": true
+        },
+        {
+          "text": "Sao lưu, đồng bộ dữ liệu",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-042",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 42 (lược 1 ý)",
+      "content": "Đánh giá từng phát biểu về giao thức UDP:",
+      "solution": "UDP là giao thức giao vận không kết nối, truyền theo datagram, không có báo nhận, không có phát lại nên không đảm bảo tin cậy.",
+      "statements": [
+        {
+          "text": "Là một giao thức thuộc tầng giao vận",
+          "answer": true
+        },
+        {
+          "text": "Truyền dữ liệu theo datagram",
+          "answer": true
+        },
+        {
+          "text": "Cung cấp các cơ chế truyền thông tin cậy",
+          "answer": false
+        },
+        {
+          "text": "Gửi liên tục các datagram mà không cần chờ báo nhận",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-045",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 45 (đáp án.txt ghi \"b, d\" nhưng d không có trong đề; đáp án đúng là b, c)",
+      "content": "Với mỗi thao tác sau, cho biết giao thức UDP phía nhận có thực hiện khi nhận được dữ liệu hay không:",
+      "solution": "UDP kiểm tra checksum và demultiplex theo cổng đích. UDP không báo nhận và không đánh số thứ tự nên không sắp xếp hay loại bỏ gói sai thứ tự.",
+      "statements": [
+        {
+          "text": "Kiểm tra lỗi trên gói tin",
+          "answer": true
+        },
+        {
+          "text": "Báo nhận thành công",
+          "answer": false
+        },
+        {
+          "text": "Loại bỏ các gói tin nhận được không theo đúng thứ tự",
+          "answer": false
+        },
+        {
+          "text": "Chuyển dữ liệu cho tiến trình tầng ứng dụng dựa vào số hiệu cổng đích",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-047",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 47 (thay phương án a để đề không mơ hồ)",
+      "content": "Trong hoạt động của giao thức UDP, phía nhận xử lý như thế nào khi gói tin nhận được bị lỗi?",
+      "solution": "UDP chỉ phát hiện lỗi bằng checksum và hủy gói tin lỗi, không sửa lỗi và không yêu cầu phát lại.",
+      "options": [
+        "Sửa lỗi bit rồi chuyển dữ liệu lên tầng ứng dụng",
+        "Hủy gói tin",
+        "Gửi lại cho phía gửi để sửa lỗi",
+        "Báo nhận không thành công để phía gửi phát lại"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-048",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 48",
+      "content": "Đánh giá từng nhận định về ưu điểm của UDP so với TCP:",
+      "solution": "UDP tiêu đề 8 byte, không thiết lập kết nối, không báo nhận nên đơn giản và nhanh. Đảm bảo thứ tự là ưu điểm của TCP.",
+      "statements": [
+        {
+          "text": "Kích thước phần tiêu đề nhỏ hơn",
+          "answer": true
+        },
+        {
+          "text": "Hoạt động đơn giản hơn",
+          "answer": true
+        },
+        {
+          "text": "Nhanh hơn",
+          "answer": true
+        },
+        {
+          "text": "Đảm bảo dữ liệu đến đích đúng thứ tự",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-049",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 49 (đáp án.txt thiếu ý c)",
+      "content": "Đánh giá từng nhận định về ưu thế của TCP so với UDP:",
+      "solution": "TCP có báo nhận, phát lại, kiểm soát luồng (không làm quá tải bên nhận) và kiểm soát tắc nghẽn. Truyền theo dòng byte không làm TCP nhanh hơn UDP.",
+      "statements": [
+        {
+          "text": "Nhanh hơn do truyền dữ liệu theo dòng byte",
+          "answer": false
+        },
+        {
+          "text": "Tin cậy hơn",
+          "answer": true
+        },
+        {
+          "text": "Không làm quá tải nút nhận",
+          "answer": true
+        },
+        {
+          "text": "Có cơ chế kiểm soát tắc nghẽn",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-050",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 50 (lược 1 ý)",
+      "content": "Hoạt động nào sau đây cho thấy TCP là giao thức truyền thông tin cậy?",
+      "solution": "Độ tin cậy dựa trên báo nhận, phát hiện lỗi và phát lại khi mất gói. Kiểm soát tắc nghẽn bảo vệ mạng chứ không đảm bảo dữ liệu đến đúng.",
+      "statements": [
+        {
+          "text": "Sử dụng ACK báo nhận dữ liệu thành công",
+          "answer": true
+        },
+        {
+          "text": "Sử dụng checksum để kiểm soát lỗi",
+          "answer": true
+        },
+        {
+          "text": "Phát lại dữ liệu khi xảy ra time-out",
+          "answer": true
+        },
+        {
+          "text": "Kiểm soát tắc nghẽn",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-051",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 51",
+      "content": "Trong giao thức TCP, đánh giá từng trường hợp có cần phát lại gói tin đã gửi hay không:",
+      "solution": "Phát lại khi hết thời gian chờ hoặc khi nhận 3 ACK trùng (fast retransmit). Gói báo nhận bị lỗi hoặc ACK ngoài cửa sổ thì bị bỏ qua.",
+      "statements": [
+        {
+          "text": "Nhận được 3 gói tin báo nhận có ACK Number giống nhau",
+          "answer": true
+        },
+        {
+          "text": "Xảy ra timeout",
+          "answer": true
+        },
+        {
+          "text": "Phát hiện lỗi trên gói tin báo nhận",
+          "answer": false
+        },
+        {
+          "text": "Giá trị ACK Number trên gói báo nhận không nằm trong cửa sổ trượt",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-052",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 52",
+      "content": "Đánh giá từng mô tả về cách giao thức TCP báo nhận thành công:",
+      "solution": "Gói báo nhận bật cờ ACK và ghi ACK Number bằng số thứ tự byte kế tiếp bên nhận mong đợi. Cờ SYN dùng khi thiết lập kết nối.",
+      "statements": [
+        {
+          "text": "Thiết lập cờ ACK trên gói tin phản hồi",
+          "answer": true
+        },
+        {
+          "text": "Thiết lập cờ SYN trên gói tin phản hồi",
+          "answer": false
+        },
+        {
+          "text": "Tính toán ACK Number trên gói phản hồi để yêu cầu dữ liệu tiếp theo",
+          "answer": true
+        },
+        {
+          "text": "Phản hồi lại nguyên gói tin đã nhận",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-053",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 53",
+      "content": "Giá trị Window size trong phần tiêu đề của gói tin TCP được sử dụng như thế nào?",
+      "solution": "Window size (receive window) cho biết dung lượng bộ đệm còn trống của bên nhận, dùng để kiểm soát luồng.",
+      "options": [
+        "Phát hiện lỗi trên gói tin",
+        "Xác định lượng dữ liệu tối đa bên gửi có thể gửi đi",
+        "Xác định lượng dữ liệu tối đa bên nhận có thể nhận",
+        "Thiết lập liên kết"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-054",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 54 (đáp án.txt ghi \"cổng 8001, không chuẩn\" là sai: đã bỏ sót việc đọc cổng đích)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Nút mạng nhận được gói tin TCP có 32 bit đầu tiên là 1000 1000 0001 0001 0000 0000 0001 1001. Nếu dịch vụ trên nút mạng này đang sử dụng số hiệu cổng ứng dụng chuẩn, hãy cho biết giao thức điều khiển dịch vụ là gì?",
+      "solution": "16 bit sau là 0000 0000 0001 1001 = 25, đó là cổng đích của dịch vụ nên giao thức là SMTP. (16 bit đầu 0x8811 = 34833 là cổng nguồn tạm thời.)",
+      "options": [
+        "HTTP",
+        "HTTPS",
+        "SMTP",
+        "FTP"
+      ],
+      "answer": 2,
+      "hint": "16 bit đầu là cổng nguồn, 16 bit tiếp theo là cổng đích."
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-055",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 55",
+      "content": "Giá trị checksum trong phần tiêu đề của gói tin TCP được sử dụng như thế nào?",
+      "solution": "Checksum chỉ phát hiện lỗi, không sửa lỗi.",
+      "options": [
+        "Phát hiện lỗi trên gói tin",
+        "Xác định lượng dữ liệu tối đa bên nhận có thể nhận",
+        "Thiết lập liên kết",
+        "Sửa lỗi trên gói tin"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-056",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 56 (lược 1 phương án)",
+      "content": "Mã phát hiện lỗi nào được sử dụng để kiểm tra lỗi trên phần tiêu đề của gói tin TCP?",
+      "solution": "TCP và UDP dùng checksum 16 bit (tổng bù một). CRC dùng ở tầng liên kết dữ liệu.",
+      "options": [
+        "Mã parity",
+        "Mã checksum 16 bit",
+        "Mã CRC 16 bit",
+        "Mã CRC 32 bit"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-057",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 57",
+      "content": "Khi nào một bên trong quá trình truyền tin điều khiển bằng TCP gửi gói tin có cờ FIN được thiết lập?",
+      "solution": "Cờ FIN báo bên gửi đã gửi hết dữ liệu và muốn đóng chiều kết nối của mình.",
+      "options": [
+        "Yêu cầu thiết lập liên kết",
+        "Đồng ý thiết lập liên kết",
+        "Báo kết thúc gửi dữ liệu",
+        "Báo kết thúc nhận dữ liệu"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-058",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 58 (đáp án.txt ghi \"b, d\" là chưa đúng vì b sai)",
+      "content": "Giả sử mỗi host A và B có một tiến trình trao đổi dữ liệu với một tiến trình trên host C, điều khiển bởi giao thức TCP. Phát biểu nào sau đây là đúng?",
+      "solution": "Mỗi kết nối TCP được định danh bởi bộ bốn (IP nguồn, cổng nguồn, IP đích, cổng đích), mỗi kết nối có socket riêng và cửa sổ riêng. A và B vẫn có thể cùng kết nối tới một cổng của C và có thể dùng cùng số cổng nguồn do khác địa chỉ IP.",
+      "options": [
+        "Host A và B không thể kết nối tới cùng một cổng trên host C",
+        "Socket trên host A và B phải sử dụng số hiệu cổng khác nhau",
+        "Nếu phát hiện tắc nghẽn trên liên kết với host A thì host C khởi động Slow Start trên cả 2 liên kết",
+        "Host C sử dụng các socket khác nhau để tạo liên kết với host A và B"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-059",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 59",
+      "content": "Giả sử trên một nút mạng, P1 và P2 là hai tiến trình dùng TCP để trao đổi dữ liệu với tiến trình P3 trên nút mạng khác. Phát biểu nào sau đây là đúng?",
+      "solution": "Mỗi kết nối TCP độc lập, có cổng, bộ đệm và cửa sổ riêng nên đóng kết nối này không ảnh hưởng kết nối kia.",
+      "options": [
+        "P1 và P2 phải sử dụng số hiệu cổng ứng dụng giống nhau",
+        "P1 và P2 không thể đồng thời gửi dữ liệu cho P3",
+        "Khi P1 ngắt liên kết, P2 vẫn trao đổi dữ liệu bình thường với P3",
+        "P1 và P2 sử dụng cửa sổ kiểm soát tắc nghẽn giống nhau"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-060",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 60 (đáp án.txt ghi \"b, d\" là chưa đúng: d báo nhận gói vừa nhận trong khi đã loại bỏ nó)",
+      "content": "Trong giao thức TCP, khi bộ đệm của phía nhận đã đầy và có thêm một gói tin đến, đánh giá từng thao tác của phía nhận:",
+      "solution": "Bộ đệm đầy nên gói mới bị loại bỏ và không được báo nhận. Bên nhận gửi lại ACK cũ với Receive Window = 0 để bên gửi dừng gửi.",
+      "statements": [
+        {
+          "text": "Xóa bộ đệm",
+          "answer": false
+        },
+        {
+          "text": "Loại bỏ gói tin",
+          "answer": true
+        },
+        {
+          "text": "Gửi lại ACK trước đó với giá trị Receive Window = 0",
+          "answer": true
+        },
+        {
+          "text": "Gửi ACK xác nhận gói tin vừa nhận được",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-061",
+      "difficulty": 3,
+      "source": "Ngân hàng trắc nghiệm, câu 61 (đáp án.txt không dứt khoát giữa 7 và 8; đáp án đúng là 8)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Giả sử TCP dùng thuật toán Go-back-N để phát lại. Phía gửi cần truyền các gói tin đánh số 0, 1, 2, 3, 4; kích thước cửa sổ gửi là 3. Nếu gói tin số 2 bị mất (chỉ mất lần gửi đầu tiên) thì tổng số gói tin phía gửi đã gửi đi là bao nhiêu sau khi kết thúc quá trình truyền?",
+      "solution": "Gửi 0, 1, 2 (gói 2 mất); nhận ACK 0 gửi 3, nhận ACK 1 gửi 4: đã gửi 5 gói. Hết thời gian chờ gói 2, gửi lại 2, 3, 4: thêm 3 gói. Tổng 8.",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 3,
+      "hint": "Khi gói 2 mất, các gói 3 và 4 đến sau bị bỏ (không đúng thứ tự) và phải gửi lại."
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-063",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 63",
+      "content": "Quá trình điều khiển tắc nghẽn trong giao thức TCP KHÔNG thực hiện thao tác nào?",
+      "solution": "Khi vượt ngưỡng, TCP chuyển sang giai đoạn tránh tắc nghẽn và tăng cửa sổ tuyến tính (1 MSS mỗi RTT), không giữ nguyên.",
+      "options": [
+        "Giảm kích thước cửa sổ kiểm soát tắc nghẽn khi có timeout",
+        "Khởi tạo cửa sổ kiểm soát tắc nghẽn là 1 MSS",
+        "Giữ nguyên kích thước cửa sổ kiểm soát tắc nghẽn khi vượt qua ngưỡng của giai đoạn Slow Start",
+        "Giảm giá trị ngưỡng của giai đoạn Slow Start khi có timeout"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-064",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 64",
+      "content": "Đánh giá từng phát biểu về điều khiển tắc nghẽn của TCP (Đúng hay Sai):",
+      "solution": "Tránh tắc nghẽn tăng tuyến tính chứ không giữ nguyên. Khi time-out, TCP đặt ngưỡng bằng nửa cwnd và quay lại Slow Start với cwnd = 1 MSS.",
+      "statements": [
+        {
+          "text": "Gửi thành công trong giai đoạn Slow Start thì kích thước cửa sổ tăng gấp đôi sau mỗi RTT",
+          "answer": true
+        },
+        {
+          "text": "Không tăng kích thước cửa sổ trong giai đoạn tránh tắc nghẽn",
+          "answer": false
+        },
+        {
+          "text": "Khi có time-out, bắt đầu lại ở giai đoạn tránh tắc nghẽn",
+          "answer": false
+        },
+        {
+          "text": "Khi bắt đầu Slow Start, kích thước cửa sổ là 1 MSS",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-068",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 68 (đáp án.txt ghi thêm ý c; lược ý c)",
+      "content": "Tiến trình đích nhận được gói tin TCP có Sequence Number = 5600, dữ liệu 1400 byte. Nếu phát hiện lỗi trên gói tin qua trường checksum, đánh giá từng thao tác xử lý:",
+      "solution": "Checksum chỉ phát hiện lỗi. Gói lỗi bị hủy, các gói đã nhận đúng không bị ảnh hưởng, dữ liệu lỗi không được chuyển lên tầng ứng dụng.",
+      "statements": [
+        {
+          "text": "Sửa lỗi bit tìm thấy",
+          "answer": false
+        },
+        {
+          "text": "Hủy gói tin bị lỗi",
+          "answer": true
+        },
+        {
+          "text": "Hủy tất cả các gói tin đã nhận trước đó",
+          "answer": false
+        },
+        {
+          "text": "Tách phần dữ liệu và chuyển cho tầng ứng dụng",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-069",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 69",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Tiến trình nguồn không nhận được báo nhận khi đã hết thời gian time-out. Giá trị cửa sổ kiểm soát tắc nghẽn là 5600 byte và 1 MSS = 1400 byte. Tiến trình này gửi đi liên tiếp tối đa bao nhiêu byte?",
+      "solution": "Khi time-out, cwnd được đặt lại bằng 1 MSS = 1400 byte và TCP vào lại giai đoạn Slow Start.",
+      "options": [
+        "0",
+        "1400",
+        "4200",
+        "5600"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-070",
+      "difficulty": 3,
+      "source": "Ngân hàng trắc nghiệm, câu 70 (dựa trên quy ước môn học: sau 3 ACK trùng, cwnd còn một nửa)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Tiến trình nguồn đang dùng cửa sổ kiểm soát tắc nghẽn 8400 byte thì nhận được 3 gói tin báo nhận có ACK giống nhau (trường Receive Window là 65000). Giả sử MSS = 1400 byte. Tiến trình nguồn có thể gửi liên tiếp tối đa bao nhiêu byte?",
+      "solution": "Sau 3 ACK trùng (fast retransmit/fast recovery), cwnd = 8400 / 2 = 4200 byte, nhỏ hơn rwnd = 65000 nên gửi tối đa 4200 byte. Không phải 1 MSS vì không xảy ra time-out.",
+      "options": [
+        "1400 byte",
+        "65000 byte",
+        "4200 byte",
+        "2800 byte"
+      ],
+      "answer": 2,
+      "hint": "Lượng gửi bị giới hạn bởi min(cwnd, rwnd). Sau 3 ACK trùng, cwnd giảm một nửa."
+    },
+    {
+      "type": "TF",
+      "topic": "NET-03-TangGiaoVan",
+      "id": "mmt-nh-071",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 71",
+      "content": "Khi xảy ra time-out trong giao thức TCP, đánh giá từng thao tác của phía gửi:",
+      "solution": "Time-out làm đặt lại cwnd và phát lại dữ liệu chưa được báo nhận. Cửa sổ nhận do phía nhận quyết định, kết nối không bị đóng.",
+      "statements": [
+        {
+          "text": "Tính toán lại giá trị cửa sổ kiểm soát tắc nghẽn",
+          "answer": true
+        },
+        {
+          "text": "Tính toán lại giá trị cửa sổ kiểm soát luồng của phía nhận",
+          "answer": false
+        },
+        {
+          "text": "Phát lại dữ liệu đã gửi mà chưa nhận được ACK",
+          "answer": true
+        },
+        {
+          "text": "Đóng liên kết hiện tại và thiết lập liên kết mới",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-073",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 73 (đáp án.txt bỏ sót ý a và ghi mạng .112, đề ghi .128)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Xét địa chỉ IP 116.12.34.113 /28. Đánh giá từng phát biểu:",
+      "solution": "116 thuộc dải 1-126 nên là lớp A. Mặt nạ /28 để lại 4 bit máy trạm, 113 AND 240 = 112 nên mạng là 116.12.34.112/28 (dải 112-127), địa chỉ này không phải địa chỉ mạng (112) hay quảng bá (127) nên gán được.",
+      "statements": [
+        {
+          "text": "Là một địa chỉ phân lớp A",
+          "answer": true
+        },
+        {
+          "text": "Phần địa chỉ máy trạm (Host ID) có 28 bit",
+          "answer": false
+        },
+        {
+          "text": "Có thể gán cho một nút mạng",
+          "answer": true
+        },
+        {
+          "text": "Nằm trong mạng có địa chỉ 116.12.34.128 /28",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-074a",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 74 (phần 1; lược phương án 19)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Dùng mặt nạ 255.255.252.0 để chia mạng 160.12.64.0 /19 thành các mạng con. Số mạng con thành lập được là bao nhiêu?",
+      "solution": "255.255.252.0 là /22. Mượn thêm 22 - 19 = 3 bit nên có 2^3 = 8 mạng con.",
+      "options": [
+        "22",
+        "3",
+        "8",
+        "6"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-074b",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 74 (phần 2; lược phương án 3)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Dùng mặt nạ 255.255.252.0 để chia mạng 160.12.64.0 /19 thành các mạng con. Mỗi mạng con có thể cấp phát tối đa bao nhiêu địa chỉ máy trạm?",
+      "solution": "/22 còn 32 - 22 = 10 bit máy trạm: 2^10 - 2 = 1022 (trừ địa chỉ mạng và địa chỉ quảng bá).",
+      "options": [
+        "8",
+        "22",
+        "1022",
+        "1024"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-074c",
+      "difficulty": 3,
+      "source": "Ngân hàng trắc nghiệm, câu 74 (phần 3; lược 1 ý)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Chia mạng 160.12.64.0 /19 bằng mặt nạ 255.255.252.0. Với mỗi địa chỉ sau, cho biết nó có phải là một địa chỉ mạng con hợp lệ hay không:",
+      "solution": "Các mạng con /22 trong 160.12.64.0/19 có octet thứ ba là bội của 4 trong dải 64-92: 64, 68, 72, 76, 80, 84, 88, 92. Vì vậy 70 và 74 không phải địa chỉ mạng con.",
+      "statements": [
+        {
+          "text": "160.12.68.0 /22",
+          "answer": true
+        },
+        {
+          "text": "160.12.70.0 /22",
+          "answer": false
+        },
+        {
+          "text": "160.12.74.0 /22",
+          "answer": false
+        },
+        {
+          "text": "160.12.76.0 /22",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-075",
+      "difficulty": 3,
+      "source": "Ngân hàng trắc nghiệm, câu 75 (lược 2 ý)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Với mỗi địa chỉ sau, cho biết nó có thuộc mạng 172.16.96.0 /20 hay không:",
+      "solution": "Mạng /20 có octet thứ ba chia theo bội của 16: 100 và 110 thuộc 96-111, còn 120 thuộc mạng 112.0/20. 172.16.130.1 /21 thuộc mạng 172.16.128.0/21.",
+      "statements": [
+        {
+          "text": "172.16.100.1 /20",
+          "answer": true
+        },
+        {
+          "text": "172.16.110.1 /20",
+          "answer": true
+        },
+        {
+          "text": "172.16.120.1 /20",
+          "answer": false
+        },
+        {
+          "text": "172.16.130.1 /21",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-076",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 76 (lược 2 ý; đáp án.txt ghi a, b, c)",
+      "content": "Với mỗi địa chỉ sau, cho biết nó có KHÔNG được dùng trên mạng Internet hay không:",
+      "solution": "127.0.0.0/8 là loopback, 169.254.0.0/16 là địa chỉ link-local tự cấu hình, 192.168.0.0/16 là dải riêng. Dải riêng 172.16.0.0-172.31.255.255 nên 172.12.x.x là địa chỉ công cộng.",
+      "statements": [
+        {
+          "text": "127.0.0.1 /8",
+          "answer": true
+        },
+        {
+          "text": "169.254.1.1 /16",
+          "answer": true
+        },
+        {
+          "text": "192.168.1.1 /24",
+          "answer": true
+        },
+        {
+          "text": "172.12.101.57 /16",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-077",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 77 (lược 1 phương án)",
+      "content": "Địa chỉ 148.37.21.104 thuộc phân lớp nào?",
+      "solution": "Octet đầu 148 thuộc dải 128-191 nên là lớp B.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-078",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 78 (lược 2 phương án)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Địa chỉ IP nào sau đây gán được cho một nút mạng?",
+      "solution": "230.x là địa chỉ multicast (lớp D). 192.168.1.0/24 và 10.64.0.0/12 có phần máy trạm toàn bit 0 nên là địa chỉ mạng. 172.16.3.255/21: 3 = 00000011 nên phần máy trạm gồm 3 bit cuối (011) cùng octet cuối 255, không toàn bit 1 nên gán được.",
+      "options": [
+        "230.146.21.45 /28",
+        "192.168.1.0 /24",
+        "10.64.0.0 /12",
+        "172.16.3.255 /21"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-079",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 79 (lược 1 phương án)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Sử dụng mặt nạ nào sau đây để chia mạng 10.96.0.0 /10 thành 8 mạng con?",
+      "solution": "8 = 2^3 nên mượn thêm 3 bit: /10 + 3 = /13, tương ứng 255.248.0.0.",
+      "options": [
+        "255.0.0.0",
+        "255.224.0.0",
+        "255.248.0.0",
+        "255.252.0.0"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-080",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 80 (lược 2 phương án)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Một mạng có địa chỉ phần mạng dài 23 bit. Nếu chia thành 4 mạng con thì số địa chỉ IP tối đa mỗi mạng con có thể gán cho máy trạm là bao nhiêu?",
+      "solution": "Chia 4 mạng con mượn 2 bit nên phần mạng là 25 bit, còn 7 bit máy trạm: 2^7 - 2 = 126.",
+      "options": [
+        "254",
+        "128",
+        "126",
+        "30"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-081",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 81",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Có bao nhiêu địa chỉ có thể sử dụng để gán cho các nút mạng trong mạng 204.16.156.32 /27?",
+      "solution": "/27 còn 5 bit máy trạm: 2^5 - 2 = 30.",
+      "options": [
+        "32",
+        "30",
+        "27",
+        "5"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-082",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 82",
+      "content": "Địa chỉ IP nào sau đây là một địa chỉ multicast?",
+      "solution": "Địa chỉ multicast thuộc lớp D, dải 224.0.0.0-239.255.255.255.",
+      "options": [
+        "127.0.0.1",
+        "192.168.1.1",
+        "8.8.8.8",
+        "224.0.0.25"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-083",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 83",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Gói tin IP có địa chỉ đích 67.125.90.13 sẽ được router chuyển tiếp tới mạng nào?",
+      "solution": "67.125.64.0/19 bao 64-95 và 67.125.0.0/17 bao 0-127 đều chứa 90, nhưng /19 có tiền tố dài hơn nên được chọn (longest prefix match).",
+      "options": [
+        "67.125.64.0 /19",
+        "67.125.0.0 /17",
+        "67.125.96.0 /19",
+        "67.125.128.0 /17"
+      ],
+      "answer": 0,
+      "hint": "Router chọn tuyến khớp tiền tố dài nhất."
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-084",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 84",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Mặt nạ mạng nào sau đây có thể chia mạng 172.16.64.0 /18 thành 16 mạng con?",
+      "solution": "16 = 2^4 nên mượn thêm 4 bit: /18 + 4 = /22 = 255.255.252.0.",
+      "options": [
+        "255.255.0.0",
+        "255.255.192.0",
+        "255.255.252.0",
+        "255.255.255.0"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-085",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 85",
+      "content": "Ý nghĩa của trường TTL (Time-to-live) trong tiêu đề gói tin IP là gì?",
+      "solution": "Mỗi router giảm TTL đi 1; khi TTL về 0 gói tin bị hủy, tránh lặp vô hạn.",
+      "options": [
+        "Gốc thời gian để đồng bộ giữa hai bên",
+        "Thời điểm gói tin được gửi đi",
+        "Số chặng tối đa gói tin có thể được chuyển tiếp qua",
+        "Số chặng mà gói tin đã đi qua trước khi tới đích"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-086",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 86 (lược 2 ý)",
+      "content": "Với mỗi thao tác sau, cho biết giao thức IP phía gửi có thực hiện hay không:",
+      "solution": "IP là giao thức không kết nối, không báo nhận nên không cần thiết lập liên kết và không chờ báo nhận.",
+      "statements": [
+        {
+          "text": "Đặt dữ liệu nhận từ tầng giao vận vào gói tin và thêm thông tin điều khiển",
+          "answer": true
+        },
+        {
+          "text": "Thiết lập liên kết với phía nhận trước khi truyền đi",
+          "answer": false
+        },
+        {
+          "text": "Chuyển gói tin cho tầng liên kết dữ liệu xử lý",
+          "answer": true
+        },
+        {
+          "text": "Chờ báo nhận trước khi gửi gói tin tiếp theo",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-087",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 87",
+      "content": "Với mỗi quá trình sau, cho biết giao thức IP có thực hiện tại phía nhận hay không:",
+      "solution": "IP kiểm tra checksum phần tiêu đề, hợp mảnh, và dùng trường Protocol để xác định giao thức tầng trên. IP không có báo nhận.",
+      "statements": [
+        {
+          "text": "Phát ACK báo nhận thành công",
+          "answer": false
+        },
+        {
+          "text": "Kiểm tra checksum để phát hiện lỗi",
+          "answer": true
+        },
+        {
+          "text": "Hợp mảnh các gói tin nếu cần",
+          "answer": true
+        },
+        {
+          "text": "Xác định giao thức tầng trên nào sẽ xử lý tiếp dữ liệu",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-088",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 88 (đáp án.txt ghi \"a, b\" là chưa đúng vì IP có kiểm tra lỗi header)",
+      "content": "Với mỗi thao tác sau, cho biết giao thức IP có thực hiện tại phía nhận hay không:",
+      "solution": "IP phát hiện lỗi bằng checksum tiêu đề và hủy gói có TTL = 0. IP không sửa lỗi và không báo nhận; các chức năng đó thuộc tầng trên.",
+      "statements": [
+        {
+          "text": "Kiểm tra lỗi trên gói tin",
+          "answer": true
+        },
+        {
+          "text": "Sửa lỗi nếu có lỗi",
+          "answer": false
+        },
+        {
+          "text": "Phát báo nhận cho nút gửi",
+          "answer": false
+        },
+        {
+          "text": "Hủy gói tin nếu TTL = 0",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-089",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 89",
+      "content": "Nếu không tìm được cổng để chuyển tiếp gói tin IP đi, router xử lý như thế nào?",
+      "solution": "Router không quảng bá gói IP; nó hủy gói và gửi thông báo lỗi ICMP (Destination Unreachable) cho nguồn.",
+      "options": [
+        "Gửi gói tin ra tất cả các cổng",
+        "Thực hiện quá trình định tuyến để tìm đường đi cho gói tin này",
+        "Hủy gói tin và báo lỗi cho nút nguồn",
+        "Gửi lại gói tin cho nút nguồn"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-091",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 91",
+      "content": "Với mỗi thao tác sau, cho biết router có thực hiện khi chuyển tiếp (forwarding) một gói tin IP hay không:",
+      "solution": "Router chuyển tiếp không kết nối, tra bảng và giảm TTL. Nó không quảng bá, không tự thêm địa chỉ đích vào bảng (bảng do giao thức định tuyến xây dựng).",
+      "statements": [
+        {
+          "text": "Thiết lập liên kết với nút kế tiếp",
+          "answer": false
+        },
+        {
+          "text": "Quảng bá gói tin nếu không tìm thấy lối ra",
+          "answer": false
+        },
+        {
+          "text": "Giảm giá trị TTL của gói tin",
+          "answer": true
+        },
+        {
+          "text": "Bổ sung địa chỉ đích vào bảng chuyển tiếp nếu chưa biết",
+          "answer": false
+        }
+      ]
+    },
+    {
+      "type": "TF",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-092",
+      "difficulty": 2,
+      "source": "Ngân hàng trắc nghiệm, câu 92 (lược 1 ý)",
+      "content": "Trong hoạt động chuyển tiếp gói tin IP trên router, đánh giá từng lý do có khiến gói tin bị loại bỏ hay không:",
+      "solution": "Gói bị bỏ khi lỗi checksum, tràn hàng đợi, hoặc TTL giảm về 0 (từ 1 sau khi trừ). Phân mảnh là cách xử lý gói lớn, không phải lý do loại bỏ.",
+      "statements": [
+        {
+          "text": "Phát hiện lỗi thông qua trường checksum",
+          "answer": true
+        },
+        {
+          "text": "Gói tin bị phân mảnh",
+          "answer": false
+        },
+        {
+          "text": "Hàng đợi trên router bị đầy",
+          "answer": true
+        },
+        {
+          "text": "Giá trị TTL = 1",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-093",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 93",
+      "content": "Cơ chế nào được sử dụng để chuyển đổi địa chỉ IP khi chuyển tiếp gói tin IP giữa mạng cục bộ và mạng công cộng?",
+      "solution": "NAT chuyển đổi giữa địa chỉ riêng và địa chỉ công cộng.",
+      "options": [
+        "DNS",
+        "DHCP",
+        "ARP",
+        "NAT"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-094",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 94",
+      "content": "Khi nào cần phân mảnh gói tin IP trong quá trình truyền?",
+      "solution": "Phân mảnh được thực hiện khi gói IP lớn hơn MTU của liên kết sắp chuyển ra.",
+      "options": [
+        "Có tắc nghẽn xảy ra trên đường truyền",
+        "Kích thước gói tin lớn hơn MTU của đường truyền",
+        "Kích thước gói tin lớn hơn kích thước còn trống trên bộ đệm của nút nhận",
+        "Phát hiện lỗi trên gói tin"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-096",
+      "difficulty": 3,
+      "source": "Ngân hàng trắc nghiệm, câu 96 (lược 1 phương án)",
+      "tags": [
+        "calculation"
+      ],
+      "content": "Một gói tin IP có phần dữ liệu (payload) 1200 byte bị phân thành 3 mảnh có Fragment Offset lần lượt là 0, 69, 138. Kích thước phần dữ liệu của các mảnh lần lượt là bao nhiêu byte?",
+      "solution": "Offset 69 x 8 = 552 byte nên mảnh 1 có 552 byte; offset 138 x 8 = 1104 nên mảnh 2 có 1104 - 552 = 552 byte; mảnh 3 có 1200 - 1104 = 96 byte.",
+      "options": [
+        "400, 400, 400",
+        "552, 552, 96",
+        "96, 552, 552",
+        "50, 50, 50"
+      ],
+      "answer": 1,
+      "hint": "Fragment Offset tính theo đơn vị 8 byte."
+    },
+    {
+      "type": "MCQ",
+      "topic": "NET-04-TangMang",
+      "id": "mmt-nh-097",
+      "difficulty": 1,
+      "source": "Ngân hàng trắc nghiệm, câu 97 (lược 1 phương án)",
+      "content": "Phát biểu nào sau đây là đúng đối với gói tin IP có địa chỉ đích là 255.255.255.255?",
+      "solution": "255.255.255.255 là địa chỉ quảng bá giới hạn, được gửi tới mọi nút trong cùng miền quảng bá và không được router chuyển tiếp ra ngoài.",
+      "options": [
+        "Được sử dụng để thiết lập liên kết",
+        "Được ưu tiên đưa vào hàng đợi của router khi chờ chuyển tiếp",
+        "Được chuyển tới mọi nút trong miền quảng bá",
+        "Được chuyển ngay ra ngoài mạng Internet mà không cần chuyển đổi địa chỉ"
+      ],
+      "answer": 2
+    }
+  ]
+}
