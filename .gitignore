@@ -3,3 +3,7 @@ smartexam.db-shm
 smartexam.db-wal
 data/materials/*
 !data/materials/.gitkeep
+
+# CSDL đang chạy: mỗi người một bản, tự chép từ data/demo/smartexam.sample.db khi chưa có.
+smartexam.db
+*.db-journal

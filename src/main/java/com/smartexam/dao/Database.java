@@ -5,6 +5,8 @@ import com.smartexam.util.Password;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -186,13 +188,9 @@ public final class Database implements AutoCloseable {
 
     private void seed() throws SQLException {
         if (count("users") == 0) {
-            String password = System.getenv().getOrDefault("SMARTEXAM_ADMIN_PASSWORD", "admin123");
-            try (PreparedStatement statement = connection.prepareStatement(
-                "INSERT INTO users(username, password_hash, role) VALUES(?, ?, 'ADMIN')")) {
-                statement.setString(1, "admin");
-                statement.setString(2, Password.hash(password));
-                statement.executeUpdate();
-            }
+            // DB hoàn toàn mới: tạo sẵn 2 tài khoản demo mà README hướng dẫn đăng nhập.
+            insertUser("admin", System.getenv().getOrDefault("SMARTEXAM_ADMIN_PASSWORD", "admin123"), "ADMIN");
+            insertUser("student", System.getenv().getOrDefault("SMARTEXAM_STUDENT_PASSWORD", "student123"), "STUDENT");
         }
         if (count("courses") == 0) {
             long courseId;
@@ -233,6 +231,30 @@ public final class Database implements AutoCloseable {
                 statement.executeBatch();
             }
         }
+    }
+
+    private void insertUser(String username, String password, String role) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(
+            "INSERT INTO users(username, password_hash, role) VALUES(?, ?, ?)")) {
+            statement.setString(1, username);
+            statement.setString(2, Password.hash(password));
+            statement.setString(3, role);
+            statement.executeUpdate();
+        }
+    }
+
+    /**
+     * Nếu chưa có file CSDL đang chạy thì chép từ CSDL mẫu (nếu có).
+     * CSDL mẫu nằm trong git và không bao giờ bị app ghi vào; mỗi người chạy trên bản chép của mình.
+     *
+     * @return {@code true} nếu vừa chép từ file mẫu
+     */
+    public static boolean copySampleIfMissing(Path database, Path sample) throws IOException {
+        if (Files.exists(database) || sample == null || !Files.isRegularFile(sample)) return false;
+        Path parent = database.toAbsolutePath().getParent();
+        if (parent != null) Files.createDirectories(parent);
+        Files.copy(sample, database);
+        return true;
     }
 
     private long count(String table) throws SQLException {

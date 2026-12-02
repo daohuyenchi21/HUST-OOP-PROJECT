@@ -14,7 +14,6 @@ import com.smartexam.model.MultipleChoiceQuestion;
 import com.smartexam.model.Question;
 import com.smartexam.model.TrueFalseQuestion;
 import com.smartexam.model.User;
-import com.smartexam.util.Password;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -45,7 +44,7 @@ class SmartExamFlowTest {
             report.ids().forEach(questionService::approve);
 
             UserDao users = new UserDao(database);
-            User student = users.createStudent("student", Password.hash("secret12"));
+            User student = users.findByUsername("student").orElseThrow(); // DB mới đã có sẵn tài khoản demo (B1)
             User admin = users.findByUsername("admin").orElseThrow();
             ExamService examService = new ExamService(exams, topics, users,
                 new RandomExamGenerator(questions), new TopicExamGenerator(questions),
