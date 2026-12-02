@@ -18,8 +18,8 @@ Student. Lượt làm và điểm số được lưu riêng theo từng Student.
 
 ## Yêu cầu
 
-- JDK 17 trở lên.
-- Maven 3.9 trở lên.
+- **JDK 17.** Dự án biên dịch cho Java 17. JDK mới hơn vẫn build được, nhưng **không** đổi `pom.xml` sang 21/25.
+- Maven 3.9 trở lên. `mvn -version` phải báo `Java version: 17…`; nếu báo `1.8` thì `JAVA_HOME` đang trỏ nhầm JDK 8.
 - Cổng `8080` còn trống, hoặc cấu hình cổng khác bằng `SMARTEXAM_PORT`.
 
 Kiểm tra môi trường:
@@ -28,6 +28,8 @@ Kiểm tra môi trường:
 java -version
 mvn -version
 ```
+
+> ⚠️ **Dự án dùng JDK 17.** `pom.xml` biên dịch cho Java 17 (`maven.compiler.source/target = 17`). Nếu VS Code (tiện ích *Java upgrade / App Modernization* của GitHub Copilot) hỏi **"Upgrade Java"** hoặc đề nghị nâng lên Java 21/25, hãy **bỏ qua**: tiện ích sẽ tự sửa `pom.xml` và tài liệu sang bản mới, trong khi máy của nhóm chỉ có JDK 17 nên dự án sẽ không biên dịch được. Nếu lỡ bấm, khôi phục bằng `git checkout -- pom.xml README.md docs/`.
 
 ## Build và kiểm thử
 
@@ -57,8 +59,10 @@ Các biến môi trường:
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
 | `SMARTEXAM_PORT` | `8080` | Cổng HTTP |
-| `SMARTEXAM_DB` | `smartexam.db` | Đường dẫn SQLite |
+| `SMARTEXAM_DB` | `smartexam.db` | Đường dẫn SQLite đang chạy |
+| `SMARTEXAM_SAMPLE_DB` | `data/demo/smartexam.sample.db` | DB mẫu, được chép ra khi `SMARTEXAM_DB` chưa tồn tại |
 | `SMARTEXAM_ADMIN_PASSWORD` | `admin123` | Mật khẩu Admin khi DB được tạo lần đầu |
+| `SMARTEXAM_STUDENT_PASSWORD` | `student123` | Mật khẩu `student` khi DB được tạo lần đầu |
 
 Ví dụ chạy ở cổng khác với DB riêng:
 
@@ -69,9 +73,9 @@ SMARTEXAM_PORT=9090 SMARTEXAM_DB=data/demo.db mvn exec:java
 Tài khoản mặc định:
 
 - Admin: `admin` / `admin123`.
-- Student mẫu: `student` / `student123` trong DB demo hiện tại.
+- Student mẫu: `student` / `student123`. Có sẵn trong DB mẫu, và cũng được tạo khi DB hoàn toàn mới.
 
-`SMARTEXAM_ADMIN_PASSWORD` chỉ có tác dụng khi bảng người dùng chưa có dữ liệu.
+`SMARTEXAM_ADMIN_PASSWORD` và `SMARTEXAM_STUDENT_PASSWORD` chỉ có tác dụng khi bảng người dùng chưa có dữ liệu.
 
 ## Các bước tạo và phát hành đề
 
@@ -80,7 +84,8 @@ Tài khoản mặc định:
 3. Chọn **Nhập câu hỏi**, tải file `.txt`/`.json` hoặc dán nội dung chuẩn.
 4. Kiểm tra các câu `PENDING`, sửa nội dung nếu cần và bấm **Duyệt**.
 5. Mở **Tạo đề** trên thanh điều hướng.
-6. Chọn loại đề, số câu, thời gian, chiến lược, topic và tag.
+6. Chọn **môn học** trước. Danh sách topic bên dưới chỉ hiện topic của môn đó, và mỗi đề chỉ lấy câu của một môn.
+   Sau đó chọn loại đề, số câu, thời gian, chiến lược, topic và tag. Bỏ trống topic thì hệ thống lấy các topic mặc định của môn theo loại đề.
 7. Bấm **Tạo đề**. Đề được lưu và phát hành ngay cho Student.
 8. Mở **Đề thi** để xem trước đề vừa tạo.
 
@@ -122,18 +127,33 @@ cho các thao tác không đúng quyền.
 
 ## Lưu trữ dữ liệu
 
-- `smartexam.db`: SQLite lưu tài khoản, môn học, topic, tag, câu hỏi, đáp án,
-  đề đã phát hành, lượt làm và điểm. Khi khởi động, ứng dụng tự nâng cấp DB cũ
+- `data/demo/smartexam.sample.db`: **DB mẫu**, có trong git, app không bao giờ ghi vào.
+  Khi chưa có `smartexam.db`, app tự chép file này ra. Muốn quay về dữ liệu demo:
+  dừng server, xoá `smartexam.db`, rồi chạy lại.
+- `smartexam.db`: **DB đang chạy**, nằm trong `.gitignore`, mỗi người một bản. Lưu tài khoản,
+  môn học, topic, tag, câu hỏi, đáp án, đề đã phát hành, lượt làm và điểm. Khi khởi động, ứng dụng tự nâng cấp DB cũ
   (thêm mã môn, ID/nguồn/hash của câu hỏi, topic duy nhất theo môn) mà không mất dữ liệu;
   nên sao lưu `smartexam.db` trước lần chạy đầu tiên sau khi cập nhật.
 - `data/materials/`: bản sao nguyên liệu TXT/JSON do Admin upload.
 - Session đăng nhập: lưu trong RAM của tiến trình Java, hết khi server restart
   hoặc sau 12 giờ.
-- Hạn giờ đang làm bài: lưu tạm trong `sessionStorage` của trình duyệt.
+- Hạn giờ làm bài: server lưu giờ bắt đầu của lượt làm trong bảng `attempts` (gọi `POST /api/exams/:id/start`), nên tải lại trang không làm đồng hồ chạy lại.
 
 Restart ứng dụng không làm mất SQLite hay file upload, nhưng người dùng phải
 đăng nhập lại. Khi sao lưu, nên dừng server rồi sao chép `smartexam.db` cùng
 thư mục `data/materials/`.
+
+### Cập nhật DB mẫu
+
+DB mẫu được dựng lại bằng một lệnh, chạy lại nhiều lần vẫn an toàn:
+
+```bash
+mvn -q compile exec:java -Dexec.mainClass=com.smartexam.tools.BuildSampleDb
+```
+
+Lệnh này nâng schema lên phiên bản mới nhất, chạy `data/demo/cleanup.sql`, gắn mã cho câu OOP cũ,
+nhập và duyệt các file trong `data/banks/IT3100/`, rồi thu gọn file. Muốn thêm câu hỏi vào DB mẫu,
+hãy thêm file vào `data/banks/IT3100/` (mỗi câu có `id`) rồi chạy lại lệnh, thay vì sửa trực tiếp DB.
 
 ## Cấu trúc dự án
 
@@ -146,13 +166,16 @@ src/main/java/com/smartexam/
   util/       JSON, hash mật khẩu và validation
 src/main/resources/schema.sql
 src/main/java/com/smartexam/tools/CheckBank.java   Lệnh kiểm tra ngân hàng câu hỏi
+src/main/java/com/smartexam/tools/BuildSampleDb.java  Lệnh dựng lại DB mẫu
 src/test/java/                 Unit, integration và bộ test "vàng" của giao thức nhập
 src/test/resources/bank/       File TXT/JSON mẫu đúng/sai + bank_tests.json (kết quả mong đợi)
 public/                        8 màn hình web
-tools/                         check_bank.sh/.cmd, build_oop_bank.js
+tools/                         check_bank.sh/.cmd, build_oop_bank.js, build_oop_extra_bank.js
 data/materials/                Bản sao file Admin đã upload
-data/samples/                  Dữ liệu mẫu TXT/JSON
-smartexam.db                   Database tạo tự động khi chạy
+data/samples/                  Dữ liệu mẫu TXT/JSON (80 câu OOP gốc, có id)
+data/banks/                    Ngân hàng câu theo môn (IT3080, IT3100)
+data/demo/                     DB mẫu smartexam.sample.db và cleanup.sql
+smartexam.db                   DB đang chạy, tự chép từ DB mẫu (không commit)
 ```
 
 ## API chính
@@ -161,7 +184,7 @@ smartexam.db                   Database tạo tự động khi chạy
 |---|---|---|---|
 | `POST` | `/api/login`, `/api/register`, `/api/logout` | Guest/User | Xác thực |
 | `GET` | `/api/exams` | User | Đề người dùng được thấy: Admin thấy tất cả, Student thấy đề chung và đề riêng của mình |
-| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề; `targetStudentId` (tùy chọn) giao đề riêng, bắt buộc với `strategy: WEAKNESS` |
+| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề; `courseId` chọn môn (xem bên dưới); `targetStudentId` (tùy chọn) giao đề riêng, bắt buộc với `strategy: WEAKNESS` |
 | `GET` | `/api/students` | Admin | Danh sách sinh viên, số lượt làm và topic yếu nhất |
 | `GET` | `/api/stats/:studentId` | Chủ tài khoản/Admin | Mastery theo topic và tag |
 | `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Tạo lại câu của đề chưa có lượt nộp |
@@ -175,3 +198,15 @@ smartexam.db                   Database tạo tự động khi chạy
 
 `GET /api/exams/:id` không trả đáp án. Đáp án và tutorial chỉ được trả sau khi
 Student nộp bài hoặc mở một kết quả thuộc quyền truy cập của mình.
+
+**Chọn môn khi tạo đề** (`POST /api/exams/generate`, cả `PUT /api/exams/:id/regenerate`). Mỗi đề chỉ thuộc một môn, server xác định môn theo thứ tự:
+
+1. Có `courseId` → dùng môn đó. Môn không tồn tại hoặc chưa có topic → `400 "Môn học không tồn tại hoặc chưa có topic"`.
+2. Không có `courseId` nhưng có `topicIds` → lấy môn của các topic. Topic thuộc nhiều môn khác nhau → `400`.
+3. Không có cả hai → dùng môn duy nhất trong hệ thống. Có từ hai môn trở lên → `400 "Chọn môn học cho đề"`.
+
+Gửi `topicIds` của môn khác với `courseId` cũng bị từ chối với `400`. Ví dụ:
+
+```json
+{ "courseId": 1, "count": 20, "examType": "MIDTERM", "strategy": "RANDOM", "topicIds": [], "tags": [] }
+```

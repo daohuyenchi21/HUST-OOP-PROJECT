@@ -51,7 +51,7 @@ public/                                8 màn hình web (HTML/CSS/JS)
 tools/                                 check_bank.sh/.cmd, build_oop_bank.js
 data/materials/                        Bản sao file Admin upload
 data/samples/                          Dữ liệu mẫu TXT/JSON
-smartexam.db                           SQLite (tự tạo khi chạy đầu tiên)
+smartexam.db                           SQLite đang chạy (tự chép từ data/demo/smartexam.sample.db, không commit)
 ```
 
 ---
@@ -59,7 +59,7 @@ smartexam.db                           SQLite (tự tạo khi chạy đầu tiê
 ## 4. TÍNH NĂNG CHÍNH
 
 1. **Quản lý ngân hàng câu hỏi:** Nhập file `.txt`/`.json` (TXT v2, JSON v2, ≤ 2MB), trạng thái `PENDING` → `APPROVED`/`REJECTED`, hỗ trợ khối mã lệnh (```code```), trùng nội dung bị bỏ qua, cập nhật theo ID.
-2. **Tạo đề:** Chọn loại đề, số câu, thời gian, chiến lược, topic & tag; tỷ lệ mặc định 65% MCQ / 35% Đúng/Sai.
+2. **Tạo đề:** Chọn **môn học** (mỗi đề chỉ thuộc một môn, danh sách topic lọc theo môn), rồi chọn loại đề, số câu, thời gian, chiến lược, topic & tag; tỷ lệ mặc định 65% MCQ / 35% Đúng/Sai.
 3. **Làm bài:** Đồng hồ đếm ngược, mở khóa تدريجي (Phân tích → Hint → Suy nghĩ → Lời giải), nộp bài, chấm điểm tự động.
 4. **Xem kết quả:** Xem điểm, làm lại đề từ danh sách đã nộp.
 5. **Bảo mật:** Backend trả `403` cho thao tác không đúng quyền; đáp án & tutorial chỉ trả sau khi nộp bài hoặc xem kết quả riêng.
@@ -72,7 +72,7 @@ smartexam.db                           SQLite (tự tạo khi chạy đầu tiê
 |--------|----------|-------|-----------|
 | `POST` | `/api/login`, `/api/register`, `/api/logout` | Guest/User | Xác thực |
 | `GET` | `/api/exams` | User | Danh sách đề đã phát hành |
-| `POST` | `/api/exams/generate` | Admin | Tạo & phát hành đề |
+| `POST` | `/api/exams/generate` | Admin | Tạo & phát hành đề (`courseId` chọn môn) |
 | `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Tạo lại câu của đề chưa nộp |
 | `GET` | `/api/exams/:id` | User | Lấy đề (không đáp án) |
 | `POST` | `/api/attempts` | Student | Nộp & chấm bài |
@@ -86,8 +86,8 @@ smartexam.db                           SQLite (tự tạo khi chạy đầu tiê
 
 ```bash
 # Kiểm tra môi trường
-java -version      # JDK 17+
-mvn -version       # Maven 3.9+
+java -version      # JDK 17 (dự án biên dịch cho Java 17)
+mvn -version       # Maven 3.9+, phải báo "Java version: 17..."
 
 # Build & kiểm thử
 mvn clean test
@@ -98,12 +98,15 @@ mvn exec:java
 # → Mở http://localhost:8080
 ```
 
+> ⚠️ **Dự án dùng JDK 17.** `pom.xml` biên dịch cho Java 17 (`maven.compiler.source/target = 17`). Nếu VS Code (tiện ích *Java upgrade / App Modernization* của GitHub Copilot) hỏi **"Upgrade Java"** hoặc đề nghị nâng lên Java 21/25, hãy **bỏ qua**: tiện ích sẽ tự sửa `pom.xml` và tài liệu sang bản mới, trong khi máy của nhóm chỉ có JDK 17 nên dự án sẽ không biên dịch được. Nếu lỡ bấm, khôi phục bằng `git checkout -- pom.xml README.md docs/`.
+
 **Biến môi trường:**
 
 | Biến | Mặc định | Ý nghĩa |
 |------|----------|---------|
 | `SMARTEXAM_PORT` | `8080` | Cổng HTTP |
-| `SMARTEXAM_DB` | `smartexam.db` | Đường dẫn SQLite |
+| `SMARTEXAM_DB` | `smartexam.db` | Đường dẫn SQLite đang chạy |
+| `SMARTEXAM_SAMPLE_DB` | `data/demo/smartexam.sample.db` | DB mẫu, chép ra khi chưa có DB đang chạy |
 | `SMARTEXAM_ADMIN_PASSWORD` | `admin123` | Mật khẩu Admin khi DB tạo lần đầu |
 
 **Ví dụ:** `SMARTEXAM_PORT=9090 SMARTEXAM_DB=data/demo.db mvn exec:java`
@@ -115,7 +118,7 @@ mvn exec:java
 - **`smartexam.db`**: SQLite lưu tài khoản, môn học, topic, tag, câu hỏi, đáp án, đề đã phát hành, lượt làm và điểm. Tự nâng cấp schema khi khởi động (không mất dữ liệu).
 - **`data/materials/`**: Bản sao nguyên liệu TXT/JSON do Admin upload.
 - **Session**: Lưu trong RAM tiến trình Java, hết khi restart server hoặc sau 12 giờ.
-- **Hạn giờ làm bài**: Lưu tạm trong `sessionStorage` trình duyệt.
+- **Hạn giờ làm bài**: Server lưu giờ bắt đầu của lượt làm trong bảng `attempts` và từ chối bài nộp quá hạn (cho trễ 30 giây).
 
 > **Lưu ý:** Restart không làm mất SQLite và file upload, nhưng người dùng phải đăng nhập lại. Trước khi cập nhật, nên sao lưu `smartexam.db` và `data/materials/`.
 

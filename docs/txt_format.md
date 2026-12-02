@@ -168,7 +168,7 @@ Cảnh báo (không chặn): `NEW_TAG`, `TOO_MANY_TAGS`, `DUPLICATE_CONTENT`, `R
 ## 9. Kiểm tra trước khi nhập: `check_bank`
 
 Một lệnh kiểm tra cả thư mục, chạy đúng quy trình nhập của ứng dụng nhưng trên DB tạm (hoặc bản sao
-DB), nên không bao giờ làm đổi dữ liệu thật. Chạy tại `PROJECT` (cần JDK 17+ và Maven):
+DB), nên không bao giờ làm đổi dữ liệu thật. Chạy tại `PROJECT` (cần JDK 17 và Maven 3.9+):
 
 ```bash
 tools/check_bank.sh data/samples                       # Linux/macOS/Git Bash
@@ -231,6 +231,6 @@ Các thay đổi có thể làm một file v1.1 cũ báo lỗi, hãy chạy `che
 2. Admin mở **Ngân hàng**, chọn **Nhập câu hỏi**, dùng **Kiểm tra trước** rồi **Tải lên và nhập**.
 3. Đọc báo cáo: số câu mới/cập nhật/bỏ qua, lỗi (kèm dòng) và cảnh báo.
 4. Duyệt câu `PENDING` thành `APPROVED`; chỉ câu `APPROVED` được dùng để tạo đề.
-5. Mở **Tạo đề**, chọn loại đề, số câu, thời gian, strategy, topic và tag. Đề được phát hành ngay.
+5. Mở **Tạo đề**, chọn môn học (trùng với `#COURSE`/`course` của file đã nhập), rồi chọn loại đề, số câu, thời gian, strategy, topic và tag. Đề được phát hành ngay.
 
 Bản file đã upload được giữ tại `data/materials/` để truy vết nguồn nhập.

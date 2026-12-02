@@ -16,15 +16,40 @@ Tất cả file mô tả, tổng hợp và hướng dẫn đã được gom vào
 
 ## 🚀 Chạy nhanh
 
+Cần **JDK 17** và **Maven 3.9+** (kiểm tra bằng `java -version` và `mvn -v`; `mvn -v` phải báo `Java version: 17…`). Chạy lệnh trong thư mục `HUST-OOP-PROJECT`.
+
 ```bash
 mvn clean test
 mvn exec:java
 ```
+
+> ⚠️ **Dự án dùng JDK 17.** `pom.xml` biên dịch cho Java 17 (`maven.compiler.source/target = 17`). Nếu VS Code (tiện ích *Java upgrade / App Modernization* của GitHub Copilot) hỏi **"Upgrade Java"** hoặc đề nghị nâng lên Java 21/25, hãy **bỏ qua**: tiện ích sẽ tự sửa `pom.xml` và tài liệu sang bản mới, trong khi máy của nhóm chỉ có JDK 17 nên dự án sẽ không biên dịch được. Nếu lỡ bấm, khôi phục bằng `git checkout -- pom.xml README.md docs/`.
 Mở trình duyệt tại `http://localhost:8080`.
 
 Tài khoản mặc định: `admin` / `admin123` (Admin), `student` / `student123` (Student).
 
+Lần chạy đầu tiên, app tự tạo `smartexam.db` bằng cách chép từ DB mẫu `data/demo/smartexam.sample.db`. Muốn quay về dữ liệu demo ban đầu: dừng server, xoá `smartexam.db`, rồi chạy lại.
+
 Xem chi tiết tại [`docs/README.md`](./docs/README.md).
+
+## 🗄️ Cập nhật mới: dữ liệu và CSDL (Phần B)
+
+**Trước đây:** file `smartexam.db` nằm trong git, nhưng app lại ghi vào file này mỗi lần chạy. Chỉ cần làm thử một bài là file đã thay đổi, rất dễ bị commit nhầm và xung đột giữa các thành viên.
+
+**Bây giờ** có 2 file tách biệt:
+
+| File | Có trong git? | Vai trò |
+|---|---|---|
+| `data/demo/smartexam.sample.db` | Có | **DB mẫu**: dữ liệu demo chung của nhóm. App không bao giờ ghi vào |
+| `smartexam.db` | Không (`.gitignore`) | **DB đang chạy**: mỗi người một bản, tự chép từ DB mẫu khi chưa có |
+
+Các thay đổi khác:
+- **DB mẫu đã được làm sạch:** nâng lên schema mới nhất, xoá đề rác do tài khoản sinh viên tạo, sửa đường dẫn học liệu trỏ tới file có thật.
+- **DB hoàn toàn mới** (không có file mẫu) cũng có sẵn tài khoản `student` / `student123`.
+- **Ngân hàng câu OOP:** thêm 44 câu cho các chương còn thiếu (Tổng quan, Generic, Exception, JavaFX, Biểu đồ lớp…). Giờ chương nào cũng có ít nhất 8 câu, và 124 câu OOP đều có mã `id` để sửa bằng cách nhập lại file.
+- **Dựng lại DB mẫu bằng một lệnh** `BuildSampleDb`, xem [`docs/README.md`](./docs/README.md#cập-nhật-db-mẫu).
+
+> ⚠️ **Khi `git pull` bản cập nhật này**, git sẽ xoá file `smartexam.db` trên máy bạn (vì file không còn trong git). Nếu trong đó có dữ liệu riêng muốn giữ, hãy chép ra chỗ khác **trước khi pull**, rồi chép lại sau.
 
 ## 🎯 Cập nhật mới: đề cá nhân theo phần yếu (Hướng B)
 
@@ -71,7 +96,7 @@ Bản cập nhật sửa các lỗi trong **Phần A — Mã nguồn** của bá
 ### Bước 2 — Xoá dữ liệu an toàn, đề thi đúng môn
 
 - **Xoá câu hỏi, topic hoặc môn học đang được đề thi dùng** giờ nhận `409` kèm lý do rõ ràng, ví dụ *"Câu hỏi đang nằm trong 2 đề, không thể xoá"*. Trước đây server báo lỗi 500. Dữ liệu chưa được đề nào dùng vẫn xoá bình thường.
-- **Mỗi đề chỉ thuộc một môn.** Trang *Tạo đề* có thêm ô **Môn học**, danh sách chủ đề chỉ hiện chủ đề của môn đã chọn. Trước đây đề có thể trộn câu OOP với câu Mạng máy tính.
+- **Mỗi đề chỉ thuộc một môn.** Trang *Tạo đề* có thêm ô **Môn học**, danh sách chủ đề chỉ hiện chủ đề của môn đã chọn. Cách tạo đề từng bước xem [`docs/README.md`](./docs/README.md#các-bước-tạo-và-phát-hành-đề). Trước đây đề có thể trộn câu OOP với câu Mạng máy tính.
 
 ### Bước 3 — Quy trình làm bài chặt chẽ hơn
 

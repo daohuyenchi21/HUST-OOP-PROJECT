@@ -5,7 +5,7 @@
 
 ## 1. Ràng buộc đã chốt
 
-1. **Java thuần:** không Spring Boot. JDK 17+ + `com.sun.net.httpserver.HttpServer` built-in.
+1. **Java thuần:** không Spring Boot. JDK 17 + `com.sun.net.httpserver.HttpServer` built-in.
 2. **DB:** SQLite file `smartexam.db` – 0 cài đặt, demo local.
 3. **Thời gian:** 5-6 tuần, demo `http://localhost:8080`.
 4. **AI/OCR:** không làm. Chỉ feed file chuẩn `.txt` hoặc `.json` (MCQ 4 đáp án + TF cụm 4 ý a-d).
@@ -125,8 +125,8 @@ CREATE TABLE answers(id INTEGER PRIMARY KEY AUTOINCREMENT, attempt_id INTEGER NO
   liệu câu hỏi đã chuẩn hóa.
 - Session cookie ánh xạ tới session trong RAM, TTL 12 giờ. Restart server yêu cầu
   đăng nhập lại nhưng không làm mất dữ liệu SQLite.
-- Deadline của lượt làm đang mở nằm ở `sessionStorage` trình duyệt; điểm và câu
-  trả lời chỉ được ghi DB khi nộp bài.
+- Lượt làm được tạo khi bấm bắt đầu (`POST /api/exams/:id/start`); server tính hạn chót
+  từ giờ bắt đầu. Điểm và câu trả lời chỉ được ghi DB khi nộp bài.
 - Backup local: dừng server, sao chép `smartexam.db` và `data/materials/`.
 
 ## 6. Quy chuẩn file đầu vào (TXT -> JSON -> DB)
@@ -229,7 +229,7 @@ mở khóa `Phân tích -> Hint -> Suy nghĩ + giải thích từng ý -> Lời 
 
 ## 7. Build và chạy
 
-Yêu cầu JDK 17+ và Maven 3.9+. Tại thư mục `PROJECT`:
+Yêu cầu JDK 17 (không nâng `pom.xml` lên 21/25) và Maven 3.9+. Tại thư mục `PROJECT`:
 
 ```bash
 mvn clean test
@@ -252,7 +252,7 @@ Admin mặc định là `admin/admin123`. Mật khẩu seed có thể đổi b�
 1. Admin đăng nhập và mở **Ngân hàng**.
 2. Upload/dán TXT hoặc JSON; hệ thống import câu ở trạng thái `PENDING`.
 3. Admin kiểm tra, sửa và duyệt câu thành `APPROVED`.
-4. Admin mở **Tạo đề**, chọn số câu, thời gian, loại đề, strategy, topic và tag.
+4. Admin mở **Tạo đề**, chọn môn học (mỗi đề một môn), rồi số câu, thời gian, loại đề, strategy, topic và tag.
 5. Hệ thống lấy câu đã duyệt theo tỷ lệ mặc định 65% MCQ + 35% TF, lưu đề với
    `created_by` là Admin và phát hành ngay.
 6. Đề xuất hiện trong mục **Đề thi** của Admin và mọi Student.
@@ -271,7 +271,7 @@ Admin mặc định là `admin/admin123`. Mật khẩu seed có thể đổi b�
 | GET/POST | /api/tags | all/admin | list / tạo tag |
 | PUT/DELETE | /api/questions/:id | admin | duyệt/sửa/xóa + gán tag |
 | GET | /api/exams | user | tất cả đề do Admin tạo + trạng thái làm bài cá nhân |
-| POST | /api/exams/generate {count, topicIds, tags, examType, strategy} | admin | tạo/phát hành, mặc định 65/35 |
+| POST | /api/exams/generate {count, courseId, topicIds, tags, examType, strategy} | admin | tạo/phát hành, mặc định 65/35; mỗi đề một môn |
 | PUT | /api/exams/:id/regenerate | admin sở hữu | thay câu đề chưa có lượt nộp, giữ nguyên ID |
 | GET | /api/exams/:id | user | đề đã phát hành, chưa có solution |
 | POST | /api/attempts {examId, answers[]} | student | chấm + trả tutorial 4 nấc |
