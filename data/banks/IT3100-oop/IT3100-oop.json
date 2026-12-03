@@ -9,7 +9,7 @@
     {
       "id": "oop-img-q01",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "question-img, Câu 1",
@@ -39,7 +39,7 @@
     {
       "id": "oop-img-q02",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "question-img, Câu 2",
@@ -70,7 +70,7 @@
     {
       "id": "oop-img-q03",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "question-img, Câu 3",
@@ -100,7 +100,7 @@
     {
       "id": "oop-img-q04",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "question-img, Câu 4",
@@ -130,7 +130,7 @@
     {
       "id": "oop-img-q05",
       "type": "MCQ",
-      "difficulty": 3,
+      "difficulty": 6,
       "topic": "OOP-08-DaHinh",
       "course": "IT3100",
       "source": "question-img, Câu 5",
@@ -160,7 +160,7 @@
     {
       "id": "oop-img-q06",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "question-img, Câu 6",
@@ -198,7 +198,7 @@
     {
       "id": "oop-img-q07",
       "type": "TF",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "question-img, Câu 7",
@@ -237,7 +237,7 @@
     {
       "id": "oop-img-q08",
       "type": "MCQ",
-      "difficulty": 3,
+      "difficulty": 6,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "question-img, Câu 8",
@@ -268,7 +268,7 @@
     {
       "id": "oop-img-q09",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-06-KetTapKeThua",
       "course": "IT3100",
       "source": "question-img, Câu 9",
@@ -298,7 +298,7 @@
     {
       "id": "oop-img-q10",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "question-img, Câu 10",
@@ -328,7 +328,7 @@
     {
       "id": "oop-img-q11",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "question-img, Câu 11",
@@ -357,7 +357,7 @@
     {
       "id": "oop-img-q12",
       "type": "MCQ",
-      "difficulty": 3,
+      "difficulty": 8,
       "topic": "OOP-08-DaHinh",
       "course": "IT3100",
       "source": "question-img, Câu 12",
@@ -387,7 +387,7 @@
     {
       "id": "oop-img-q13",
       "type": "TF",
-      "difficulty": 3,
+      "difficulty": 8,
       "topic": "OOP-09-Generic",
       "course": "IT3100",
       "source": "question-img, Câu 13",
@@ -426,7 +426,7 @@
     {
       "id": "oop-img-q14",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-10-Exception",
       "course": "IT3100",
       "source": "question-img, Câu 14",
@@ -456,7 +456,7 @@
     {
       "id": "oop-img-q15",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "question-img, Câu 15",
@@ -485,7 +485,7 @@
     {
       "id": "oop-img-q16",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "question-img, Câu 16",
@@ -553,7 +553,7 @@
     {
       "id": "oop-img-q18",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "question-img, Câu 18",
@@ -591,7 +591,7 @@
     {
       "id": "oop-img-q19",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "question-img, Câu 19",
@@ -621,7 +621,7 @@
     {
       "id": "oop-img-q20",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "question-img, Câu 20",
@@ -651,7 +651,7 @@
     {
       "id": "oop-img-q21",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 6,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "question-img, Câu 21",
@@ -681,7 +681,7 @@
     {
       "id": "oop-20202-q01",
       "type": "TF",
-      "difficulty": 3,
+      "difficulty": 6,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 1",
@@ -720,7 +720,7 @@
     {
       "id": "oop-20202-q02",
       "type": "TF",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 2",
@@ -759,7 +759,7 @@
     {
       "id": "oop-20202-q03",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-06-KetTapKeThua",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 3",
@@ -836,7 +836,7 @@
     {
       "id": "oop-20202-q06",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-06-KetTapKeThua",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 6",
@@ -875,7 +875,7 @@
     {
       "id": "oop-20202-q07",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 7",
@@ -915,7 +915,7 @@
     {
       "id": "oop-20202-q08",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 8",
@@ -954,7 +954,7 @@
     {
       "id": "oop-20202-q09",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 9",
@@ -993,7 +993,7 @@
     {
       "id": "oop-20202-q10",
       "type": "TF",
-      "difficulty": 3,
+      "difficulty": 6,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 10",
@@ -1033,7 +1033,7 @@
     {
       "id": "oop-20202-q11",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 11",
@@ -1073,7 +1073,7 @@
     {
       "id": "oop-20202-q12",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 12",
@@ -1103,7 +1103,7 @@
     {
       "id": "oop-20202-q13",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-08-DaHinh",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 13",
@@ -1132,7 +1132,7 @@
     {
       "id": "oop-20202-q16",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 16",
@@ -1201,7 +1201,7 @@
     {
       "id": "oop-20202-q18",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 18",
@@ -1231,7 +1231,7 @@
     {
       "id": "oop-20202-q19",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 19",
@@ -1261,7 +1261,7 @@
     {
       "id": "oop-20202-q20",
       "type": "TF",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 20",
@@ -1300,7 +1300,7 @@
     {
       "id": "oop-20202-q22",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 22",
@@ -1369,7 +1369,7 @@
     {
       "id": "oop-20202-q25",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 6,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 25",
@@ -1446,7 +1446,7 @@
     {
       "id": "oop-20202-q27",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-05-XayDungLop",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 27",
@@ -1476,7 +1476,7 @@
     {
       "id": "oop-20202-q28",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 28",
@@ -1515,7 +1515,7 @@
     {
       "id": "oop-20202-q29",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 29",
@@ -1553,7 +1553,7 @@
     {
       "id": "oop-20202-q30",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 30",
@@ -1583,7 +1583,7 @@
     {
       "id": "oop-20202-q31",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 3,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 31",
@@ -1613,7 +1613,7 @@
     {
       "id": "oop-20202-q32",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP cuối kì 20202, câu 32",
@@ -1682,7 +1682,7 @@
     {
       "id": "oop-20221-q01",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 3,
       "topic": "OOP-10-Exception",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 1",
@@ -1712,7 +1712,7 @@
     {
       "id": "oop-20221-q02",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 3,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 1",
@@ -1771,7 +1771,7 @@
     {
       "id": "oop-20221-q04",
       "type": "TF",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-10-Exception",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 2",
@@ -1809,7 +1809,7 @@
     {
       "id": "oop-20221-q05",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 2",
@@ -1849,7 +1849,7 @@
     {
       "id": "oop-20221-q06",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 6,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 3",
@@ -1889,7 +1889,7 @@
     {
       "id": "oop-20221-q07",
       "type": "TF",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 3",
@@ -1927,7 +1927,7 @@
     {
       "id": "oop-20221-q08",
       "type": "TF",
-      "difficulty": 3,
+      "difficulty": 7,
       "topic": "OOP-10-Exception",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 4",
@@ -1966,7 +1966,7 @@
     {
       "id": "oop-20221-q10",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-10-Exception",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 5",
@@ -1996,7 +1996,7 @@
     {
       "id": "oop-20221-q11",
       "type": "TF",
-      "difficulty": 3,
+      "difficulty": 6,
       "topic": "OOP-08-DaHinh",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 5",
@@ -2035,7 +2035,7 @@
     {
       "id": "oop-20221-q12",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 6",
@@ -2073,7 +2073,7 @@
     {
       "id": "oop-20221-q13",
       "type": "MCQ",
-      "difficulty": 3,
+      "difficulty": 7,
       "topic": "OOP-08-DaHinh",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 6",
@@ -2103,7 +2103,7 @@
     {
       "id": "oop-20221-q14",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 7",
@@ -2133,7 +2133,7 @@
     {
       "id": "oop-20221-q15",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-09-Generic",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 7",
@@ -2171,7 +2171,7 @@
     {
       "id": "oop-20221-q16",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 7-8",
@@ -2211,7 +2211,7 @@
     {
       "id": "oop-20221-q17",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 8",
@@ -2241,7 +2241,7 @@
     {
       "id": "oop-20221-q18",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 9",
@@ -2271,7 +2271,7 @@
     {
       "id": "oop-20221-q19",
       "type": "MCQ",
-      "difficulty": 3,
+      "difficulty": 5,
       "topic": "OOP-10-Exception",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 10",
@@ -2301,7 +2301,7 @@
     {
       "id": "oop-20221-q20",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-05-XayDungLop",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 10",
@@ -2331,7 +2331,7 @@
     {
       "id": "oop-20221-q21",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 11",
@@ -2361,7 +2361,7 @@
     {
       "id": "oop-20221-q22",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 6,
       "topic": "OOP-07-KyThuatKeThua",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 12",
@@ -2401,7 +2401,7 @@
     {
       "id": "oop-20221-q23",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-11-JavaFX",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 12",
@@ -2440,7 +2440,7 @@
     {
       "id": "oop-20221-q24",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 6,
       "topic": "OOP-09-Generic",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 12",
@@ -2479,7 +2479,7 @@
     {
       "id": "oop-20221-q26",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 4,
       "topic": "OOP-04-KhoiTaoDT",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 14",
@@ -2509,7 +2509,7 @@
     {
       "id": "oop-20221-q27",
       "type": "MCQ",
-      "difficulty": 3,
+      "difficulty": 6,
       "topic": "OOP-08-DaHinh",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 15",
@@ -2540,7 +2540,7 @@
     {
       "id": "oop-20221-q28",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-08-DaHinh",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 16",
@@ -2570,7 +2570,7 @@
     {
       "id": "oop-20221-q29",
       "type": "TF",
-      "difficulty": 2,
+      "difficulty": 5,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "OOP cuối kì 20221, trang 16-17",
@@ -2609,7 +2609,7 @@
     {
       "id": "oop-test1-q02",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 3,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP Test 1, câu 2",
@@ -2640,7 +2640,7 @@
     {
       "id": "oop-test1-q03",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 3,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP Test 1, câu 3",
@@ -2670,7 +2670,7 @@
     {
       "id": "oop-test1-q04",
       "type": "MCQ",
-      "difficulty": 3,
+      "difficulty": 6,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP Test 1, câu 4",
@@ -2700,7 +2700,7 @@
     {
       "id": "oop-test1-q05",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 3,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP Test 1, câu 5",
@@ -2730,7 +2730,7 @@
     {
       "id": "oop-test1-q06",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP Test 1, câu 6",
@@ -2761,7 +2761,7 @@
     {
       "id": "oop-test1-q07",
       "type": "MCQ",
-      "difficulty": 2,
+      "difficulty": 4,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP Test 1, câu 7",
@@ -2849,7 +2849,7 @@
     {
       "id": "oop-test1-q13",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-05-XayDungLop",
       "course": "IT3100",
       "source": "OOP Test 1, câu 13",
@@ -2879,7 +2879,7 @@
     {
       "id": "oop-test1-q14",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 2,
       "topic": "OOP-03-TruuTuongDongGoi",
       "course": "IT3100",
       "source": "OOP Test 1, câu 14",
@@ -2909,7 +2909,7 @@
     {
       "id": "oop-test1-q15",
       "type": "MCQ",
-      "difficulty": 1,
+      "difficulty": 3,
       "topic": "OOP-02-JavaUML",
       "course": "IT3100",
       "source": "OOP Test 1, câu 15",

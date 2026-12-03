@@ -26,7 +26,8 @@ học viên ôn tập không tính giờ hoặc thi tính giờ có điểm, và
 - Nhập câu hỏi từ file JSON (khuyến nghị) hoặc TXT cũ, có chế độ kiểm tra trước (không ghi DB) và báo lỗi kèm vị trí, mã lỗi.
 - Duyệt/sửa câu hỏi; chỉ câu `APPROVED` mới được dùng để tạo đề.
 - Quản lý môn học, topic, tag.
-- Tạo đề theo nhiều chiến lược (ngẫu nhiên, theo topic, theo điểm yếu) hoặc tạo hàng loạt bằng công cụ `make_exams`.
+- Tạo đề theo nhiều chiến lược: **Ngẫu nhiên**, **Theo chương** (chọn nhiều chủ đề, số câu chia đều), **Cân bằng độ khó** (rải đều chủ đề, tỷ lệ 35/50/15) hoặc **Phần yếu**; lọc theo **khoảng độ khó 1–10**. Tạo hàng loạt bằng công cụ `make_exams`.
+- Mỗi câu hỏi có **độ khó thang 1–10** (đã chấm lại toàn bộ 321 câu, xem [`docs/difficulty.md`](./docs/difficulty.md)); trang Ngân hàng hiển thị nhãn và có bộ lọc theo độ khó.
 
 **Học viên**
 - **Ôn tập:** không tính giờ, bấm **Kiểm tra** để biết đúng/sai và xem lời giải ngay từng câu.
@@ -177,7 +178,7 @@ Xem [`docs/sample-architecture-structure.md`](./docs/sample-architecture-structu
 | `POST` | `/api/register`, `/api/login`, `/api/logout` | Guest/User | Xác thực |
 | `GET` | `/api/me` | User | Thông tin người dùng hiện tại |
 | `GET` | `/api/exams`, `/api/exams/:id` | User | Danh sách đề; chi tiết đề không kèm đáp án |
-| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề |
+| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề (`strategy`: `RANDOM`, `TOPIC`, `BALANCED`, `WEAKNESS`; `topicIds`, `minDifficulty`, `maxDifficulty`) |
 | `PUT` | `/api/exams/:id/regenerate` | Admin | Tạo lại câu của đề chưa có lượt nộp |
 | `POST` | `/api/attempts/start` | Student | Bắt đầu (hoặc tiếp tục) lượt thi, trả hạn nộp |
 | `POST` | `/api/attempts` | Student | Nộp và chấm bài |
@@ -208,6 +209,7 @@ bộ test "vàng" cho giao thức nhập câu hỏi, luồng đầu-cuối, bộ
 |---|---|
 | [`docs/README.md`](./docs/README.md) | Hướng dẫn chi tiết cho người dùng và quản trị |
 | [`docs/deploy.md`](./docs/deploy.md) | Triển khai Render + Neon |
+| [`docs/difficulty.md`](./docs/difficulty.md) | Thang độ khó 1–10, cách chấm và kết quả chấm lại (kèm [`difficulty_ratings.csv`](./docs/difficulty_ratings.csv)) |
 | [`docs/plan.md`](./docs/plan.md) | Đặc tả và kiến trúc (mục 12: giai đoạn Neon, chế độ ôn tập/thi, tập làm lại) |
 | [`docs/PROJECT_SUMMARY.md`](./docs/PROJECT_SUMMARY.md) | Tổng hợp dự án |
 | [`docs/txt_format.md`](./docs/txt_format.md) | Quy chuẩn JSON v2 để nhập câu hỏi và bảng mã lỗi |

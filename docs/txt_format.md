@@ -86,7 +86,7 @@ kế thừa từ gốc.
 | `content` | **có** | Đề bài, chuỗi có thể chứa `\n` và khối code |
 | `solution` | **có** | Lời giải chính |
 | `id` | không | Khóa ổn định, xem §6. Chữ, số, `.`, `_`, `-`, tối đa 64 ký tự |
-| `difficulty` | không | `1`–`3`, mặc định `1` |
+| `difficulty` | không | `1`–`10`, mặc định `1` (xem [`difficulty.md`](difficulty.md)) |
 | `course`, `topic` | không | Override giá trị kế thừa từ gốc |
 | `tags` | không | Mảng chuỗi, gộp với `tags` của gốc |
 | `source` | không | Nguồn gốc, ví dụ file đề và số trang |
@@ -169,7 +169,7 @@ Lỗi (câu bị bỏ):
 | `MISSING_FIELD` | Thiếu `content`, `solution`, hoặc không đúng 4 `options`/`statements` |
 | `BAD_ANSWER` | `answer` ngoài 0–3, TF thiếu `answer` cho một mệnh đề, hoặc MCQ không đúng một đáp án đúng |
 | `MISSING_TOPIC` | Thiếu `topic` (ở câu và ở gốc) |
-| `BAD_DIFFICULTY`, `BAD_ID` | `difficulty` ngoài 1–3, `id` sai định dạng |
+| `BAD_DIFFICULTY`, `BAD_ID` | `difficulty` ngoài 1–10, `id` sai định dạng |
 | `DUPLICATE_OPTION`, `BAD_TAG`, `TOO_LONG` | Xem §5 |
 | `UNKNOWN_COURSE`, `AMBIGUOUS_COURSE`, `UNKNOWN_TOPIC` | Xem §7 |
 | `DUPLICATE_ID` | Xem §6 |

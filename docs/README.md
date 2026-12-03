@@ -84,7 +84,7 @@ Tài khoản mặc định:
 3. Chọn **Nhập câu hỏi**, tải file `.json` (khuyến nghị) hoặc `.txt` cũ, hoặc dán nội dung chuẩn.
 4. Kiểm tra các câu `PENDING`, sửa nội dung nếu cần và bấm **Duyệt**.
 5. Mở **Tạo đề** trên thanh điều hướng.
-6. Chọn loại đề, số câu, thời gian, chiến lược, topic và tag.
+6. Chọn loại đề, số câu, thời gian, chiến lược (Ngẫu nhiên / Theo chương / Cân bằng độ khó / Phần yếu), các chủ đề (nhiều chủ đề, có nút Chọn tất cả / Bỏ chọn hết), khoảng độ khó 1–10 và tag. "Theo chương" chia đều số câu cho các chủ đề đã chọn; "Cân bằng" bám tỷ lệ độ khó dễ/vừa/khó 35/50/15. Xem [`difficulty.md`](difficulty.md).
 7. Bấm **Tạo đề**. Đề được lưu và phát hành ngay cho Student.
 8. Mở **Đề thi** để xem trước đề vừa tạo.
 

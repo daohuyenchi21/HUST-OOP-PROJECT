@@ -408,3 +408,23 @@ Xem `docs/deploy.md` (Render + Neon, chuỗi kết nối, biến môi trường,
 4. Chế độ ôn tập/thi + `user_question_state` + API + UI.
 5. Bộ chọn blueprint, tạo và duyệt 10 đề.
 6. `MultiUserIsolationTest`, Dockerfile, hướng dẫn deploy Render + Neon.
+
+## 13. Độ khó thang 1–10 và tạo đề nâng cao
+
+13.1 **Thang độ khó.** `questions.difficulty` là số nguyên 1–10 (trước đây 1–3). Ràng buộc CHECK của DB cũ được nới tự động khi khởi
+động (SQLite: sửa `sqlite_master` kèm tăng `schema_version`, `user_version = 4`; Postgres: thay constraint `questions_difficulty_check`).
+Bộ kiểm tra nhập, trình đọc TXT (`D:`) và `CheckBank` cùng dùng thang mới. Ba nhóm: dễ 1–3, vừa 4–5, khó 6–10.
+
+13.2 **Chấm lại toàn bộ 321 câu** trong `data/banks/` theo rubric ở [`difficulty.md`](./difficulty.md); lý do từng câu trong
+[`difficulty_ratings.csv`](./difficulty_ratings.csv). Nhập lại file JSON cập nhật độ khó tại chỗ (theo `id`).
+
+13.3 **Tạo đề.** `GenerationRequest` có thêm `minDifficulty`/`maxDifficulty` (mặc định 1..10; bản ghi cũ 6 tham số vẫn dùng được).
+Chiến lược **TOPIC** chia đều số câu cho các chủ đề đã chọn bằng cách xoay vòng từng câu (chênh lệch tối đa 1 câu, giữ tỷ lệ
+65% MCQ / 35% TF). Chiến lược mới **BALANCED** dùng `BlueprintExamSelector` (rải đều chủ đề, bám tỷ lệ dễ/vừa/khó 35/50/15).
+`ExamService` kiểm tra khoảng độ khó (1..10, min <= max).
+
+13.4 **Giao diện.** Trang Ngân hàng: nhãn "Độ khó N/10" theo nhóm và bộ lọc theo khoảng. Trang Tạo đề: bốn chiến lược, ô độ khó từ/đến,
+nút Chọn tất cả / Bỏ chọn hết và bộ đếm số chủ đề đã chọn.
+
+13.5 **Kiểm thử.** `DifficultyAndTopicGenerationTest` (8 test): chia đều theo chủ đề, tỷ lệ MCQ/TF, lọc khoảng độ khó trên cả bốn chiến lược,
+đề cân bằng, từ chối khoảng sai/không đủ câu, lưu độ khó 10, và migration DB cũ trên SQLite lẫn Postgres nhúng.
