@@ -1,0 +1,596 @@
+{
+  "schema": 2,
+  "course": "IT3100",
+  "tags": [
+    "bo-sung-0412"
+  ],
+  "questions": [
+    {
+      "id": "oop-20241-q22",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-08-DaHinh",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 22",
+      "tags": [
+        "overload",
+        "method-signature"
+      ],
+      "content": "Hai phương thức sau có chồng nhau (nạp chồng, overloading) không?\n```java\nclass A {\n    public int method(int a) { return a; }\n}\nclass B {\n    public int method(int a, int b) { return a + b; }\n}\n```",
+      "options": [
+        "Có",
+        "Không",
+        "Chỉ chồng nhau nếu cùng lớp",
+        "Chỉ chồng nhau nếu cùng kiểu trả về"
+      ],
+      "answer": 1,
+      "solution": "Không. Nạp chồng chỉ xảy ra giữa các phương thức cùng tên trong cùng một lớp (hoặc được kế thừa vào cùng một lớp) và khác danh sách tham số. Ở đây method(int) thuộc lớp A còn method(int, int) thuộc lớp B, hai lớp không có quan hệ kế thừa nên chúng không nạp chồng nhau.",
+      "hint": "Nạp chồng cần các phương thức cùng tên nằm trong cùng một lớp.",
+      "analysis": "A.method(int) và B.method(int, int) ở hai lớp khác nhau, không liên quan kế thừa.",
+      "reasoning": "Nạp chồng = cùng tên, khác chữ ký, cùng lớp (kể cả thành viên kế thừa). Khác lớp độc lập thì không phải nạp chồng."
+    },
+    {
+      "id": "oop-20241-q23",
+      "type": "TF",
+      "difficulty": 3,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 23",
+      "tags": [
+        "package",
+        "access-modifier"
+      ],
+      "content": "Chọn các phát biểu đúng về gói (package) trong Java.",
+      "statements": [
+        {
+          "text": "Mỗi gói sẽ có một thư mục tương ứng.",
+          "answer": true,
+          "explanation": "Đúng: cấu trúc gói tương ứng cấu trúc thư mục chứa các file .java/.class."
+        },
+        {
+          "text": "Tên gói theo quy ước nên dùng chữ viết thường.",
+          "answer": true,
+          "explanation": "Đúng: ví dụ com.example.app."
+        },
+        {
+          "text": "Sử dụng dấu '.' trong tên gói sẽ tạo quan hệ gói cha - gói con (gói nằm trong gói).",
+          "answer": true,
+          "explanation": "Đúng: dấu chấm dùng để phân cấp tên gói, thể hiện cấu trúc cấp bậc giữa các gói."
+        },
+        {
+          "text": "Kết hợp với chỉ định truy cập của lớp, gói giúp xác định phạm vi hoạt động của lớp.",
+          "answer": true,
+          "explanation": "Đúng: mức truy cập package-private và protected phụ thuộc lớp thuộc gói nào."
+        }
+      ],
+      "solution": "Cả 4 phát biểu đều đúng.",
+      "hint": "Gói ứng với thư mục, đặt tên chữ thường, dấu chấm để phân cấp và góp phần xác định phạm vi truy cập.",
+      "analysis": "Cả bốn phát biểu mô tả đúng vai trò và quy ước của package.",
+      "reasoning": "Package vừa là cách tổ chức mã (thư mục, phân cấp tên) vừa là một phần của cơ chế kiểm soát truy cập."
+    },
+    {
+      "id": "oop-20241-q24",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 24",
+      "tags": [
+        "interface",
+        "keyword"
+      ],
+      "content": "Từ khóa được dùng để định nghĩa một giao diện là:",
+      "options": [
+        "intf",
+        "Interface (viết hoa chữ cái đầu)",
+        "interface",
+        "abstract"
+      ],
+      "answer": 2,
+      "solution": "Từ khóa là interface (viết thường toàn bộ). Java phân biệt chữ hoa và chữ thường nên Interface hay Intf đều sai.",
+      "hint": "Từ khóa của Java luôn viết thường.",
+      "analysis": "Chỉ có interface (chữ thường) là từ khóa hợp lệ.",
+      "reasoning": "Khai báo giao diện: interface TenGiaoDien { ... }."
+    },
+    {
+      "id": "oop-20241-q25",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 25",
+      "tags": [
+        "try-catch-finally",
+        "return"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\npublic class Test {\n    static int method() {\n        int i = 0;\n        try {\n            i = 1;\n            return i;\n        } catch (Exception e) {\n            i = 2;\n            return i;\n        } finally {\n            i = 3;\n        }\n    }\n    public static void main(String[] ss) {\n        System.out.println(method());\n    }\n}\n```",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "Lỗi biên dịch"
+      ],
+      "answer": 0,
+      "solution": "In ra 1. Trong khối try, i = 1 rồi return i: giá trị trả về (1) đã được lưu lại. Khối catch bị bỏ qua vì không có ngoại lệ. Khối finally luôn chạy nhưng chỉ đổi biến i thành 3, không có lệnh return mới nên không ghi đè giá trị đã được trả về.",
+      "hint": "finally chạy trước khi phương thức thực sự trả về, nhưng giá trị trả về đã được tính xong.",
+      "analysis": "try gán i = 1 và return i (giá trị 1 được giữ lại); finally đặt i = 3 nhưng không return nên không đổi kết quả.",
+      "reasoning": "Chỉ khi finally có lệnh return riêng thì nó mới ghi đè giá trị return của try."
+    },
+    {
+      "id": "oop-20241-q27",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 27",
+      "tags": [
+        "string",
+        "stringbuffer",
+        "pass-by-value"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\npublic class Test {\n    static void m1(String s1) {\n        s1.toLowerCase();\n        System.out.print(s1);\n    }\n    static void m2(String s1) {\n        s1 = s1.toUpperCase();\n        System.out.print(s1);\n    }\n    static void m3(StringBuffer s1) {\n        s1.delete(0, 1);\n        System.out.print(s1);\n    }\n    static void m4(StringBuffer s1) {\n        s1 = s1.delete(0, 1);\n        System.out.print(s1);\n    }\n    public static void main(String[] s) {\n        String s1 = \"Ab\";\n        StringBuffer s2 = new StringBuffer(\"CdE\");\n        m1(s1);\n        m2(s1);\n        System.out.print(s1 + \" \");\n        m3(s2);\n        m4(s2);\n        System.out.print(s2);\n    }\n}\n```",
+      "options": [
+        "AbABAB dE",
+        "AbABAb dEEE",
+        "abABAb CdEdE",
+        "ABABAB dEE"
+      ],
+      "answer": 1,
+      "solution": "In ra \"AbABAb dEEE\". m1: toLowerCase() tạo chuỗi mới nhưng không gán lại, in \"Ab\". m2: gán kết quả cho biến cục bộ, in \"AB\". Trong main, s1 vẫn là \"Ab\" (String bất biến) nên in \"Ab \". m3: delete(0,1) sửa trực tiếp StringBuffer \"CdE\" thành \"dE\", in \"dE\". m4: xóa tiếp ký tự đầu thành \"E\", in \"E\". Cuối cùng in s2 = \"E\". Ghép lại: Ab + AB + Ab + khoảng trắng + dE + E + E.",
+      "hint": "String bất biến, StringBuffer sửa được tại chỗ; tham số truyền theo giá trị của tham chiếu.",
+      "analysis": "m1 in Ab, m2 in AB, main in \"Ab \", m3 in dE, m4 in E, main in E.",
+      "reasoning": "Các phương thức của String trả về chuỗi mới; StringBuffer.delete thay đổi chính đối tượng nên mọi tham chiếu đều thấy."
+    },
+    {
+      "id": "oop-20241-q30",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 30",
+      "tags": [
+        "exception",
+        "catch-order",
+        "compile-error"
+      ],
+      "content": "Cho trước lớp Employee. Kết quả in ra màn hình khi thực thi đoạn chương trình sau là gì?\n```java\nSystem.out.print(\"Begin \");\nEmployee e;\ntry {\n    System.out.println(e.toString());\n} catch (Exception ex) {\n    System.out.print(\"Ex \");\n} catch (RuntimeException ex) {\n    System.out.print(\"RunEx \");\n}\nSystem.out.println(\"End \");\n```",
+      "options": [
+        "Begin Ex End",
+        "Begin RunEx End",
+        "Begin End",
+        "Không biên dịch được nên không thực thi được"
+      ],
+      "answer": 3,
+      "solution": "Chương trình không biên dịch được. Có hai lỗi: (1) catch (RuntimeException) đặt sau catch (Exception) là lỗi vì ngoại lệ đã bị bắt bởi lớp cha; các khối catch phải xếp từ lớp con lên lớp cha; (2) biến cục bộ e chưa được khởi tạo mà đã dùng trong e.toString(). Sửa lỗi (1) vẫn còn lỗi (2).",
+      "hint": "Hai lỗi biên dịch: thứ tự catch và biến cục bộ chưa khởi tạo.",
+      "analysis": "Exception là lớp cha của RuntimeException nên catch RuntimeException phía sau không bao giờ đạt tới; thêm nữa e chưa được gán giá trị.",
+      "reasoning": "Biến cục bộ phải được gán trước khi dùng; catch của lớp con phải đứng trước catch của lớp cha."
+    },
+    {
+      "id": "oop-20241-q31",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-08-DaHinh",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 31",
+      "tags": [
+        "polymorphism",
+        "runtime-binding"
+      ],
+      "content": "Cho 3 lớp Person, Employee và Manager như sau:\n```java\nclass Person {\n    public void getDetail() { System.out.print(\"P \"); }\n}\nclass Manager extends Employee {\n    public void getDetail() { System.out.print(\"M \"); }\n    public static void main(String[] args) {\n        Person o1 = new Employee();\n        Employee o2 = new Manager();\n        Person o3 = new Person();\n        o1.getDetail();\n        o2.getDetail();\n        o3.getDetail();\n    }\n}\nclass Employee extends Person {\n    public void getDetail() { System.out.print(\"E \"); }\n}\n```\nKết quả thực thi lớp Manager in ra màn hình gì?",
+      "options": [
+        "Bị lỗi biên dịch liên quan tới ép kiểu downcasting",
+        "Bị lỗi thực thi liên quan tới ép kiểu downcasting",
+        "P E M",
+        "E M P"
+      ],
+      "answer": 3,
+      "solution": "In ra \"E M P \". Chương trình không có ép kiểu xuống (downcasting) nên không lỗi biên dịch hay lỗi chạy. Nhờ đa hình, phương thức được gọi theo kiểu thực của đối tượng: o1 là Employee → E, o2 là Manager → M, o3 là Person → P.",
+      "hint": "Đa hình: phương thức chạy theo đối tượng thực tế, không theo kiểu khai báo.",
+      "analysis": "o1.getDetail() → Employee in E; o2.getDetail() → Manager in M; o3.getDetail() → Person in P.",
+      "reasoning": "Liên kết động (runtime binding) chọn phương thức ghi đè của lớp thực tế của đối tượng."
+    },
+    {
+      "id": "oop-20241-q33",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 33",
+      "tags": [
+        "constructor",
+        "instantiation"
+      ],
+      "content": "Cho chương trình sau được lưu toàn bộ trong file Student.java:\n```java\npublic class Student {\n    int marks;\n    public Student() {}\n    public Student(int x) {\n        marks = x;\n    }\n    public static void main(String[] args) {\n        Student s1 = new Student(100);\n        Student s2 = new Student();\n        Student s3;\n    }\n}\n```\nLựa chọn nào nêu ra là đúng?",
+      "options": [
+        "Chương trình bị lỗi khi biên dịch",
+        "Chương trình chạy và xuất hiện ngoại lệ (exception)",
+        "Chương trình chạy thành công và 2 thể hiện (instance) của lớp Student được khởi tạo ra",
+        "Chương trình chạy thành công và 3 thể hiện (instance) của lớp Student được khởi tạo ra"
+      ],
+      "answer": 2,
+      "solution": "Chương trình biên dịch và chạy thành công, tạo ra 2 đối tượng (s1 và s2 dùng new). s3 chỉ được khai báo nhưng chưa gán và không dùng nên không tạo đối tượng và không gây lỗi.",
+      "hint": "Khai báo biến tham chiếu không tạo đối tượng; cần lệnh new.",
+      "analysis": "Chỉ s1 và s2 được tạo bằng new; s3 chỉ là biến tham chiếu chưa dùng.",
+      "reasoning": "Số đối tượng được tạo = số lần thực thi new, không phải số biến tham chiếu được khai báo."
+    },
+    {
+      "id": "oop-20241-q35",
+      "type": "TF",
+      "difficulty": 4,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 35",
+      "tags": [
+        "class",
+        "access-modifier",
+        "package"
+      ],
+      "content": "Chọn các phát biểu đúng về lớp trong Java.",
+      "statements": [
+        {
+          "text": "Khai báo lớp có thể đặt trước khai báo package.",
+          "answer": false,
+          "explanation": "Sai: nếu dùng package, khai báo package phải nằm ở đầu file, trước mọi khai báo lớp."
+        },
+        {
+          "text": "Các chỉ định truy cập có thể dùng cho lớp là public, private, default.",
+          "answer": false,
+          "explanation": "Sai: không thể dùng private cho lớp cấp cao nhất."
+        },
+        {
+          "text": "Các chỉ định truy cập có thể dùng cho lớp là public, default.",
+          "answer": true,
+          "explanation": "Đúng: lớp cấp cao nhất chỉ có thể là public hoặc mặc định (package-private)."
+        },
+        {
+          "text": "Chỉ định truy cập cho lớp xác định phạm vi sử dụng của lớp.",
+          "answer": true,
+          "explanation": "Đúng: public cho phép dùng ở mọi nơi, mặc định chỉ trong cùng gói."
+        }
+      ],
+      "solution": "Phát biểu 3 và 4 đúng; phát biểu 1 và 2 sai. Lớp chỉ có thể là public hoặc mặc định, và khai báo package phải đứng đầu file.",
+      "hint": "Lớp chỉ có public hoặc mặc định; package phải ở đầu file.",
+      "analysis": "private/protected chỉ dùng cho thành viên của lớp, không dùng cho lớp cấp cao nhất.",
+      "reasoning": "Chỉ định truy cập của lớp quyết định ai được dùng lớp đó."
+    },
+    {
+      "id": "oop-20241-q36",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 36",
+      "tags": [
+        "interface",
+        "implements",
+        "compile-error"
+      ],
+      "content": "Cho các giao diện và lớp như sau (số dòng đánh ở đầu mỗi dòng):\n```java\n1   interface Printable {\n2       void print();\n3   }\n4   interface Stringable extends Printable {\n5       String stringify();\n6   }\n7   class Person implements Stringable {\n8       protected String name;\n9       public String stringify() {\n10          return name;\n11      }\n12  }\n```\nCó những lỗi ở dòng nào?",
+      "options": [
+        "Dòng 4, do một giao diện không được kế thừa một giao diện khác",
+        "Dòng 5, do phương thức trong interface bắt buộc phải có chỉ định truy cập là public",
+        "Dòng 7",
+        "Dòng 9"
+      ],
+      "answer": 2,
+      "solution": "Lỗi ở dòng 7. Stringable kế thừa Printable nên lớp implements Stringable phải cài đặt cả stringify() và print(); Person chưa cài print() mà không khai báo abstract. Dòng 4 hợp lệ (interface có thể extends interface khác), dòng 5 hợp lệ (phương thức interface mặc định public abstract), dòng 9 hợp lệ.",
+      "hint": "Lớp implements một interface phải cài đặt mọi phương thức, kể cả của interface cha.",
+      "analysis": "Person thiếu print() kế thừa từ Printable thông qua Stringable.",
+      "reasoning": "Interface extends interface thì phương thức được cộng dồn; lớp cụ thể phải cài đặt tất cả."
+    },
+    {
+      "id": "oop-20241-q37",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 37",
+      "tags": [
+        "constructor",
+        "return-type",
+        "compile-error"
+      ],
+      "content": "Đoạn code sau bị lỗi biên dịch ở những dòng nào?\n```java\n1.  public class Person {\n2.      private int age;\n3.      private String name;\n4.      public void Person(int age) {\n5.          this.age = age;\n6.      }\n7.      public static void main(String[] args) {\n8.          Person p = new Person(15);\n9.          p.name = \"Peter\";\n10.     }\n11. }\n```",
+      "options": [
+        "Dòng 4",
+        "Dòng 8",
+        "Dòng 9",
+        "Không có lỗi biên dịch nào"
+      ],
+      "answer": 1,
+      "solution": "Lỗi ở dòng 8. Ở dòng 4 có void nên Person(int) là một phương thức thường chứ không phải hàm khởi tạo (hàm khởi tạo không có kiểu trả về); khai báo này vẫn hợp lệ. Vì vậy lớp chỉ có hàm khởi tạo mặc định không tham số, và new Person(15) ở dòng 8 không khớp hàm khởi tạo nào. Dòng 9 hợp lệ vì name là private nhưng truy cập từ trong chính lớp Person.",
+      "hint": "Hàm khởi tạo không có kiểu trả về; có void thì chỉ là phương thức thường.",
+      "analysis": "Dòng 4 là phương thức tên Person; new Person(15) ở dòng 8 không có hàm khởi tạo nhận int.",
+      "reasoning": "Khi lớp không tự định nghĩa hàm khởi tạo nào thì chỉ có hàm khởi tạo mặc định không tham số."
+    },
+    {
+      "id": "oop-20232-q03",
+      "type": "TF",
+      "difficulty": 4,
+      "topic": "OOP-09-Generic",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 3",
+      "tags": [
+        "collection",
+        "list",
+        "arraylist"
+      ],
+      "content": "Chọn các phát biểu đúng về List, ArrayList và Java Collection Framework.",
+      "statements": [
+        {
+          "text": "List và ArrayList đều là các class.",
+          "answer": false,
+          "explanation": "Sai: List là interface, ArrayList là class cài đặt List."
+        },
+        {
+          "text": "List kế thừa (extends) Collection.",
+          "answer": true,
+          "explanation": "Đúng: List là interface con của Collection."
+        },
+        {
+          "text": "Java Collection Framework không hỗ trợ kiểu dữ liệu tập hợp.",
+          "answer": false,
+          "explanation": "Sai: có Set, HashSet, TreeSet..."
+        },
+        {
+          "text": "Java Collection Framework không hỗ trợ kiểu dữ liệu từ điển (dictionary).",
+          "answer": false,
+          "explanation": "Sai: có Map, HashMap, TreeMap..."
+        }
+      ],
+      "solution": "Chỉ phát biểu 2 đúng. List là interface con của Collection; ArrayList là lớp cài đặt List; framework có cả tập hợp (Set) và từ điển (Map).",
+      "hint": "List extends Collection; Set là tập hợp; Map là từ điển.",
+      "analysis": "List là interface chứ không phải class; framework hỗ trợ Set và Map.",
+      "reasoning": "Collection → List/Set/Queue; Map là nhánh riêng cho cặp khóa - giá trị."
+    },
+    {
+      "id": "oop-20232-q11",
+      "type": "TF",
+      "difficulty": 4,
+      "topic": "OOP-06-KetTapKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 11",
+      "tags": [
+        "aggregation",
+        "composition",
+        "association"
+      ],
+      "content": "Chọn các phát biểu đúng về kết tập (aggregation) và hợp thành (composition).",
+      "statements": [
+        {
+          "text": "Hợp thành cũng là một loại kết tập.",
+          "answer": true,
+          "explanation": "Đúng: hợp thành là dạng đặc biệt của kết tập với ràng buộc chặt chẽ hơn."
+        },
+        {
+          "text": "Kết tập cũng là một loại liên kết (association).",
+          "answer": true,
+          "explanation": "Đúng: kết tập thể hiện quan hệ \"có\" (has-a) giữa toàn thể và thành phần."
+        },
+        {
+          "text": "Trong quan hệ hợp thành, đối tượng lớp toàn thể sở hữu đối tượng lớp thành phần, chịu trách nhiệm tạo và hủy bỏ đối tượng lớp thành phần.",
+          "answer": true,
+          "explanation": "Đúng."
+        },
+        {
+          "text": "Trong quan hệ hợp thành, đối tượng lớp thành phần không thể tồn tại độc lập, mà phải gắn liền với đối tượng lớp toàn thể.",
+          "answer": true,
+          "explanation": "Đúng: toàn thể bị hủy thì thành phần cũng bị hủy."
+        }
+      ],
+      "solution": "Cả 4 phát biểu đều đúng. Hợp thành ⊂ kết tập ⊂ liên kết; trong hợp thành toàn thể sở hữu và quyết định vòng đời của thành phần.",
+      "hint": "Hợp thành là kết tập chặt: thành phần không sống độc lập với toàn thể.",
+      "analysis": "Liên kết ⊃ kết tập ⊃ hợp thành; quyền sở hữu và vòng đời phân biệt hợp thành với kết tập.",
+      "reasoning": "Kết tập: thành phần có thể tồn tại độc lập; hợp thành: thành phần phụ thuộc vòng đời toàn thể."
+    },
+    {
+      "id": "oop-20232-q12",
+      "type": "TF",
+      "difficulty": 5,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 12",
+      "tags": [
+        "final",
+        "override",
+        "abstract"
+      ],
+      "content": "Đánh giá từng phát biểu về phương thức final trong Java (đúng hay sai).",
+      "statements": [
+        {
+          "text": "Một phương thức final có thể được nạp chồng (overloading).",
+          "answer": true,
+          "explanation": "Đúng: nạp chồng không phụ thuộc vào việc phương thức có final hay không."
+        },
+        {
+          "text": "Một phương thức final có thể được ghi đè (overriding) ở lớp con.",
+          "answer": false,
+          "explanation": "Sai: final ngăn không cho ghi đè."
+        },
+        {
+          "text": "Ta có thể khai báo một phương thức vừa abstract vừa final.",
+          "answer": false,
+          "explanation": "Sai: abstract bắt lớp con phải ghi đè còn final cấm ghi đè, hai điều này mâu thuẫn."
+        },
+        {
+          "text": "Ta không thể khai báo một phương thức vừa abstract vừa final.",
+          "answer": true,
+          "explanation": "Đúng: tổ hợp này gây lỗi biên dịch."
+        }
+      ],
+      "solution": "Phát biểu 1 và 4 đúng; phát biểu 2 và 3 sai.",
+      "hint": "final: được nạp chồng, không được ghi đè; abstract final là mâu thuẫn.",
+      "analysis": "Nạp chồng tạo phương thức mới khác chữ ký nên không bị final ngăn; ghi đè thì bị cấm.",
+      "reasoning": "abstract yêu cầu ghi đè, final cấm ghi đè → không thể đi cùng nhau."
+    },
+    {
+      "id": "oop-20232-q13",
+      "type": "TF",
+      "difficulty": 5,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 13",
+      "tags": [
+        "string",
+        "string-pool",
+        "equals"
+      ],
+      "content": "Cho đoạn mã sau (số dòng đánh ở đầu mỗi dòng):\n```java\n1   public class Test {\n2       public static void main(String[] args) {\n3           String s1 = new String(\"test\");\n4           String s2 = new String(\"test\");\n5           String s3 = \"test\";\n6           String s4 = \"test\";\n7           System.out.println(s1 == s2);\n8           System.out.println(s3 == s4);\n9           System.out.println(s1 == s3);\n10          System.out.println(s1.equals(s2));\n11          System.out.println(s2.equals(s3));\n12      }\n13  }\n```\nChọn các phát biểu đúng.",
+      "statements": [
+        {
+          "text": "s1 và s2 là hai đối tượng String khác nhau được tạo bằng từ khóa new, nên s1 == s2 trả về false.",
+          "answer": true,
+          "explanation": "Đúng: == so sánh tham chiếu."
+        },
+        {
+          "text": "s3 và s4 cùng tham chiếu đến một đối tượng String trong pool, nên s3 == s4 trả về true.",
+          "answer": true,
+          "explanation": "Đúng: các literal cùng giá trị dùng chung một đối tượng trong String pool."
+        },
+        {
+          "text": "s1 được tạo bằng new, s3 là chuỗi trong pool, nên s1 == s3 trả về true.",
+          "answer": false,
+          "explanation": "Sai: new String luôn tạo đối tượng mới nên s1 == s3 là false."
+        },
+        {
+          "text": "s1.equals(s2) trả về true vì s1 và s2 đều có giá trị \"test\".",
+          "answer": true,
+          "explanation": "Đúng: equals so sánh nội dung chuỗi."
+        }
+      ],
+      "solution": "Phát biểu 1, 2, 4 đúng; phát biểu 3 sai (s1 == s3 là false). Kết quả in ra: false, true, false, true, true.",
+      "hint": "== so sánh tham chiếu, equals so sánh nội dung; literal dùng chung trong String pool, new thì không.",
+      "analysis": "s1 và s2 là hai đối tượng khác nhau; s3 và s4 trỏ cùng đối tượng trong pool; s1 khác s3.",
+      "reasoning": "String pool chỉ gộp các literal; new String luôn cấp phát đối tượng mới."
+    },
+    {
+      "id": "oop-20232-q16",
+      "type": "TF",
+      "difficulty": 3,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 16",
+      "tags": [
+        "array",
+        "allocation"
+      ],
+      "content": "Chọn các cách cấp phát mảng đúng trong Java.",
+      "statements": [
+        {
+          "text": "int[] array = new allocate[10];",
+          "answer": false,
+          "explanation": "Sai: allocate không tồn tại trong Java."
+        },
+        {
+          "text": "int[] array = new arr[10];",
+          "answer": false,
+          "explanation": "Sai: arr không phải kiểu dữ liệu hợp lệ."
+        },
+        {
+          "text": "int[] array = new int[10];",
+          "answer": true,
+          "explanation": "Đúng: cú pháp cấp phát mảng chuẩn."
+        },
+        {
+          "text": "int[] array = alloc int[10];",
+          "answer": false,
+          "explanation": "Sai: alloc không tồn tại trong Java."
+        }
+      ],
+      "solution": "Chỉ phát biểu 3 đúng: kiểu[] ten = new kiểu[kích thước].",
+      "hint": "Cấp phát mảng dùng new cùng kiểu dữ liệu và kích thước trong [].",
+      "analysis": "Chỉ new int[10] đúng cú pháp.",
+      "reasoning": "Cú pháp tổng quát: dataType[] arrayName = new dataType[arraySize]."
+    },
+    {
+      "id": "oop-20232-q47",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 47",
+      "tags": [
+        "constructor",
+        "super",
+        "compile-error"
+      ],
+      "content": "Cho các lớp sau:\n```java\nclass P {\n    private String name;\n    public P(String name) { this.name = name; }\n}\nclass S1 extends P {\n}\nclass S2 extends P {\n    public S2() { }\n}\n```\nNhững lớp nào bị lỗi biên dịch?",
+      "options": [
+        "Chỉ lớp S1",
+        "Chỉ lớp S2",
+        "Cả S1 và S2",
+        "Không lớp nào bị lỗi"
+      ],
+      "answer": 2,
+      "solution": "Cả S1 và S2 đều lỗi. P chỉ có hàm khởi tạo nhận String nên không có hàm khởi tạo mặc định không tham số. S1 không định nghĩa hàm khởi tạo nên Java sinh hàm khởi tạo mặc định gọi super() ngầm định, nhưng P không có P() → lỗi. S2 có S2() nhưng không gọi super(...) tường minh nên cũng bị chèn super() ngầm định → lỗi.",
+      "hint": "Lớp con luôn gọi hàm khởi tạo của lớp cha; nếu không ghi thì ngầm định là super().",
+      "analysis": "P không có P() nên cả hàm khởi tạo mặc định của S1 và S2() đều không gọi được super() ngầm định.",
+      "reasoning": "Khi lớp cha chỉ có hàm khởi tạo có tham số, lớp con phải gọi super(...) tường minh trong mọi hàm khởi tạo."
+    },
+    {
+      "id": "oop-baitap-q01",
+      "type": "TF",
+      "difficulty": 3,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP bài tập tổng hợp, câu trắc nghiệm 1",
+      "tags": [
+        "identifier",
+        "keyword"
+      ],
+      "content": "Đánh giá từng tên sau có phải là tên biến hợp lệ trong Java hay không.",
+      "statements": [
+        {
+          "text": "$char là tên biến hợp lệ.",
+          "answer": true,
+          "explanation": "Đúng: tên có thể bắt đầu bằng ký tự $, và char chỉ là một phần của tên, không phải toàn bộ từ khóa."
+        },
+        {
+          "text": "1MyNumber là tên biến hợp lệ.",
+          "answer": false,
+          "explanation": "Sai: tên biến không được bắt đầu bằng chữ số."
+        },
+        {
+          "text": "case là tên biến hợp lệ.",
+          "answer": false,
+          "explanation": "Sai: case là từ khóa của Java."
+        },
+        {
+          "text": "_int là tên biến hợp lệ.",
+          "answer": true,
+          "explanation": "Đúng: có thể bắt đầu bằng dấu gạch dưới, int chỉ là một phần của tên."
+        }
+      ],
+      "solution": "Phát biểu 1 và 4 đúng; 1MyNumber (bắt đầu bằng chữ số) và case (từ khóa) không hợp lệ.",
+      "hint": "Tên biến: bắt đầu bằng chữ, _ hoặc $; không bắt đầu bằng số; không trùng từ khóa.",
+      "analysis": "1MyNumber vi phạm quy tắc chữ số đầu; case trùng từ khóa; $char và _int hợp lệ.",
+      "reasoning": "Từ khóa chỉ cấm khi toàn bộ tên trùng từ khóa, không cấm khi từ khóa là một phần của tên."
+    },
+    {
+      "id": "oop-baitap-q11",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-07-KyThuatKeThua",
+      "course": "IT3100",
+      "source": "OOP bài tập tổng hợp, câu hỏi lý thuyết 11",
+      "tags": [
+        "upcasting",
+        "inheritance",
+        "constructor"
+      ],
+      "content": "Điều kiện cần và đủ để lập trình viên có thể khai báo một đối tượng thuộc lớp A nhưng khởi tạo bằng lớp B như sau: A obj = new B(); là gì?",
+      "options": [
+        "Lớp B là con của lớp A",
+        "Lớp B có phương thức khởi tạo mặc định",
+        "Lớp B là con của lớp A và lớp B có phương thức khởi tạo mặc định",
+        "Lớp A là interface"
+      ],
+      "answer": 2,
+      "solution": "Cần cả hai điều kiện: B phải là lớp con của A (upcasting: gán đối tượng lớp con cho biến lớp cha) và B phải có phương thức khởi tạo mặc định (không tham số, truy cập được) vì câu lệnh gọi new B() không truyền đối số. Lưu ý B phải là lớp cụ thể (không abstract).",
+      "hint": "new B() không có đối số nên B cần hàm khởi tạo không tham số; đồng thời B phải là lớp con của A.",
+      "analysis": "Một điều kiện cho phép gán (B là con của A), một điều kiện cho phép tạo đối tượng (B có hàm khởi tạo mặc định).",
+      "reasoning": "Gán A obj = new B(); đòi hỏi quan hệ kế thừa và việc tạo đối tượng B hợp lệ."
+    }
+  ]
+}

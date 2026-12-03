@@ -134,6 +134,7 @@ Trên Windows: `tools\run.cmd` đọc `neon.env` và in ra đang dùng Neon hay 
 | File | Số câu | Ghi chú |
 |------|--------|---------|
 | `data/banks/IT3100-oop/IT3100-oop.json` | 87 (51 MCQ + 36 TF) | Ngân hàng chính; nguồn của 10 đề cuối kỳ |
+| `data/banks/IT3100-oop/04-12.json` | 19 | Bổ sung từ đề 20241/20232/bài tập tổng hợp; đã nhập Neon, chờ duyệt ([`import-04-12.md`](import-04-12.md)) |
 | `data/banks/IT3080/*.json` | 234 | Mạng máy tính (cuối kỳ 20241, ngân hàng 1–3) |
 | `data/samples/*.json` | 20 + 60 | Dữ liệu mẫu cũ |
 
@@ -161,6 +162,7 @@ Phân tích và đề xuất chi tiết xem [`sample-architecture-structure.md`]
 | [`README.md`](README.md) | Hướng dẫn chi tiết cho người dùng và quản trị |
 | [`deploy.md`](deploy.md) | Triển khai Render + Neon, cập nhật dữ liệu, xử lý sự cố |
 | [`difficulty.md`](difficulty.md), [`difficulty_ratings.csv`](difficulty_ratings.csv) | Thang độ khó 1–10, rubric, kết quả chấm lại |
+| [`import-04-12.md`](import-04-12.md) | Báo cáo rà soát và làm lại file trích `04-12.json` |
 | [`plan.md`](plan.md) | Đặc tả và kiến trúc (mục 12–13: giai đoạn 2) |
 | [`txt_format.md`](txt_format.md) | Quy chuẩn JSON v2 và bảng mã lỗi |
 | [`sample-architecture-structure.md`](sample-architecture-structure.md) | Đề xuất thiết kế OOP cho BTL |

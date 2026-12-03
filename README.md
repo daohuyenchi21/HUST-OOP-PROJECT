@@ -94,6 +94,8 @@ tools\make_exams.cmd --import data\banks\IT3100-oop\IT3100-oop.json --approve-im
 ```
 
 Kết quả: 87 câu IT3100 (51 MCQ + 36 Đúng/Sai) đã duyệt và 10 đề "Cuối kỳ OOP · Đề 01..10", mỗi đề 30 câu (20 MCQ + 10 Đúng/Sai), 45 phút.
+File bổ sung `data/banks/IT3100-oop/04-12.json` (19 câu, xem [`docs/import-04-12.md`](./docs/import-04-12.md)) đã nhập lên Neon ở trạng thái chờ duyệt,
+nên chưa nằm trong 10 đề; duyệt trên trang **Ngân hàng** để dùng.
 Bộ chọn ưu tiên câu đã dùng ít nhất, rải đều các topic và bám tỷ lệ độ khó khoảng 35% dễ / 50% vừa / 15% khó; mỗi lần chạy in ra
 số câu theo độ khó, theo topic và mức trùng giữa các đề.
 Tham số: `--db`, `--course`, `--import` (lặp lại được), `--approve-imported`, `--exams`, `--count`, `--minutes`, `--prefix`, `--seed`.
@@ -217,6 +219,7 @@ bộ test "vàng" cho giao thức nhập câu hỏi, luồng đầu-cuối, bộ
 |---|---|
 | [`docs/README.md`](./docs/README.md) | Hướng dẫn chi tiết cho người dùng và quản trị |
 | [`docs/deploy.md`](./docs/deploy.md) | Triển khai Render + Neon |
+| [`docs/import-04-12.md`](./docs/import-04-12.md) | Báo cáo rà soát file câu hỏi bổ sung `04-12.json` (19 câu) |
 | [`docs/difficulty.md`](./docs/difficulty.md) | Thang độ khó 1–10, cách chấm và kết quả chấm lại (kèm [`difficulty_ratings.csv`](./docs/difficulty_ratings.csv)) |
 | [`docs/plan.md`](./docs/plan.md) | Đặc tả và kiến trúc (mục 12: giai đoạn Neon, chế độ ôn tập/thi, tập làm lại) |
 | [`docs/PROJECT_SUMMARY.md`](./docs/PROJECT_SUMMARY.md) | Tổng hợp dự án |

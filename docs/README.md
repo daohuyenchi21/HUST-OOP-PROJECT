@@ -98,6 +98,8 @@ Tỷ lệ sinh đề mặc định là 65% MCQ và 35% Đúng/Sai, tùy theo s�
 Ngân hàng và dữ liệu mẫu:
 
 - `data/banks/IT3100-oop/IT3100-oop.json`: 87 câu OOP (51 MCQ + 36 Đúng/Sai), ngân hàng chính và nguồn của 10 đề cuối kỳ.
+- `data/banks/IT3100-oop/04-12.json`: 19 câu bổ sung (đề 20241, 20232, bài tập tổng hợp) đã rà soát từ bản trích thô; nhập ở trạng thái chờ duyệt.
+  Xem [`import-04-12.md`](import-04-12.md).
 - `data/banks/IT3080/*.json`: 234 câu Mạng máy tính (cuối kỳ 20241 và ba ngân hàng).
 - `data/samples/oop_midterm_20.json` (20 câu) và `data/samples/oop_source_bank_60.json` (60 câu chuẩn hóa từ DOCX/PDF trong
   `data/OOP Tests/`): dữ liệu mẫu cũ; `tools/build_oop_bank.js` tái tạo file 60 câu.
