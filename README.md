@@ -12,15 +12,13 @@ học viên ôn tập không tính giờ hoặc thi tính giờ có điểm, và
 1. [Tính năng](#tính-năng)
 2. [Phân quyền](#phân-quyền)
 3. [Chạy trên máy](#chạy-trên-máy)
-4. [Dùng Neon (Postgres)](#dùng-neon-postgres)
-5. [Tạo 10 đề cuối kỳ OOP](#tạo-10-đề-cuối-kỳ-oop)
-6. [Deploy lên Render](#deploy-lên-render)
-7. [Biến môi trường](#biến-môi-trường)
-8. [Quy tắc của các chế độ làm bài](#quy-tắc-của-các-chế-độ-làm-bài)
-9. [Cấu trúc dự án](#cấu-trúc-dự-án)
-10. [API chính](#api-chính)
-11. [Kiểm thử](#kiểm-thử)
-12. [Tài liệu chi tiết](#tài-liệu-chi-tiết)
+4. [Triển khai: từ Neon đến bản đang chạy](#triển-khai-từ-neon-đến-bản-đang-chạy)
+5. [Biến môi trường](#biến-môi-trường)
+6. [Quy tắc của các chế độ làm bài](#quy-tắc-của-các-chế-độ-làm-bài)
+7. [Cấu trúc dự án](#cấu-trúc-dự-án)
+8. [API chính](#api-chính)
+9. [Kiểm thử](#kiểm-thử)
+10. [Tài liệu chi tiết](#tài-liệu-chi-tiết)
 
 ## Tính năng
 
@@ -63,52 +61,59 @@ Mở <http://localhost:8080>. Mặc định app dùng file `smartexam.db` (SQLit
 - Admin: `admin` / `admin123` (mật khẩu này chỉ dùng được với SQLite ở máy bạn).
 - Học viên: bấm **Đăng ký** trên trang đăng nhập để tạo tài khoản. Muốn thử hai người dùng độc lập, mở thêm cửa sổ ẩn danh và đăng ký tài khoản thứ hai.
 
-Trên Windows có thể dùng `tools\run.cmd` (tự đọc `neon.env`, xem mục dưới).
+Trên Windows có thể dùng `tools\run.cmd` (tự đọc `neon.env`, xem [phần triển khai](#triển-khai-từ-neon-đến-bản-đang-chạy)).
 
-## Dùng Neon (Postgres)
+## Triển khai: từ Neon đến bản đang chạy
 
-Ứng dụng chỉ cần **chuỗi kết nối**, không cần API key.
+Bản đang chạy tại **<https://hust-oop-project.onrender.com/>** được dựng đúng theo các bước dưới đây (Neon giữ dữ liệu, Render chạy server Java).
+Muốn dựng lại bản của riêng bạn thì làm theo cùng thứ tự.
 
-1. Tạo project trên [Neon](https://neon.com), nên chọn vùng gần bạn (ví dụ Singapore `ap-southeast-1`; vùng Mỹ sẽ chậm rõ khi dùng ở Việt Nam).
+### Bước 1. Tạo database trên Neon
+
+1. Tạo project trên [Neon](https://neon.com). Chọn vùng gần người dùng, ví dụ Singapore `ap-southeast-1`
+   (vùng Mỹ chậm rõ khi dùng ở Việt Nam: nạp dữ liệu mất hơn 7 phút so với 79 giây ở Singapore). Neon không cho đổi vùng sau khi tạo.
 2. Neon Console → **Connect** → bật **Connection pooling** → chép chuỗi `postgresql://...-pooler...?sslmode=require`.
-3. Tạo file `neon.env` ở thư mục gốc (file này **đã nằm trong `.gitignore`**, không commit):
+   Ứng dụng chỉ cần chuỗi này, **không cần API key** và không dùng `neon init`/`neon deploy` (các lệnh đó dành cho app Node).
+3. Tạo file `neon.env` ở thư mục gốc (đã nằm trong `.gitignore`, **không commit, không gửi lên chat**):
 
    ```properties
    DATABASE_URL=postgresql://USER:PASSWORD@ep-xxx-pooler.REGION.aws.neon.tech/neondb?sslmode=require
    SMARTEXAM_ADMIN_PASSWORD=mat-khau-it-nhat-8-ky-tu
    ```
 
-4. Chạy `tools\run.cmd`. Dòng đầu tiên sẽ báo `Dang dung NEON Postgres`. Bảng tự được tạo ở lần chạy đầu và tài khoản `admin` được seed với mật khẩu ở trên.
-
 Khi dùng Postgres, app **từ chối khởi động** nếu `SMARTEXAM_ADMIN_PASSWORD` thiếu, ngắn hơn 8 ký tự hoặc là `admin123`.
-Không có `DATABASE_URL` thì app quay về SQLite. Neon Free tự ngủ khi rảnh và tự thức dậy ở truy vấn kế tiếp (chậm thêm khoảng 1 giây).
+Bảng tự được tạo ở lần chạy đầu và tài khoản `admin` được seed với mật khẩu này. Neon Free tự ngủ khi rảnh và tự thức dậy ở truy vấn kế tiếp.
 
-## Tạo 10 đề cuối kỳ OOP
+### Bước 2. Nạp ngân hàng và tạo 10 đề cuối kỳ OOP lên Neon
 
-Công cụ `make_exams` nhập ngân hàng, duyệt câu vừa nhập rồi tạo đề. Chạy lại an toàn (đề đã có thì bỏ qua) và dùng cùng `DATABASE_URL` với web.
+Chạy từ máy bạn (đọc `DATABASE_URL` trong `neon.env`). Công cụ nhập ngân hàng, duyệt câu vừa nhập rồi tạo đề; chạy lại an toàn (đề đã có thì bỏ qua):
 
 ```powershell
 tools\make_exams.cmd --import data\banks\IT3100-oop\IT3100-oop.json --approve-imported --exams 10 --count 30 --minutes 45
 ```
 
-Mỗi đề có 30 câu (20 MCQ + 10 Đúng/Sai) và 45 phút. Bộ chọn ưu tiên câu đã dùng ít nhất, rải đều các topic và bám tỷ lệ độ khó
-khoảng 35% dễ / 50% vừa / 15% khó. Kết quả mỗi lần chạy được in ra: số câu theo độ khó, theo topic và mức trùng giữa các đề.
+Kết quả: 87 câu IT3100 (51 MCQ + 36 Đúng/Sai) đã duyệt và 10 đề "Cuối kỳ OOP · Đề 01..10", mỗi đề 30 câu (20 MCQ + 10 Đúng/Sai), 45 phút.
+Bộ chọn ưu tiên câu đã dùng ít nhất, rải đều các topic và bám tỷ lệ độ khó khoảng 35% dễ / 50% vừa / 15% khó; mỗi lần chạy in ra
+số câu theo độ khó, theo topic và mức trùng giữa các đề.
 Tham số: `--db`, `--course`, `--import` (lặp lại được), `--approve-imported`, `--exams`, `--count`, `--minutes`, `--prefix`, `--seed`.
-Trên Linux/macOS dùng `tools/make_exams.sh`.
+Trên Linux/macOS dùng `tools/make_exams.sh`. Kiểm tra định dạng file ngân hàng trước khi nhập: `tools\check_bank.cmd <file hoặc thư mục>`.
 
-Ngân hàng nguồn: `data/banks/IT3100-oop/IT3100-oop.json` (87 câu: 51 MCQ + 36 Đúng/Sai). Kiểm tra định dạng file ngân hàng trước khi nhập:
-`tools\check_bank.cmd <file hoặc thư mục>`.
+Kiểm tra trên máy trước khi deploy: `tools\run.cmd` đọc `neon.env` và in `Dang dung NEON Postgres` khi đã nối đúng Neon.
 
-## Deploy lên Render
+### Bước 3. Deploy server lên Render
 
-Kiến trúc: **một** dịch vụ Java trên Render phục vụ cả API và giao diện (cùng origin, không cần CORS); dữ liệu nằm ở Neon.
-Render Free có đĩa tạm nên không lưu gì quan trọng trên đó.
+Kiến trúc: **một** dịch vụ Java trên Render phục vụ cả API và giao diện (cùng origin, không cần CORS). Render Free có đĩa tạm nên không lưu gì quan trọng trên đó.
 
-1. Render → **New → Web Service** → chọn repo này, nhánh cần deploy.
-2. **Runtime:** Docker (dùng `Dockerfile` ở thư mục gốc). **Region:** cùng vùng với Neon.
-3. Thêm hai biến môi trường `DATABASE_URL` và `SMARTEXAM_ADMIN_PASSWORD` (giá trị như trong `neon.env`; Render không đọc `neon.env`).
-4. **Create Web Service.** Render tự cấp biến `PORT`, app đọc biến này.
-5. Nạp ngân hàng và đề lên Neon một lần từ máy bạn bằng lệnh `make_exams` ở trên.
+1. Render → **New → Web Service** → kết nối repo GitHub này và chọn nhánh cần deploy.
+2. **Runtime:** Docker (dùng `Dockerfile` ở thư mục gốc). **Region:** cùng vùng với Neon nếu có (Singapore).
+3. **Environment Variables:** thêm `DATABASE_URL` và `SMARTEXAM_ADMIN_PASSWORD` (cùng giá trị như trong `neon.env`; Render không đọc file này).
+4. **Create Web Service.** Render tự cấp biến `PORT`, app đọc biến này. Build xong, Render cấp địa chỉ công khai.
+
+### Kết quả
+
+Địa chỉ công khai: **<https://hust-oop-project.onrender.com/>**. Đăng nhập Admin bằng `admin` và mật khẩu đặt ở `SMARTEXAM_ADMIN_PASSWORD`;
+học viên tự đăng ký trên trang đăng nhập. Mọi dữ liệu (tài khoản, đề, điểm, tập "Cần làm lại") nằm trên Neon, nên Render khởi động lại không làm mất gì.
+Render Free tự ngủ sau 15 phút không có người truy cập, lần mở đầu có thể chờ 30–60 giây.
 
 Chi tiết và xử lý sự cố: [`docs/deploy.md`](./docs/deploy.md).
 
