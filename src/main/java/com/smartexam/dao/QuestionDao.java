@@ -68,12 +68,19 @@ public final class QuestionDao implements GenericDao<Question> {
     }
 
     public List<Question> approvedCandidates(List<Long> topicIds, List<String> tags, String qtype) {
+        return approvedCandidates(topicIds, tags, qtype, 1, 10);
+    }
+
+    public List<Question> approvedCandidates(List<Long> topicIds, List<String> tags, String qtype, int minDifficulty, int maxDifficulty) {
         return database.use(connection -> {
             StringBuilder sql = new StringBuilder("SELECT DISTINCT q.* FROM questions q ");
             List<Object> parameters = new ArrayList<>();
             if (!tags.isEmpty()) sql.append("JOIN question_tags qt ON qt.question_id=q.id JOIN tags t ON t.id=qt.tag_id ");
             sql.append("WHERE q.status='APPROVED' AND q.qtype=? ");
             parameters.add(qtype);
+            sql.append("AND q.difficulty BETWEEN ? AND ? ");
+            parameters.add(minDifficulty);
+            parameters.add(maxDifficulty);
             if (!topicIds.isEmpty()) {
                 sql.append("AND q.topic_id IN (").append(placeholders(topicIds.size())).append(") ");
                 parameters.addAll(topicIds);

@@ -8,6 +8,7 @@ import com.smartexam.dao.TopicDao;
 import com.smartexam.model.Course;
 import com.smartexam.model.Question;
 import com.smartexam.model.Topic;
+import com.smartexam.service.BlueprintExamSelector;
 import com.smartexam.service.ExtractionResult.ImportError;
 import com.smartexam.service.ExtractorFactory;
 import com.smartexam.service.JsonBankWriter;
@@ -112,7 +113,7 @@ public final class CheckBank {
         out.println();
         out.println("Độ phủ " + (includesExisting ? "(gồm cả câu đã có trong DB)" : "(chỉ các file vừa kiểm tra)")
             + " - cảnh báo nếu topic dưới " + minimum + " câu:");
-        out.printf("  %-34s %5s %5s %5s %5s %5s %5s%n", "topic", "tổng", "MCQ", "TF", "D1", "D2", "D3");
+        out.printf("  %-34s %5s %5s %5s %5s %5s %5s%n", "topic", "tổng", "MCQ", "TF", "dễ", "vừa", "khó");
         int warnings = 0;
         for (Course course : courses.findAll()) {
             List<Topic> courseTopics = topics.findByCourse(course.id());
@@ -121,11 +122,11 @@ public final class CheckBank {
                 List<Question> list = questions.search(topic.id(), null, null, null);
                 if (!header) { out.println("  [" + course.code() + "]"); header = true; }
                 long mcq = list.stream().filter(q -> q.getQtype().equals("MCQ")).count();
-                long[] difficulty = new long[4];
-                list.forEach(q -> difficulty[q.getDifficulty()]++);
+                long[] difficulty = new long[3];
+                list.forEach(q -> difficulty[BlueprintExamSelector.band(q.getDifficulty())]++);
                 boolean low = list.size() < minimum;
                 out.printf("  %-34s %5d %5d %5d %5d %5d %5d%s%n", topic.name(), list.size(), mcq, list.size() - mcq,
-                    difficulty[1], difficulty[2], difficulty[3], low ? "   <-- LOW_COVERAGE" : "");
+                    difficulty[0], difficulty[1], difficulty[2], low ? "   <-- LOW_COVERAGE" : "");
                 if (low) warnings++;
             }
         }

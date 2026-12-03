@@ -1,5 +1,5 @@
 #TOPIC: OOP-01-TongQuan
-[MCQ|D:9]
+[MCQ|D:11]
 Q: Hỏi gì?
 A. một
 B. hai

@@ -76,7 +76,7 @@ public final class Database implements AutoCloseable {
                 }
             }
             initialize();
-            if (!postgres) migrate();
+            if (postgres) widenDifficultyCheckPostgres(); else migrate();
             seed();
         } catch (SQLException | IOException exception) {
             throw new IllegalStateException("Không thể khởi tạo cơ sở dữ liệu", exception);
@@ -170,7 +170,50 @@ public final class Database implements AutoCloseable {
         execute("CREATE INDEX IF NOT EXISTS idx_questions_hash ON questions(content_hash)");
         if (!hasColumn("attempts", "status")) execute("ALTER TABLE attempts ADD COLUMN status TEXT NOT NULL DEFAULT 'SUBMITTED'");
         if (!hasColumn("attempts", "expires_at")) execute("ALTER TABLE attempts ADD COLUMN expires_at TEXT");
-        execute("PRAGMA user_version = 3");
+        widenDifficultyCheckSqlite();
+        execute("PRAGMA user_version = 4");
+    }
+
+    /** DB cũ có CHECK(difficulty BETWEEN 1 AND 3); nới thành 1..10 (chỉ đổi ràng buộc CHECK, không đổi dữ liệu). */
+    private void widenDifficultyCheckSqlite() throws SQLException {
+        String sql = null;
+        try (Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery("SELECT sql FROM sqlite_master WHERE type='table' AND name='questions'")) {
+            if (result.next()) sql = result.getString(1);
+        }
+        if (sql == null || !sql.contains("difficulty BETWEEN 1 AND 3")) return;
+        int version;
+        try (Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery("PRAGMA schema_version")) {
+            result.next();
+            version = result.getInt(1);
+        }
+        execute("PRAGMA writable_schema = ON");
+        try (PreparedStatement update = connection.prepareStatement("UPDATE sqlite_master SET sql=? WHERE type='table' AND name='questions'")) {
+            update.setString(1, sql.replace("difficulty BETWEEN 1 AND 3", "difficulty BETWEEN 1 AND 10"));
+            update.executeUpdate();
+        }
+        execute("PRAGMA schema_version = " + (version + 1));
+        execute("PRAGMA writable_schema = OFF");
+    }
+
+    /** Neon/Postgres: ràng buộc cũ difficulty <= 3 được thay bằng 1..10 (chạy lại an toàn). */
+    private void widenDifficultyCheckPostgres() throws SQLException {
+        use(c -> {
+            java.util.List<String> stale = new java.util.ArrayList<>();
+            try (Statement statement = c.createStatement();
+                 ResultSet result = statement.executeQuery("SELECT conname, pg_get_constraintdef(oid) AS def FROM pg_constraint WHERE conrelid='questions'::regclass AND contype='c'")) {
+                while (result.next()) {
+                    String definition = result.getString("def");
+                    if (definition.contains("difficulty") && definition.contains("<= 3")) stale.add(result.getString("conname"));
+                }
+            }
+            if (stale.isEmpty()) return null;
+            try (Statement statement = c.createStatement()) {
+                for (String name : stale) statement.execute("ALTER TABLE questions DROP CONSTRAINT \"" + name + "\"");
+                statement.execute("ALTER TABLE questions ADD CONSTRAINT questions_difficulty_check CHECK(difficulty BETWEEN 1 AND 10)");
+            }
+            return null;
+        });
     }
 
     private void backfillCourseCodes() throws SQLException {

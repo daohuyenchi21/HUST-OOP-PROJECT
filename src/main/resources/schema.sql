@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS questions (
     topic_id INTEGER NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
     qtype TEXT NOT NULL CHECK(qtype IN ('MCQ', 'TF')),
     content TEXT NOT NULL,
-    difficulty INTEGER NOT NULL DEFAULT 1 CHECK(difficulty BETWEEN 1 AND 3),
+    difficulty INTEGER NOT NULL DEFAULT 1 CHECK(difficulty BETWEEN 1 AND 10),
     status TEXT NOT NULL DEFAULT 'PENDING' CHECK(status IN ('PENDING', 'APPROVED')),
     analysis TEXT,
     hint TEXT,

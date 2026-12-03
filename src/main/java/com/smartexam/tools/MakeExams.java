@@ -104,7 +104,8 @@ public final class MakeExams {
                 long id = examDao.create(title, "FINAL", minutes * 60, adminId, chosen);
                 made.add(chosen.stream().map(Question::getId).collect(Collectors.toSet()));
                 Map<String, Long> byTopic = chosen.stream().collect(Collectors.groupingBy(q -> topicName.get(q.getTopicId()).replaceFirst("^OOP-", ""), TreeMap::new, Collectors.counting()));
-                Map<Integer, Long> byDiff = chosen.stream().collect(Collectors.groupingBy(Question::getDifficulty, TreeMap::new, Collectors.counting()));
+                Map<String, Long> byDiff = new java.util.LinkedHashMap<>();
+                for (int band = 0; band < 3; band++) { final int b = band; byDiff.put(BlueprintExamSelector.BAND_NAMES[band], chosen.stream().filter(q -> BlueprintExamSelector.band(q.getDifficulty()) == b).count()); }
                 out.printf("%s (id %d): %d câu = %d MCQ + %d TF | độ khó %s | topic %s%n", title, id, chosen.size(),
                     chosen.stream().filter(q -> q.getQtype().equals("MCQ")).count(), chosen.stream().filter(q -> q.getQtype().equals("TF")).count(), byDiff, byTopic);
             }

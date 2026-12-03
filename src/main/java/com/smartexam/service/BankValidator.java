@@ -35,7 +35,7 @@ public final class BankValidator {
         int line = draft.line();
         if (blank(draft.topic())) errors.add(new ImportError(block, line, "MISSING_TOPIC", "thiếu #TOPIC (hoặc trường topic) cho câu hỏi này"));
         if (!"MCQ".equals(draft.type()) && !"TF".equals(draft.type())) errors.add(new ImportError(block, line, "BAD_TYPE", "type phải là MCQ hoặc TF"));
-        if (draft.difficulty() < 1 || draft.difficulty() > 3) errors.add(new ImportError(block, line, "BAD_DIFFICULTY", "difficulty phải từ 1 đến 3"));
+        if (draft.difficulty() < 1 || draft.difficulty() > 10) errors.add(new ImportError(block, line, "BAD_DIFFICULTY", "difficulty phải từ 1 đến 10"));
         if (draft.externalId() != null && !ID_PATTERN.matcher(draft.externalId()).matches()) {
             errors.add(new ImportError(block, line, "BAD_ID", "ID '" + draft.externalId() + "' không hợp lệ (chữ, số, '.', '_', '-', tối đa 64 ký tự)"));
         }

@@ -20,7 +20,8 @@ public final class ExamService {
     public record ExamListItem(long id,String title,String examType,int timeLimitSec,String createdAt,int questionCount,Long attemptId,Double score){}
     private record PreparedExam(String title,String type,int timeLimitSec,List<Question> questions){}
     private final ExamDao exams;private final TopicDao topics;private final Map<String,ExamGenerator> generators;
-    public ExamService(ExamDao exams,TopicDao topics,ExamGenerator random,ExamGenerator topic,ExamGenerator weakness){this.exams=exams;this.topics=topics;this.generators=Map.of("RANDOM",random,"TOPIC",topic,"WEAKNESS",weakness);}
+    public ExamService(ExamDao exams,TopicDao topics,ExamGenerator random,ExamGenerator topic,ExamGenerator weakness){this(exams,topics,random,topic,weakness,null);}
+    public ExamService(ExamDao exams,TopicDao topics,ExamGenerator random,ExamGenerator topic,ExamGenerator weakness,ExamGenerator balanced){this.exams=exams;this.topics=topics;this.generators=balanced==null?Map.of("RANDOM",random,"TOPIC",topic,"WEAKNESS",weakness):Map.of("RANDOM",random,"TOPIC",topic,"WEAKNESS",weakness,"BALANCED",balanced);}
     public long generate(GenerationRequest raw,long studentId){
         PreparedExam prepared=prepare(raw,studentId);
         return exams.create(prepared.title(),prepared.type(),prepared.timeLimitSec(),studentId,prepared.questions());
@@ -32,10 +33,12 @@ public final class ExamService {
         exams.replace(id,prepared.title(),prepared.type(),prepared.timeLimitSec(),prepared.questions());
     }
     private PreparedExam prepare(GenerationRequest raw,long userId){
-        int count=Validator.between(raw.count(),1,100,"Số câu");String type=Validator.oneOf(raw.examType(),"Loại đề","MIDTERM","FINAL","MIXED");String strategy=Validator.oneOf(raw.strategy(),"Chiến lược","RANDOM","TOPIC","WEAKNESS");
+        int count=Validator.between(raw.count(),1,100,"Số câu");String type=Validator.oneOf(raw.examType(),"Loại đề","MIDTERM","FINAL","MIXED");String strategy=Validator.oneOf(raw.strategy(),"Chiến lược",generators.keySet().stream().sorted().toArray(String[]::new));
+        int minDifficulty=Validator.between(raw.minDifficulty(),1,10,"Độ khó tối thiểu"),maxDifficulty=Validator.between(raw.maxDifficulty(),1,10,"Độ khó tối đa");
+        if(minDifficulty>maxDifficulty)throw new IllegalArgumentException("Độ khó tối thiểu phải nhỏ hơn hoặc bằng độ khó tối đa");
         List<Long> topicIds=raw.topicIds()==null?List.of():raw.topicIds();if(topicIds.isEmpty())topicIds=defaultTopics(type);
         List<String> tags=raw.tags()==null?List.of():raw.tags().stream().map(v->v.toLowerCase(Locale.ROOT)).toList();int time=raw.timeLimitSec()<=0?count*90:Validator.between(raw.timeLimitSec(),60,10800,"Thời gian");
-        GenerationRequest request=new GenerationRequest(count,topicIds,tags,type,strategy,time);List<Question> selected=generators.get(strategy).generate(request,userId);
+        GenerationRequest request=new GenerationRequest(count,topicIds,tags,type,strategy,time,minDifficulty,maxDifficulty);List<Question> selected=generators.get(strategy).generate(request,userId);
         String title=(type.equals("MIDTERM")?"Giữa kỳ":type.equals("FINAL")?"Cuối kỳ":"Ôn tập")+" · "+count+" câu";
         return new PreparedExam(title,type,time,selected);
     }

@@ -137,8 +137,8 @@ public final class TxtExtractor implements DocumentExtractor {
             String key = colon < 0 ? param : param.substring(0, colon).strip().toUpperCase(Locale.ROOT);
             String value = colon < 0 ? "" : param.substring(colon + 1).strip();
             if (key.equals("D")) {
-                if (value.matches("[1-3]")) block.difficulty = Integer.parseInt(value);
-                else block.error(lineNo, "BAD_DIFFICULTY", "D phải là 1, 2 hoặc 3, nhận '" + value + "'");
+                if (value.matches("[1-9]|10")) block.difficulty = Integer.parseInt(value);
+                else block.error(lineNo, "BAD_DIFFICULTY", "D phải là số nguyên từ 1 đến 10, nhận '" + value + "'");
             } else if (key.equals("ID")) {
                 if (BankValidator.ID_PATTERN.matcher(value).matches()) block.externalId = value;
                 else block.error(lineNo, "BAD_ID", "ID '" + value + "' không hợp lệ (chữ, số, '.', '_', '-', tối đa 64 ký tự)");
