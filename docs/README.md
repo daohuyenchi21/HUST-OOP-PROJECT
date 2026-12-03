@@ -1,7 +1,9 @@
 # SmartExam
 
 SmartExam là website quản lý và làm đề OOP IT3100. Backend dùng Java 17,
-`HttpServer`, SQLite và Gson; frontend dùng HTML/CSS/JavaScript thuần.
+`HttpServer`, Gson; dữ liệu lưu SQLite (chạy trên máy) hoặc Postgres/Neon (triển khai thật);
+frontend dùng HTML/CSS/JavaScript thuần. Tổng quan và hướng dẫn nhanh: [`../README.md`](../README.md);
+triển khai Render + Neon: [`deploy.md`](deploy.md).
 
 ## Phân quyền
 
@@ -50,15 +52,17 @@ File build được tạo tại `target/smartexam-1.0.0.jar`. Dự án dùng
 mvn exec:java
 ```
 
-Mở `s://localhost:8080`.
+Mở `http://localhost:8080`.
 
 Các biến môi trường:
 
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
-| `SMARTEXAM_PORT` | `8080` | Cổng HTTP |
-| `SMARTEXAM_DB` | `smartexam.db` | Đường dẫn SQLite |
-| `SMARTEXAM_ADMIN_PASSWORD` | `admin123` | Mật khẩu Admin khi DB được tạo lần đầu |
+| `DATABASE_URL` | (trống) | Chuỗi kết nối Postgres/Neon; có biến này thì không dùng SQLite |
+| `SMARTEXAM_PORT` / `PORT` | `8080` | Cổng HTTP (`SMARTEXAM_PORT` được ưu tiên; Render cấp `PORT`) |
+| `SMARTEXAM_DB` | `smartexam.db` | Đường dẫn SQLite (khi không có `DATABASE_URL`) |
+| `SMARTEXAM_DB_POOL` | `5` | Số kết nối tối đa tới Postgres |
+| `SMARTEXAM_ADMIN_PASSWORD` | `admin123` | Mật khẩu Admin khi DB được tạo lần đầu; với Postgres bắt buộc ≥ 8 ký tự và khác `admin123` |
 
 Ví dụ chạy ở cổng khác với DB riêng:
 
@@ -69,7 +73,7 @@ SMARTEXAM_PORT=9090 SMARTEXAM_DB=data/demo.db mvn exec:java
 Tài khoản mặc định:
 
 - Admin: `admin` / `admin123`.
-- Student mẫu: `student` / `student123` trong DB demo hiện tại.
+- Student: tự đăng ký ở trang đăng nhập (tên đăng nhập không phân biệt hoa/thường).
 
 `SMARTEXAM_ADMIN_PASSWORD` chỉ có tác dụng khi bảng người dùng chưa có dữ liệu.
 
@@ -96,11 +100,13 @@ Tỷ lệ sinh đề mặc định là 65% MCQ và 35% Đúng/Sai, tùy theo s�
 
 1. Đăng nhập bằng tài khoản Student.
 2. Mở **Đề thi** trên thanh điều hướng.
-3. Chọn **Làm bài** ở đề muốn làm.
-4. Trả lời, theo dõi đồng hồ và bấm **Nộp bài**.
+3. Chọn **Ôn tập** (không tính giờ, bấm **Kiểm tra** để xem đúng/sai ngay) hoặc **Thi** (tính giờ và điểm).
+4. Trả lời; ở chế độ Thi theo dõi đồng hồ và bấm **Nộp bài**. Bấm **☆ Đánh dấu để làm lại** ở câu muốn xem lại.
 5. Xem điểm và lần lượt mở khóa **Phân tích → Hint → Suy nghĩ → Lời giải**.
    Mỗi bước chỉ khả dụng sau khi bước bên trái đã được mở.
 6. Sau khi đã nộp, dùng **Xem kết quả** hoặc **Làm lại** từ danh sách đề.
+
+Câu làm sai hoặc đã đánh dấu vào mục **Cần làm lại**; làm lại đúng (và không còn đánh dấu) thì câu rời khỏi mục đó.
 
 Student không thể mở Ngân hàng câu hỏi hoặc gọi API tạo đề. Backend trả `403`
 cho các thao tác không đúng quyền.
@@ -129,13 +135,12 @@ cho các thao tác không đúng quyền.
   (thêm mã môn, ID/nguồn/hash của câu hỏi, topic duy nhất theo môn) mà không mất dữ liệu;
   nên sao lưu `smartexam.db` trước lần chạy đầu tiên sau khi cập nhật.
 - `data/materials/`: bản sao nguyên liệu TXT/JSON do Admin upload.
-- Session đăng nhập: lưu trong RAM của tiến trình Java, hết khi server restart
-  hoặc sau 12 giờ.
-- Hạn giờ đang làm bài: lưu tạm trong `sessionStorage` của trình duyệt.
+- Phiên đăng nhập: bảng `sessions` trong DB (lưu băm SHA-256 của token, hạn 12 giờ), nên restart server không bắt đăng nhập lại.
+- Hạn giờ làm bài: server giữ (`attempts.expires_at`); trình duyệt chỉ hiển thị đồng hồ.
+- Tập "Câu hỏi cần làm lại": bảng `user_question_state` (câu đánh dấu hoặc làm sai, theo từng người dùng).
+- Khi dùng Postgres/Neon, toàn bộ dữ liệu trên nằm ở Neon; ổ đĩa của Render chỉ là tạm.
 
-Restart ứng dụng không làm mất SQLite hay file upload, nhưng người dùng phải
-đăng nhập lại. Khi sao lưu, nên dừng server rồi sao chép `smartexam.db` cùng
-thư mục `data/materials/`.
+Khi sao lưu SQLite, nên dừng server rồi sao chép `smartexam.db` cùng thư mục `data/materials/`.
 
 ## Cấu trúc dự án
 
@@ -166,7 +171,11 @@ smartexam.db                   Database tạo tự động khi chạy
 | `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề |
 | `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Tạo lại câu của đề chưa có lượt nộp |
 | `GET` | `/api/exams/:id` | User | Lấy đề không kèm đáp án |
+| `POST` | `/api/attempts/start` | Student | Bắt đầu hoặc tiếp tục lượt thi, trả hạn nộp |
 | `POST` | `/api/attempts` | Student | Nộp và chấm bài |
+| `POST` | `/api/practice/check` | Student | Chấm một câu ở chế độ ôn tập |
+| `GET` | `/api/review-set` | Student | Danh sách câu cần làm lại |
+| `PUT` | `/api/review-set/:questionId` | Student | Đánh dấu hoặc bỏ đánh dấu một câu |
 | `GET` | `/api/questions` | Admin | Quản lý ngân hàng câu hỏi |
 | `POST` | `/api/materials/upload` | Admin | Upload và import TXT/JSON (`?dryRun=true` để chỉ kiểm tra) |
 | `POST` | `/api/questions/validate` | Admin | Kiểm tra nội dung dán vào, không ghi DB |
