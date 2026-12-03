@@ -18,7 +18,7 @@ Lưu ý: Neon Free tự ngủ khi rảnh và tự thức dậy ở truy vấn k�
 ## 2. Chạy thử trên máy với Neon
 
 **Cách nhanh trên Windows:** mở file `neon.env` ở thư mục gốc (đã nằm trong `.gitignore`), bỏ dấu `#` ở dòng
-`DATABASE_URL=` và dán chuỗi kết nối vào. Sau đó chạy `toolsun.cmd` (chạy web) hoặc `tools\make_exams.cmd ...`; hai script
+`DATABASE_URL=` và dán chuỗi kết nối vào. Sau đó chạy `tools\run.cmd` (chạy web) hoặc `tools\make_exams.cmd ...`; hai script
 tự đọc `neon.env`. Không có `DATABASE_URL` thì chạy bằng `smartexam.db` (SQLite).
 
 ```powershell
