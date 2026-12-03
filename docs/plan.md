@@ -1,5 +1,10 @@
 # SmartExam – Plan chi tiết (bản chốt mới nhất)
 
+> **Trạng thái (2026-12-04):** đã triển khai tại <https://hust-oop-project.onrender.com/> (Render + Neon Postgres, Singapore).
+> Mục 1–11 là đặc tả gốc (giai đoạn 1); các phần đã thay đổi ở giai đoạn 2 được đánh dấu *(cập nhật)* và mô tả đầy đủ ở
+> **mục 12** (Neon, chế độ ôn tập/thi, tập "cần làm lại", 10 đề), **mục 13** (độ khó 1–10, tạo đề nâng cao) và
+> **mục 14** (tiến độ và việc còn lại).
+
 > Nguồn ý tưởng: `moodle/moodle` README – Open Source Learning Platform, tạo môi trường học cá nhân hóa trên 1 hệ thống robust, secure, integrated cho educator / admin / learner.
 > SmartExam là bản thu gọn: ôn tập từ tài liệu sẵn có -> sinh đề cá nhân hóa, nội dung OOP HUST để ôn giữa kì / cuối kì.
 
@@ -7,11 +12,12 @@
 
 1. **Java thuần:** không Spring Boot. JDK 17+ + `com.sun.net.httpserver.HttpServer` built-in.
 2. **DB:** SQLite file `smartexam.db` cho dev/test; production dùng Postgres (Neon) – xem mục 12.
-3. **Thời gian:** 5-6 tuần, demo `http://localhost:8080`.
+3. **Thời gian:** 5-6 tuần, demo `http://localhost:8080`. *(cập nhật)* Bản công khai: Render Free + Neon (mục 12, 14).
 4. **AI/OCR:** không làm. Chỉ feed file chuẩn `.json` (khuyến nghị) hoặc `.txt` cũ (MCQ 4 đáp án + TF cụm 4 ý a-d).
 5. **App:** website, frontend HTML/CSS/JS thuần gọi JSON API Java.
 
 Lib ngoài tối thiểu: `sqlite-jdbc-3.x.jar`, `gson-2.x.jar`. Build Maven. Chi phí **0 VNĐ**.
+*(cập nhật)* Giai đoạn 2 thêm `postgresql` (JDBC), `HikariCP`, `slf4j-simple`; test dùng `zonky embedded-postgres`.
 
 ## 2. Kiến trúc tổng thể
 
@@ -20,8 +26,10 @@ Browser (public/*.html + app.js, fetch JSON)
   -> Web (Server.java:8080, Router.java, *Handler.java, SessionStore.java)
   -> Service (AuthService, CourseService, QuestionService, ExamGenerator, GradingService, RecommendationService)
   -> DAO (Database.java + *Dao.java via JDBC)
-  -> SQLite smartexam.db + data/materials/*.{txt,json} (Admin copy file vào project)
+  -> SQLite smartexam.db (local) hoặc Postgres/Neon (DATABASE_URL) + data/materials/*.{txt,json} (Admin copy file vào project)
 ```
+
+*(cập nhật)* Production: một dịch vụ Java trên Render (Docker) phục vụ cả API lẫn `public/`, kết nối Neon qua `DATABASE_URL`.
 
 Luồng dữ liệu: `JSON (soạn tay, khuyến nghị) hoặc TXT cũ -> tools/check_bank (kiểm tra cả thư mục) -> JsonExtractor/TxtExtractor + BankValidator (Java) -> QuestionService (môn/topic, ID, chống trùng) -> DB questions/options -> Admin duyệt -> Admin tạo đề -> Student làm bài -> tutorial sau nộp`.
 
@@ -39,12 +47,14 @@ Luồng dữ liệu: `JSON (soạn tay, khuyến nghị) hoặc TXT cũ -> tools
 
 ```text
 PROJECT/
-├── plan.md (file này)
-├── txt_format.md (spec JSON v2, định dạng khuyến nghị; TXT v2 cũ tương thích ngược xem §6.2 bên dưới)
-├── README.md
+├── docs/ (plan.md = file này, README.md, PROJECT_SUMMARY.md, deploy.md, difficulty.md + difficulty_ratings.csv,
+│   txt_format.md [spec JSON v2, định dạng khuyến nghị; TXT v2 cũ tương thích ngược xem §6.2], sample-architecture-structure.md)
+├── README.md (tổng quan + triển khai), Dockerfile, neon.env (cục bộ, .gitignore)
 ├── pom.xml
-├── src/main/resources/schema.sql
+├── src/main/resources/schema.sql (SQLite), schema-postgres.sql  (cập nhật)
+├── data/banks/ (IT3100-oop, IT3080: ngân hàng JSON theo môn)  (cập nhật)
 ├── tools/check_bank.sh, check_bank.cmd (gọi com.smartexam.tools.CheckBank: kiểm tra + xuất JSON)
+├── tools/make_exams.cmd/.sh (com.smartexam.tools.MakeExams: nhập ngân hàng + tạo đề hàng loạt), run.cmd, load_env.cmd  (cập nhật)
 ├── data/materials/ (file TXT/JSON do Admin bỏ vào project)
 ├── data/samples/sample_mixed.txt (1 MCQ + 1 TF mẫu), sample_code.txt (câu có khối code)
 ├── data/samples/oop_midterm_20.json (bộ chuẩn hóa ban đầu)
@@ -57,12 +67,12 @@ PROJECT/
 │   │   Question abstract [qtype MCQ/TF], MultipleChoiceQuestion, TrueFalseQuestion,
 │   │   Tag [EXAM/SKILL], StudentProfile, Exam [MIDTERM/FINAL/MIXED],
 │   │   ExamQuestion, Attempt, Answer, LearningProgress)
-│   ├── dao/ (Database, GenericDao, UserDao, CourseDao, TopicDao, MaterialDao,
-│   │   QuestionDao, TagDao, ExamDao, AttemptDao)
+│   ├── dao/ (Database [SQLite + Postgres], GenericDao, UserDao, CourseDao, TopicDao, MaterialDao,
+│   │   QuestionDao, TagDao, ExamDao, AttemptDao, SessionDao, ReviewDao)
 │   ├── service/ (AuthService, CourseService, DocumentExtractor interface,
 │   │   ExtractorFactory, TxtExtractor, JsonExtractor, QuestionService,
-│   │   ExamGenerator Strategy [Random/Topic/Weakness], GradingService,
-│   │   RecommendationService)
+│   │   ExamGenerator Strategy [Random/Topic/Balanced/Weakness], BlueprintExamSelector, GradingService,
+│   │   ReviewService, RecommendationService)
 │   ├── web/ (Server, Router, SessionStore, AuthHandler, CourseHandler,
 │   │   MaterialHandler, QuestionHandler, TagHandler, ExamHandler, StatsHandler)
 │   └── util/ (JsonUtil, Password SHA-256+salt, Validator)
@@ -78,7 +88,7 @@ Course {id, name} 1-* Topic {id, courseId, name, order_index}
 Topic 1-* LearningMaterial {id, topicId, title, filePath}
 Topic 1-* Question
 
-Question {id, topicId, qtype, content, difficulty 1-3, status PENDING/APPROVED,
+Question {id, topicId, qtype, content, difficulty 1-10 (cập nhật; trước đây 1-3), status PENDING/APPROVED,
   tags[], analysis?, hint?, reasoning?, solution?}
   + boolean validateAnswer(AnswerInput a) {abstract}
   + double calculateScore(AnswerInput a) {abstract}
@@ -119,15 +129,28 @@ CREATE TABLE answers(id INTEGER PRIMARY KEY AUTOINCREMENT, attempt_id INTEGER NO
 
 ### Chính sách lưu trữ
 
-- SQLite `smartexam.db` là nguồn dữ liệu bền vững cho users, danh mục, questions,
-  exams, attempts và answers.
+- Dữ liệu bền vững (users, danh mục, questions, exams, attempts, answers) nằm ở SQLite `smartexam.db` khi chạy local
+  và ở **Postgres/Neon** khi có `DATABASE_URL` *(cập nhật)*.
 - File Admin upload được sao chép vào `data/materials/`; DB lưu metadata và dữ
   liệu câu hỏi đã chuẩn hóa.
-- Session cookie ánh xạ tới session trong RAM, TTL 12 giờ. Restart server yêu cầu
-  đăng nhập lại nhưng không làm mất dữ liệu SQLite.
-- Deadline của lượt làm đang mở nằm ở `sessionStorage` trình duyệt; điểm và câu
-  trả lời chỉ được ghi DB khi nộp bài.
+- *(cập nhật)* Session cookie ánh xạ tới bảng `sessions` trong DB (lưu băm SHA-256 của token), TTL 12 giờ; restart
+  server hoặc Render ngủ/thức không bắt đăng nhập lại.
+- *(cập nhật)* Hạn giờ làm bài do server giữ (`attempts.expires_at`); điểm và câu trả lời chỉ được ghi DB khi nộp bài.
+  Chế độ ôn tập chấm từng câu và không tạo lượt làm.
 - Backup local: dừng server, sao chép `smartexam.db` và `data/materials/`.
+
+### 5.1 Thay đổi schema ở giai đoạn 2 *(cập nhật)*
+
+| Thay đổi | Mục đích |
+|---|---|
+| Bảng `sessions(token_hash, user_id, expires_at)` | phiên đăng nhập bền vững |
+| Chỉ mục duy nhất `lower(username)` | tên đăng nhập không phân biệt hoa/thường |
+| `attempts.status`, `attempts.expires_at` | lượt thi do server giữ giờ (`IN_PROGRESS`/`SUBMITTED`/`EXPIRED`) |
+| Bảng `user_question_state(user_id, question_id, flagged, wrong_pending, updated_at)` | tập "Câu hỏi cần làm lại" |
+| `questions.difficulty` CHECK 1..10 | thang độ khó mới (mục 13) |
+
+Schema có hai file: `schema.sql` (SQLite) và `schema-postgres.sql`. DB cũ được nâng cấp tự động khi khởi động
+(`Database.migrate()` cho SQLite; Postgres chỉ cần nới ràng buộc độ khó).
 
 ## 6. Quy chuẩn file đầu vào (JSON khuyến nghị, TXT tương thích ngược -> DB)
 
@@ -239,25 +262,27 @@ mvn exec:java
 ```
 
 Ứng dụng mặc định chạy tại `http://localhost:8080` và tạo
-`smartexam.db`. Có thể cấu hình bằng:
+`smartexam.db`. Có `DATABASE_URL` thì dùng Postgres/Neon (xem mục 12 và `deploy.md`). Có thể cấu hình bằng:
 
 ```bash
 SMARTEXAM_PORT=9090 SMARTEXAM_DB=data/demo.db mvn exec:java
 ```
 
-Admin mặc định là `admin/admin123`. Mật khẩu seed có thể đổi bằng
-`SMARTEXAM_ADMIN_PASSWORD` khi tạo database lần đầu.
+Admin mặc định là `admin/admin123` (chỉ với SQLite local). Mật khẩu seed có thể đổi bằng
+`SMARTEXAM_ADMIN_PASSWORD` khi tạo database lần đầu; với Postgres biến này là bắt buộc (≥ 8 ký tự, khác `admin123`).
 
 ### Quy trình tạo đề
 
 1. Admin đăng nhập và mở **Ngân hàng**.
 2. Upload/dán JSON (khuyến nghị) hoặc TXT cũ; hệ thống import câu ở trạng thái `PENDING`.
 3. Admin kiểm tra, sửa và duyệt câu thành `APPROVED`.
-4. Admin mở **Tạo đề**, chọn số câu, thời gian, loại đề, strategy, topic và tag.
+4. Admin mở **Tạo đề**, chọn số câu, thời gian, loại đề, strategy (Ngẫu nhiên / Theo chương / Cân bằng độ khó / Phần yếu),
+   các chủ đề, khoảng độ khó 1–10 và tag *(cập nhật, mục 13)*.
 5. Hệ thống lấy câu đã duyệt theo tỷ lệ mặc định 65% MCQ + 35% TF, lưu đề với
    `created_by` là Admin và phát hành ngay.
 6. Đề xuất hiện trong mục **Đề thi** của Admin và mọi Student.
-7. Student chọn **Làm bài**; sau khi nộp có thể **Xem kết quả** hoặc **Làm lại**.
+7. Student chọn **Ôn tập** (không giờ, kiểm tra từng câu) hoặc **Thi** (tính giờ, chấm điểm); sau khi nộp có thể **Xem kết quả**
+   hoặc làm lại. Câu sai hoặc đã đánh dấu vào mục **Cần làm lại** *(cập nhật, mục 12)*.
 
 ## 8. API (`/api`)
 
@@ -272,10 +297,13 @@ Admin mặc định là `admin/admin123`. Mật khẩu seed có thể đổi b�
 | GET/POST | /api/tags | all/admin | list / tạo tag |
 | PUT/DELETE | /api/questions/:id | admin | duyệt/sửa/xóa + gán tag |
 | GET | /api/exams | user | tất cả đề do Admin tạo + trạng thái làm bài cá nhân |
-| POST | /api/exams/generate {count, topicIds, tags, examType, strategy} | admin | tạo/phát hành, mặc định 65/35 |
+| POST | /api/exams/generate {count, topicIds, tags, examType, strategy, timeLimitSec, minDifficulty, maxDifficulty} | admin | tạo/phát hành, mặc định 65/35; `strategy` = RANDOM/TOPIC/BALANCED/WEAKNESS *(cập nhật)* |
 | PUT | /api/exams/:id/regenerate | admin sở hữu | thay câu đề chưa có lượt nộp, giữ nguyên ID |
 | GET | /api/exams/:id | user | đề đã phát hành, chưa có solution |
-| POST | /api/attempts {examId, answers[]} | student | chấm + trả tutorial 4 nấc |
+| POST | /api/attempts/start {examId} | student | bắt đầu/tiếp tục lượt thi, server giữ hạn nộp *(mới, mục 12.5)* |
+| POST | /api/attempts {examId, answers[]} | student | chấm + trả tutorial 4 nấc (yêu cầu đã start; nộp trễ >30s → 409) |
+| POST | /api/practice/check {questionId, selected} | student | chấm 1 câu ở chế độ ôn tập *(mới)* |
+| GET | /api/review-set; PUT /api/review-set/:questionId | student | tập "Câu hỏi cần làm lại"; bật/tắt đánh dấu *(mới)* |
 | GET | /api/attempts/:id | owner/admin | xem lại kết quả |
 | GET | /api/stats/:studentId | owner/admin | mastery SUM(score)/SUM(max) |
 
@@ -328,11 +356,11 @@ Giai đoạn này **mở rộng** các ràng buộc ở mục 1: DB production c
 
 ### 12.2 Chuyển sang Neon (Postgres)
 
-- Hai dialect chọn bằng biến môi trường: `DATABASE_URL` (Postgres) hoặc `SMARTEXAM_DB` (SQLite, mặc định). 52 test hiện có
-  tiếp tục chạy trên SQLite; có profile test tùy chọn chạy trên Neon branch (`TEST_DATABASE_URL`).
+- Hai dialect chọn bằng biến môi trường: `DATABASE_URL` (Postgres) hoặc `SMARTEXAM_DB` (SQLite, mặc định). Các test luồng chính chạy
+  trên **cả SQLite lẫn Postgres nhúng** (zonky) nên không cần tài khoản Neon; hiện có 66 test.
 - `Database`: Postgres dùng pool HikariCP (~5 kết nối, chuỗi `-pooler`, `sslmode=require`) + retry khi Neon
   thức dậy từ scale-to-zero (query đầu ~0.5–2 giây). SQLite giữ một connection tuần tự hóa.
-- Schema tách `schema-sqlite.sql` / `schema-postgres.sql` (`AUTOINCREMENT` → `GENERATED ... AS IDENTITY`).
+- Schema tách `schema.sql` (SQLite) / `schema-postgres.sql` (`AUTOINCREMENT` → `GENERATED ... AS IDENTITY`).
   `INSERT OR IGNORE` → `ON CONFLICT DO NOTHING` (chạy được cả hai). `migrate()` (PRAGMA, `sqlite_master`) chỉ chạy với SQLite.
 - Không viết tool copy dữ liệu: Postgres mới → seed admin → nhập lại `data/banks/**/*.json` (nguồn gốc) → duyệt.
 - Deploy: `Dockerfile` nhiều tầng (Maven → JRE 17), Render Web Service Free, đọc `PORT` + `DATABASE_URL`, bind `0.0.0.0`.
@@ -386,9 +414,10 @@ Bảng `user_question_state(user_id, question_id, flagged, wrong_pending, update
 
 Ngân hàng OOP ~167 câu (87 trong `data/banks/IT3100-oop` + 80 trong `data/samples`); topic OOP-01 và OOP-12 chưa có câu.
 Công cụ `tools/make_exams` (bộ chọn `BlueprintExamSelector`):  chia theo topic, cân bằng độ khó và 65/35 MCQ/TF, ưu tiên câu ít được dùng nhất để giảm trùng
-giữa các đề. Mặc định 30 câu (20 MCQ + 10 TF) / 45 phút, dùng mọi topic có câu. Kết quả thực tế: mỗi đề phủ 8–10 topic, độ khó
-trung bình 11/16/3, trùng tối đa 8 câu giữa hai đề (trung bình 3.1), không câu nào dùng quá 3 lần.
-Các câu OOP được duyệt `APPROVED` hàng loạt bởi admin trước khi tạo đề.
+giữa các đề. Mặc định 30 câu (20 MCQ + 10 TF) / 45 phút, dùng mọi topic có câu. Kết quả trên Neon (87 câu IT3100): mỗi đề phủ 8–10 topic,
+mọi câu được dùng 2–5 lần, hai đề trùng nhau trung bình 8,8 câu (tối đa 15–18 câu tùy lần chạy). Con số "tối đa 8 câu" ghi trước đó là
+của lần chạy trên SQLite; thứ tự id khác nhau nên kết quả khác. Nếu cần các đề khác nhau hơn thì chỉnh trọng số trong `BlueprintExamSelector`.
+Các câu OOP được duyệt `APPROVED` hàng loạt bởi admin trước khi tạo đề. Từ mục 13, nhóm độ khó dùng thang 1–10 (dễ 1–3, vừa 4–5, khó 6–10).
 
 ### 12.8 Kiểm thử hai user (`MultiUserIsolationTest`)
 
@@ -407,7 +436,9 @@ Xem `docs/deploy.md` (Render + Neon, chuỗi kết nối, biến môi trường,
 3. Bảng `sessions`, chuẩn hóa user, siết khởi động admin.
 4. Chế độ ôn tập/thi + `user_question_state` + API + UI.
 5. Bộ chọn blueprint, tạo và duyệt 10 đề.
-6. `MultiUserIsolationTest`, Dockerfile, hướng dẫn deploy Render + Neon.
+6. `MultiUserFlowTest`/`MultiUserHttpTest` (hai người dùng), Dockerfile, hướng dẫn deploy Render + Neon.
+
+Cả sáu bước đã hoàn thành; xem mục 14.
 
 ## 13. Độ khó thang 1–10 và tạo đề nâng cao
 
@@ -428,3 +459,27 @@ nút Chọn tất cả / Bỏ chọn hết và bộ đếm số chủ đề đã
 
 13.5 **Kiểm thử.** `DifficultyAndTopicGenerationTest` (8 test): chia đều theo chủ đề, tỷ lệ MCQ/TF, lọc khoảng độ khó trên cả bốn chiến lược,
 đề cân bằng, từ chối khoảng sai/không đủ câu, lưu độ khó 10, và migration DB cũ trên SQLite lẫn Postgres nhúng.
+
+## 14. Tiến độ và việc còn lại (cập nhật 2026-12-04)
+
+### Đã hoàn thành
+
+- Chuyển sang Neon Postgres (hai dialect, pool, schema, migration), phiên đăng nhập lưu DB, siết mật khẩu admin cho Postgres.
+- Chế độ Ôn tập / Thi (giờ do server giữ), tập "Câu hỏi cần làm lại", nút đánh dấu ở mọi chế độ (nút nổi bật, ngôi sao trên thanh số câu, bộ đếm).
+- 10 đề cuối kỳ OOP trên Neon (87 câu IT3100, mỗi đề 30 câu / 45 phút).
+- `tools/run.cmd`, `tools/make_exams.cmd` tự đọc `neon.env` (đã `.gitignore`).
+- Triển khai: Neon (Singapore) + Render (Docker) → <https://hust-oop-project.onrender.com/>.
+- Độ khó thang 1–10: chấm lại 321 câu, lọc theo khoảng, tạo đề Theo chương chia đều và Cân bằng độ khó (mục 13).
+- Kiểm thử: 66 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
+- Tài liệu: `README.md`, `docs/README.md`, `deploy.md`, `difficulty.md`, `PROJECT_SUMMARY.md` đã đồng bộ.
+
+### Việc còn lại / lưu ý
+
+1. **Độ khó mới chưa nạp lên Neon** (Neon còn thang cũ 1–3 cho 87 câu IT3100). Sau khi duyệt phân bố ở `docs/difficulty.md`, chạy
+   `tools\make_exams.cmd --import data\banks\IT3100-oop\IT3100-oop.json` (chỉ cập nhật câu đã có). Ngân hàng IT3080 chưa nạp lên Neon.
+2. Ngân hàng IT3100 có thêm file mới `data/banks/IT3100-oop/04-12.json` (kèm `_uncertain_report.md` liệt kê các câu chưa chắc chắn)
+   chưa được đưa vào các thống kê ở trên và chưa chấm độ khó; cần rà soát trước khi nhập.
+3. `Dockerfile` đã chạy được trên Render nhưng chưa được build thử cục bộ (máy dev không có Docker).
+4. Mật khẩu admin trên bản công khai nên đổi sang mật khẩu mạnh trước khi chia sẻ link.
+5. Chưa có: tạo nhiều đề cùng lúc trên giao diện web (hiện chỉ có công cụ dòng lệnh), cho admin gán mỗi đề chỉ cho Thi hoặc chỉ cho Ôn tập.
+6. `data/banks/IT3080/*.txt` là bản cũ, chưa chấm lại độ khó; chỉ nên nhập bằng file `.json`.

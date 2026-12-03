@@ -440,4 +440,10 @@ Khi nộp BTL, sinh viên có thể tự kiểm tra với danh sách sau:
 
 ---
 
+> **Hiện trạng so với đề xuất (2026-12-04):** phần lớn tài liệu này là đề xuất thiết kế. Trong mã nguồn thực tế: `User` trừu tượng với `Admin`/`Student`
+> và `Question` trừu tượng với `MultipleChoiceQuestion`/`TrueFalseQuestion` (đa hình khi chấm điểm) đã có; **Strategy** sinh đề là `ExamGenerator` với
+> `RandomExamGenerator`, `TopicExamGenerator`, `BalancedExamGenerator`, `WeaknessExamGenerator`; **Factory** là `ExtractorFactory`;
+> các DAO là lớp cụ thể (`QuestionDao`, `ExamDao`...) dùng chung lớp `Database` hỗ trợ hai dialect (SQLite, Postgres), nên các lớp `Sqlite*Dao`
+> và interface DAO trong mục 4–5 chưa được tách. Chi tiết hiện trạng: [`plan.md`](plan.md) mục 3 và mục 12–14.
+
 > **Lưu ý:** File `PROJECT\README.md` hiện tại là tóm tắt dùng cho người dùng cuối. File này (`sample-architecture-structure.md`) là bổ trợ về **thiết kế hướng đối tượng**, sử dụng làm tài liệu tham khảo khi phân tích, thiết kế và triển khai BTL OOP.

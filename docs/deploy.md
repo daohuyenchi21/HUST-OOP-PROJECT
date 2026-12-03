@@ -3,6 +3,9 @@
 Kiến trúc: **một** dịch vụ Java trên Render phục vụ cả API lẫn frontend (cùng origin, không cần CORS),
 dữ liệu nằm ở **Neon (Postgres)**. Render Free có đĩa tạm nên không lưu gì quan trọng trên đó.
 
+**Bản đang chạy:** <https://hust-oop-project.onrender.com/> (Render + Neon, vùng Singapore).
+Thứ tự dựng từ đầu: Neon (mục 1) → nạp dữ liệu (mục 3) → Render (mục 4); thử cục bộ với Neon ở mục 2.
+
 ## 1. Neon: chỉ cần chuỗi kết nối
 
 Không cần API key hay `neon deploy`: ứng dụng chỉ cần một chuỗi kết nối.
@@ -50,7 +53,31 @@ Có thể nhập thêm ngân hàng khác bằng `--import file.json` (lặp lạ
 4. File upload (`data/materials/`) nằm trên đĩa tạm của Render và sẽ mất khi restart. Câu hỏi đã được trích vào DB
    ngay lúc upload nên dữ liệu thật không bị ảnh hưởng.
 
-## 5. Kiểm thử
+## 5. Cập nhật dữ liệu sau khi đã deploy
+
+- **Câu hỏi và độ khó mới:** sửa file JSON trong `data/banks/`, rồi chạy lại `tools\make_exams.cmd --import <file.json>` từ máy bạn
+  (đọc `neon.env`). Nhập lại cập nhật tại chỗ theo `id`, kể cả độ khó; không cần deploy lại Render. Câu mới ở trạng thái chờ duyệt
+  (thêm `--approve-imported` hoặc duyệt trên trang **Ngân hàng**). Chi tiết độ khó: [`difficulty.md`](difficulty.md).
+- **Đổi code:** push lên nhánh đã nối với Render; Render build lại image. Khi khởi động, app tự nâng cấp schema (ví dụ nới ràng buộc
+  độ khó lên 1–10).
+- **Đổi mật khẩu admin:** `SMARTEXAM_ADMIN_PASSWORD` chỉ dùng khi bảng người dùng còn trống, nên đổi biến này **không** đổi mật khẩu
+  của tài khoản đã có; phải cập nhật trực tiếp trong DB. Không nên để mật khẩu mặc định đoán được trên bản công khai.
+- **Thử nghiệm không đụng dữ liệu thật:** `tools\run.cmd` và `tools\make_exams.cmd` luôn đọc `neon.env` (tức Neon thật). Muốn thử trên bản sao
+  SQLite, chạy trực tiếp `mvn exec:java -Dexec.mainClass=com.smartexam.tools.MakeExams "-Dexec.args=--db <đường-dẫn-bản-sao> --import ..."` khi
+  chưa đặt `DATABASE_URL`.
+
+## 6. Xử lý sự cố
+
+| Triệu chứng | Nguyên nhân thường gặp | Cách xử lý |
+|---|---|---|
+| Lần mở đầu rất chậm (30–60 giây) | Render Free đang ngủ | Chờ; từ lần sau nhanh |
+| Mỗi trang chậm, mỗi truy vấn ~0,3 giây | Neon và Render/máy bạn khác vùng (ví dụ Neon ở Mỹ) | Tạo project Neon ở Singapore, dán chuỗi mới, nạp lại dữ liệu |
+| App không khởi động, log nói về `SMARTEXAM_ADMIN_PASSWORD` | Với Postgres thiếu, < 8 ký tự hoặc là `admin123` | Đặt biến môi trường hợp lệ trên Render |
+| Đăng nhập admin báo sai mật khẩu | Biến môi trường chỉ có tác dụng ở lần tạo DB đầu | Cập nhật mật khẩu trực tiếp trong bảng `users` |
+| Lọc độ khó "từ 6" thấy ít câu | Dữ liệu Neon còn thang cũ 1–3 | Nạp lại ngân hàng (mục trên) |
+| Build Render lỗi | `Dockerfile` chưa từng được build thử cục bộ | Gửi log build để sửa |
+
+## 7. Kiểm thử
 
 - `mvn test` chạy toàn bộ test trên SQLite và trên **Postgres nhúng** (không cần tài khoản Neon).
 - `MultiUserFlowTest` và `MultiUserHttpTest` kiểm tra hai user độc lập: cách ly dữ liệu, tập "cần làm lại",

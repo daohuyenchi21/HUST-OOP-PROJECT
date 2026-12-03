@@ -13,10 +13,14 @@ triển khai Render + Neon: [`deploy.md`](deploy.md).
 | Nhập, sửa, duyệt ngân hàng câu hỏi | Có | Không |
 | Tạo và phát hành đề | Có | Không |
 | Xem danh sách đề đã phát hành | Có | Có |
-| Làm bài, nộp bài, xem kết quả | Không | Có |
+| Xem trước đề | Có | Không |
+| Ôn tập (không tính giờ), thi (tính giờ và điểm), xem kết quả | Không | Có |
+| Đánh dấu câu và tập "Câu hỏi cần làm lại" | Không | Có |
 
 Đề do Admin tạo được phát hành tự động và xuất hiện tại **Đề thi** đối với mọi
-Student. Lượt làm và điểm số được lưu riêng theo từng Student.
+Student. Lượt làm, điểm số và tập "Câu hỏi cần làm lại" được lưu riêng theo từng Student.
+
+Bản đang chạy: <https://hust-oop-project.onrender.com/> (Render + Neon). Cách dựng bản này: [`deploy.md`](deploy.md).
 
 ## Yêu cầu
 
@@ -89,16 +93,19 @@ Tài khoản mặc định:
 8. Mở **Đề thi** để xem trước đề vừa tạo.
 
 Tỷ lệ sinh đề mặc định là 65% MCQ và 35% Đúng/Sai, tùy theo số câu đã duyệt
-đáp ứng bộ lọc. Dữ liệu mẫu hiện có tổng cộng 80 câu:
+đáp ứng bộ lọc. Mỗi câu có độ khó 1–10 (xem [`difficulty.md`](difficulty.md)); có thể lọc theo khoảng độ khó khi tạo đề và trong trang **Ngân hàng**.
 
-- `data/samples/oop_midterm_20.json`: 20 câu ban đầu.
-- `data/samples/oop_source_bank_60.json`: 60 câu chuẩn hóa từ DOCX/PDF trong
-  `data/OOP Tests/`.
-- `tools/build_oop_bank.js`: script tái tạo có kiểm tra đủ 60 câu cho file trên.
+Ngân hàng và dữ liệu mẫu:
+
+- `data/banks/IT3100-oop/IT3100-oop.json`: 87 câu OOP (51 MCQ + 36 Đúng/Sai), ngân hàng chính và nguồn của 10 đề cuối kỳ.
+- `data/banks/IT3080/*.json`: 234 câu Mạng máy tính (cuối kỳ 20241 và ba ngân hàng).
+- `data/samples/oop_midterm_20.json` (20 câu) và `data/samples/oop_source_bank_60.json` (60 câu chuẩn hóa từ DOCX/PDF trong
+  `data/OOP Tests/`): dữ liệu mẫu cũ; `tools/build_oop_bank.js` tái tạo file 60 câu.
+- Tạo 10 đề cuối kỳ OOP một lần bằng `tools\make_exams.cmd` (xem [`deploy.md`](deploy.md) mục 3).
 
 ## Các bước làm đề
 
-1. Đăng nhập bằng tài khoản Student.
+1. Đăng nhập bằng tài khoản Student (tự đăng ký ở trang đăng nhập).
 2. Mở **Đề thi** trên thanh điều hướng.
 3. Chọn **Ôn tập** (không tính giờ, bấm **Kiểm tra** để xem đúng/sai ngay) hoặc **Thi** (tính giờ và điểm).
 4. Trả lời; ở chế độ Thi theo dõi đồng hồ và bấm **Nộp bài**. Bấm **☆ Đánh dấu để làm lại** ở câu muốn xem lại.
@@ -147,19 +154,23 @@ Khi sao lưu SQLite, nên dừng server rồi sao chép `smartexam.db` cùng th�
 ```text
 src/main/java/com/smartexam/
   model/      Các lớp User, Question, Exam, Attempt...
-  dao/        Truy cập SQLite và transaction
-  service/    Import, Strategy sinh đề, chấm điểm, gợi ý
+  dao/        Truy cập SQLite/Postgres, transaction, phiên đăng nhập, tập làm lại
+  service/    Import, Strategy sinh đề (Random/Topic/Balanced/Weakness), chấm điểm, ReviewService, gợi ý
   web/        HttpServer, router, session cookie và handler
   util/       JSON, hash mật khẩu và validation
-src/main/resources/schema.sql
+src/main/resources/schema.sql, schema-postgres.sql
 src/main/java/com/smartexam/tools/CheckBank.java   Lệnh kiểm tra ngân hàng câu hỏi
+src/main/java/com/smartexam/tools/MakeExams.java   Nhập ngân hàng và tạo đề hàng loạt
 src/test/java/                 Unit, integration và bộ test "vàng" của giao thức nhập
 src/test/resources/bank/       File TXT/JSON mẫu đúng/sai + bank_tests.json (kết quả mong đợi)
 public/                        8 màn hình web
-tools/                         check_bank.sh/.cmd, build_oop_bank.js
+tools/                         run.cmd, make_exams.cmd/.sh, check_bank.sh/.cmd, build_oop_bank.js
+data/banks/                    Ngân hàng câu hỏi JSON theo môn
 data/materials/                Bản sao file Admin đã upload
 data/samples/                  Dữ liệu mẫu TXT/JSON
-smartexam.db                   Database tạo tự động khi chạy
+Dockerfile                     Image triển khai Render
+neon.env                       Biến môi trường cục bộ (không commit)
+smartexam.db                   Database SQLite tạo tự động khi chạy
 ```
 
 ## API chính
@@ -168,7 +179,7 @@ smartexam.db                   Database tạo tự động khi chạy
 |---|---|---|---|
 | `POST` | `/api/login`, `/api/register`, `/api/logout` | Guest/User | Xác thực |
 | `GET` | `/api/exams` | User | Danh sách toàn bộ đề do Admin tạo |
-| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề |
+| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề (`strategy` RANDOM/TOPIC/BALANCED/WEAKNESS, `topicIds`, `minDifficulty`, `maxDifficulty`) |
 | `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Tạo lại câu của đề chưa có lượt nộp |
 | `GET` | `/api/exams/:id` | User | Lấy đề không kèm đáp án |
 | `POST` | `/api/attempts/start` | Student | Bắt đầu hoặc tiếp tục lượt thi, trả hạn nộp |

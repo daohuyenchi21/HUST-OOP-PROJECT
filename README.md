@@ -116,7 +116,15 @@ Kiến trúc: **một** dịch vụ Java trên Render phục vụ cả API và g
 học viên tự đăng ký trên trang đăng nhập. Mọi dữ liệu (tài khoản, đề, điểm, tập "Cần làm lại") nằm trên Neon, nên Render khởi động lại không làm mất gì.
 Render Free tự ngủ sau 15 phút không có người truy cập, lần mở đầu có thể chờ 30–60 giây.
 
-Chi tiết và xử lý sự cố: [`docs/deploy.md`](./docs/deploy.md).
+### Cập nhật sau khi đã deploy
+
+- **Câu hỏi hoặc độ khó mới:** sửa file JSON trong `data/banks/`, rồi chạy lại `tools\make_exams.cmd --import <file.json>` từ máy bạn.
+  Nhập lại cập nhật tại chỗ theo `id`; không cần deploy lại Render.
+- **Đổi code:** push lên nhánh đã nối với Render, Render tự build lại; schema DB được nâng cấp tự động khi khởi động.
+- **Mật khẩu admin:** `SMARTEXAM_ADMIN_PASSWORD` chỉ dùng khi tạo DB lần đầu; đổi mật khẩu tài khoản đã có phải sửa trực tiếp trong DB.
+- **Cẩn thận:** `tools\run.cmd` và `tools\make_exams.cmd` luôn đọc `neon.env`, tức là ghi vào Neon thật.
+
+Chi tiết, xử lý sự cố và cách thử nghiệm không đụng dữ liệu thật: [`docs/deploy.md`](./docs/deploy.md).
 
 ## Biến môi trường
 
@@ -199,9 +207,9 @@ Xem [`docs/sample-architecture-structure.md`](./docs/sample-architecture-structu
 mvn test
 ```
 
-Bộ test chạy trên **SQLite và Postgres nhúng** (không cần tài khoản Neon), gồm:
+Hiện có 66 test, chạy trên **SQLite và Postgres nhúng** (không cần tài khoản Neon), gồm:
 bộ test "vàng" cho giao thức nhập câu hỏi, luồng đầu-cuối, bộ chọn đề (`BlueprintExamSelector`), kiểm tra hai người dùng khác nhau
-ở tầng service và tầng HTTP (cô lập tập làm lại, `401/403/409`).
+ở tầng service và tầng HTTP (cô lập tập làm lại, `401/403/409`), tạo đề theo chủ đề/độ khó và migration thang độ khó cho DB cũ.
 
 ## Tài liệu chi tiết
 
