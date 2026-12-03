@@ -116,6 +116,13 @@ dialog::backdrop { background: rgba(23,33,31,.55); }
 .question-nav button { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 4px; background: white; cursor: pointer; }
 .question-nav button.current { border-color: var(--teal); outline: 2px solid rgba(20,120,111,.2); }
 .question-nav button.done { background: var(--teal); color: white; }
+.question-nav button { position: relative; }
+.question-nav button.flagged::after { content: "★"; position: absolute; top: 1px; right: 3px; font-size: 11px; line-height: 1; color: var(--gold); }
+.question-nav button.done.flagged::after { color: #ffd76a; }
+.flag-legend { margin-top: 10px; font-size: 13px; }
+.flag-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1.5px solid var(--gold); border-radius: 6px; background: white; color: var(--gold); font-weight: 600; font-size: 14px; cursor: pointer; }
+.flag-btn:hover { background: #fbf4e2; }
+.flag-btn.on { background: var(--gold); color: white; }
 .question-card { min-height: 430px; padding: clamp(20px, 4vw, 38px); }
 .question-content { margin: 15px 0 25px; white-space: pre-wrap; font: 650 17px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
 .option { display: flex; gap: 12px; align-items: flex-start; width: 100%; margin: 9px 0; padding: 13px; border: 1px solid var(--line); border-radius: 5px; background: white; cursor: pointer; text-align: left; }
