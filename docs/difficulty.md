@@ -37,8 +37,8 @@ Câu Đúng/Sai thường cao hơn MCQ cùng chủ đề vì phải đúng cả 
 ## Kết quả chấm lại (321 câu)
 
 Đã chấm lại **toàn bộ** câu trong `data/banks/` (file JSON). 289/321 câu có độ khó khác giá trị cũ (thang cũ chỉ có 1–3 và
-phần lớn được gán chưa cân nhắc từng câu). 19 câu bổ sung từ `04-12.json` (xem [`import-04-12.md`](import-04-12.md)) được chấm theo cùng rubric
-và có trong `difficulty_ratings.csv` (tổng 340 dòng); các bảng thống kê dưới đây tính cho 321 câu ban đầu.
+phần lớn được gán chưa cân nhắc từng câu). 33 câu bổ sung từ `04-12.json` (xem [`import-04-12.md`](import-04-12.md)) được chấm theo cùng rubric
+và có trong `difficulty_ratings.csv` (tổng 354 dòng); các bảng thống kê dưới đây tính cho 321 câu ban đầu.
 
 | Ngân hàng | Số câu | Dễ 1–3 | Vừa 4–5 | Khó 6–10 | Trung bình |
 |---|---:|---:|---:|---:|---:|

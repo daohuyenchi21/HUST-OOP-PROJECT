@@ -477,9 +477,9 @@ nút Chọn tất cả / Bỏ chọn hết và bộ đếm số chủ đề đã
 
 1. **Độ khó mới chưa nạp lên Neon** (Neon còn thang cũ 1–3 cho 87 câu IT3100). Sau khi duyệt phân bố ở `docs/difficulty.md`, chạy
    `tools\make_exams.cmd --import data\banks\IT3100-oop\IT3100-oop.json` (chỉ cập nhật câu đã có). Ngân hàng IT3080 chưa nạp lên Neon.
-2. `data/banks/IT3100-oop/04-12.json` (bản trích thô 93 câu) đã được rà soát và làm lại còn **19 câu hợp lệ** (khôi phục dấu tiếng Việt, mã nguồn
+2. `data/banks/IT3100-oop/04-12.json` (bản trích thô 93 câu) đã được rà soát và làm lại còn **33 câu hợp lệ** (khôi phục dấu tiếng Việt, mã nguồn
    trong khối ```` ``` ````, sửa đáp án, loại câu trùng và câu trùng ID, chấm độ khó); đã nhập lên Neon ở trạng thái `PENDING`, **chờ admin duyệt**.
-   Chi tiết: [`import-04-12.md`](./import-04-12.md). Các câu trong PDF chưa trích (ví dụ đề 20241 Câu 27–29) vẫn là việc còn lại.
+   Chi tiết: [`import-04-12.md`](./import-04-12.md). Đợt 2 đã dựng thêm 14 câu từ ảnh trong PDF 20241/20221/20232. Phần lớn đề 20232 (khoảng 70 câu, dạng ảnh) vẫn chưa trích.
 3. `Dockerfile` đã chạy được trên Render nhưng chưa được build thử cục bộ (máy dev không có Docker).
 4. Mật khẩu admin trên bản công khai nên đổi sang mật khẩu mạnh trước khi chia sẻ link.
 5. Chưa có: tạo nhiều đề cùng lúc trên giao diện web (hiện chỉ có công cụ dòng lệnh), cho admin gán mỗi đề chỉ cho Thi hoặc chỉ cho Ôn tập.

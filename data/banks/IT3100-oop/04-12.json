@@ -591,6 +591,380 @@
       "hint": "new B() không có đối số nên B cần hàm khởi tạo không tham số; đồng thời B phải là lớp con của A.",
       "analysis": "Một điều kiện cho phép gán (B là con của A), một điều kiện cho phép tạo đối tượng (B có hàm khởi tạo mặc định).",
       "reasoning": "Gán A obj = new B(); đòi hỏi quan hệ kế thừa và việc tạo đối tượng B hợp lệ."
+    },
+    {
+      "id": "oop-20241-q27b",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 27 (lần thứ hai)",
+      "tags": [
+        "override",
+        "throws",
+        "checked-exception"
+      ],
+      "content": "Cho các lớp sau (ArithmeticException là lớp dẫn xuất từ RuntimeException):\n```java\nabstract class Writer {\n    public abstract void write(String s) throws RuntimeException;\n}\nclass HTMLWriter extends Writer {\n    public void write(String s) throws RuntimeException { }\n}\nclass CSVWriter extends Writer {\n    public void write(String s) throws Exception { }\n}\nclass JSONWriter {\n    public void write(String s) throws Exception { }\n}\nclass TEXTWriter extends Writer {\n    public void write(String s) throws ArithmeticException { }\n}\n```\nLớp nào bị lỗi biên dịch?",
+      "options": [
+        "HTMLWriter",
+        "CSVWriter",
+        "JSONWriter",
+        "TEXTWriter"
+      ],
+      "answer": 1,
+      "solution": "Chỉ CSVWriter lỗi. Khi ghi đè, phương thức lớp con không được ném ngoại lệ kiểm tra (checked) rộng hơn phương thức lớp cha; Exception rộng hơn RuntimeException. HTMLWriter và TEXTWriter ném RuntimeException hoặc lớp con của nó nên hợp lệ; JSONWriter không kế thừa Writer nên không liên quan đến ghi đè.",
+      "hint": "So sánh ngoại lệ khai báo ở lớp con với lớp cha, và kiểm tra lớp có kế thừa Writer hay không.",
+      "analysis": "HTMLWriter: giống hệt; TEXTWriter: ArithmeticException là con của RuntimeException (hẹp hơn); CSVWriter: Exception rộng hơn RuntimeException nên lỗi; JSONWriter không extends Writer.",
+      "reasoning": "Quy tắc ghi đè: không được ném ngoại lệ kiểm tra mới hoặc rộng hơn so với phương thức bị ghi đè."
+    },
+    {
+      "id": "oop-20241-q28",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-05-XayDungLop",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 28",
+      "tags": [
+        "public-class",
+        "file-name",
+        "compile-error"
+      ],
+      "content": "Cho chương trình dưới đây được lưu toàn bộ trong file HelloWorld.java:\n```java\npublic class Hello {\n    static int add(int i, int j) {\n        return i + j;\n    }\n}\npublic class HelloWorld extends Hello {\n    public static void main(String argv[]) {\n        short sNum = 10;\n        System.out.println(add(sNum, 6));\n    }\n}\n```\nNhận định nào sau đây đúng với chương trình này?",
+      "options": [
+        "Chương trình chạy và in 16 ra màn hình",
+        "Lỗi khi biên dịch",
+        "Lỗi khi chạy chương trình",
+        "Chương trình chạy và in 6 ra màn hình"
+      ],
+      "answer": 1,
+      "solution": "Lỗi biên dịch: một file .java chỉ được có một lớp public và tên lớp public phải trùng tên file. File HelloWorld.java chứa hai lớp public là Hello và HelloWorld.",
+      "hint": "Đếm số lớp public trong một file và so tên với tên file.",
+      "analysis": "Lớp public Hello nằm trong HelloWorld.java vi phạm quy tắc tên file; nếu bỏ public ở Hello thì chương trình in 16.",
+      "reasoning": "Mỗi file .java có tối đa một lớp public, tên trùng tên file."
+    },
+    {
+      "id": "oop-20241-q29",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 29",
+      "tags": [
+        "double",
+        "division",
+        "infinity",
+        "nan"
+      ],
+      "content": "Chương trình Java sau được lưu toàn bộ trong file Output.java sẽ cho kết quả gì?\n```java\npublic class Output {\n    public static void main(String args[]) {\n        double a, b, c;\n        a = 3.0 / 0;\n        b = 0 / 4.0;\n        c = 0 / 0.0;\n        System.out.println(\"a=\" + a + \" b=\" + b + \" c=\" + c);\n    }\n}\n```",
+      "options": [
+        "Lỗi khi chạy chương trình (ArithmeticException)",
+        "Lỗi khi biên dịch chương trình",
+        "Chương trình chạy thành công và in ra a=0.0 b=Infinity c=NaN",
+        "Chương trình chạy thành công và in ra a=Infinity b=0.0 c=NaN"
+      ],
+      "answer": 3,
+      "solution": "Phép chia số thực cho 0 không ném ngoại lệ: 3.0 / 0 = Infinity; 0 / 4.0 = 0.0; 0 / 0.0 = NaN. Kết quả: a=Infinity b=0.0 c=NaN.",
+      "hint": "Chia số thực (double) khác với chia số nguyên (int) cho 0.",
+      "analysis": "Số thực dương chia cho 0 cho Infinity; 0 chia số khác 0 cho 0.0; 0.0/0.0 vô định cho NaN. Với int mới có ArithmeticException.",
+      "reasoning": "Chỉ phép chia số nguyên cho 0 mới ném ArithmeticException."
+    },
+    {
+      "id": "oop-20241-q32",
+      "type": "TF",
+      "difficulty": 3,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20241, Câu 32",
+      "tags": [
+        "encapsulation",
+        "getter-setter",
+        "information-hiding"
+      ],
+      "content": "Chọn các phát biểu đúng về nguyên lý đóng gói (Encapsulation).",
+      "statements": [
+        {
+          "text": "Đóng gói là đưa dữ liệu và các phương thức thao tác tới dữ liệu đó vào một đơn vị duy nhất.",
+          "answer": true,
+          "explanation": "Đúng: đây là định nghĩa cơ bản của đóng gói."
+        },
+        {
+          "text": "Các phương thức getter và setter không phải là một phần của kỹ thuật đóng gói.",
+          "answer": false,
+          "explanation": "Sai: getter và setter truy cập dữ liệu private một cách có kiểm soát nên là một phần của đóng gói."
+        },
+        {
+          "text": "Đóng gói giúp mã nguồn an toàn hơn với người dùng cuối (end user).",
+          "answer": false,
+          "explanation": "Sai: người dùng cuối chỉ dùng giao diện ứng dụng, không tiếp xúc với mã nguồn."
+        },
+        {
+          "text": "Đóng gói giúp mã nguồn an toàn hơn với lập trình viên khác (developer).",
+          "answer": true,
+          "explanation": "Đúng: chi tiết cài đặt bị ẩn nên các lập trình viên khác khó truy cập hoặc sửa trực tiếp các thành phần quan trọng."
+        }
+      ],
+      "solution": "Phát biểu 1 và 4 đúng; phát biểu 2 và 3 sai.",
+      "hint": "Đóng gói bảo vệ dữ liệu khỏi mã khác (lập trình viên), không liên quan đến người dùng cuối.",
+      "analysis": "Getter/setter là công cụ của đóng gói; lợi ích an toàn dành cho lập trình viên sử dụng lớp.",
+      "reasoning": "Đóng gói = gom dữ liệu và hành vi + che giấu chi tiết bên trong."
+    },
+    {
+      "id": "oop-20221-cau14",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20221, Câu 14",
+      "tags": [
+        "type-widening",
+        "primitive"
+      ],
+      "content": "Sắp xếp các kiểu dữ liệu char, int, byte, short, long, float, double theo chiều nới rộng dần dữ liệu (từ kiểu hẹp đến kiểu rộng).",
+      "options": [
+        "byte short char long float double",
+        "byte char short long float double",
+        "byte short char float long double",
+        "Không phải là đáp án nào trong các đáp án còn lại"
+      ],
+      "answer": 3,
+      "solution": "Thứ tự nới rộng đúng là byte → short → int → long → float → double (char cũng nới rộng lên int). Cả ba dãy đầu đều thiếu kiểu int (đề có int) và xếp char ngang short nên không dãy nào đúng.",
+      "hint": "Kiểm tra từng dãy đã đủ 7 kiểu chưa và char có thể nới rộng sang kiểu nào.",
+      "analysis": "Đề cho 7 kiểu nhưng mỗi dãy chỉ có 6 kiểu (thiếu int); char không nằm giữa byte và short vì char là kiểu không dấu 16 bit và chỉ nới rộng lên int trở lên.",
+      "reasoning": "Chuỗi nới rộng: byte → short → int → long → float → double; char → int."
+    },
+    {
+      "id": "oop-20232-q02",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 2",
+      "tags": [
+        "throws",
+        "compile-error"
+      ],
+      "content": "Cho chương trình Java sau được lưu toàn bộ trong file Test.java (chú ý số dòng được đánh ngoài lề chương trình):\n```java\n1   public class Test {\n2       static int calculate(int no, int no1) throw Exception {\n3           if (no1 == 0) throw new Exception(\"\");\n4           int num = no / no1;\n5           return num;\n6       }\n7\n8       public static void main(String[] args) {\n9       }\n10  }\n```\nNhận định nào sau đây đúng?",
+      "options": [
+        "Chương trình bị lỗi biên dịch gây ra bởi câu lệnh ở dòng 2",
+        "Chương trình bị lỗi biên dịch gây ra bởi câu lệnh ở dòng 3",
+        "Chương trình bị lỗi biên dịch gây ra bởi câu lệnh ở dòng 4",
+        "Chương trình biên dịch thành công"
+      ],
+      "answer": 0,
+      "solution": "Lỗi ở dòng 2: để khai báo phương thức có thể ném ngoại lệ phải dùng từ khóa throws (có chữ s), không phải throw. Dòng 3 và dòng 4 hợp lệ.",
+      "hint": "Phân biệt throw (ném một ngoại lệ) và throws (khai báo trong chữ ký phương thức).",
+      "analysis": "throw Exception ở dòng 2 sai cú pháp; dòng 3 dùng throw new Exception đúng chỗ; dòng 4 là phép chia hợp lệ.",
+      "reasoning": "throws đứng sau danh sách tham số để khai báo; throw đứng trong thân phương thức để ném."
+    },
+    {
+      "id": "oop-20232-q14",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 14",
+      "tags": [
+        "identifier",
+        "keyword",
+        "compile-error"
+      ],
+      "content": "Cho biết kết quả của đoạn code sau:\n```java\npublic class Test {\n    int _$;\n    int $7;\n    int do;\n    public static void main(String argv[]) {\n        Test test = new Test();\n        test.$7 = 7;\n        test.do = 9;\n        System.out.println(test.$7);\n        System.out.println(test.do);\n        System.out.println(test._$);\n    }\n}\n```",
+      "options": [
+        "7 9 0",
+        "7 0 9",
+        "Lỗi biên dịch - $7 không phải là tên biến hợp lệ",
+        "Lỗi biên dịch - do không phải là tên biến hợp lệ"
+      ],
+      "answer": 3,
+      "solution": "Lỗi biên dịch vì do là từ khóa của Java (dùng trong vòng lặp do-while) nên không thể làm tên biến. Các tên _$ và $7 hợp lệ vì tên có thể chứa _ và $, và $7 bắt đầu bằng $ nên không vi phạm quy tắc chữ số đầu.",
+      "hint": "Kiểm tra từng tên biến xem có trùng từ khóa hoặc bắt đầu bằng chữ số không.",
+      "analysis": "_$ và $7 hợp lệ; do là từ khóa nên khai báo int do gây lỗi biên dịch.",
+      "reasoning": "Tên biến có thể bắt đầu bằng chữ, _ hoặc $ nhưng không được trùng từ khóa."
+    },
+    {
+      "id": "oop-20232-q15",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-08-DaHinh",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 15 (xem thêm Câu 25)",
+      "tags": [
+        "polymorphism",
+        "upcasting",
+        "compile-error"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\n1   class Person {\n2       protected String name;\n3   }\n4   class Employee extends Person {\n5       private int salary;\n6       public Employee(int salary) {\n7           this.salary = salary;\n8       }\n9       public int getSalary() {\n10          return salary;\n11      }\n12      public static void main(String[] args) {\n13          Person p = new Employee(15);\n14          System.out.println(p.getSalary());\n15      }\n16  }\n```",
+      "options": [
+        "Báo lỗi dòng 13",
+        "Báo lỗi dòng 14",
+        "0",
+        "15"
+      ],
+      "answer": 1,
+      "solution": "Báo lỗi dòng 14. Lúc biên dịch Java kiểm tra phương thức theo kiểu khai báo của biến (Person); Person không có getSalary() nên lỗi, dù đối tượng thật là Employee.",
+      "hint": "Phân biệt kiểu khai báo (lúc biên dịch) và kiểu của đối tượng thực (lúc chạy).",
+      "analysis": "Dòng 13 là upcasting hợp lệ. Dòng 14 gọi getSalary() trên biến kiểu Person, mà Person không có phương thức đó.",
+      "reasoning": "Biến kiểu cha chỉ gọi được phương thức có trong lớp cha; liên kết động chỉ chọn phiên bản ghi đè lúc chạy."
+    },
+    {
+      "id": "oop-20232-q18",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 18",
+      "tags": [
+        "abstract-class",
+        "instantiation"
+      ],
+      "content": "Số lượng tối đa thể hiện (instance) được khởi tạo ra (instantiated) của một lớp trừu tượng trong Java có thể là bao nhiêu?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 3,
+      "solution": "Bằng 0: lớp trừu tượng không thể được khởi tạo trực tiếp bằng new; chỉ có thể tạo đối tượng của các lớp con cụ thể.",
+      "hint": "Nhớ đặc điểm cơ bản của abstract class.",
+      "analysis": "Không thể tạo đối tượng từ lớp trừu tượng bằng toán tử new.",
+      "reasoning": "Lớp trừu tượng phải được kế thừa và các phương thức trừu tượng phải được cài đặt ở lớp con."
+    },
+    {
+      "id": "oop-20232-q43",
+      "type": "TF",
+      "difficulty": 3,
+      "topic": "OOP-02-JavaUML",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 43",
+      "tags": [
+        "array",
+        "declaration"
+      ],
+      "content": "Chọn các câu lệnh hợp lệ trong Java.",
+      "statements": [
+        {
+          "text": "int arr[][] = new int[5][5];",
+          "answer": true,
+          "explanation": "Đúng: dấu [] đặt sau tên biến vẫn hợp lệ."
+        },
+        {
+          "text": "int[]arr[] = new int[5][5];",
+          "answer": true,
+          "explanation": "Đúng: có thể kết hợp [] trước và sau tên biến, tổng cộng hai chiều."
+        },
+        {
+          "text": "int[][] arr = new int[5][5];",
+          "answer": true,
+          "explanation": "Đúng: cách khai báo mảng hai chiều thông dụng."
+        },
+        {
+          "text": "int[] arr = new int[][5];",
+          "answer": false,
+          "explanation": "Sai: arr là mảng một chiều và cú pháp new int[][5] không hợp lệ (phải chỉ rõ kích thước chiều đầu)."
+        }
+      ],
+      "solution": "Ba câu lệnh đầu hợp lệ; câu lệnh thứ tư sai.",
+      "hint": "Đếm số cặp [] ở vế trái và vế phải.",
+      "analysis": "Mảng hai chiều khai báo bằng hai cặp [], dù đặt trước hay sau tên biến.",
+      "reasoning": "Số chiều của biến phải khớp với số chiều của mảng được tạo."
+    },
+    {
+      "id": "oop-20232-q44",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 44",
+      "tags": [
+        "try-catch-finally",
+        "return"
+      ],
+      "content": "Đoạn mã sau khi chạy in ra gì?\n```java\npublic class Demo {\n    public static void main(String[] s) {\n        System.out.println(methodReturningValue());\n    }\n    static int methodReturningValue() {\n        try {\n            int i = Integer.parseInt(\"abc\");\n            return 20;\n        } finally {\n            return 50;\n        }\n    }\n}\n```",
+      "options": [
+        "20",
+        "50",
+        "Lỗi biên dịch",
+        "Ném NumberFormatException và không in gì"
+      ],
+      "answer": 1,
+      "solution": "In ra 50. parseInt(\"abc\") ném NumberFormatException nên return 20 không được thực hiện. Khối finally luôn chạy và lệnh return 50 trong finally đè lên ngoại lệ đang chờ nên phương thức trả về 50.",
+      "hint": "Một return trong finally ghi đè cả giá trị trả về lẫn ngoại lệ của try.",
+      "analysis": "Ngoại lệ xảy ra trước return 20; finally thực thi và return 50 kết thúc phương thức, ngoại lệ bị nuốt.",
+      "reasoning": "return trong finally luôn thắng; không nên dùng vì nuốt mất ngoại lệ."
+    },
+    {
+      "id": "oop-20232-q45",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 45",
+      "tags": [
+        "super",
+        "this",
+        "constructor"
+      ],
+      "content": "Ta có thể gọi phương thức super() và this() từ đâu?",
+      "options": [
+        "Có thể gọi từ phương thức thông thường, phương thức khởi tạo, phương thức ghi đè",
+        "Có thể gọi từ phương thức khởi tạo",
+        "Có thể gọi từ phương thức thông thường và phương thức khởi tạo",
+        "Có thể gọi từ phương thức thông thường nhưng không thể gọi từ phương thức khởi tạo"
+      ],
+      "answer": 1,
+      "solution": "Chỉ gọi được từ phương thức khởi tạo (và phải là lệnh đầu tiên). super() gọi constructor lớp cha, this() gọi constructor khác của chính lớp.",
+      "hint": "super() và this() là lời gọi constructor, không phải lời gọi phương thức thông thường.",
+      "analysis": "Trong phương thức thường dùng super.tenPhuongThuc() hoặc this.tenThuocTinh, không dùng super() hay this().",
+      "reasoning": "Phân biệt super()/this() (constructor) với super./this. (thành viên)."
+    },
+    {
+      "id": "oop-20232-q49",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-04-KhoiTaoDT",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 49",
+      "tags": [
+        "default-value",
+        "constructor"
+      ],
+      "content": "Kết quả khi thực thi đoạn code sau là gì?\n```java\n1   public class Person {\n2       private int age;\n3       private String name;\n4       public static void main(String[] args) {\n5           Person p = new Person();\n6           System.out.println(p.age);\n7           System.out.println(p.name);\n8       }\n9   }\n```",
+      "options": [
+        "Bị lỗi ở dòng 5, do chưa viết phương thức khởi dựng mặc định cho lớp",
+        "Bị lỗi ở dòng 6, do chưa khởi tạo thuộc tính age trước khi sử dụng",
+        "Bị lỗi ở dòng 7, do chưa khởi tạo thuộc tính name trước khi sử dụng",
+        "In ra màn hình 2 dòng là 0 và null"
+      ],
+      "answer": 3,
+      "solution": "In ra 0 và null. Không viết constructor thì Java tự cung cấp constructor mặc định; thuộc tính của đối tượng có giá trị mặc định: int là 0, tham chiếu (String) là null.",
+      "hint": "Phân biệt thuộc tính của đối tượng (có giá trị mặc định) với biến cục bộ (phải khởi tạo).",
+      "analysis": "new Person() dùng constructor mặc định do trình biên dịch sinh ra; age=0, name=null.",
+      "reasoning": "Giá trị mặc định: số là 0, boolean là false, tham chiếu là null."
+    },
+    {
+      "id": "oop-20232-q58",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-10-Exception",
+      "course": "IT3100",
+      "source": "OOP cuối kỳ 20232, Câu 58",
+      "tags": [
+        "try-catch-finally",
+        "unhandled-exception"
+      ],
+      "content": "Kết quả in ra màn hình khi thực thi đoạn code sau là gì?\n```java\nSystem.out.print(\"Begin \");\ntry {\n    int i = 5/0;\n    System.out.print(\"Try \");\n} catch (Exception ex) {\n    System.out.print(\"Catch \");\n    int i = 5/0;\n} finally {\n    System.out.print(\"Finally \");\n}\nSystem.out.print(\"End \");\n```",
+      "options": [
+        "Begin Catch Finally End",
+        "Begin Catch + thông báo gặp ngoại lệ không được xử lý",
+        "Begin Catch End + thông báo gặp ngoại lệ không được xử lý",
+        "Begin Catch Finally + thông báo gặp ngoại lệ không được xử lý"
+      ],
+      "answer": 3,
+      "solution": "5/0 trong try ném ArithmeticException nên bỏ qua Try, vào catch in Catch. Trong catch lại có 5/0 ném ngoại lệ mới không được xử lý; finally vẫn chạy và in Finally; sau đó chương trình dừng vì ngoại lệ chưa xử lý nên End không được in.",
+      "hint": "Ngoại lệ trong catch không được bắt bởi chính try-catch đó; finally vẫn luôn chạy.",
+      "analysis": "Thứ tự: Begin → (lỗi trong try) → Catch → (lỗi trong catch) → Finally → chương trình dừng, End không in.",
+      "reasoning": "finally chạy kể cả khi catch ném ngoại lệ; mã sau cả khối try-catch-finally không chạy nếu ngoại lệ chưa xử lý."
     }
   ]
 }
