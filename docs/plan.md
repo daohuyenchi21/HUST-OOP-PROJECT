@@ -296,8 +296,9 @@ Admin mặc định là `admin/admin123` (chỉ với SQLite local). Mật khẩ
 | POST | /api/questions/validate | admin | kiểm tra, không ghi DB (`/api/materials/upload?dryRun=true` cho file) |
 | GET/POST | /api/tags | all/admin | list / tạo tag |
 | PUT/DELETE | /api/questions/:id | admin | duyệt/sửa/xóa + gán tag |
+| POST | /api/questions/approve {ids} | admin | duyệt hàng loạt, trả về `{approved}` *(mới)* |
 | GET | /api/exams | user | tất cả đề do Admin tạo + trạng thái làm bài cá nhân |
-| POST | /api/exams/generate {count, topicIds, tags, examType, strategy, timeLimitSec, minDifficulty, maxDifficulty} | admin | tạo/phát hành, mặc định 65/35; `strategy` = RANDOM/TOPIC/BALANCED/WEAKNESS *(cập nhật)* |
+| POST | /api/exams/generate {count, topicIds, tags, examType, strategy, timeLimitSec, minDifficulty, maxDifficulty, title?} | admin | tạo/phát hành, mặc định 65/35; `strategy` = RANDOM/TOPIC/BALANCED/WEAKNESS *(cập nhật)* |
 | PUT | /api/exams/:id/regenerate | admin sở hữu | thay câu đề chưa có lượt nộp, giữ nguyên ID |
 | GET | /api/exams/:id | user | đề đã phát hành, chưa có solution |
 | POST | /api/attempts/start {examId} | student | bắt đầu/tiếp tục lượt thi, server giữ hạn nộp *(mới, mục 12.5)* |
@@ -450,6 +451,7 @@ Bộ kiểm tra nhập, trình đọc TXT (`D:`) và `CheckBank` cùng dùng tha
 [`difficulty_ratings.csv`](./difficulty_ratings.csv). Nhập lại file JSON cập nhật độ khó tại chỗ (theo `id`).
 
 13.3 **Tạo đề.** `GenerationRequest` có thêm `minDifficulty`/`maxDifficulty` (mặc định 1..10; bản ghi cũ 6 tham số vẫn dùng được).
+13.3b **Tên đề và duyệt hàng loạt.** `GenerationRequest.title` (tùy chọn, tối đa 120 ký tự; trống thì tự đặt kiểu "Ôn tập · 20 câu"); trang **Tạo đề** có ô "Tên đề". Trang **Ngân hàng** có checkbox cho câu chờ duyệt, nút "Chọn tất cả câu chờ duyệt" và "Duyệt N câu đã chọn" (gọi `POST /api/questions/approve`, một transaction).
 Chiến lược **TOPIC** chia đều số câu cho các chủ đề đã chọn bằng cách xoay vòng từng câu (chênh lệch tối đa 1 câu, giữ tỷ lệ
 65% MCQ / 35% TF). Chiến lược mới **BALANCED** dùng `BlueprintExamSelector` (rải đều chủ đề, bám tỷ lệ dễ/vừa/khó 35/50/15).
 `ExamService` kiểm tra khoảng độ khó (1..10, min <= max).

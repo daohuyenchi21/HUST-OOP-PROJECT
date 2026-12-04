@@ -188,7 +188,7 @@ Xem [`docs/sample-architecture-structure.md`](./docs/sample-architecture-structu
 | `POST` | `/api/register`, `/api/login`, `/api/logout` | Guest/User | Xác thực |
 | `GET` | `/api/me` | User | Thông tin người dùng hiện tại |
 | `GET` | `/api/exams`, `/api/exams/:id` | User | Danh sách đề; chi tiết đề không kèm đáp án |
-| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề (`strategy`: `RANDOM`, `TOPIC`, `BALANCED`, `WEAKNESS`; `topicIds`, `minDifficulty`, `maxDifficulty`) |
+| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề (`strategy`: `RANDOM`, `TOPIC`, `BALANCED`, `WEAKNESS`; `topicIds`, `minDifficulty`, `maxDifficulty`, `title` = tên đề, tùy chọn) |
 | `PUT` | `/api/exams/:id/regenerate` | Admin | Tạo lại câu của đề chưa có lượt nộp |
 | `POST` | `/api/attempts/start` | Student | Bắt đầu (hoặc tiếp tục) lượt thi, trả hạn nộp |
 | `POST` | `/api/attempts` | Student | Nộp và chấm bài |
@@ -198,6 +198,7 @@ Xem [`docs/sample-architecture-structure.md`](./docs/sample-architecture-structu
 | `PUT` | `/api/review-set/:questionId` | Student | Đánh dấu hoặc bỏ đánh dấu một câu |
 | `GET` | `/api/questions` | Admin | Quản lý ngân hàng câu hỏi |
 | `POST` | `/api/questions/import`, `/api/questions/validate` | Admin | Nhập câu hỏi / kiểm tra không ghi DB |
+| `POST` | `/api/questions/approve` | Admin | Duyệt hàng loạt: body `{"ids":[...]}`, trả về `{"approved":N}` (chỉ đổi câu đang chờ duyệt) |
 | `POST` | `/api/materials/upload` | Admin | Upload và nhập file JSON/TXT (`?dryRun=true` để chỉ kiểm tra) |
 | `GET/POST/PUT/DELETE` | `/api/courses`, `/api/topics`, `/api/tags` | Admin ghi, User xem | Môn học, topic, tag |
 

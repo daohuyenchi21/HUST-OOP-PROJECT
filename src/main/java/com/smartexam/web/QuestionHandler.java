@@ -1,9 +1,12 @@
 package com.smartexam.web;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.sun.net.httpserver.HttpExchange;
 import com.smartexam.service.QuestionService;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public final class QuestionHandler {
@@ -13,5 +16,6 @@ public final class QuestionHandler {
     public void importContent(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);JsonObject b=HttpUtil.json(e);String filename=b.has("filename")?b.get("filename").getAsString():null;HttpUtil.sendJson(e,201,service.importContent(filename,b.get("content").getAsString()));}
     public void validate(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);JsonObject b=HttpUtil.json(e);String filename=b.has("filename")?b.get("filename").getAsString():null;HttpUtil.sendJson(e,200,service.preview(filename,b.get("content").getAsString()));}
     public void update(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);long id=Long.parseLong(p.get("id"));JsonObject b=HttpUtil.json(e);if(b.has("question"))service.update(id,b.get("question").toString());else if(b.has("status")&&"APPROVED".equalsIgnoreCase(b.get("status").getAsString()))service.approve(id);else throw new WebException(400,"Thiếu nội dung cập nhật");HttpUtil.sendEmpty(e,204);}
+    public void approveBatch(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);JsonObject b=HttpUtil.json(e);if(!b.has("ids")||!b.get("ids").isJsonArray())throw new WebException(400,"Thiếu danh sách ids");List<Long> ids=new ArrayList<>();for(JsonElement element:b.getAsJsonArray("ids"))ids.add(element.getAsLong());HttpUtil.sendJson(e,200,Map.of("approved",service.approveAll(ids)));}
     public void delete(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);service.delete(Long.parseLong(p.get("id")));HttpUtil.sendEmpty(e,204);}
 }

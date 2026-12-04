@@ -28,5 +28,5 @@ public final class ExamHandler {
     private List<String> strings(JsonArray a){if(a==null)return List.of();List<String> values=new ArrayList<>();for(JsonElement e:a)values.add(e.getAsString());return values;}
     private int number(JsonObject o,String key,int fallback){return o.has(key)?o.get(key).getAsInt():fallback;}
     private String text(JsonObject o,String key,String fallback){return o.has(key)?o.get(key).getAsString():fallback;}
-    private GenerationRequest request(JsonObject b){return new GenerationRequest(number(b,"count",20),longs(b.getAsJsonArray("topicIds")),strings(b.getAsJsonArray("tags")),text(b,"examType","MIXED"),text(b,"strategy","RANDOM"),number(b,"timeLimitSec",0),number(b,"minDifficulty",1),number(b,"maxDifficulty",10));}
+    private GenerationRequest request(JsonObject b){return new GenerationRequest(number(b,"count",20),longs(b.getAsJsonArray("topicIds")),strings(b.getAsJsonArray("tags")),text(b,"examType","MIXED"),text(b,"strategy","RANDOM"),number(b,"timeLimitSec",0),number(b,"minDifficulty",1),number(b,"maxDifficulty",10),b.has("title")&&!b.get("title").isJsonNull()?b.get("title").getAsString():null);}
 }

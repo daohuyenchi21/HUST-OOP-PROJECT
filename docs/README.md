@@ -181,7 +181,7 @@ smartexam.db                   Database SQLite tạo tự động khi chạy
 |---|---|---|---|
 | `POST` | `/api/login`, `/api/register`, `/api/logout` | Guest/User | Xác thực |
 | `GET` | `/api/exams` | User | Danh sách toàn bộ đề do Admin tạo |
-| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề (`strategy` RANDOM/TOPIC/BALANCED/WEAKNESS, `topicIds`, `minDifficulty`, `maxDifficulty`) |
+| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề (`strategy` RANDOM/TOPIC/BALANCED/WEAKNESS, `topicIds`, `minDifficulty`, `maxDifficulty`, `title` tùy chọn) |
 | `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Tạo lại câu của đề chưa có lượt nộp |
 | `GET` | `/api/exams/:id` | User | Lấy đề không kèm đáp án |
 | `POST` | `/api/attempts/start` | Student | Bắt đầu hoặc tiếp tục lượt thi, trả hạn nộp |
@@ -192,6 +192,7 @@ smartexam.db                   Database SQLite tạo tự động khi chạy
 | `GET` | `/api/questions` | Admin | Quản lý ngân hàng câu hỏi |
 | `POST` | `/api/materials/upload` | Admin | Upload và import TXT/JSON (`?dryRun=true` để chỉ kiểm tra) |
 | `POST` | `/api/questions/validate` | Admin | Kiểm tra nội dung dán vào, không ghi DB |
+| `POST` | `/api/questions/approve` | Admin | Duyệt hàng loạt `{"ids":[...]}` (chỉ đổi câu đang `PENDING`) |
 
 `GET /api/exams/:id` không trả đáp án. Đáp án và tutorial chỉ được trả sau khi
 Student nộp bài hoặc mở một kết quả thuộc quyền truy cập của mình.

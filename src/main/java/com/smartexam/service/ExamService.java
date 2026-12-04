@@ -18,6 +18,7 @@ import java.util.Map;
 public final class ExamService {
     public record ExamView(Exam exam,List<Map<String,Object>> questions){}
     public record ExamListItem(long id,String title,String examType,int timeLimitSec,String createdAt,int questionCount,Long attemptId,Double score){}
+    public static final int MAX_TITLE=120;
     private record PreparedExam(String title,String type,int timeLimitSec,List<Question> questions){}
     private final ExamDao exams;private final TopicDao topics;private final Map<String,ExamGenerator> generators;
     public ExamService(ExamDao exams,TopicDao topics,ExamGenerator random,ExamGenerator topic,ExamGenerator weakness){this(exams,topics,random,topic,weakness,null);}
@@ -39,7 +40,8 @@ public final class ExamService {
         List<Long> topicIds=raw.topicIds()==null?List.of():raw.topicIds();if(topicIds.isEmpty())topicIds=defaultTopics(type);
         List<String> tags=raw.tags()==null?List.of():raw.tags().stream().map(v->v.toLowerCase(Locale.ROOT)).toList();int time=raw.timeLimitSec()<=0?count*90:Validator.between(raw.timeLimitSec(),60,10800,"Thời gian");
         GenerationRequest request=new GenerationRequest(count,topicIds,tags,type,strategy,time,minDifficulty,maxDifficulty);List<Question> selected=generators.get(strategy).generate(request,userId);
-        String title=(type.equals("MIDTERM")?"Giữa kỳ":type.equals("FINAL")?"Cuối kỳ":"Ôn tập")+" · "+count+" câu";
+        String custom=raw.title()==null?"":raw.title();if(custom.length()>MAX_TITLE)throw new IllegalArgumentException("Tên đề tối đa "+MAX_TITLE+" ký tự");
+        String title=custom.isEmpty()?(type.equals("MIDTERM")?"Giữa kỳ":type.equals("FINAL")?"Cuối kỳ":"Ôn tập")+" · "+count+" câu":custom;
         return new PreparedExam(title,type,time,selected);
     }
     public ExamView get(long id,long userId,boolean admin){Exam exam=exams.findById(id).orElseThrow(()->new IllegalArgumentException("Không tìm thấy đề"));if(!admin&&!exams.isPublished(id))throw new SecurityException("Bạn không có quyền xem đề này");return new ExamView(exam,exams.questions(id).stream().map(this::publicQuestion).toList());}

@@ -137,6 +137,13 @@ public final class QuestionService {
 
     public void approve(long id) { questions.setStatus(id, "APPROVED"); }
 
+    /** Duyệt nhiều câu cùng lúc (một transaction). Trả về số câu đang chờ duyệt đã được duyệt. */
+    public int approveAll(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) throw new IllegalArgumentException("Chưa chọn câu hỏi nào");
+        if (ids.size() > 5000) throw new IllegalArgumentException("Tối đa 5000 câu mỗi lần duyệt");
+        return questions.approvePending(ids.stream().distinct().toList());
+    }
+
     public void update(long id, String json) {
         Question current = questions.findById(id).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy câu hỏi"));
         Topic currentTopic = topics.findById(current.getTopicId()).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy topic của câu hỏi"));

@@ -180,6 +180,37 @@ class DifficultyAndTopicGenerationTest {
         }
     }
 
+    @Test void customExamTitleIsTrimmedAndBlankFallsBackToAutomaticName() {
+        try (Database database = new Database(tempDir.resolve("title.db").toString())) {
+            Env env = seeded(database);
+            List<Long> all = env.topics().stream().limit(4).map(Topic::id).toList();
+            long named = env.service().generate(new GenerationRequest(5, all, List.of(), "MIXED", "RANDOM", 600, 1, 10, "  Kiểm tra tuần 3  "), env.adminId());
+            assertEquals("Kiểm tra tuần 3", env.exams().findById(named).orElseThrow().title());
+            long blank = env.service().generate(new GenerationRequest(5, all, List.of(), "MIXED", "RANDOM", 600, 1, 10, "   "), env.adminId());
+            assertEquals("Ôn tập · 5 câu", env.exams().findById(blank).orElseThrow().title());
+            long none = env.service().generate(new GenerationRequest(5, all, List.of(), "FINAL", "RANDOM", 600), env.adminId());
+            assertEquals("Cuối kỳ · 5 câu", env.exams().findById(none).orElseThrow().title());
+            assertThrows(IllegalArgumentException.class, () -> env.service().generate(
+                new GenerationRequest(5, all, List.of(), "MIXED", "RANDOM", 600, 1, 10, "x".repeat(ExamService.MAX_TITLE + 1)), env.adminId()));
+        }
+    }
+
+    @Test void bulkApproveOnlyChangesPendingQuestions() {
+        try (Database database = new Database(tempDir.resolve("bulk.db").toString())) {
+            Env env = env(database);
+            List<String> names = env.topics().stream().limit(2).map(Topic::name).toList();
+            List<Long> ids = env.importer().importContent("g.json", bank(names)).ids();
+            assertEquals(26, ids.size());
+            assertEquals(26, env.importer().pendingCount());
+            env.importer().approve(ids.get(0));
+            assertEquals(25, env.importer().approveAll(ids));
+            assertEquals(0, env.importer().pendingCount());
+            assertEquals(26, env.importer().approvedCount());
+            assertEquals(0, env.importer().approveAll(ids));
+            assertThrows(IllegalArgumentException.class, () -> env.importer().approveAll(List.of()));
+        }
+    }
+
     @Test void acceptsDifficultyTenAndStoresIt() {
         try (Database database = new Database(tempDir.resolve("ten.db").toString())) {
             Env env = seeded(database);

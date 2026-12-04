@@ -83,7 +83,7 @@ smartexam.db          Database SQLite mẫu
 | `POST` | `/api/register`, `/api/login`, `/api/logout` | Guest/User | Xác thực |
 | `GET` | `/api/me` | User | Người dùng hiện tại |
 | `GET` | `/api/exams`, `/api/exams/:id` | User | Danh sách đề; chi tiết đề không kèm đáp án |
-| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề (`strategy`, `topicIds`, `minDifficulty`, `maxDifficulty`...) |
+| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề (`strategy`, `topicIds`, `minDifficulty`, `maxDifficulty`, `title`...) |
 | `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Tạo lại câu của đề chưa có lượt nộp |
 | `POST` | `/api/attempts/start` | Student | Bắt đầu hoặc tiếp tục lượt thi, trả hạn nộp |
 | `POST` | `/api/attempts` | Student | Nộp và chấm bài |
@@ -92,6 +92,7 @@ smartexam.db          Database SQLite mẫu
 | `GET` / `PUT` | `/api/review-set`, `/api/review-set/:questionId` | Student | Tập cần làm lại; bật/tắt đánh dấu |
 | `GET` | `/api/questions` | Admin | Quản lý ngân hàng câu hỏi |
 | `POST` | `/api/questions/import`, `/api/questions/validate`, `/api/materials/upload` | Admin | Nhập và kiểm tra (`?dryRun=true` để chỉ kiểm tra) |
+| `POST` | `/api/questions/approve` | Admin | Duyệt hàng loạt `{"ids":[...]}` |
 | `GET/POST/PUT/DELETE` | `/api/courses`, `/api/topics`, `/api/tags` | Admin ghi, User xem | Danh mục |
 
 ---

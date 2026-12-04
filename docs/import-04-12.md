@@ -100,7 +100,7 @@ Câu 84 (= `oop-20221-q23`), Câu 96–100 (= `oop-20202-q07..q11`), Câu 59 (= 
 
 - Đợt 1: `+19 mới, 0 cập nhật, 0 lỗi`.
 - Đợt 2: `+14 mới, 0 cập nhật, 19 bỏ qua, 0 lỗi` (19 câu đợt 1 giữ nguyên; 87 câu đã duyệt và 10 đề không thay đổi).
-- Cả 33 câu ở trạng thái `PENDING`: admin cần **Duyệt** trên trang Ngân hàng trước khi dùng để tạo đề.
+- Cả 33 câu ở trạng thái `PENDING`: admin cần **Duyệt** trên trang Ngân hàng (có thể tick chọn nhiều câu hoặc bấm "Chọn tất cả câu chờ duyệt" rồi "Duyệt N câu đã chọn") trước khi dùng để tạo đề.
 
 ## 6. Điều còn chưa chắc / việc nên làm
 
