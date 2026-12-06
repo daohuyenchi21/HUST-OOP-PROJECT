@@ -25,10 +25,10 @@ public final class AttemptDao {
     public Attempt create(long examId,long studentId,List<ScoredAnswer> answers){
         return database.transaction(c->{
             String now= Instant.now().toString();double total=answers.stream().mapToDouble(ScoredAnswer::score).sum();long id;
-            try(PreparedStatement s=c.prepareStatement("INSERT INTO attempts(exam_id,student_id,score,started_at,submitted_at) VALUES(?,?,?,?,?)", Statement.RETURN_GENERATED_KEYS)){s.setLong(1,examId);s.setLong(2,studentId);s.setDouble(3,total);s.setString(4,now);s.setString(5,now);s.executeUpdate();try(ResultSet r=s.getGeneratedKeys()){r.next();id=r.getLong(1);}}
+            try(PreparedStatement s=c.prepareStatement("INSERT INTO attempts(exam_id,student_id,score,max_score,started_at,submitted_at) VALUES(?,?,?,?,?,?)", Statement.RETURN_GENERATED_KEYS)){s.setLong(1,examId);s.setLong(2,studentId);s.setDouble(3,total);s.setDouble(4,answers.size());s.setString(5,now);s.setString(6,now);s.executeUpdate();try(ResultSet r=s.getGeneratedKeys()){r.next();id=r.getLong(1);}}
             try(PreparedStatement s=c.prepareStatement("INSERT INTO answers(attempt_id,question_id,selected,score) VALUES(?,?,?,?)")){for(ScoredAnswer answer:answers){s.setLong(1,id);s.setLong(2,answer.questionId());s.setString(3,answer.selected());s.setDouble(4,answer.score());s.addBatch();}s.executeBatch();}
             ReviewDao.applyResults(c,studentId,answers);
-            return new Attempt(id,examId,studentId,total,now,now);
+            return new Attempt(id,examId,studentId,total,answers.size(),now,now);
         });
     }
 
@@ -70,19 +70,19 @@ public final class AttemptDao {
     public Attempt finish(AttemptState state,List<ScoredAnswer> answers){
         return database.transaction(c->{
             String now=Instant.now().toString();double total=answers.stream().mapToDouble(ScoredAnswer::score).sum();
-            try(PreparedStatement s=c.prepareStatement("UPDATE attempts SET score=?,submitted_at=?,status='SUBMITTED' WHERE id=? AND student_id=? AND status='IN_PROGRESS'")){
-                s.setDouble(1,total);s.setString(2,now);s.setLong(3,state.id());s.setLong(4,state.studentId());
+            try(PreparedStatement s=c.prepareStatement("UPDATE attempts SET score=?,max_score=?,submitted_at=?,status='SUBMITTED' WHERE id=? AND student_id=? AND status='IN_PROGRESS'")){
+                s.setDouble(1,total);s.setDouble(2,answers.size());s.setString(3,now);s.setLong(4,state.id());s.setLong(5,state.studentId());
                 if(s.executeUpdate()!=1)throw new IllegalArgumentException("Lượt làm bài không còn hiệu lực");
             }
             try(PreparedStatement s=c.prepareStatement("INSERT INTO answers(attempt_id,question_id,selected,score) VALUES(?,?,?,?)")){for(ScoredAnswer answer:answers){s.setLong(1,state.id());s.setLong(2,answer.questionId());s.setString(3,answer.selected());s.setDouble(4,answer.score());s.addBatch();}s.executeBatch();}
             ReviewDao.applyResults(c,state.studentId(),answers);
-            return new Attempt(state.id(),state.examId(),state.studentId(),total,state.startedAt(),now);
+            return new Attempt(state.id(),state.examId(),state.studentId(),total,answers.size(),state.startedAt(),now);
         });
     }
 
-    public List<Attempt> history(long studentId){return database.use(c->{List<Attempt> values=new ArrayList<>();try(PreparedStatement s=c.prepareStatement("SELECT * FROM attempts WHERE student_id=? AND status='SUBMITTED' ORDER BY submitted_at DESC")){s.setLong(1,studentId);try(ResultSet r=s.executeQuery()){while(r.next())values.add(new Attempt(r.getLong("id"),r.getLong("exam_id"),r.getLong("student_id"),r.getDouble("score"),r.getString("started_at"),r.getString("submitted_at")));}}return values;});}
+    public List<Attempt> history(long studentId){return database.use(c->{List<Attempt> values=new ArrayList<>();try(PreparedStatement s=c.prepareStatement("SELECT * FROM attempts WHERE student_id=? AND status='SUBMITTED' ORDER BY submitted_at DESC")){s.setLong(1,studentId);try(ResultSet r=s.executeQuery()){while(r.next())values.add(new Attempt(r.getLong("id"),r.getLong("exam_id"),r.getLong("student_id"),r.getDouble("score"),r.getDouble("max_score"),r.getString("started_at"),r.getString("submitted_at")));}}return values;});}
 
-    public Optional<Attempt> findById(long id){return database.use(c->{try(PreparedStatement s=c.prepareStatement("SELECT * FROM attempts WHERE id=?")){s.setLong(1,id);try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(new Attempt(r.getLong("id"),r.getLong("exam_id"),r.getLong("student_id"),r.getDouble("score"),r.getString("started_at"),r.getString("submitted_at"))):Optional.empty();}}});}
+    public Optional<Attempt> findById(long id){return database.use(c->{try(PreparedStatement s=c.prepareStatement("SELECT * FROM attempts WHERE id=?")){s.setLong(1,id);try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(new Attempt(r.getLong("id"),r.getLong("exam_id"),r.getLong("student_id"),r.getDouble("score"),r.getDouble("max_score"),r.getString("started_at"),r.getString("submitted_at"))):Optional.empty();}}});}
 
     public List<Answer> answers(long attemptId){return database.use(c->{List<Answer> values=new ArrayList<>();try(PreparedStatement s=c.prepareStatement("SELECT * FROM answers WHERE attempt_id=? ORDER BY id")){s.setLong(1,attemptId);try(ResultSet r=s.executeQuery()){while(r.next())values.add(new Answer(r.getLong("id"),r.getLong("attempt_id"),r.getLong("question_id"),r.getString("selected"),r.getDouble("score")));}}return values;});}
 

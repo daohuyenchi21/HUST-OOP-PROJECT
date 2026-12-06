@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Optional;
 
 public final class ExamDao {
-    public record ExamSummary(Exam exam, int questionCount, Long attemptId, Double score) {}
+    public record ExamSummary(Exam exam, int questionCount, Long attemptId, Double score, Double maxScore) {}
 
     private final Database database;
     private final QuestionDao questionDao;
@@ -25,9 +25,7 @@ public final class ExamDao {
                 s.setString(1,title);s.setString(2,type);s.setInt(3,timeLimitSec);s.setLong(4,createdBy);s.setString(5, Instant.now().toString());s.executeUpdate();
                 try(ResultSet r=s.getGeneratedKeys()){r.next();id=r.getLong(1);}
             }
-            try(PreparedStatement s=c.prepareStatement("INSERT INTO exam_questions(exam_id,question_id,q_order) VALUES(?,?,?)")){
-                for(int i=0;i<questions.size();i++){s.setLong(1,id);s.setLong(2,questions.get(i).getId());s.setInt(3,i+1);s.addBatch();}s.executeBatch();
-            }
+            linkCopies(c,id,questions);
             return id;
         });
     }
@@ -47,14 +45,23 @@ public final class ExamDao {
             try (PreparedStatement s = c.prepareStatement("DELETE FROM exam_questions WHERE exam_id=?")) {
                 s.setLong(1, examId);s.executeUpdate();
             }
-            try (PreparedStatement s = c.prepareStatement("INSERT INTO exam_questions(exam_id,question_id,q_order) VALUES(?,?,?)")) {
-                for (int i=0;i<questions.size();i++) {
-                    s.setLong(1, examId);s.setLong(2, questions.get(i).getId());s.setInt(3, i+1);s.addBatch();
-                }
-                s.executeBatch();
+            try (PreparedStatement s = c.prepareStatement("DELETE FROM questions WHERE exam_id=?")) {
+                s.setLong(1, examId);s.executeUpdate();
             }
+            linkCopies(c, examId, questions);
             return null;
         });
+    }
+
+    /** Chép từng câu ngân hàng thành bản sao của đề rồi nối vào đề theo thứ tự. Bản sao do đề sở hữu, nên sửa hay xóa câu ngân hàng không ảnh hưởng đề. */
+    private static void linkCopies(java.sql.Connection c, long examId, List<Question> bankQuestions) throws java.sql.SQLException {
+        try (PreparedStatement s = c.prepareStatement("INSERT INTO exam_questions(exam_id,question_id,q_order) VALUES(?,?,?)")) {
+            for (int i = 0; i < bankQuestions.size(); i++) {
+                long copyId = QuestionDao.cloneForExam(c, bankQuestions.get(i).getId(), examId);
+                s.setLong(1, examId); s.setLong(2, copyId); s.setInt(3, i + 1); s.addBatch();
+            }
+            s.executeBatch();
+        }
     }
 
     public Optional<Exam> findById(long id){return database.use(c->{try(PreparedStatement s=c.prepareStatement("SELECT * FROM exams WHERE id=?")){s.setLong(1,id);try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(new Exam(r.getLong("id"),r.getString("title"),r.getString("exam_type"),r.getInt("time_limit_sec"),r.getLong("created_by"),r.getString("created_at"))):Optional.empty();}}});}
@@ -65,7 +72,8 @@ public final class ExamDao {
             String sql = """
                     SELECT e.*, COUNT(eq.question_id) AS question_count,
                            (SELECT a.id FROM attempts a WHERE a.exam_id=e.id AND a.student_id=? AND a.status='SUBMITTED' ORDER BY a.submitted_at DESC, a.id DESC LIMIT 1) AS attempt_id,
-                           (SELECT a.score FROM attempts a WHERE a.exam_id=e.id AND a.student_id=? AND a.status='SUBMITTED' ORDER BY a.submitted_at DESC, a.id DESC LIMIT 1) AS score
+                           (SELECT a.score FROM attempts a WHERE a.exam_id=e.id AND a.student_id=? AND a.status='SUBMITTED' ORDER BY a.submitted_at DESC, a.id DESC LIMIT 1) AS score,
+                           (SELECT a.max_score FROM attempts a WHERE a.exam_id=e.id AND a.student_id=? AND a.status='SUBMITTED' ORDER BY a.submitted_at DESC, a.id DESC LIMIT 1) AS max_score
                     FROM exams e
                     JOIN users creator ON creator.id=e.created_by AND creator.role='ADMIN'
                     LEFT JOIN exam_questions eq ON eq.exam_id=e.id
@@ -73,13 +81,14 @@ public final class ExamDao {
                     ORDER BY e.created_at DESC, e.id DESC
                     """;
             try (PreparedStatement s = c.prepareStatement(sql)) {
-                s.setLong(1, userId);s.setLong(2, userId);
+                s.setLong(1, userId);s.setLong(2, userId);s.setLong(3, userId);
                 try (ResultSet r = s.executeQuery()) {
                     while (r.next()) {
                         Exam exam = new Exam(r.getLong("id"), r.getString("title"), r.getString("exam_type"), r.getInt("time_limit_sec"), r.getLong("created_by"), r.getString("created_at"));
                         Long attemptId = r.getObject("attempt_id") == null ? null : r.getLong("attempt_id");
                         Double score = r.getObject("score") == null ? null : r.getDouble("score");
-                        values.add(new ExamSummary(exam, r.getInt("question_count"), attemptId, score));
+                        Double maxScore = r.getObject("max_score") == null ? null : r.getDouble("max_score");
+                        values.add(new ExamSummary(exam, r.getInt("question_count"), attemptId, score, maxScore));
                     }
                 }
             }
@@ -107,6 +116,9 @@ public final class ExamDao {
             }
         });
     }
+
+    /** Câu hỏi (bản sao, kể cả bản cũ đã bị thay) theo id; dùng để dựng lại kết quả của lượt thi đã nộp. */
+    public List<Question> questionsByIds(List<Long> ids){ return questionDao.findByIds(ids); }
 
     public List<Question> questions(long examId){
         List<Long> ids=database.use(c->{List<Long> values=new ArrayList<>();try(PreparedStatement s=c.prepareStatement("SELECT question_id FROM exam_questions WHERE exam_id=? ORDER BY q_order")){s.setLong(1,examId);try(ResultSet r=s.executeQuery()){while(r.next())values.add(r.getLong(1));}}return values;});

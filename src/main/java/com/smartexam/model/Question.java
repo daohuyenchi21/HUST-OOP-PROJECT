@@ -16,6 +16,8 @@ public abstract class Question {
     private final String solution;
     private String externalId;
     private String source;
+    private Long examId;
+    private Long sourceQuestionId;
 
     protected Question(long id, long topicId, String qtype, String content, int difficulty,
                        String status, List<String> tags, String analysis, String hint,
@@ -43,6 +45,16 @@ public abstract class Question {
         return this;
     }
 
+    /**
+     * Gắn nguồn gốc bản sao: {@code examId} là đề sở hữu bản sao (null với câu thuộc ngân hàng),
+     * {@code sourceQuestionId} là câu ngân hàng mà bản sao được chép từ đó (null nếu câu nguồn đã bị xóa).
+     */
+    public Question withOrigin(Long examId, Long sourceQuestionId) {
+        this.examId = examId;
+        this.sourceQuestionId = sourceQuestionId;
+        return this;
+    }
+
     public long getId() { return id; }
     public long getTopicId() { return topicId; }
     public String getQtype() { return qtype; }
@@ -56,4 +68,8 @@ public abstract class Question {
     public String getSolution() { return solution; }
     public String getExternalId() { return externalId; }
     public String getSource() { return source; }
+    public Long getExamId() { return examId; }
+    public Long getSourceQuestionId() { return sourceQuestionId; }
+    /** Bản sao thuộc một đề (không nằm trong ngân hàng). */
+    public boolean isExamCopy() { return examId != null; }
 }

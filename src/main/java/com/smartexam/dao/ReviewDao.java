@@ -89,7 +89,7 @@ public final class ReviewDao {
             List<Entry> values = new ArrayList<>();
             try (PreparedStatement s = c.prepareStatement(
                 "SELECT st.question_id,st.flagged,st.wrong_pending FROM user_question_state st "
-                    + "JOIN questions q ON q.id=st.question_id AND q.status='APPROVED' "
+                    + "JOIN questions q ON q.id=st.question_id AND q.exam_id IS NOT NULL "
                     + "WHERE st.user_id=? ORDER BY st.updated_at DESC, st.question_id")) {
                 s.setLong(1, userId);
                 try (ResultSet r = s.executeQuery()) { while (r.next()) values.add(map(r)); }

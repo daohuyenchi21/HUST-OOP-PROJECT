@@ -17,7 +17,7 @@ import java.util.Map;
 
 public final class ExamService {
     public record ExamView(Exam exam,List<Map<String,Object>> questions){}
-    public record ExamListItem(long id,String title,String examType,int timeLimitSec,String createdAt,int questionCount,Long attemptId,Double score){}
+    public record ExamListItem(long id,String title,String examType,int timeLimitSec,String createdAt,int questionCount,Long attemptId,Double score,Double maxScore){}
     public static final int MAX_TITLE=120;
     private record PreparedExam(String title,String type,int timeLimitSec,List<Question> questions){}
     private final ExamDao exams;private final TopicDao topics;private final Map<String,ExamGenerator> generators;
@@ -45,7 +45,7 @@ public final class ExamService {
         return new PreparedExam(title,type,time,selected);
     }
     public ExamView get(long id,long userId,boolean admin){Exam exam=exams.findById(id).orElseThrow(()->new IllegalArgumentException("Không tìm thấy đề"));if(!admin&&!exams.isPublished(id))throw new SecurityException("Bạn không có quyền xem đề này");return new ExamView(exam,exams.questions(id).stream().map(this::publicQuestion).toList());}
-    public List<ExamListItem> list(long userId){return exams.findPublished(userId).stream().map(item->new ExamListItem(item.exam().id(),item.exam().title(),item.exam().examType(),item.exam().timeLimitSec(),item.exam().createdAt(),item.questionCount(),item.attemptId(),item.score())).toList();}
+    public List<ExamListItem> list(long userId){return exams.findPublished(userId).stream().map(item->new ExamListItem(item.exam().id(),item.exam().title(),item.exam().examType(),item.exam().timeLimitSec(),item.exam().createdAt(),item.questionCount(),item.attemptId(),item.score(),item.maxScore())).toList();}
     private List<Long> defaultTopics(String type){List<Topic> all=topics.findAll();if(type.equals("MIDTERM"))return all.stream().filter(t->t.orderIndex()<=7).map(Topic::id).toList();if(type.equals("FINAL"))return all.stream().filter(t->t.orderIndex()>=7).map(Topic::id).toList();return all.stream().map(Topic::id).toList();}
     private Map<String,Object> publicQuestion(Question question){return QuestionView.of(question);}
 }

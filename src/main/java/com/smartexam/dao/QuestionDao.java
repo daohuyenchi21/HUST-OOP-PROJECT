@@ -50,7 +50,7 @@ public final class QuestionDao implements GenericDao<Question> {
             if (tag != null && !tag.isBlank()) {
                 sql.append("JOIN question_tags qt ON qt.question_id=q.id JOIN tags t ON t.id=qt.tag_id ");
             }
-            sql.append("WHERE 1=1 ");
+            sql.append("WHERE q.exam_id IS NULL ");
             if (topicId != null) { sql.append("AND q.topic_id=? "); parameters.add(topicId); }
             if (status != null && !status.isBlank()) { sql.append("AND q.status=? "); parameters.add(status.toUpperCase(Locale.ROOT)); }
             if (qtype != null && !qtype.isBlank()) { sql.append("AND q.qtype=? "); parameters.add(qtype.toUpperCase(Locale.ROOT)); }
@@ -76,7 +76,7 @@ public final class QuestionDao implements GenericDao<Question> {
             StringBuilder sql = new StringBuilder("SELECT DISTINCT q.* FROM questions q ");
             List<Object> parameters = new ArrayList<>();
             if (!tags.isEmpty()) sql.append("JOIN question_tags qt ON qt.question_id=q.id JOIN tags t ON t.id=qt.tag_id ");
-            sql.append("WHERE q.status='APPROVED' AND q.qtype=? ");
+            sql.append("WHERE q.exam_id IS NULL AND q.status='APPROVED' AND q.qtype=? ");
             parameters.add(qtype);
             sql.append("AND q.difficulty BETWEEN ? AND ? ");
             parameters.add(minDifficulty);
@@ -132,7 +132,7 @@ public final class QuestionDao implements GenericDao<Question> {
             for (int from = 0; from < ids.size(); from += 500) {
                 List<Long> chunk = ids.subList(from, Math.min(ids.size(), from + 500));
                 String marks = String.join(",", java.util.Collections.nCopies(chunk.size(), "?"));
-                try (PreparedStatement statement = connection.prepareStatement("UPDATE questions SET status='APPROVED' WHERE status='PENDING' AND id IN (" + marks + ")")) {
+                try (PreparedStatement statement = connection.prepareStatement("UPDATE questions SET status='APPROVED' WHERE exam_id IS NULL AND status='PENDING' AND id IN (" + marks + ")")) {
                     for (int i = 0; i < chunk.size(); i++) statement.setLong(i + 1, chunk.get(i));
                     changed += statement.executeUpdate();
                 }
@@ -161,14 +161,14 @@ public final class QuestionDao implements GenericDao<Question> {
     /** Câu hỏi của một môn có cùng ID nhập (khóa ổn định trong file TXT/JSON). */
     public Optional<Question> findByExternalId(long courseId, String externalId) {
         return database.use(connection -> findOne(connection,
-            "SELECT q.* FROM questions q JOIN topics t ON t.id=q.topic_id WHERE t.course_id=? AND q.external_id=? ORDER BY q.id LIMIT 1",
+            "SELECT q.* FROM questions q JOIN topics t ON t.id=q.topic_id WHERE q.exam_id IS NULL AND t.course_id=? AND q.external_id=? ORDER BY q.id LIMIT 1",
             courseId, externalId));
     }
 
     /** Câu hỏi của một môn có cùng nội dung định danh (loại, đề, lựa chọn, đáp án). */
     public Optional<Question> findByIdentity(long courseId, String contentHash) {
         return database.use(connection -> findOne(connection,
-            "SELECT q.* FROM questions q JOIN topics t ON t.id=q.topic_id WHERE t.course_id=? AND q.content_hash=? ORDER BY q.id LIMIT 1",
+            "SELECT q.* FROM questions q JOIN topics t ON t.id=q.topic_id WHERE q.exam_id IS NULL AND t.course_id=? AND q.content_hash=? ORDER BY q.id LIMIT 1",
             courseId, contentHash));
     }
 
@@ -207,11 +207,41 @@ public final class QuestionDao implements GenericDao<Question> {
 
     public long countByStatus(String status) {
         return database.use(connection -> {
-            try (PreparedStatement statement = connection.prepareStatement("SELECT COUNT(*) FROM questions WHERE status=?")) {
+            try (PreparedStatement statement = connection.prepareStatement("SELECT COUNT(*) FROM questions WHERE exam_id IS NULL AND status=?")) {
                 statement.setString(1, status);
                 try (ResultSet result = statement.executeQuery()) { result.next(); return result.getLong(1); }
             }
         });
+    }
+
+    /**
+     * Chép một câu (kèm phương án và tag) thành bản sao thuộc đề {@code examId}; bản sao nhớ câu nguồn trong
+     * {@code source_question_id}. Dùng chung cho tạo đề, đồng bộ và chuyển dữ liệu cũ nên chỉ dùng SQL chuẩn cho cả SQLite lẫn Postgres.
+     */
+    static long cloneForExam(Connection connection, long sourceId, long examId) throws java.sql.SQLException {
+        long id;
+        try (PreparedStatement statement = connection.prepareStatement(
+            "INSERT INTO questions(topic_id,qtype,content,difficulty,status,analysis,hint,reasoning,solution,external_id,source,content_hash,exam_id,source_question_id) "
+                + "SELECT topic_id,qtype,content,difficulty,status,analysis,hint,reasoning,solution,external_id,source,content_hash,CAST(? AS BIGINT),id FROM questions WHERE id=?",
+            Statement.RETURN_GENERATED_KEYS)) {
+            statement.setLong(1, examId);
+            statement.setLong(2, sourceId);
+            if (statement.executeUpdate() == 0) throw new IllegalArgumentException("Không tìm thấy câu hỏi để chép");
+            try (ResultSet keys = statement.getGeneratedKeys()) { keys.next(); id = keys.getLong(1); }
+        }
+        try (PreparedStatement statement = connection.prepareStatement(
+            "INSERT INTO options(question_id,idx,text,is_correct,explanation) SELECT CAST(? AS BIGINT),idx,text,is_correct,explanation FROM options WHERE question_id=?")) {
+            statement.setLong(1, id);
+            statement.setLong(2, sourceId);
+            statement.executeUpdate();
+        }
+        try (PreparedStatement statement = connection.prepareStatement(
+            "INSERT INTO question_tags(question_id,tag_id) SELECT CAST(? AS BIGINT),tag_id FROM question_tags WHERE question_id=?")) {
+            statement.setLong(1, id);
+            statement.setLong(2, sourceId);
+            statement.executeUpdate();
+        }
+        return id;
     }
 
     private long insert(Connection connection, Question question) throws java.sql.SQLException {
@@ -295,19 +325,21 @@ public final class QuestionDao implements GenericDao<Question> {
 
     private Question map(Connection connection, ResultSet result) throws java.sql.SQLException {
         long id = result.getLong("id");
+        Long examId = result.getObject("exam_id") == null ? null : result.getLong("exam_id");
+        Long sourceId = result.getObject("source_question_id") == null ? null : result.getLong("source_question_id");
         List<String> tags = loadTags(connection, id);
         if ("MCQ".equals(result.getString("qtype"))) {
             List<MultipleChoiceQuestion.Option> options = new ArrayList<>();
             try (PreparedStatement s = connection.prepareStatement("SELECT * FROM options WHERE question_id=? ORDER BY idx")) {
                 s.setLong(1,id); try(ResultSet r=s.executeQuery()){while(r.next())options.add(new MultipleChoiceQuestion.Option(r.getString("text"),r.getInt("is_correct")==1,r.getString("explanation")));}
             }
-            return new MultipleChoiceQuestion(id,result.getLong("topic_id"),result.getString("content"),result.getInt("difficulty"),result.getString("status"),tags,result.getString("analysis"),result.getString("hint"),result.getString("reasoning"),result.getString("solution"),options).withProvenance(result.getString("external_id"),result.getString("source"));
+            return new MultipleChoiceQuestion(id,result.getLong("topic_id"),result.getString("content"),result.getInt("difficulty"),result.getString("status"),tags,result.getString("analysis"),result.getString("hint"),result.getString("reasoning"),result.getString("solution"),options).withProvenance(result.getString("external_id"),result.getString("source")).withOrigin(examId,sourceId);
         }
         List<TrueFalseQuestion.Statement> statements = new ArrayList<>();
         try (PreparedStatement s = connection.prepareStatement("SELECT * FROM options WHERE question_id=? ORDER BY idx")) {
             s.setLong(1,id); try(ResultSet r=s.executeQuery()){while(r.next())statements.add(new TrueFalseQuestion.Statement(r.getString("text"),r.getInt("is_correct")==1,r.getString("explanation")));}
         }
-        return new TrueFalseQuestion(id,result.getLong("topic_id"),result.getString("content"),result.getInt("difficulty"),result.getString("status"),tags,result.getString("analysis"),result.getString("hint"),result.getString("reasoning"),result.getString("solution"),statements).withProvenance(result.getString("external_id"),result.getString("source"));
+        return new TrueFalseQuestion(id,result.getLong("topic_id"),result.getString("content"),result.getInt("difficulty"),result.getString("status"),tags,result.getString("analysis"),result.getString("hint"),result.getString("reasoning"),result.getString("solution"),statements).withProvenance(result.getString("external_id"),result.getString("source")).withOrigin(examId,sourceId);
     }
 
     private List<String> loadTags(Connection connection, long questionId) throws java.sql.SQLException {

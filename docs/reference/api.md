@@ -29,7 +29,7 @@ Bảng đầy đủ các endpoint của SmartExam (định nghĩa trong [`Server
 | `POST` | `/api/materials/upload` | Upload và nhập một file `.json`/`.txt` (≤ 2 MB); `?dryRun=true` chỉ kiểm tra |
 | `POST` | `/api/questions/import` | Nhập nội dung dán vào, body `{"content": "..."}` |
 | `POST` | `/api/questions/validate` | Kiểm tra nội dung dán vào, **không ghi DB** |
-| `PUT` / `DELETE` | `/api/questions/:id` | Sửa (kể cả độ khó, trạng thái, tag) hoặc xóa một câu |
+| `PUT` / `DELETE` | `/api/questions/:id` | Sửa (kể cả độ khó, trạng thái, tag) hoặc xóa một câu **của ngân hàng**. Xóa không bị chặn vì các đề giữ bản sao riêng; với bản sao thuộc đề trả `400` |
 | `POST` | `/api/questions/approve` | Duyệt hàng loạt |
 
 `POST /api/questions/approve`: body `{"ids":[1,2,3]}`, trả `{"approved":N}`. Chỉ đổi câu đang `PENDING` (gọi lại không gây hại),
@@ -41,7 +41,7 @@ chạy trong một transaction, tối đa 5000 `id` mỗi lần; danh sách rỗ
 
 | Method | Endpoint | Quyền | Chức năng |
 |---|---|---|---|
-| `GET` | `/api/exams` | User | Toàn bộ đề do Admin tạo, kèm trạng thái làm bài của người gọi |
+| `GET` | `/api/exams` | User | Toàn bộ đề do Admin tạo, kèm trạng thái làm bài của người gọi (`score` và `maxScore` của lượt nộp gần nhất) |
 | `GET` | `/api/exams/:id` | User | Chi tiết đề, **không kèm đáp án** |
 | `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề |
 | `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Thay câu của đề chưa có lượt nộp, giữ nguyên `id` |
@@ -67,8 +67,11 @@ chạy trong một transaction, tối đa 5000 `id` mỗi lần; danh sách rỗ
 | `POST` | `/api/attempts` | Body `{examId, answers[]}`; nộp và chấm, trả điểm và tutorial. Phải đã `start`; nộp trễ quá 30 giây → `409` |
 | `GET` | `/api/attempts/:id` | Kết quả một lượt đã nộp (chủ sở hữu hoặc Admin) |
 | `POST` | `/api/practice/check` | Body `{questionId, selected}`; chấm một câu ở chế độ ôn tập, trả đáp án và lời giải |
-| `GET` | `/api/review-set` | Tập "Cần làm lại" của chính người gọi (không kèm đáp án) |
+| `GET` | `/api/review-set` | Tập "Cần làm lại" của chính người gọi (không kèm đáp án). Mỗi mục là một **bản sao trong một đề**, có `examId` và `examTitle` |
 | `PUT` | `/api/review-set/:questionId` | Body `{flagged}`; bật/tắt đánh dấu |
 | `GET` | `/api/stats/:studentId` | Mức nắm vững theo chủ đề/tag, `SUM(score)/SUM(max)` (chủ sở hữu hoặc Admin) |
+
+Mọi `questionId` trong đề, trong lượt thi và trong tập "Cần làm lại" là id của **bản sao** thuộc đề, không phải id câu ngân hàng.
+`GET /api/attempts/:id` dựng kết quả từ chính các câu mà lượt đó đã trả lời và trả `maxScore` lúc nộp, nên không đổi khi đề được sửa về sau.
 
 Đáp án và lời giải chỉ được trả sau khi nộp bài hoặc kiểm tra từng câu.

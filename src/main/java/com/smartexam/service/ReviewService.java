@@ -44,12 +44,14 @@ public final class ReviewService {
     public List<Map<String, Object>> list(long userId) {
         List<ReviewDao.Entry> entries = reviews.list(userId);
         Map<Long, Question> byId = new HashMap<>();
+        Map<Long, String> titles = new HashMap<>();
         for (Question question : questions.findByIds(entries.stream().map(ReviewDao.Entry::questionId).toList())) byId.put(question.getId(), question);
         List<Map<String, Object>> values = new ArrayList<>();
         for (ReviewDao.Entry entry : entries) {
             Question question = byId.get(entry.questionId());
             if (question == null) continue;
             Map<String, Object> value = new LinkedHashMap<>(QuestionView.of(question));
+            value.put("examTitle", titles.computeIfAbsent(question.getExamId(), id -> exams.findById(id).map(com.smartexam.model.Exam::title).orElse("")));
             value.put("flagged", entry.flagged());
             value.put("wrongPending", entry.wrongPending());
             values.add(value);
@@ -59,7 +61,7 @@ public final class ReviewService {
 
     private Question usable(long userId, long questionId) {
         Question question = questions.findById(questionId).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy câu hỏi"));
-        if (!"APPROVED".equals(question.getStatus())) throw new IllegalArgumentException("Câu hỏi chưa được duyệt");
+        if (!question.isExamCopy()) throw new IllegalArgumentException("Chỉ làm được câu hỏi thuộc một đề");
         if (reviews.find(userId, questionId).isEmpty() && !exams.containsPublishedQuestion(questionId)) throw new SecurityException("Bạn không có quyền truy cập câu hỏi này");
         return question;
     }

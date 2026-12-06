@@ -15,6 +15,7 @@ final class QuestionView {
         Map<String, Object> value = new LinkedHashMap<>();
         value.put("id", question.getId());
         value.put("topicId", question.getTopicId());
+        if (question.getExamId() != null) value.put("examId", question.getExamId());
         value.put("qtype", question.getQtype());
         value.put("content", question.getContent());
         value.put("difficulty", question.getDifficulty());

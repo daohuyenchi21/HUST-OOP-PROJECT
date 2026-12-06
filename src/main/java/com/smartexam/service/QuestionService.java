@@ -146,6 +146,7 @@ public final class QuestionService {
 
     public void update(long id, String json) {
         Question current = questions.findById(id).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy câu hỏi"));
+        if (current.isExamCopy()) throw new IllegalArgumentException("Câu này là bản sao thuộc một đề, hãy sửa trong đề");
         Topic currentTopic = topics.findById(current.getTopicId()).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy topic của câu hỏi"));
         ExtractionResult result = new JsonExtractor().extract("{\"questions\":[" + json + "]}");
         if (result.questions().size() != 1) {
@@ -163,7 +164,12 @@ public final class QuestionService {
         questions.replace(id, toQuestion(draft, topic.id(), current.getStatus()));
     }
 
-    public void delete(long id) { questions.delete(id); }
+    /** Xóa câu của ngân hàng. Các đề giữ bản sao riêng nên không bị ảnh hưởng. */
+    public void delete(long id) {
+        Question current = questions.findById(id).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy câu hỏi"));
+        if (current.isExamCopy()) throw new IllegalArgumentException("Câu này là bản sao thuộc một đề, hãy xóa trong đề");
+        questions.delete(id);
+    }
     public long pendingCount() { return questions.countByStatus("PENDING"); }
     public long approvedCount() { return questions.countByStatus("APPROVED"); }
 

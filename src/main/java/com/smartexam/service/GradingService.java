@@ -42,8 +42,20 @@ public final class GradingService {
         Map<Long,JsonElement> inputs=new HashMap<>();if(submitted!=null)for(SubmittedAnswer answer:submitted)inputs.put(answer.questionId(),answer.selected());
         List<AttemptDao.ScoredAnswer> scored=new ArrayList<>();List<Map<String,Object>> results=new ArrayList<>();List<Question> questions=exams.questions(examId);
         for(Question question:questions){JsonElement selected=inputs.getOrDefault(question.getId(),JsonNull.INSTANCE);double score=question.calculateScore(new AnswerInput(selected));scored.add(new AttemptDao.ScoredAnswer(question.getId(),selected.toString(),score));results.add(result(question,selected,score));}
-        Attempt attempt=open.isPresent()?attempts.finish(open.get(),scored):attempts.create(examId,studentId,scored);return new Submission(attempt,questions.size(),results);
+        Attempt attempt=open.isPresent()?attempts.finish(open.get(),scored):attempts.create(examId,studentId,scored);return new Submission(attempt,attempt.maxScore()>0?attempt.maxScore():questions.size(),results);
     }
-    public Submission review(long attemptId,long userId,boolean admin){Attempt attempt=attempts.findById(attemptId).filter(a->a.submittedAt()!=null).orElseThrow(()->new IllegalArgumentException("Không tìm thấy lượt làm bài"));if(!admin&&attempt.studentId()!=userId)throw new SecurityException("Bạn không có quyền xem kết quả này");Map<Long,Answer> stored=new HashMap<>();for(Answer answer:attempts.answers(attemptId))stored.put(answer.questionId(),answer);List<Question> questions=exams.questions(attempt.examId());List<Map<String,Object>> results=new ArrayList<>();for(Question question:questions){Answer answer=stored.get(question.getId());JsonElement selected=answer==null?JsonNull.INSTANCE:JsonParser.parseString(answer.selected());results.add(result(question,selected,answer==null?0:answer.score()));}return new Submission(attempt,questions.size(),results);}
+    /**
+     * Dựng lại kết quả của lượt đã nộp từ chính các câu mà lượt đó đã trả lời (bản sao tại thời điểm làm bài),
+     * không dựa vào danh sách câu hiện tại của đề, nên sửa hoặc xóa câu trong đề về sau không làm đổi kết quả cũ.
+     */
+    public Submission review(long attemptId,long userId,boolean admin){
+        Attempt attempt=attempts.findById(attemptId).filter(a->a.submittedAt()!=null).orElseThrow(()->new IllegalArgumentException("Không tìm thấy lượt làm bài"));
+        if(!admin&&attempt.studentId()!=userId)throw new SecurityException("Bạn không có quyền xem kết quả này");
+        List<Answer> stored=attempts.answers(attemptId);
+        Map<Long,Question> byId=new HashMap<>();for(Question question:exams.questionsByIds(stored.stream().map(Answer::questionId).toList()))byId.put(question.getId(),question);
+        List<Map<String,Object>> results=new ArrayList<>();
+        for(Answer answer:stored){Question question=byId.get(answer.questionId());if(question==null)continue;results.add(result(question,JsonParser.parseString(answer.selected()),answer.score()));}
+        return new Submission(attempt,attempt.maxScore()>0?attempt.maxScore():results.size(),results);
+    }
     static Map<String,Object> result(Question question,JsonElement selected,double score){Map<String,Object> value=new LinkedHashMap<>();value.put("questionId",question.getId());value.put("content",question.getContent());value.put("qtype",question.getQtype());value.put("selected",selected);value.put("score",score);value.put("analysis",question.getAnalysis());value.put("hint",question.getHint());value.put("reasoning",question.getReasoning());value.put("solution",question.getSolution());if(question instanceof MultipleChoiceQuestion mcq){value.put("correctAnswer",mcq.getCorrectIndex());value.put("explanations",mcq.getOptions().stream().map(MultipleChoiceQuestion.Option::explanation).toList());}else if(question instanceof TrueFalseQuestion tf){value.put("correctAnswer",tf.getStatements().stream().map(TrueFalseQuestion.Statement::answer).toList());value.put("explanations",tf.getStatements().stream().map(TrueFalseQuestion.Statement::explanation).toList());}return value;}
 }
