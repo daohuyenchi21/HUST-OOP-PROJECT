@@ -1,0 +1,904 @@
+{
+  "schema": 2,
+  "course": "IT3100",
+  "tags": [
+    "midterm",
+    "20251"
+  ],
+  "questions": [
+    {
+      "id": "oop-20251-de1-q01",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-12-ClassDiagram",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 1",
+      "tags": [
+        "midterm",
+        "20251",
+        "uml",
+        "class-diagram",
+        "static",
+        "ly-thuyet"
+      ],
+      "content": "Trong biểu đồ lớp, một thuộc tính hoặc phương thức được gạch chân (underlined) mang ý nghĩa gì?",
+      "options": [
+        "Đó là thành phần Private (riêng tư), chỉ sử dụng nội bộ.",
+        "Đó là phương thức trừu tượng (Abstract), bắt buộc lớp con phải cài đặt.",
+        "Đó là thành phần có phạm vi Classifier.",
+        "Đó là thuộc tính khóa (Key attribute) dùng để định danh đối tượng."
+      ],
+      "answer": 2,
+      "solution": "Gạch chân trong UML biểu thị thành phần có phạm vi lớp (classifier scope), tương ứng với static trong Java. Không phải private (ký hiệu -) và không phải phương thức trừu tượng (in nghiêng)."
+    },
+    {
+      "id": "oop-20251-de1-q02",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-01-TongQuan",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 2",
+      "tags": [
+        "midterm",
+        "20251",
+        "message-passing",
+        "alan-kay",
+        "oop-concept",
+        "ly-thuyet"
+      ],
+      "content": "Alan Kay, người đặt ra thuật ngữ \"Lập trình hướng đối tượng\", nhấn mạnh vào mô hình Message Passing. Hãy chọn nhận định đúng theo triết lý OOP nguyên thủy của ông:",
+      "options": [
+        "Việc ánh xạ thông điệp tới phương thức thực thi cụ thể được xác định bằng cách sử dụng kiểu dữ liệu đã khai báo tại thời điểm biên dịch (Compile-time) nhằm đảm bảo tính toàn vẹn.",
+        "Việc xử lý thông điệp được ưu tiên thực hiện dựa trên cấu trúc phân cấp lớp (Class Hierarchy), trong khi tên thông điệp chỉ đóng vai trò thứ yếu.",
+        "Để đạt được tính đa hình, đối tượng gửi thông điệp phải nhận biết được tất cả các lớp có thể nhận thông điệp đó.",
+        "Mọi hành động của đối tượng phải được kích hoạt từ bên ngoài thông qua thông điệp, không có ngoại lệ."
+      ],
+      "answer": 3,
+      "solution": "Theo mô hình thông điệp, trạng thái của đối tượng chỉ thay đổi khi nó nhận thông điệp từ bên ngoài. A sai vì việc ánh xạ thông điệp tới phương thức là ràng buộc muộn (lúc chạy), không phải lúc biên dịch. B sai vì tên thông điệp quyết định phương thức được gọi, không phải cây phân cấp lớp. C sai vì bên gửi không cần biết các lớp có thể nhận thông điệp; đó chính là lợi ích đa hình."
+    },
+    {
+      "id": "oop-20251-de1-q03",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 3",
+      "tags": [
+        "midterm",
+        "20251",
+        "encapsulation",
+        "final",
+        "array",
+        "reference",
+        "code-tracing"
+      ],
+      "content": "Cho đoạn mã Java sau. Kết quả in ra là gì, và nó thể hiện sự vi phạm Đóng gói như thế nào?\n```java\nclass Data {\n    private final int[] arr = {1, 2, 3};\n\n    public int[] getArr() {\n        return arr;\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Data d = new Data();\n        d.getArr()[0] = 99;\n        System.out.println(d.getArr()[0]);\n    }\n}\n```",
+      "options": [
+        "In ra 1 vì từ khóa final ngăn không cho bất kỳ phần tử nào của mảng bị sửa đổi.",
+        "In ra 99 vì final không ngăn sửa đổi nội dung mảng, và getArr() phá vỡ Đóng gói.",
+        "Lỗi biên dịch vì d.getArr()[0] là một thao tác bất hợp pháp trên một biến đã được khai báo là final.",
+        "Lỗi runtime do vi phạm tính bất biến (immutability) của đối tượng Data."
+      ],
+      "answer": 1,
+      "solution": "final chỉ cấm gán lại tham chiếu arr, không cấm sửa phần tử của mảng. getArr() trả về chính mảng bên trong nên bên ngoài sửa được trạng thái của Data, phá vỡ đóng gói. Chạy thật in 99."
+    },
+    {
+      "id": "oop-20251-de1-q04",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-11-JavaFX",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 4",
+      "tags": [
+        "midterm",
+        "20251",
+        "javafx",
+        "event",
+        "event-filter",
+        "ly-thuyet"
+      ],
+      "content": "Điều gì sẽ xảy ra nếu phương thức event.consume() được gọi bên trong một EventFilter của node cha (Parent Node) trong giai đoạn Capturing?",
+      "options": [
+        "Sự kiện vẫn tiếp tục đi xuống node con nhưng không kích hoạt Handler của node con.",
+        "Sự kiện dừng lại ngay lập tức tại node đó, không truyền xuống node con và quá trình xử lý kết thúc.",
+        "Sự kiện vẫn truyền đến node con để hoàn thành chuỗi Dispatch Chain nhưng không kích hoạt sự kiện \"Nổi bọt\" (Bubbling).",
+        "Sự kiện chuyển ngay sang pha Bubbling từ node cha đó ngược trở lên."
+      ],
+      "answer": 1,
+      "solution": "Trong JavaFX, consume() ở một EventFilter (pha Capturing) chặn việc truyền tiếp: sự kiện không xuống node con và cũng không có pha Bubbling."
+    },
+    {
+      "id": "oop-20251-de1-q05",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 5",
+      "tags": [
+        "midterm",
+        "20251",
+        "operator",
+        "ternary",
+        "ly-thuyet"
+      ],
+      "content": "Trong Java, toán tử ba ngôi condition ? value1 : value2 tương đương với cấu trúc điều khiển nào dưới đây?",
+      "options": [
+        "Với switch case",
+        "Vòng lặp while",
+        "Cấu trúc try-catch",
+        "if-else"
+      ],
+      "answer": 3,
+      "solution": "condition ? value1 : value2 trả về value1 nếu condition đúng, ngược lại trả về value2, tương đương if-else."
+    },
+    {
+      "id": "oop-20251-de1-q06",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 6",
+      "tags": [
+        "midterm",
+        "20251",
+        "string",
+        "reference",
+        "operator",
+        "ly-thuyet"
+      ],
+      "content": "Trong Java, toán tử == khi dùng để so sánh hai biến đối tượng (như String) sẽ thực hiện so sánh điều gì?",
+      "options": [
+        "So sánh địa chỉ ô nhớ (tham chiếu) của hai đối tượng.",
+        "So sánh thứ tự bảng chữ cái của hai chuỗi.",
+        "So sánh nội dung văn bản bên trong hai chuỗi.",
+        "So sánh độ dài của hai chuỗi."
+      ],
+      "answer": 0,
+      "solution": "Với kiểu tham chiếu, == so sánh địa chỉ (tham chiếu) của hai đối tượng. Muốn so sánh nội dung dùng equals()."
+    },
+    {
+      "id": "oop-20251-de1-q07",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 7",
+      "tags": [
+        "midterm",
+        "20251",
+        "string",
+        "equals",
+        "ly-thuyet"
+      ],
+      "content": "Phương thức nào dưới đây được dùng để so sánh xem hai đối tượng String có cùng nội dung ký tự hay không?",
+      "options": [
+        "compareTo( )",
+        "toString( )",
+        "equals( )",
+        "hashCode()"
+      ],
+      "answer": 2,
+      "solution": "equals() so sánh nội dung ký tự. compareTo() so sánh thứ tự từ điển, toString() trả về chuỗi biểu diễn, hashCode() trả về mã băm."
+    },
+    {
+      "id": "oop-20251-de1-q08",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-07-KyThuatKeThua",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 8",
+      "tags": [
+        "midterm",
+        "20251",
+        "constructor",
+        "super",
+        "inheritance",
+        "code-tracing"
+      ],
+      "content": "Chương trình sau in ra gì?\n```java\nclass A {\n    public A() {\n        System.out.print(\"1\");\n    }\n}\n\nclass B extends A {\n    public B(String s) {\n        super();\n        System.out.print(\"2\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new B(\"Test\");\n    }\n}\n```",
+      "options": [
+        "12",
+        "21",
+        "2 (Lỗi biên dịch vì không gọi super())",
+        "Lỗi Runtime"
+      ],
+      "answer": 0,
+      "solution": "new B(\"Test\") gọi B(String), dòng đầu super() chạy A() in 1, sau đó in 2. Kết quả 12."
+    },
+    {
+      "id": "oop-20251-de1-q09",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 9",
+      "tags": [
+        "midterm",
+        "20251",
+        "string",
+        "reference",
+        "string-pool",
+        "code-tracing"
+      ],
+      "content": "Cho đoạn mã sau. Kết quả của (s1 == s2) là gì?\n```java\nString s1 = new String(\"ABC\");\nString s2 = new String(\"ABC\");\n```",
+      "options": [
+        "Lỗi biên dịch",
+        "true",
+        "null",
+        "false"
+      ],
+      "answer": 3,
+      "solution": "Mỗi new String(...) tạo một đối tượng riêng trên heap nên s1 và s2 khác tham chiếu, s1 == s2 là false."
+    },
+    {
+      "id": "oop-20251-de1-q10",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 10 (mã dựng lại, cần đối chiếu đề gốc)",
+      "tags": [
+        "midterm",
+        "20251",
+        "varargs",
+        "array",
+        "casting",
+        "method-resolution",
+        "code-tracing"
+      ],
+      "content": "Phương thức print dùng tham số varargs như đoạn mã dưới đây (đề gốc không kèm mã nguồn nên đoạn mã này được dựng lại theo mô tả). Hãy xác định chuỗi số được in ra.\n```java\npublic class Main {\n    static void print(Object... args) {\n        System.out.print(args.length);\n    }\n\n    public static void main(String[] a) {\n        String[][] arr = new String[2][3];\n        print((Object) arr);\n        print((Object[]) arr);\n        print(arr);\n    }\n}\n```",
+      "options": [
+        "122",
+        "123",
+        "221",
+        "Lỗi biên dịch"
+      ],
+      "answer": 0,
+      "solution": "(Object) arr được bọc thành một phần tử nên args.length = 1. (Object[]) arr và arr (String[][] là Object[]) được truyền thẳng làm mảng varargs nên args.length = 2. Kết quả 122 (đã chạy thật). Mã nguồn là bản dựng lại, nên cần đối chiếu đề gốc."
+    },
+    {
+      "id": "oop-20251-de1-q11",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 11",
+      "tags": [
+        "midterm",
+        "20251",
+        "string",
+        "immutable",
+        "string-pool",
+        "ly-thuyet"
+      ],
+      "content": "Tại sao chuỗi (String) trong Java được thiết kế là bất biến (Immutable)?",
+      "options": [
+        "Để tiết kiệm dung lượng ổ cứng.",
+        "Để tăng tốc độ tính toán số học.",
+        "Vì Java không thể thay đổi mảng ký tự sau khi tạo.",
+        "Để đảm bảo an toàn cho việc chia sẻ trong String Pool và đa luồng."
+      ],
+      "answer": 3,
+      "solution": "String bất biến để có thể chia sẻ an toàn trong String Pool và giữa nhiều luồng, đồng thời làm hashCode ổn định. Không liên quan đến dung lượng ổ cứng hay tốc độ tính toán số học."
+    },
+    {
+      "id": "oop-20251-de1-q12",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-05-XayDungLop",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 12",
+      "tags": [
+        "midterm",
+        "20251",
+        "static",
+        "null",
+        "access-modifier",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Cho đoạn mã sau, trong đó ____ là chỗ trống để điền một từ khóa. Hãy chọn đáp án đúng.\n```java\nclass Box {\n    ____ int x = 5;\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Box b = null;\n        System.out.println(b.x);\n    }\n}\n```",
+      "options": [
+        "Dù điền bất kỳ từ khóa nào vào chỗ trống thì chương trình khi chạy vẫn báo lỗi",
+        "Chỉ cần điền public vào chỗ trống",
+        "Chỉ cần điền static vào chỗ trống",
+        "Chỉ cần điền final vào chỗ trống"
+      ],
+      "answer": 2,
+      "solution": "b = null nên b.x với trường thể hiện (kể cả public, protected, final hay để trống) ném NullPointerException, còn private gây lỗi biên dịch. Với static, b.x thực chất là Box.x nên không cần đối tượng và in 5 (đã chạy thật). Đề gốc có 7 phương án, ở đây rút gọn còn 4 và giữ nguyên đáp án đúng."
+    },
+    {
+      "id": "oop-20251-de1-q13",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-09-Generic",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 13",
+      "tags": [
+        "midterm",
+        "20251",
+        "collection",
+        "map",
+        "ly-thuyet"
+      ],
+      "content": "Những giao diện nào sau đây KHÔNG được phân loại là Collection (tập hợp các phần tử)?",
+      "options": [
+        "List",
+        "Map",
+        "Set",
+        "Queue"
+      ],
+      "answer": 1,
+      "solution": "List, Set, Queue đều kế thừa Collection. Map lưu cặp khóa-giá trị và không kế thừa Collection."
+    },
+    {
+      "id": "oop-20251-de1-q15",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-09-Generic",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 15",
+      "tags": [
+        "midterm",
+        "20251",
+        "collection",
+        "map",
+        "ly-thuyet"
+      ],
+      "content": "Phương thức nào dưới đây thuộc về giao diện Collection (và ở cả List, Set, Queue) nhưng KHÔNG có trong Map?",
+      "options": [
+        "add(element)",
+        "size( )",
+        "isEmpty( )",
+        "put(key, value)"
+      ],
+      "answer": 0,
+      "solution": "add(element) có ở Collection nhưng không có ở Map (Map dùng put(key, value)). size() và isEmpty() có ở cả hai."
+    },
+    {
+      "id": "oop-20251-de1-q16",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-07-KyThuatKeThua",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 16",
+      "tags": [
+        "midterm",
+        "20251",
+        "final",
+        "array",
+        "reference",
+        "ly-thuyet"
+      ],
+      "content": "Phát biểu nào sau đây là ĐÚNG về khai báo final int[] DATA = {5, 6, 7};?",
+      "options": [
+        "Mảng này được coi là bất biến (immutable) và không thể thay đổi nội dung kể cả của phần tử bên trong.",
+        "Không thể gán lại DATA = new int[]{1};.",
+        "Bất kỳ thao tác nào lên DATA đều bị chặn do final.",
+        "Mảng này sẽ bị lỗi biên dịch vì final không áp dụng cho kiểu mảng."
+      ],
+      "answer": 1,
+      "solution": "final khóa tham chiếu DATA nên không gán lại được (DATA = new int[]{1} lỗi biên dịch), nhưng phần tử của mảng vẫn sửa được (DATA[0] = 1 hợp lệ)."
+    },
+    {
+      "id": "oop-20251-de1-q17",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-07-KyThuatKeThua",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 17",
+      "tags": [
+        "midterm",
+        "20251",
+        "final",
+        "override",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Hãy chọn đáp án đúng.\n```java\nclass Parent {\n    public Parent() {\n        print();\n    }\n\n    public final void print() {\n        System.out.print(\"Parent\");\n    }\n}\n\nclass Child extends Parent {\n    public void print() {\n        System.out.print(\"Child\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new Child();\n    }\n}\n```",
+      "options": [
+        "Lỗi biên dịch (Child.print không thể ghi đè phương thức final)",
+        "Biên dịch và in ra Child",
+        "Biên dịch và in ra Parent",
+        "Lỗi Runtime"
+      ],
+      "answer": 0,
+      "solution": "Phương thức final không được ghi đè. Child.print() gây lỗi biên dịch \"cannot override\" nên chương trình không chạy được."
+    },
+    {
+      "id": "oop-20251-de1-q18",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-09-Generic",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 18",
+      "tags": [
+        "midterm",
+        "20251",
+        "collection",
+        "linkedlist",
+        "arraylist",
+        "ly-thuyet"
+      ],
+      "content": "Để thực hiện các thao tác thêm/xóa (add/remove) phần tử ở giữa danh sách một cách hiệu quả nhất, ta nên dùng cấu trúc nào?",
+      "options": [
+        "ArrayList",
+        "Vector",
+        "LinkedList",
+        "PriorityQueue"
+      ],
+      "answer": 2,
+      "solution": "LinkedList chỉ cần đổi liên kết nút khi đã tới vị trí, không phải dịch chuyển phần tử như ArrayList/Vector. PriorityQueue không phải danh sách có thứ tự theo chỉ số."
+    },
+    {
+      "id": "oop-20251-de1-q19",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 19",
+      "tags": [
+        "midterm",
+        "20251",
+        "string",
+        "immutable",
+        "code-tracing"
+      ],
+      "content": "Kết quả in ra là gì?\n```java\nString s = \"Java\";\ns.concat(\" SE\");\nSystem.out.println(s);\n```",
+      "options": [
+        "Java SE",
+        "SE",
+        "Java",
+        "Báo lỗi"
+      ],
+      "answer": 2,
+      "solution": "String bất biến: s.concat(\" SE\") trả về chuỗi mới nhưng không gán lại cho s, nên s vẫn là \"Java\"."
+    },
+    {
+      "id": "oop-20251-de1-q20",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-07-KyThuatKeThua",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 20",
+      "tags": [
+        "midterm",
+        "20251",
+        "override",
+        "private",
+        "access-modifier",
+        "runtime-binding",
+        "code-tracing"
+      ],
+      "content": "Hãy chọn đáp án đúng.\n```java\nclass Base {\n    private void show() {\n        System.out.println(\"Base private\");\n    }\n\n    public void display() {\n        show();\n    }\n}\n\nclass Derived extends Base {\n    public void show() {\n        System.out.println(\"Derived public\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Base obj = new Derived();\n        obj.display();\n    }\n}\n```",
+      "options": [
+        "Base private",
+        "Derived public",
+        "Lỗi biên dịch",
+        "Lỗi Runtime"
+      ],
+      "answer": 0,
+      "solution": "Phương thức private không được kế thừa nên Derived.show() không ghi đè Base.show(). display() nằm trong Base gọi show() của chính Base, in \"Base private\" (đã chạy thật)."
+    },
+    {
+      "id": "oop-20251-de1-q21",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 21",
+      "tags": [
+        "midterm",
+        "20251",
+        "string",
+        "null",
+        "code-tracing"
+      ],
+      "content": "Điều gì xảy ra với đoạn mã sau?\n```java\nString s = null;\ns += \"ABC\";\nSystem.out.println(s);\n```",
+      "options": [
+        "Lỗi Compile",
+        "nullABC",
+        "Lỗi Runtime",
+        "ABC"
+      ],
+      "answer": 1,
+      "solution": "s += \"ABC\" là s = s + \"ABC\". Khi nối chuỗi, tham chiếu null được chuyển thành chuỗi \"null\" nên kết quả là nullABC, không ném ngoại lệ."
+    },
+    {
+      "id": "oop-20251-de1-q22",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 22",
+      "tags": [
+        "midterm",
+        "20251",
+        "string",
+        "string-pool",
+        "constant-folding",
+        "code-tracing"
+      ],
+      "content": "Cho đoạn mã sau. Kết quả của s1 == s2 là gì?\n```java\nString s1 = \"abc\";\nString s2 = \"a\" + \"bc\";\n```",
+      "options": [
+        "Lỗi Runtime",
+        "false",
+        "true",
+        "Lỗi Compile"
+      ],
+      "answer": 2,
+      "solution": "\"a\" + \"bc\" là biểu thức hằng được trình biên dịch nối sẵn thành \"abc\", nên cùng đối tượng trong String Pool với s1. s1 == s2 là true."
+    },
+    {
+      "id": "oop-20251-de1-q23",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-04-KhoiTaoDT",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 23",
+      "tags": [
+        "midterm",
+        "20251",
+        "init-order",
+        "static-init",
+        "constructor",
+        "inheritance",
+        "code-tracing"
+      ],
+      "content": "Chương trình sau in ra chuỗi nào?\n```java\nclass A {\n    static {\n        System.out.print(\"A\");\n    }\n    public A() {\n        System.out.print(\"C\");\n    }\n    {\n        System.out.print(\"B\");\n    }\n}\n\nclass B extends A {\n    static {\n        System.out.print(\"D\");\n    }\n    public B() {\n        System.out.print(\"F\");\n    }\n    {\n        System.out.print(\"E\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new B();\n    }\n}\n```",
+      "options": [
+        "ADBCEF",
+        "ABCDEF",
+        "ADBECF",
+        "BCEFAD"
+      ],
+      "answer": 0,
+      "solution": "Khối static của lớp cha rồi lớp con chạy trước (A, D). Sau đó với đối tượng B: khối khởi tạo của A (B), constructor A (C), khối khởi tạo của B (E), constructor B (F). Kết quả ADBCEF (đã chạy thật)."
+    },
+    {
+      "id": "oop-20251-de1-q24",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-08-DaHinh",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 24",
+      "tags": [
+        "midterm",
+        "20251",
+        "static",
+        "method-hiding",
+        "method-resolution",
+        "code-tracing"
+      ],
+      "content": "Chương trình sau in ra gì?\n```java\nclass P {\n    public static void f() { System.out.print(\"1\"); }\n}\n\nclass Q extends P {\n    public static void f() { System.out.print(\"0\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        P p = new Q();\n        ((Q) p).f();       // (1)\n        P.f();             // (2)\n        ((P) new Q()).f(); // (3)\n    }\n}\n```",
+      "options": [
+        "Báo lỗi cú pháp",
+        "In ra 011",
+        "In ra 100",
+        "In ra 111"
+      ],
+      "answer": 1,
+      "solution": "Phương thức static gắn theo kiểu khai báo, không đa hình. (1) ép kiểu về Q nên gọi Q.f() in 0; (2) P.f() in 1; (3) ép về P nên gọi P.f() in 1. Kết quả 011 (đã chạy thật). Đề gốc có 7 phương án, rút gọn còn 4 và giữ đáp án đúng."
+    },
+    {
+      "id": "oop-20251-de1-q25",
+      "type": "MCQ",
+      "difficulty": 7,
+      "topic": "OOP-05-XayDungLop",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 25",
+      "tags": [
+        "midterm",
+        "20251",
+        "static",
+        "final",
+        "constant",
+        "init-order",
+        "code-tracing"
+      ],
+      "content": "Chương trình sẽ in ra gì?\n```java\npublic class JvmCore27 {\n    public static final JvmCore27 INSTANCE = new JvmCore27(); // 1\n    public static final int VALUE = 10;                       // 2\n    private final int state;\n\n    public JvmCore27() {\n        state = VALUE;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(JvmCore27.INSTANCE.state);\n    }\n}\n```",
+      "options": [
+        "10",
+        "0",
+        "Lỗi biên dịch",
+        "Lỗi Runtime"
+      ],
+      "answer": 0,
+      "solution": "VALUE là static final int khởi tạo bằng hằng số nên là biến hằng thời điểm biên dịch và được thay trực tiếp bằng 10 khi biên dịch. Vì vậy dù INSTANCE được tạo trước, constructor vẫn gán state = 10. Nếu VALUE không phải hằng (ví dụ gán bằng lời gọi phương thức) kết quả mới là 0. Đã chạy thật in 10."
+    },
+    {
+      "id": "oop-20251-de1-q26",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 26",
+      "tags": [
+        "midterm",
+        "20251",
+        "abstract",
+        "static",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Khai báo lớp sau có hợp lệ không?\n```java\nabstract class A {\n    public abstract static void run();\n}\n```",
+      "options": [
+        "Có (vì static thuộc về lớp)",
+        "Không",
+        "Có, nhưng lớp con phải cài đặt",
+        "Lỗi Runtime"
+      ],
+      "answer": 1,
+      "solution": "Không hợp lệ: abstract và static không thể đi cùng nhau (phương thức static không thể bị ghi đè). Lỗi biên dịch \"illegal combination of modifiers\"."
+    },
+    {
+      "id": "oop-20251-de1-q27",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 27",
+      "tags": [
+        "midterm",
+        "20251",
+        "interface",
+        "default-method",
+        "multiple-inheritance",
+        "diamond-problem",
+        "ly-thuyet"
+      ],
+      "content": "Trong trường hợp \"Diamond Problem\" với Interface (hai interface cha có cùng phương thức default), cú pháp để lớp con chọn chính xác phương thức của một interface cha cụ thể là gì?",
+      "options": [
+        "default.method()",
+        "Super.InterfaceName.method()",
+        "InterfaceName.method()",
+        "InterfaceName.super.method()"
+      ],
+      "answer": 3,
+      "solution": "Lớp con phải ghi đè phương thức bị xung đột và chọn bản cài đặt bằng InterfaceName.super.method() (đã chạy thật với X.super.m()). Các cú pháp còn lại không hợp lệ hoặc là lời gọi phương thức static."
+    },
+    {
+      "id": "oop-20251-de1-q29",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 29",
+      "tags": [
+        "midterm",
+        "20251",
+        "exception",
+        "try-catch",
+        "catch-order",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Kết quả của đoạn mã này là gì?\n```java\nclass Base extends Exception {}\nclass Derived extends Base {}\n\npublic class Main {\n    public static void main(String args[]) {\n        try {\n            throw new Derived();\n        } catch (Base b) {\n            System.out.println(\"Caught base class exception\");\n        } catch (Derived d) {\n            System.out.println(\"Caught derived class exception\");\n        }\n    }\n}\n```",
+      "options": [
+        "Caught base class exception",
+        "Caught derived class exception",
+        "Lỗi biên dịch (compile error)",
+        "Không in ra gì"
+      ],
+      "answer": 2,
+      "solution": "Khối catch (Base) đã bắt cả Derived nên catch (Derived) phía sau không bao giờ tới được. Trình biên dịch báo lỗi \"exception Derived has already been caught\". Phải bắt lớp con trước, lớp cha sau."
+    },
+    {
+      "id": "oop-20251-de1-q31",
+      "type": "MCQ",
+      "difficulty": 7,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 31",
+      "tags": [
+        "midterm",
+        "20251",
+        "try-catch-finally",
+        "exception",
+        "finally",
+        "code-tracing"
+      ],
+      "content": "Hãy chọn đáp án đúng.\n```java\npublic class Main {\n    static int count = 0;\n\n    public static void main(String[] args) throws Exception {\n        try {\n            try {\n                if (count++ == 0) throw new Exception(\"1\");\n            } finally {\n                if (count++ == 1) throw new Exception(\"2\");\n            }\n        } catch (Exception e) {\n            System.out.print(e.getMessage() + count);\n        } finally {\n            System.out.print(\"3\");\n        }\n    }\n}\n```",
+      "options": [
+        "Chương trình in ra 112",
+        "Chương trình in ra 122",
+        "Chương trình in ra 223",
+        "Chương trình in ra 233"
+      ],
+      "answer": 2,
+      "solution": "count++ == 0 đúng (count = 1) nên ném Exception(\"1\"). Khối finally trong: count++ == 1 đúng (count = 2) nên ném Exception(\"2\"), ngoại lệ này thay thế ngoại lệ \"1\". catch in \"2\" + count = \"22\", sau đó finally ngoài in \"3\". Kết quả 223 (đã chạy thật). Đề gốc có thêm các phương án khác, rút gọn còn 4."
+    },
+    {
+      "id": "oop-20251-de1-q32",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 32",
+      "tags": [
+        "midterm",
+        "20251",
+        "interface",
+        "static",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Cho interface I { static void m() {} }. Tại sao việc gọi I obj = null; obj.m(); gây lỗi biên dịch?",
+      "options": [
+        "Vì m() là static, không thuộc về đối tượng.",
+        "Vì Java cấm gọi phương thức static của interface thông qua biến tham chiếu.",
+        "Vì obj là null.",
+        "Vì I là interface."
+      ],
+      "answer": 1,
+      "solution": "Phương thức static của interface chỉ được gọi qua tên interface (I.m()), không qua biến tham chiếu. Trình biên dịch báo \"illegal static interface method call\" (đã chạy thật), nên không tới bước chạy và cũng không liên quan tới việc obj là null. Đề gốc có thêm phương án E, rút gọn còn 4."
+    },
+    {
+      "id": "oop-20251-de1-q33",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-08-DaHinh",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 33",
+      "tags": [
+        "midterm",
+        "20251",
+        "overload",
+        "varargs",
+        "method-resolution",
+        "code-tracing"
+      ],
+      "content": "Hãy chọn đáp án đúng về mã nguồn sau.\n```java\npublic class Test {\n    public static int plus(int... arr) {\n        int result = 0;\n        for (int i : arr) {\n            result += i;\n        }\n        return result;\n    }\n\n    public static int plus(int arr) {\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(plus());\n    }\n}\n```",
+      "options": [
+        "Chương trình báo lỗi vì JVM không biết chọn hàm plus nào",
+        "Chương trình sẽ in ra 1",
+        "Chương trình sẽ in ra 0 vì gọi hàm plus(int... arr)",
+        "Chương trình sẽ in ra 0 vì gọi hàm plus(int arr)"
+      ],
+      "answer": 2,
+      "solution": "plus() không có đối số nên chỉ plus(int... arr) áp dụng được (plus(int arr) cần một đối số). Mảng rỗng nên result = 0 và in 0. Hai phương thức khác chữ ký nên không mơ hồ. Đã chạy thật in 0. Đề gốc có thêm phương án A, F, rút gọn còn 4."
+    },
+    {
+      "id": "oop-20251-de1-q34",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-08-DaHinh",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 34",
+      "tags": [
+        "midterm",
+        "20251",
+        "upcasting",
+        "downcasting",
+        "array",
+        "exception",
+        "polymorphism",
+        "code-tracing"
+      ],
+      "content": "Hãy chọn đáp án đúng:\n```java\nclass Person {\n    void speak() { System.out.print(\"Person \"); }\n}\n\nclass Employee extends Person {\n    void speak() { System.out.print(\"Employee \"); }\n    void work() { System.out.print(\"Working \"); }\n}\n\nclass Manager extends Person { }\n\npublic class Main {\n    public static void main(String[] args) {\n        Person p = new Employee();\n        p.speak();\n        Employee e = (Employee) p;\n        e.work();\n        Person[] arr = new Employee[2];\n        arr[0] = new Employee();\n        arr[1] = new Manager();\n        System.out.print(\"Done\");\n    }\n}\n```",
+      "options": [
+        "Person Working Done",
+        "Employee Done",
+        "Employee Working Done",
+        "Lỗi runtime"
+      ],
+      "answer": 3,
+      "solution": "p.speak() in \"Employee \" (đa hình), e.work() in \"Working \". Mảng thực tế là Employee[] nên gán arr[1] = new Manager() ném ArrayStoreException lúc chạy, \"Done\" không được in (đã chạy thật). Đáp án đúng là lỗi runtime."
+    },
+    {
+      "id": "oop-20251-de1-q35",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 35",
+      "tags": [
+        "midterm",
+        "20251",
+        "exception",
+        "error",
+        "stack-overflow",
+        "try-catch",
+        "code-tracing"
+      ],
+      "content": "Cho đoạn code sau. Điều gì xảy ra khi gọi recursive()?\n```java\npublic void recursive() {\n    try {\n        recursive();\n    } catch (StackOverflowError e) {\n        System.out.println(\"Caught!\");\n    }\n}\n```",
+      "options": [
+        "In \"Caught!\" và dừng",
+        "Crash vô hạn chương trình",
+        "Lặp vô hạn",
+        "Compile error"
+      ],
+      "answer": 0,
+      "solution": "Đệ quy vô hạn làm tràn ngăn xếp và ném StackOverflowError (một Error nhưng vẫn bắt được bằng catch). Lời gọi sâu nhất bắt lỗi, in \"Caught!\" rồi các lời gọi trên kết thúc bình thường. Đã chạy thật in \"Caught!\" một lần. (Tuỳ kích thước ngăn xếp, println trong catch có thể tràn thêm lần nữa và in lặp, nhưng chương trình vẫn dừng.)"
+    },
+    {
+      "id": "oop-20251-de1-q36",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 36",
+      "tags": [
+        "midterm",
+        "20251",
+        "interface",
+        "multiple-inheritance",
+        "abstract",
+        "ly-thuyet"
+      ],
+      "content": "Nếu Interface A extends B, C (đa kế thừa interface), và cả B, C đều có phương thức void print() (abstract), thì Interface A có lỗi không?",
+      "options": [
+        "Có, lỗi duplicate method.",
+        "Không.",
+        "Có, lỗi xung đột.",
+        "Chỉ lỗi nếu B và C có kiểu trả về khác nhau."
+      ],
+      "answer": 1,
+      "solution": "Hai phương thức trừu tượng cùng chữ ký được gộp thành một nên A biên dịch bình thường (đã chạy thật). Chỉ xung đột khi kiểu trả về không tương thích, hoặc với phương thức default trùng tên."
+    },
+    {
+      "id": "oop-20251-de1-q37",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 37",
+      "tags": [
+        "midterm",
+        "20251",
+        "exception",
+        "try-catch",
+        "multi-catch",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Cho đoạn code sử dụng multiple catch block như sau. Chuyện gì xảy ra nếu gán e = new IOException(\"Loi moi\")?\n```java\ntry {\n    if (Math.random() > 0.5) {\n        throw new IOException(\"Lỗi IO\");\n    } else {\n        throw new SQLException(\"Lỗi SQL\");\n    }\n} catch (IOException | SQLException e) {\n    e = new IOException(\"Loi moi\");\n    System.out.println(e.getMessage());\n}\n```",
+      "options": [
+        "Biên dịch thành công và chạy bình thường",
+        "Lỗi biên dịch: \"The parameter e of a multi-catch-block cannot be assigned\"",
+        "Exception tại Runtime khi gán giá trị mới",
+        "Chỉ cho phép gán null, không được phép gán đối tượng mới"
+      ],
+      "answer": 1,
+      "solution": "Tham số của multi-catch ngầm định là final nên không được gán lại. Trình biên dịch báo \"multi-catch parameter e may not be assigned\" (đã chạy thật)."
+    },
+    {
+      "id": "oop-20251-de1-q38",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 38",
+      "tags": [
+        "midterm",
+        "20251",
+        "string",
+        "string-pool",
+        "reference",
+        "code-tracing"
+      ],
+      "content": "Kết quả của System.out.println(s3 == s4); là gì?\n```java\nString s1 = \"100\";\nString s2 = \"20\";\nString s3 = s1 + s2;\nString s4 = \"10020\";\n```",
+      "options": [
+        "true",
+        "false",
+        "Lỗi biên dịch",
+        "Lỗi Runtime"
+      ],
+      "answer": 1,
+      "solution": "s1 và s2 không phải biến final nên s1 + s2 được tính lúc chạy và tạo đối tượng String mới trên heap. s4 là hằng trong String Pool, hai tham chiếu khác nhau nên s3 == s4 là false."
+    },
+    {
+      "id": "oop-20251-de1-q39",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 39",
+      "tags": [
+        "midterm",
+        "20251",
+        "jvm",
+        "bytecode",
+        "javac",
+        "ly-thuyet"
+      ],
+      "content": "Đâu là cách tạo ra bytecode và kết quả của bytecode từ một mã nguồn Java?",
+      "options": [
+        "Chạy lệnh javac và lấy file .code",
+        "Chạy lệnh java và lấy file .bc",
+        "Chạy lệnh javac và lấy file .class",
+        "Chạy lệnh javap và lấy file .class"
+      ],
+      "answer": 2,
+      "solution": "javac biên dịch file .java thành bytecode lưu trong file .class. java chạy bytecode, javap chỉ hiển thị (disassemble) nội dung file .class. Đề gốc có 10 phương án, rút gọn còn 4."
+    },
+    {
+      "id": "oop-20251-de1-q40",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE1, Câu 40",
+      "tags": [
+        "midterm",
+        "20251",
+        "string",
+        "null",
+        "exception",
+        "code-tracing"
+      ],
+      "content": "Chương trình in ra gì?\n```java\npublic class Main {\n    public static void main(String[] args) {\n        String s = null;\n        System.out.print(s + \" is null \");\n        System.out.print(s.toString());\n    }\n}\n```",
+      "options": [
+        "null is null null",
+        "Lỗi runtime và không in ra gì",
+        "Chương trình bị lỗi cú pháp",
+        "null is null rồi sau đó báo lỗi Runtime"
+      ],
+      "answer": 3,
+      "solution": "s + \" is null \" nối chuỗi với null nên in \"null is null \". Sau đó s.toString() gọi phương thức trên tham chiếu null nên ném NullPointerException lúc chạy (đã chạy thật)."
+    }
+  ]
+}

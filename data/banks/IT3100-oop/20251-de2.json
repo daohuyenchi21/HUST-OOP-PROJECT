@@ -1,0 +1,731 @@
+{
+  "schema": 2,
+  "course": "IT3100",
+  "tags": [
+    "midterm",
+    "20251"
+  ],
+  "questions": [
+    {
+      "id": "oop-20251-de2-q02",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 2",
+      "tags": [
+        "midterm",
+        "20251",
+        "variable",
+        "default-value",
+        "compile-error",
+        "ly-thuyet"
+      ],
+      "content": "Điều gì xảy ra khi bạn khai báo một biến cục bộ (trong hàm) mà không gán giá trị đầu nhưng lại sử dụng nó?",
+      "options": [
+        "Xảy ra lỗi Runtime",
+        "Xảy ra lỗi biên dịch",
+        "Biến nhận giá trị 0",
+        "Biến nhận giá trị null"
+      ],
+      "answer": 1,
+      "solution": "Biến cục bộ không có giá trị mặc định; dùng khi chưa gán chắc chắn gây lỗi biên dịch \"variable might not have been initialized\". Chỉ trường của lớp mới được gán giá trị mặc định (0, null...)."
+    },
+    {
+      "id": "oop-20251-de2-q03",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-04-KhoiTaoDT",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 3",
+      "tags": [
+        "midterm",
+        "20251",
+        "constructor",
+        "declaration",
+        "default-constructor",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Mã nguồn sau thuộc file A.java. Hãy chọn đáp án đúng về mã nguồn.\n```java\npublic class A {\n    private int x = 0;\n    private int y, z = 0;\n\n    public A(int x) {\n        this.x = x;\n        y = x;\n        z = x + y;\n    }\n}\n```",
+      "options": [
+        "Mã nguồn trên không bị lỗi cú pháp nào cả",
+        "Mã nguồn trên bị lỗi vì không có PTKD mặc định",
+        "Mã nguồn trên bị lỗi vì phép khai báo y và gán z lại ở trên cùng một dòng",
+        "Đáp án khác"
+      ],
+      "answer": 0,
+      "solution": "Mã nguồn hợp lệ (đã biên dịch thành công). Khai báo private int y, z = 0; chỉ gán giá trị cho z, hoàn toàn đúng cú pháp. Lớp không cần phương thức khởi dựng mặc định vì đã có constructor A(int)."
+    },
+    {
+      "id": "oop-20251-de2-q04",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-09-Generic",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 4",
+      "tags": [
+        "midterm",
+        "20251",
+        "generics",
+        "wrapper-class",
+        "primitive",
+        "ly-thuyet"
+      ],
+      "content": "Có thể sử dụng kiểu dữ liệu nguyên thủy (primitive) như int, double làm tham số Generic được không? (Ví dụ: List<int>)",
+      "options": [
+        "Không, phải dùng lớp bao (Wrapper Class) như Integer, Double.",
+        "Có, nếu dùng Java phiên bản mới nhất.",
+        "Có, thoải mái.",
+        "Chỉ dùng được với kiểu int."
+      ],
+      "answer": 0,
+      "solution": "Generic chỉ nhận kiểu tham chiếu nên phải dùng lớp bao như Integer, Double (List<Integer>). Java chưa cho dùng primitive làm tham số kiểu."
+    },
+    {
+      "id": "oop-20251-de2-q05",
+      "type": "MCQ",
+      "difficulty": 7,
+      "topic": "OOP-08-DaHinh",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 5",
+      "tags": [
+        "midterm",
+        "20251",
+        "overload",
+        "varargs",
+        "null",
+        "method-resolution",
+        "exception",
+        "code-tracing"
+      ],
+      "content": "Hãy chọn đáp án đúng về mã nguồn sau.\n```java\npublic class Test {\n    public static int plus(int... arr) {\n        int result = 0;\n        for (int i : arr) {\n            result += i;\n        }\n        return result;\n    }\n\n    public static int plus(int arr) {\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(plus(null));\n    }\n}\n```",
+      "options": [
+        "Chương trình báo lỗi vì JVM không biết chọn hàm plus nào",
+        "Chương trình sẽ in ra 0",
+        "Chương trình báo lỗi vì không có hàm nào phù hợp với tham số null",
+        "Chương trình báo lỗi (NullPointerException) khi chạy vì duyệt mảng null ở hàm plus(int... arr)"
+      ],
+      "answer": 3,
+      "solution": "null không chuyển được sang int nên plus(int) không áp dụng, còn plus(int... arr) nhận null làm mảng int[] (không bị bọc). Biên dịch thành công; khi chạy, vòng for duyệt arr == null nên ném NullPointerException (đã chạy thật). Đề gốc có 9 phương án, rút gọn còn 4."
+    },
+    {
+      "id": "oop-20251-de2-q06",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 6",
+      "tags": [
+        "midterm",
+        "20251",
+        "array",
+        "index",
+        "ly-thuyet"
+      ],
+      "content": "Cho mảng int[] arr = new int[5];. Chỉ số (index) hợp lệ cuối cùng của mảng này là bao nhiêu?",
+      "options": [
+        "4",
+        "6",
+        "0",
+        "5"
+      ],
+      "answer": 0,
+      "solution": "Mảng 5 phần tử có chỉ số từ 0 đến 4."
+    },
+    {
+      "id": "oop-20251-de2-q08",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-05-XayDungLop",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 8",
+      "tags": [
+        "midterm",
+        "20251",
+        "static",
+        "method",
+        "ly-thuyet"
+      ],
+      "content": "Từ khóa static gắn vào một phương thức có ý nghĩa gì?",
+      "options": [
+        "Thuộc về lớp (Class)",
+        "Hàm không thể thay đổi",
+        "Tự động xóa bộ nhớ",
+        "Dùng cho đa luồng"
+      ],
+      "answer": 0,
+      "solution": "static làm phương thức thuộc về lớp (gọi qua tên lớp, không cần đối tượng)."
+    },
+    {
+      "id": "oop-20251-de2-q09",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-08-DaHinh",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 9",
+      "tags": [
+        "midterm",
+        "20251",
+        "overload",
+        "null",
+        "method-resolution",
+        "code-tracing"
+      ],
+      "content": "Chương trình sau in ra gì?\n```java\npublic class Program {\n    public static void show(int x) { System.out.print(1); }\n    public static void show(String x) { System.out.print(2); }\n\n    public static void main(String args[]) {\n        show(null);\n    }\n}\n```",
+      "options": [
+        "null",
+        "1",
+        "2",
+        "Lỗi cú pháp vì không tìm thấy hàm nào phù hợp với kiểu dữ liệu null"
+      ],
+      "answer": 2,
+      "solution": "null không chuyển được sang int (kiểu nguyên thủy) nên chỉ show(String) áp dụng được, in 2 (đã chạy thật). Đề gốc dùng tên viết tắt Sysout cho System.out.print và có thêm phương án E, ở đây viết lại cho biên dịch được."
+    },
+    {
+      "id": "oop-20251-de2-q10",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 10",
+      "tags": [
+        "midterm",
+        "20251",
+        "loop",
+        "do-while",
+        "ly-thuyet"
+      ],
+      "content": "Điểm khác biệt chính giữa vòng lặp while và do-while là gì?",
+      "options": [
+        "Tốc độ thực thi lệnh",
+        "Kiểu dữ liệu điều kiện",
+        "Cách dùng biến đếm",
+        "Số lần chạy tối thiểu"
+      ],
+      "answer": 3,
+      "solution": "do-while kiểm tra điều kiện sau thân vòng lặp nên thân chạy tối thiểu một lần, còn while có thể không chạy lần nào."
+    },
+    {
+      "id": "oop-20251-de2-q11",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-07-KyThuatKeThua",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 11",
+      "tags": [
+        "midterm",
+        "20251",
+        "final",
+        "pass-by-value",
+        "reference",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Với phương thức m dưới đây (tham số khai báo final), phát biểu nào đúng?\n```java\nclass A {\n    public int x;\n}\n\npublic static void m(final A obj) {\n    obj.x = 3;\n}\n```",
+      "options": [
+        "Không thể khai báo final như trên được, chương trình sẽ báo lỗi cú pháp",
+        "Không thể sửa được thuộc tính của đối tượng final",
+        "Vẫn thay đổi được, thậm chí gán lại cho obj là đối tượng mới",
+        "Chỉ thay đổi được thuộc tính x của đối tượng, không được gán lại obj"
+      ],
+      "answer": 3,
+      "solution": "final trên tham số chỉ khóa tham chiếu obj (gán lại obj = new A() gây lỗi biên dịch), không khóa trạng thái đối tượng nên obj.x = 3 hợp lệ và có hiệu lực (đã chạy thật). Khai báo final trên tham số là hợp lệ, còn static không được phép ở đây. Đề gốc có 7 phương án, rút gọn còn 4."
+    },
+    {
+      "id": "oop-20251-de2-q12",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-06-KetTapKeThua",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 12",
+      "tags": [
+        "midterm",
+        "20251",
+        "inheritance",
+        "single-inheritance",
+        "ly-thuyet"
+      ],
+      "content": "Trong Java, một lớp có thể kế thừa trực tiếp từ bao nhiêu lớp cha khác?",
+      "options": [
+        "Duy nhất một lớp cha",
+        "Hai lớp cha bất kỳ",
+        "Không giới hạn số lớp",
+        "Tùy vào bộ nhớ RAM"
+      ],
+      "answer": 0,
+      "solution": "Java chỉ cho đơn kế thừa lớp (một lớp cha trực tiếp); đa kế thừa chỉ có với interface."
+    },
+    {
+      "id": "oop-20251-de2-q13",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-01-TongQuan",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 13",
+      "tags": [
+        "midterm",
+        "20251",
+        "ooa",
+        "ood",
+        "analysis-design",
+        "ly-thuyet"
+      ],
+      "content": "Khi chuyển từ giai đoạn Phân tích hướng đối tượng (OOA) sang Thiết kế hướng đối tượng (OOD), phát biểu nào sau đây mô tả chính xác nhất sự thay đổi của các \"Lớp\" (Classes)?",
+      "options": [
+        "Các lớp trong OOA bị loại bỏ hoàn toàn và thay thế bằng các lớp giao diện (Interface) trong OOD.",
+        "Các khái niệm trong OOA được ánh xạ thành các lớp thực thi; các ràng buộc, tối ưu hóa và đặc tả chi tiết được thêm vào để xây dựng hệ thống.",
+        "OOD chỉ tập trung vào việc chuẩn hóa cấu trúc dữ liệu (Normalization) cho CSDL chứ không can thiệp vào cấu trúc hành vi của lớp đã định nghĩa ở OOA.",
+        "Các quan hệ thừa kế trong OOA bắt buộc phải bị loại bỏ trong OOD để đảm bảo hiệu năng chương trình."
+      ],
+      "answer": 1,
+      "solution": "OOA tìm các khái niệm của bài toán; OOD ánh xạ chúng thành các lớp cài đặt được, bổ sung ràng buộc, tối ưu và đặc tả chi tiết. Các lớp OOA không bị loại bỏ, quan hệ kế thừa không bắt buộc bỏ, và OOD không chỉ là chuẩn hóa CSDL."
+    },
+    {
+      "id": "oop-20251-de2-q14",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 14",
+      "tags": [
+        "midterm",
+        "20251",
+        "try-catch-finally",
+        "finally",
+        "exception",
+        "ly-thuyet"
+      ],
+      "content": "Khối lệnh finally trong cấu trúc try-catch-finally sẽ được thực thi khi nào?",
+      "options": [
+        "Luôn luôn được thực thi",
+        "Khi có lệnh return gọi",
+        "Khi không có lỗi xảy ra",
+        "Khi chỉ có lỗi xảy ra"
+      ],
+      "answer": 0,
+      "solution": "finally được thực thi trong mọi trường hợp bình thường: có hay không có lỗi, kể cả khi có return. Ngoại lệ hiếm hoi là System.exit() hoặc JVM bị dừng (xem câu về System.exit)."
+    },
+    {
+      "id": "oop-20251-de2-q15",
+      "type": "MCQ",
+      "difficulty": 5,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 15",
+      "tags": [
+        "midterm",
+        "20251",
+        "abstract-class",
+        "polymorphism",
+        "ly-thuyet"
+      ],
+      "content": "Lợi ích chính và cốt lõi nhất của việc sử dụng Lớp trừu tượng đối với đặc tính Đa hình là gì?",
+      "options": [
+        "Ép buộc các lớp con phải cung cấp cài đặt riêng biệt cho một tập hợp hành vi chung, tạo ra một hợp đồng thiết kế nhất quán.",
+        "Cung cấp một khuôn mẫu (template) tham chiếu chung, cho phép một biến thuộc kiểu cha trừu tượng có thể trỏ đến và gọi phương thức của đối tượng lớp con cụ thể.",
+        "Đảm bảo rằng việc ánh xạ thông điệp tới phiên bản phương thức được ghi đè phải được giải quyết tại thời điểm chạy (Runtime - Dynamic Binding).",
+        "Cho phép tái sử dụng các phương thức đã cài đặt trong lớp cha trừu tượng mà không cần viết lại mã nguồn trong mọi lớp con."
+      ],
+      "answer": 1,
+      "solution": "Lớp trừu tượng cung cấp kiểu cha chung để một biến kiểu cha trỏ tới và gọi phương thức của đối tượng lớp con cụ thể, nền tảng của đa hình. Các lựa chọn khác nói về ép buộc cài đặt, ràng buộc muộn hay tái sử dụng mã, đều là hệ quả khác chứ không phải lợi ích cốt lõi với đa hình. Đây là câu có tính diễn giải; đáp án theo bảng đáp án kèm đề."
+    },
+    {
+      "id": "oop-20251-de2-q16",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 16 (đáp án đã sửa so với đề gốc)",
+      "tags": [
+        "midterm",
+        "20251",
+        "checked-exception",
+        "unchecked-exception",
+        "throws",
+        "try-catch",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Giả sử bạn đang xây dựng một thư viện xử lý file. Bạn định nghĩa một ngoại lệ riêng và phương thức readFile như dưới đây. Chọn phát biểu SAI khi viết mã sử dụng phương thức readFile:\n```java\npublic class FileCorrupException extends Exception {\n    public FileCorrupException(String msg) { super(msg); }\n}\n\n// Trong lớp FileManager:\npublic void readFile(String path) throws FileCorrupException {\n    if (path == null) throw new NullPointerException();\n    if (path.contains(\"bad\")) throw new FileCorrupException(\"Bad file\");\n}\n```",
+      "options": [
+        "Nếu sửa định nghĩa lớp thành class FileCorrupException extends RuntimeException, thì khi gọi readFile không bắt buộc phải xử lý ngoại lệ này.",
+        "Trong khối catch, bạn có thể bắt FileCorrupException trước, sau đó bắt Exception sau để đảm bảo không bị lỗi biên dịch \"unreachable code\".",
+        "Dòng lệnh throw new NullPointerException() trong readFile sẽ gây lỗi biên dịch vì phương thức chưa khai báo throws NullPointerException.",
+        "Nếu gọi readFile mà không bắt FileCorrupException và cũng không khai báo throws thì sẽ gây lỗi biên dịch."
+      ],
+      "answer": 2,
+      "solution": "NullPointerException là ngoại lệ unchecked (RuntimeException) nên không cần khai báo throws; phát biểu về dòng throw new NullPointerException() là SAI (đã biên dịch thành công). Các phát biểu còn lại đều đúng. ĐÃ SỬA ĐÁP ÁN: bản gốc chọn \"Không có phương án nào sai cả\", mâu thuẫn vì phát biểu về NullPointerException sai, nên phương án đó được thay bằng một phát biểu đúng."
+    },
+    {
+      "id": "oop-20251-de2-q18",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 18",
+      "tags": [
+        "midterm",
+        "20251",
+        "exception",
+        "throwable",
+        "ly-thuyet"
+      ],
+      "content": "Lớp nào là lớp cha cao nhất (root) của tất cả các ngoại lệ và lỗi trong Java?",
+      "options": [
+        "Throwable",
+        "Exception",
+        "RuntimeException",
+        "Error"
+      ],
+      "answer": 0,
+      "solution": "Throwable là gốc của cây ngoại lệ, có hai nhánh con là Error và Exception."
+    },
+    {
+      "id": "oop-20251-de2-q20",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 20",
+      "tags": [
+        "midterm",
+        "20251",
+        "exception",
+        "throw",
+        "ly-thuyet"
+      ],
+      "content": "Từ khóa nào được dùng để chủ động tạo ra và ném một đối tượng ngoại lệ cụ thể?",
+      "options": [
+        "catch",
+        "throws",
+        "throw",
+        "finally"
+      ],
+      "answer": 2,
+      "solution": "throw ném một đối tượng ngoại lệ. throws chỉ khai báo ngoại lệ phương thức có thể ném; catch và finally là các khối xử lý."
+    },
+    {
+      "id": "oop-20251-de2-q22",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 22",
+      "tags": [
+        "midterm",
+        "20251",
+        "try-catch",
+        "exception",
+        "ly-thuyet"
+      ],
+      "content": "Trong cấu trúc try-catch, bạn có thể có bao nhiêu khối catch cho một khối try duy nhất?",
+      "options": [
+        "Không giới hạn",
+        "Tối đa là 3",
+        "Phải có ít nhất 2",
+        "Duy nhất 1"
+      ],
+      "answer": 0,
+      "solution": "Một try có thể có nhiều catch, không giới hạn số lượng (miễn đúng thứ tự lớp con trước lớp cha)."
+    },
+    {
+      "id": "oop-20251-de2-q23",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-07-KyThuatKeThua",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 23 (đã thêm điều kiện không bật -ea; cần đối chiếu đề gốc)",
+      "tags": [
+        "midterm",
+        "20251",
+        "override",
+        "liskov",
+        "assert",
+        "inheritance",
+        "code-tracing"
+      ],
+      "content": "Biết chương trình được chạy bằng lệnh java thông thường (không bật cờ -ea). Hãy chọn đáp án đúng.\n```java\nclass Rectangle {\n    protected int width, height;\n\n    public void setWidth(int w) { width = w; }\n    public void setHeight(int h) { height = h; }\n    public int getArea() { return width * height; }\n}\n\nclass Square extends Rectangle {\n    @Override\n    public void setWidth(int w) { width = height = w; }\n    @Override\n    public void setHeight(int h) { width = height = h; }\n}\n\npublic class Main {\n    static void resize(Rectangle r) {\n        r.setWidth(5);\n        r.setHeight(10);\n        assert r.getArea() == 50;  // Expectation\n    }\n\n    public static void main(String[] args) {\n        resize(new Rectangle());  // Line X\n        resize(new Square());     // Line Y\n    }\n}\n```",
+      "options": [
+        "Cả hai assertions đều pass",
+        "Line X pass, Line Y fail (area = 100)",
+        "Cả hai assertions đều fail",
+        "Compile error"
+      ],
+      "answer": 0,
+      "solution": "Mặc định JVM tắt assert nên lệnh assert không được đánh giá và chương trình chạy xong không lỗi (đã chạy thật). Nếu bật -ea thì Line Y thất bại vì Square làm area = 100, minh họa vi phạm nguyên lý thay thế Liskov. Câu gốc không nêu cờ -ea; ở đây thêm điều kiện để câu xác định, cần đối chiếu đề gốc."
+    },
+    {
+      "id": "oop-20251-de2-q26",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 26",
+      "tags": [
+        "midterm",
+        "20251",
+        "exception",
+        "try-catch",
+        "catch-order",
+        "compile-error",
+        "ly-thuyet"
+      ],
+      "content": "Thứ tự bắt các ngoại lệ nào sau đây là đúng để tránh lỗi 'unreachable code'?",
+      "options": [
+        "Thứ tự nào cũng được",
+        "Lớp con trước, cha sau",
+        "Chỉ được bắt lớp cha",
+        "Exception trước, con sau"
+      ],
+      "answer": 1,
+      "solution": "Phải bắt lớp con trước, lớp cha sau; nếu bắt lớp cha trước thì catch lớp con phía sau không bao giờ tới được và gây lỗi biên dịch."
+    },
+    {
+      "id": "oop-20251-de2-q27",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-08-DaHinh",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 27",
+      "tags": [
+        "midterm",
+        "20251",
+        "static",
+        "method-hiding",
+        "method-resolution",
+        "code-tracing"
+      ],
+      "content": "Chương trình sau in ra gì?\n```java\nclass A {\n    public static void m() { System.out.print(\"0\"); }\n}\n\nclass B extends A {\n    public static void m() { System.out.print(\"1\"); }\n}\n\npublic class Main {\n    public static void main(String args[]) {\n        A obj = new B();\n        B x = new B();\n        obj.m();\n        x.m();\n    }\n}\n```",
+      "options": [
+        "In ra 00",
+        "In ra 01",
+        "In ra 10",
+        "In ra 11"
+      ],
+      "answer": 1,
+      "solution": "Phương thức static chọn theo kiểu khai báo của biến: obj là A nên A.m() in 0; x là B nên B.m() in 1. Kết quả 01 (đã chạy thật). Đề gốc có thêm phương án E, rút gọn còn 4."
+    },
+    {
+      "id": "oop-20251-de2-q28",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-07-KyThuatKeThua",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 28",
+      "tags": [
+        "midterm",
+        "20251",
+        "final",
+        "pass-by-value",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Hãy chọn đáp án đúng.\n```java\npublic class Main {\n    public static void process(final int value) {\n        value = 20; // Dòng 1\n\n        int temp = value;\n        temp = 30;  // Dòng 2\n\n        System.out.println(temp);\n    }\n\n    public static void main(String[] args) {\n        process(10);\n    }\n}\n```",
+      "options": [
+        "Biên dịch thành công, in ra 30",
+        "Lỗi biên dịch ở Dòng 1",
+        "Lỗi biên dịch ở Dòng 2",
+        "Lỗi Runtime"
+      ],
+      "answer": 1,
+      "solution": "value là tham số final nên không được gán lại: lỗi biên dịch ở Dòng 1. Dòng 2 gán cho biến cục bộ temp thì hợp lệ."
+    },
+    {
+      "id": "oop-20251-de2-q29",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-04-KhoiTaoDT",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 29",
+      "tags": [
+        "midterm",
+        "20251",
+        "array",
+        "reference",
+        "string",
+        "code-tracing"
+      ],
+      "content": "Chương trình in ra gì?\n```java\nclass Item {\n    String name;\n    Item(String name) { this.name = name; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Item[] arr = new Item[3];\n        Item temp = new Item(\"A\");\n        for (int i = 0; i < arr.length; i++) {\n            temp.name += i;\n            arr[i] = temp;\n        }\n        System.out.print(arr[0].name + \" | \" + arr[2].name);\n    }\n}\n```",
+      "options": [
+        "A0 | A2",
+        "A | A",
+        "A0 | A0",
+        "A012 | A012"
+      ],
+      "answer": 3,
+      "solution": "Cả ba phần tử của mảng cùng trỏ tới một đối tượng temp (không tạo đối tượng mới trong vòng lặp). name được nối qua các vòng lặp thành A012 nên in A012 | A012 (đã chạy thật)."
+    },
+    {
+      "id": "oop-20251-de2-q30",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-02-JavaUML",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 30",
+      "tags": [
+        "midterm",
+        "20251",
+        "float",
+        "primitive",
+        "precision",
+        "code-tracing"
+      ],
+      "content": "Chương trình sẽ in ra gì?\n```java\npublic class Main {\n    public static void main(String[] args) {\n        float f = 10.0f;\n        int i = 10;\n\n        if (f == i) {\n            f = f * 0.1f;\n            if (f * 10.0f == i) {\n                System.out.println(\"Yes\");\n            } else {\n                System.out.println(\"No\");\n            }\n        }\n    }\n}\n```",
+      "options": [
+        "Lỗi biên dịch",
+        "Lỗi Runtime",
+        "No",
+        "Yes"
+      ],
+      "answer": 3,
+      "solution": "f == i đúng (i được nâng lên float). 10.0f * 0.1f làm tròn về đúng 1.0f, và 1.0f * 10.0f = 10.0f bằng i nên in Yes (đã chạy thật). Không nên dựa vào kết quả này như quy tắc chung vì so sánh số thực bằng == dễ sai."
+    },
+    {
+      "id": "oop-20251-de2-q31",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-08-DaHinh",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 31",
+      "tags": [
+        "midterm",
+        "20251",
+        "instanceof",
+        "null",
+        "operator",
+        "ly-thuyet"
+      ],
+      "content": "Tại sao câu lệnh x instanceof A luôn trả về false khi x = null?",
+      "options": [
+        "Vì null không tham chiếu đến object nào",
+        "Vì instanceof không hỗ trợ null",
+        "Vì A là class",
+        "Vì null chỉ dùng được với interface"
+      ],
+      "answer": 0,
+      "solution": "instanceof kiểm tra kiểu thực của đối tượng được tham chiếu; null không tham chiếu tới đối tượng nào nên kết quả luôn false (không ném ngoại lệ)."
+    },
+    {
+      "id": "oop-20251-de2-q32",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 32",
+      "tags": [
+        "midterm",
+        "20251",
+        "try-catch-finally",
+        "finally",
+        "system-exit",
+        "ly-thuyet"
+      ],
+      "content": "Khối finally sẽ KHÔNG chạy trong trường hợp hiếm hoi nào dưới đây?",
+      "options": [
+        "Khi ngoại lệ không bắt được",
+        "Khi gọi System.exit(0)",
+        "Khi có lệnh return",
+        "Khi dùng lệnh break"
+      ],
+      "answer": 1,
+      "solution": "System.exit(0) dừng JVM ngay lập tức nên finally không chạy. Ngoại lệ không bắt, return và break đều vẫn thực thi finally trước khi thoát."
+    },
+    {
+      "id": "oop-20251-de2-q33",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 33",
+      "tags": [
+        "midterm",
+        "20251",
+        "try-catch-finally",
+        "finally",
+        "resource",
+        "ly-thuyet"
+      ],
+      "content": "Lợi ích lớn nhất của việc dùng finally là gì?",
+      "options": [
+        "Thay thế hoàn toàn catch",
+        "Làm code chạy nhanh hơn",
+        "Đảm bảo đóng tài nguyên",
+        "Tự động sửa lỗi chương trình"
+      ],
+      "answer": 2,
+      "solution": "finally đảm bảo đoạn dọn dẹp (đóng file, kết nối...) luôn chạy dù có lỗi hay không."
+    },
+    {
+      "id": "oop-20251-de2-q34",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-10-Exception",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 34 (diễn đạt đáp án đã sửa cho chính xác)",
+      "tags": [
+        "midterm",
+        "20251",
+        "exception",
+        "error",
+        "ly-thuyet"
+      ],
+      "content": "Sự khác biệt giữa Error và Exception là gì?",
+      "options": [
+        "Chỉ Exception mới có thông báo (message)",
+        "Exception nặng hơn Error",
+        "Error biểu thị sự cố nghiêm trọng của JVM/hệ thống mà chương trình thường không nên bắt hay cố khôi phục; Exception là lỗi mà chương trình có thể xử lý",
+        "Error dùng cho lỗi toán học"
+      ],
+      "answer": 2,
+      "solution": "Error (OutOfMemoryError, StackOverflowError...) là sự cố nghiêm trọng, thường không nên bắt hay cố khôi phục; Exception là lỗi chương trình có thể xử lý. ĐÃ SỬA LỜI: bản gốc ghi \"Error không thể bắt được\", không đúng về kỹ thuật vì Error vẫn bắt được bằng catch (ví dụ catch StackOverflowError), nên diễn đạt lại cho chính xác."
+    },
+    {
+      "id": "oop-20251-de2-q36",
+      "type": "MCQ",
+      "difficulty": 6,
+      "topic": "OOP-08-DaHinh",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 36",
+      "tags": [
+        "midterm",
+        "20251",
+        "overload",
+        "override",
+        "polymorphism",
+        "method-resolution",
+        "code-tracing"
+      ],
+      "content": "Hãy chọn đáp án đúng về kết quả in ra của chương trình:\n```java\nclass A {\n    void process(A arg) { System.out.println(\"A -> A\"); }\n    void process(B arg) { System.out.println(\"A -> B\"); }\n}\n\nclass B extends A {\n    void process(A arg) { System.out.println(\"B -> A\"); }\n    void process(B arg) { System.out.println(\"B -> B\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        A ref = new B();\n        A arg = new B();\n        ref.process(arg);\n    }\n}\n```",
+      "options": [
+        "A -> B",
+        "B -> B",
+        "A -> A",
+        "B -> A"
+      ],
+      "answer": 3,
+      "solution": "Lúc biên dịch chọn chữ ký theo kiểu khai báo của đối số: arg là A nên chọn process(A). Lúc chạy, ref thực chất là B nên gọi bản ghi đè B.process(A) in \"B -> A\" (đã chạy thật). Đề gốc có thêm phương án E, F, rút gọn còn 4."
+    },
+    {
+      "id": "oop-20251-de2-q37",
+      "type": "MCQ",
+      "difficulty": 4,
+      "topic": "OOP-12-ClassDiagram",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 37",
+      "tags": [
+        "midterm",
+        "20251",
+        "class-diagram",
+        "uml",
+        "constructor",
+        "ly-thuyet"
+      ],
+      "content": "Phát biểu nào sau đây là đúng về việc mô tả PTKD (phương thức khởi dựng) trong biểu đồ lớp?",
+      "options": [
+        "PTKD không có chỉ định truy cập trong biểu đồ lớp",
+        "PTKD không có kiểu giá trị trả về trong biểu đồ lớp",
+        "PTKD không có tham số trong biểu đồ lớp",
+        "PTKD không có mặt trong biểu đồ lớp vì nó không được xem là thành viên lớp"
+      ],
+      "answer": 1,
+      "solution": "Phương thức khởi dựng không có kiểu trả về (kể cả void), nên trong biểu đồ lớp chỉ ghi tên, danh sách tham số và (nếu cần) chỉ định truy cập. Nó vẫn xuất hiện trong biểu đồ và có thể có tham số. Đề gốc có thêm phương án E, F, rút gọn còn 4."
+    },
+    {
+      "id": "oop-20251-de2-q40",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-03-TruuTuongDongGoi",
+      "source": "Đề giữa kỳ OOP 20251, DE2, Câu 40",
+      "tags": [
+        "midterm",
+        "20251",
+        "abstract",
+        "final",
+        "modifier",
+        "compile-error",
+        "code-tracing"
+      ],
+      "content": "Cho khai báo sau. Hãy chọn phát biểu đúng.\n```java\nabstract final class A { }\n```",
+      "options": [
+        "Mã nguồn trên hoàn toàn hợp lệ",
+        "Mã nguồn trên lỗi vì không có phương thức abstract",
+        "Mã nguồn trên lỗi vì để abstract trước final, viết đúng là final abstract",
+        "Mã nguồn trên lỗi cú pháp (biên dịch)"
+      ],
+      "answer": 3,
+      "solution": "abstract (phải được kế thừa) và final (không được kế thừa) mâu thuẫn nên không đi cùng nhau: lỗi biên dịch \"illegal combination of modifiers\" (đã chạy thật), không phụ thuộc thứ tự viết. Đề gốc có 6 phương án, rút gọn còn 4."
+    }
+  ]
+}

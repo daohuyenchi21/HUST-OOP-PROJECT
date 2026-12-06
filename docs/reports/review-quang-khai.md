@@ -62,6 +62,6 @@ Không câu nào trong 67 câu còn lại trùng với 87 câu IT3100 hoặc 33 
 ## 6. Việc tiếp theo
 
 1. Đối chiếu các câu đánh dấu "cần đối chiếu đề gốc" (de1-q10, de2-q23) và các câu đã sửa đáp án (de2-q16, q34) với đề giấy nếu có.
-2. Nhập vào Neon khi đã chốt: `tools\make_exams.cmd --import "data\OOP Tests\quang-khai\de1.json" --import "data\OOP Tests\quang-khai\de2.json"` (câu mới ở trạng thái chờ duyệt),
-   rồi duyệt hàng loạt trên trang Ngân hàng. Nên chuyển hai file sang `data/banks/IT3100-oop/` để cùng chỗ với các ngân hàng khác.
+2. **Đã nhập vào Neon (2026-12-07):** +67 câu ở trạng thái chờ duyệt (37 từ DE1, 30 từ DE2). Hai file sạch nằm ở `data/banks/IT3100-oop/20251-de1.json`, `20251-de2.json`; bản trong `data/OOP Tests/quang-khai/` là bản làm việc. Còn phải duyệt hàng loạt trên trang Ngân hàng.
+   Trước đó Neon từng chứa 78 câu thô cùng `id` (chưa duyệt) và đã được xóa trước khi nhập bản sạch.
 3. Chủ đề OOP-01, OOP-06, OOP-11, OOP-12 vẫn rất ít câu.

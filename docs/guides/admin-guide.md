@@ -92,6 +92,7 @@ Công cụ `make_exams` nhập ngân hàng, duyệt câu vừa nhập và tạo 
 | File | Số câu | Ghi chú |
 |---|---:|---|
 | `data/banks/IT3100-oop/IT3100-oop.json` | 87 (51 MCQ + 36 TF) | Ngân hàng OOP chính, nguồn của 10 đề cuối kỳ |
+| `data/banks/IT3100-oop/20251-de1.json`, `20251-de2.json` | 37 + 30 | Đề giữa kỳ 20251 (DE1, DE2) đã rà soát đáp án và gắn tag, xem [`../reports/review-quang-khai.md`](../reports/review-quang-khai.md); nhập ở trạng thái chờ duyệt |
 | `data/banks/IT3100-oop/04-12.json` | 33 | Bổ sung từ các đề 20241/20221/20232 và bài tập tổng hợp; xem [`../reports/import-04-12.md`](../reports/import-04-12.md) |
 | `data/banks/IT3080/*.json` | 234 | Mạng máy tính |
 | `data/samples/*.json` | 20 + 60 | Dữ liệu mẫu cũ (`tools/build_oop_bank.js` tái tạo bộ 60 câu) |
