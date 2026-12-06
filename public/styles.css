@@ -204,3 +204,7 @@ pre.code { margin: 10px 0; padding: 12px 14px; overflow-x: auto; white-space: pr
 .answer-list { margin: 10px 0; padding-left: 22px; }
 .answer-list li { margin: 4px 0; }
 .answer-list li.correct { color: var(--ok, #0a7d4f); font-weight: 600; }
+
+.q-fold > summary { cursor: pointer; list-style-position: outside; }
+.q-fold[open] > summary { margin-bottom: 10px; }
+.q-fold .q-detail { border-left: 3px solid var(--line); padding-left: 12px; }

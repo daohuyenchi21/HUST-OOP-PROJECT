@@ -36,6 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Đề chứa bản sao câu hỏi: tách khỏi ngân hàng, kết quả cũ không đổi, chuyển dữ liệu cũ sang mô hình mới. */
@@ -205,6 +206,18 @@ class ExamCopyTest {
         assertTrue(replaced.stream().noneMatch(q -> oldCopyIds.contains(q.getId())));
         assertEquals(0, count(database, "SELECT COUNT(*) FROM questions WHERE exam_id=" + second + " AND id NOT IN (SELECT question_id FROM exam_questions WHERE exam_id=" + second + ")"),
             "không để lại bản sao mồ côi");
+
+        // --- xóa hàng loạt toàn bộ câu ngân hàng (kể cả câu đã nằm trong đề): không lỗi, đề giữ nguyên bản sao ---
+        long copiesBefore = count(database, "SELECT COUNT(*) FROM questions WHERE exam_id IS NOT NULL");
+        List<Long> bankIds = env.questions().search(null, null, null, null).stream().map(Question::getId).toList();
+        assertTrue(bankIds.size() >= 11);
+        assertEquals(0, env.bank().deleteAll(List.of(q3.getId())), "bản sao của đề không bị xóa qua API ngân hàng");
+        assertEquals(bankIds.size(), env.bank().deleteAll(bankIds));
+        assertEquals(0, env.questions().search(null, null, null, null).size());
+        assertEquals(copiesBefore, count(database, "SELECT COUNT(*) FROM questions WHERE exam_id IS NOT NULL"));
+        assertEquals(4, env.exams().questions(examId).size());
+        assertEquals(5, env.grading().review(submission.attempt().id(), alice.getId(), false).results().size());
+        assertThrows(IllegalArgumentException.class, () -> env.bank().deleteAll(List.of()));
     }
 
     @Test void legacyDataIsMigratedOnSqlite() {

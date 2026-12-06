@@ -19,13 +19,13 @@ Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
 - Độ khó 1–10: [`reference/difficulty.md`](reference/difficulty.md). Tạo đề bốn chiến lược, lọc độ khó, tên đề tùy chọn.
 - Ngân hàng IT3100 trên Neon: 120 câu, tất cả đã duyệt (87 gốc + 33 từ `04-12.json`, xem [`reports/import-04-12.md`](reports/import-04-12.md)).
 - Duyệt hàng loạt ở trang Ngân hàng (`POST /api/questions/approve`).
-- **Đề chứa bản sao câu hỏi** (giai đoạn 1 của thiết kế tách đề khỏi ngân hàng): tạo đề chép từng câu thành bản sao của đề, kết quả cũ dựng từ chính câu trả lời, tập "Cần làm lại" trỏ vào bản sao, chuyển dữ liệu cũ tự động khi khởi động; trang **Quản lý đề** (sửa/gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề). **Chưa áp dụng cho Neon** (xem mục "Việc còn lại").
+- **Đề chứa bản sao câu hỏi** (giai đoạn 1 của thiết kế tách đề khỏi ngân hàng): tạo đề chép từng câu thành bản sao của đề, kết quả cũ dựng từ chính câu trả lời, tập "Cần làm lại" trỏ vào bản sao, chuyển dữ liệu cũ tự động khi khởi động; trang **Quản lý đề** (sửa/gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề); trang Ngân hàng chọn nhiều câu (cả đã duyệt), xóa hàng loạt, xem rút gọn và đồng bộ sang đề. **Chưa áp dụng cho Neon** (xem mục "Việc còn lại").
 - 77 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
 - Tài liệu theo vai trò: xem [`README.md`](README.md).
 
 ## Việc còn lại
 
-0. **Đề chứa bản sao, giai đoạn 3:** trang Ngân hàng: chọn nhiều câu kể cả đã duyệt, xóa hàng loạt, hiển thị rút gọn mã markdown, nút "đồng bộ sang đề". Giai đoạn 1–2 đã xong nhưng **chưa chạy migration trên Neon**: cần tạo nhánh Neon làm điểm khôi phục rồi deploy (xem [`operations/deploy.md`](operations/deploy.md) mục 5).
+0. **Đề chứa bản sao (cả 3 giai đoạn đã xong, chưa lên Neon):** cần tạo nhánh Neon làm điểm khôi phục, rồi push/deploy; lần khởi động đầu sẽ chạy migration (xem [`operations/deploy.md`](operations/deploy.md) mục 5). Các đề hiện có vẫn trỏ vào câu cũ cho tới lúc đó.
 
 1. **Render:** xác nhận bản mới nhất (nút duyệt hàng loạt, ô tên đề) đã deploy; push chỉ có tác dụng nếu Render đang theo dõi nhánh đó.
 2. **Độ khó trên Neon:** 87 câu IT3100 gốc vẫn thang cũ 1–3. Nạp lại để áp thang 1–10:

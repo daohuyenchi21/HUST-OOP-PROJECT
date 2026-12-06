@@ -144,6 +144,13 @@ public final class QuestionService {
         return questions.approvePending(ids.stream().distinct().toList());
     }
 
+    /** Xóa nhiều câu của ngân hàng cùng lúc. Các đề giữ bản sao riêng nên không bị ảnh hưởng. Trả về số câu đã xóa. */
+    public int deleteAll(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) throw new IllegalArgumentException("Chưa chọn câu hỏi nào");
+        if (ids.size() > 5000) throw new IllegalArgumentException("Tối đa 5000 câu mỗi lần xóa");
+        return questions.deleteBank(ids.stream().distinct().toList());
+    }
+
     public void update(long id, String json) {
         Question current = questions.findById(id).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy câu hỏi"));
         if (current.isExamCopy()) throw new IllegalArgumentException("Câu này là bản sao thuộc một đề, hãy sửa trong đề");

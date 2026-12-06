@@ -41,12 +41,13 @@ tools\check_bank.cmd data\banks         # Windows
 Trên trang **Ngân hàng**:
 
 - **Duyệt từng câu:** mở câu, kiểm tra và sửa nội dung nếu cần (admin sửa được cả độ khó trong hộp **Sửa câu hỏi**), rồi bấm **Duyệt**.
-- **Duyệt hàng loạt:**
+- **Chọn nhiều câu (duyệt hoặc xóa hàng loạt):**
   1. Lọc trước nếu muốn (ví dụ Trạng thái = Chờ duyệt, theo chủ đề hoặc độ khó). Chỉ các câu **đang hiển thị** mới bị chọn.
-  2. Tick ô ở từng câu chờ duyệt, hoặc ô ở đầu bảng để chọn cả trang, hoặc **Chọn tất cả câu chờ duyệt (N)**. **Bỏ chọn** để xóa lựa chọn.
-  3. Bấm **Duyệt N câu đã chọn** và xác nhận. Kết quả hiện "Đã duyệt N câu".
-  
-  Thao tác chạy trong một transaction và chỉ đổi câu đang chờ duyệt, nên bấm lại không gây hại.
+  2. Tick ô ở từng câu (cả câu chờ duyệt lẫn đã duyệt), hoặc ô ở đầu bảng, hoặc **Chọn tất cả (N)** / **Chọn câu chờ duyệt (N)**. **Bỏ chọn** để xóa lựa chọn. Thanh công cụ cho biết đã chọn bao nhiêu câu chờ duyệt và đã duyệt.
+  3. **Duyệt N câu chờ duyệt:** chỉ tính các câu đang chờ duyệt trong số đã chọn; chạy trong một transaction nên bấm lại không gây hại.
+  4. **Xóa N câu đã chọn:** xóa các câu khỏi ngân hàng sau khi xác nhận, kể cả câu đã duyệt hay đã nằm trong đề. Các đề đã tạo giữ bản sao riêng nên **không bị ảnh hưởng**.
+- **Xem rút gọn:** mỗi câu hiện một dòng tóm tắt (mã nguồn thu gọn thành "‹mã›"); bấm vào dòng để xem đủ đề, phương án (đáp án đúng có dấu ✓) và lời giải.
+- **Đề dùng:** nút này liệt kê các đề đang có bản sao của câu và cho đồng bộ nội dung hiện tại của câu sang những đề bạn chọn (tùy chọn; đề không chọn giữ nguyên, kết quả học viên đã nộp giữ nguyên).
 
 Mỗi câu có nhãn **Độ khó N/10** (xanh/vàng/đỏ theo nhóm dễ/vừa/khó) và có bộ lọc theo khoảng độ khó. Thang và rubric: [`../reference/difficulty.md`](../reference/difficulty.md).
 

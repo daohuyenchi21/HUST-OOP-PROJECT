@@ -141,6 +141,23 @@ public final class QuestionDao implements GenericDao<Question> {
         });
     }
 
+    /** Xóa hàng loạt câu của ngân hàng (một transaction). Bản sao thuộc đề không bị chọn tới; trả về số câu đã xóa. */
+    public int deleteBank(List<Long> ids) {
+        if (ids.isEmpty()) return 0;
+        return database.transaction(connection -> {
+            int deleted = 0;
+            for (int from = 0; from < ids.size(); from += 500) {
+                List<Long> chunk = ids.subList(from, Math.min(ids.size(), from + 500));
+                String marks = String.join(",", java.util.Collections.nCopies(chunk.size(), "?"));
+                try (PreparedStatement statement = connection.prepareStatement("DELETE FROM questions WHERE exam_id IS NULL AND id IN (" + marks + ")")) {
+                    for (int i = 0; i < chunk.size(); i++) statement.setLong(i + 1, chunk.get(i));
+                    deleted += statement.executeUpdate();
+                }
+            }
+            return deleted;
+        });
+    }
+
     public void replace(long id, Question question) {
         database.transaction(connection -> { replace(connection, id, question); return null; });
     }

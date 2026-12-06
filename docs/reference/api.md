@@ -31,9 +31,12 @@ Bảng đầy đủ các endpoint của SmartExam (định nghĩa trong [`Server
 | `POST` | `/api/questions/validate` | Kiểm tra nội dung dán vào, **không ghi DB** |
 | `PUT` / `DELETE` | `/api/questions/:id` | Sửa (kể cả độ khó, trạng thái, tag) hoặc xóa một câu **của ngân hàng**. Xóa không bị chặn vì các đề giữ bản sao riêng; với bản sao thuộc đề trả `400` |
 | `POST` | `/api/questions/approve` | Duyệt hàng loạt |
+| `POST` | `/api/questions/delete` | Xóa hàng loạt câu của ngân hàng |
 
 `POST /api/questions/approve`: body `{"ids":[1,2,3]}`, trả `{"approved":N}`. Chỉ đổi câu đang `PENDING` (gọi lại không gây hại),
 chạy trong một transaction, tối đa 5000 `id` mỗi lần; danh sách rỗng hoặc quá dài trả `400`.
+
+`POST /api/questions/delete`: body `{"ids":[1,2,3]}`, trả `{"deleted":N}`. Xóa trong một transaction, chỉ tính câu của ngân hàng (bản sao thuộc đề bị bỏ qua), tối đa 5000 `id` mỗi lần. Các đề giữ bản sao riêng nên không bị ảnh hưởng và việc xóa không bị chặn.
 
 Định dạng file và mã lỗi: [`question-format.md`](question-format.md).
 

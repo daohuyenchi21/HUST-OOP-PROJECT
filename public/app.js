@@ -286,12 +286,29 @@ async function bankPage() {
     </form></section>
     <section id="import-panel" class="panel" style="display:none;margin-bottom:18px"><h2>Nhập TXT / JSON</h2><div class="grid two"><form id="upload-form"><div class="field"><label>Chọn file (có thể chọn nhiều file cùng lúc)</label><input name="file" type="file" accept=".txt,.json" multiple required></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" type="submit" data-dry="1">Kiểm tra trước (không lưu)</button><button class="btn" type="submit">Tải lên và nhập</button></div></form><form id="paste-form"><div class="field"><label>Nội dung chuẩn</label><textarea name="content" required></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" type="submit" data-dry="1">Kiểm tra trước (không lưu)</button><button class="btn" type="submit">Nhập nội dung</button></div></form></div><div id="import-message" class="message"></div></section>
     <section class="panel"><div id="question-list"></div></section>
-    <dialog id="edit-dialog"><div class="dialog-head"><h2>Sửa câu hỏi</h2><button class="icon-btn" id="close-edit" type="button" title="Đóng">×</button></div><form id="edit-form" class="dialog-body"><div class="field"><label>JSON câu hỏi</label><textarea name="question" style="min-height:420px" required></textarea></div><div id="edit-message" class="message"></div><button class="btn" type="submit">Lưu thay đổi</button></form></dialog>`;
+    <dialog id="edit-dialog"><div class="dialog-head"><h2>Sửa câu hỏi</h2><button class="icon-btn" id="close-edit" type="button" title="Đóng">×</button></div><form id="edit-form" class="dialog-body"><div class="field"><label>JSON câu hỏi</label><textarea name="question" style="min-height:420px" required></textarea></div><div id="edit-message" class="message"></div><button class="btn" type="submit">Lưu thay đổi</button></form></dialog>
+    <dialog id="copies-dialog"><div class="dialog-head"><h2>Đề đang dùng câu này</h2><button class="icon-btn" id="close-copies" type="button" title="Đóng">×</button></div><div class="dialog-body" id="copies-body">Đang tải...</div></dialog>`;
   const topicNames = new Map(topics.map(topic => [topic.id, topic.name]));
   const canonical = question => {
     const common = { ...(question.externalId ? { id: question.externalId } : {}), ...(question.source ? { source: question.source } : {}), topic: topicNames.get(question.topicId), type: question.qtype, content: question.content, difficulty: question.difficulty, tags: question.tags, analysis: question.analysis, hint: question.hint, reasoning: question.reasoning, solution: question.solution };
     if (question.qtype === "MCQ") return { ...common, options: question.options.map(option => option.text), answer: question.correctIndex, explanations: Object.fromEntries(question.options.map((option,index) => ["ABCD"[index], option.explanation]).filter(([,value]) => value)) };
     return { ...common, statements: question.statements.map(statement => ({ text: statement.text, answer: statement.answer, explanation: statement.explanation })) };
+  };
+  const openCopies = async id => {
+    const dialog = document.querySelector("#copies-dialog"), body = document.querySelector("#copies-body");
+    body.textContent = "Đang tải..."; dialog.showModal();
+    try {
+      const copies = await api(`/api/questions/${id}/copies`);
+      if (!copies.length) { body.innerHTML = `<div class="empty">Chưa có đề nào dùng bản sao của câu này.</div>`; return; }
+      body.innerHTML = `<p class="muted">Mỗi đề giữ bản sao riêng. Chọn các đề muốn cập nhật theo nội dung hiện tại của câu trong ngân hàng (kết quả học viên đã nộp giữ nguyên).</p>${copies.map(copy => `<label style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="copy-check" data-exam="${copy.examId}" ${copy.differs ? "checked" : ""}><span><a href="/exam-manage.html?examId=${copy.examId}">${escapeHtml(copy.examTitle)}</a> ${copy.differs ? `<span class="badge pending">Khác ngân hàng</span>` : `<span class="badge">Giống ngân hàng</span>`} ${copy.answered ? `<span class="badge">Đã có lượt làm</span>` : ""}</span></label>`).join("")}<div id="copies-message" class="message"></div><button class="btn" id="copies-sync" type="button" style="margin-top:12px">Đồng bộ các đề đã chọn</button>`;
+      document.querySelector("#copies-sync").addEventListener("click", async () => {
+        const examIds = [...body.querySelectorAll(".copy-check")].filter(box => box.checked).map(box => Number(box.dataset.exam));
+        const message = document.querySelector("#copies-message");
+        if (!examIds.length) { showMessage(message, "Chưa chọn đề nào.", true); return; }
+        try { const result = await api(`/api/questions/${id}/sync`, { method: "POST", body: JSON.stringify({ examIds }) }); showMessage(message, `Đã đồng bộ ${result.synced} đề.`); }
+        catch (error) { showMessage(message, error.message, true); }
+      });
+    } catch (error) { body.textContent = error.message; }
   };
   const load = async () => {
     const query = new URLSearchParams(new FormData(document.querySelector("#filters")));
@@ -299,31 +316,45 @@ async function bankPage() {
     query.delete("dmin"); query.delete("dmax");
     [...query.entries()].forEach(([key, value]) => { if (!value) query.delete(key); });
     const questions = (await api(`/api/questions?${query}`)).filter(question => question.difficulty >= dmin && question.difficulty <= dmax); loadedQuestions = questions;
+    const admin = me.role === "ADMIN";
     const pendingShown = questions.filter(question => question.status === "PENDING").length;
-    const bulkBar = me.role === "ADMIN" ? `<div class="bulk-bar"><span id="bulk-info" class="muted"></span><button class="btn small secondary" type="button" id="bulk-all"${pendingShown ? "" : " disabled"}>Chọn tất cả câu chờ duyệt (${pendingShown})</button><button class="btn small secondary" type="button" id="bulk-none">Bỏ chọn</button><button class="btn small" type="button" id="bulk-approve" disabled>Duyệt 0 câu đã chọn</button>${bulkNote ? `<span class="bulk-note">${escapeHtml(bulkNote)}</span>` : ""}</div>` : "";
-    document.querySelector("#question-list").innerHTML = questions.length ? `${bulkBar}<div class="table-wrap"><table><thead><tr>${me.role === "ADMIN" ? `<th style="width:34px"><input type="checkbox" id="select-all" title="Chọn / bỏ chọn tất cả câu chờ duyệt đang hiển thị"></th>` : ""}<th>ID</th><th>Câu hỏi</th><th>Dạng</th><th>Tags</th><th>Trạng thái</th>${me.role === "ADMIN" ? "<th></th>" : ""}</tr></thead><tbody>${questions.map(question => `<tr>${me.role === "ADMIN" ? `<td>${question.status === "PENDING" ? `<input type="checkbox" class="row-check" data-id="${question.id}" aria-label="Chọn câu #${question.id}">` : ""}</td>` : ""}<td>#${question.id}${question.externalId ? `<div class="muted">${escapeHtml(question.externalId)}</div>` : ""}</td><td><strong>${escapeHtml(question.content)}</strong><div class="muted">${difficultyBadge(question.difficulty)}${question.source ? ` · ${escapeHtml(question.source)}` : ""}</div></td><td><span class="badge ${question.qtype === "TF" ? "tf" : ""}">${question.qtype}</span></td><td><div class="tags">${question.tags.map(tag => `<span class="badge">${escapeHtml(tag)}</span>`).join("")}</div></td><td><span class="badge ${question.status === "PENDING" ? "pending" : ""}">${question.status}</span></td>${me.role === "ADMIN" ? `<td><div style="display:flex;gap:6px">${question.status === "PENDING" ? `<button class="btn small approve" data-id="${question.id}">Duyệt</button>` : ""}<button class="btn small secondary edit" data-id="${question.id}">Sửa</button><button class="btn small danger remove" data-id="${question.id}" title="Xóa">×</button></div></td>` : ""}</tr>`).join("")}</tbody></table></div>` : `<div class="empty">Không có câu hỏi phù hợp.</div>`;
+    const bulkBar = admin ? `<div class="bulk-bar"><span id="bulk-info" class="muted"></span><button class="btn small secondary" type="button" id="bulk-all">Chọn tất cả (${questions.length})</button><button class="btn small secondary" type="button" id="bulk-pending"${pendingShown ? "" : " disabled"}>Chọn câu chờ duyệt (${pendingShown})</button><button class="btn small secondary" type="button" id="bulk-none">Bỏ chọn</button><button class="btn small" type="button" id="bulk-approve" disabled>Duyệt 0 câu chờ duyệt</button><button class="btn small danger" type="button" id="bulk-delete" disabled>Xóa 0 câu đã chọn</button>${bulkNote ? `<span class="bulk-note">${escapeHtml(bulkNote)}</span>` : ""}</div>` : "";
+    const row = question => `<tr>${admin ? `<td><input type="checkbox" class="row-check" data-id="${question.id}" data-status="${question.status}" aria-label="Chọn câu #${question.id}"></td>` : ""}<td>#${question.id}${question.externalId ? `<div class="muted">${escapeHtml(question.externalId)}</div>` : ""}</td><td><details class="q-fold"><summary><strong>${escapeHtml(previewText(question.content, 150))}</strong><div class="muted">${difficultyBadge(question.difficulty)}${question.source ? ` · ${escapeHtml(question.source)}` : ""}</div></summary><div class="q-detail"><div class="question-content">${richText(question.content)}</div>${answerList(question)}${question.solution ? `<div class="muted"><strong>Lời giải:</strong> ${richText(question.solution)}</div>` : ""}</div></details></td><td><span class="badge ${question.qtype === "TF" ? "tf" : ""}">${question.qtype}</span></td><td><div class="tags">${question.tags.map(tag => `<span class="badge">${escapeHtml(tag)}</span>`).join("")}</div></td><td><span class="badge ${question.status === "PENDING" ? "pending" : ""}">${question.status}</span></td>${admin ? `<td><div style="display:flex;gap:6px;flex-wrap:wrap">${question.status === "PENDING" ? `<button class="btn small approve" data-id="${question.id}">Duyệt</button>` : ""}<button class="btn small secondary edit" data-id="${question.id}">Sửa</button><button class="btn small secondary copies" data-id="${question.id}" title="Các đề đang dùng bản sao của câu này">Đề dùng</button><button class="btn small danger remove" data-id="${question.id}" title="Xóa">×</button></div></td>` : ""}</tr>`;
+    document.querySelector("#question-list").innerHTML = questions.length ? `${bulkBar}<div class="table-wrap"><table><thead><tr>${admin ? `<th style="width:34px"><input type="checkbox" id="select-all" title="Chọn / bỏ chọn tất cả câu đang hiển thị"></th>` : ""}<th>ID</th><th>Câu hỏi</th><th>Dạng</th><th>Tags</th><th>Trạng thái</th>${admin ? "<th></th>" : ""}</tr></thead><tbody>${questions.map(row).join("")}</tbody></table></div>` : `<div class="empty">Không có câu hỏi phù hợp.</div>`;
     bulkNote = "";
-    if (me.role === "ADMIN" && questions.length) {
-      const rows = [...document.querySelectorAll(".row-check")], all = document.querySelector("#select-all"), approveButton = document.querySelector("#bulk-approve");
+    if (admin && questions.length) {
+      const rows = [...document.querySelectorAll(".row-check")], all = document.querySelector("#select-all");
+      const approveButton = document.querySelector("#bulk-approve"), deleteButton = document.querySelector("#bulk-delete");
+      const picked = () => rows.filter(box => box.checked);
       const refreshBulk = () => {
-        const picked = rows.filter(box => box.checked).length;
-        document.querySelector("#bulk-info").textContent = rows.length ? `Đã chọn ${picked}/${rows.length} câu chờ duyệt` : "Không có câu chờ duyệt trong danh sách này";
-        approveButton.disabled = picked === 0; approveButton.textContent = `Duyệt ${picked} câu đã chọn`;
-        all.checked = picked > 0 && picked === rows.length; all.indeterminate = picked > 0 && picked < rows.length; all.disabled = rows.length === 0;
+        const chosen = picked(), pending = chosen.filter(box => box.dataset.status === "PENDING").length;
+        document.querySelector("#bulk-info").textContent = `Đã chọn ${chosen.length}/${rows.length} câu` + (chosen.length ? ` (${pending} chờ duyệt, ${chosen.length - pending} đã duyệt)` : "");
+        approveButton.disabled = pending === 0; approveButton.textContent = `Duyệt ${pending} câu chờ duyệt`;
+        deleteButton.disabled = chosen.length === 0; deleteButton.textContent = `Xóa ${chosen.length} câu đã chọn`;
+        all.checked = chosen.length > 0 && chosen.length === rows.length; all.indeterminate = chosen.length > 0 && chosen.length < rows.length;
       };
       rows.forEach(box => box.addEventListener("change", refreshBulk));
       all.addEventListener("change", () => { rows.forEach(box => { box.checked = all.checked; }); refreshBulk(); });
       document.querySelector("#bulk-all").addEventListener("click", () => { rows.forEach(box => { box.checked = true; }); refreshBulk(); });
+      document.querySelector("#bulk-pending").addEventListener("click", () => { rows.forEach(box => { box.checked = box.dataset.status === "PENDING"; }); refreshBulk(); });
       document.querySelector("#bulk-none").addEventListener("click", () => { rows.forEach(box => { box.checked = false; }); refreshBulk(); });
       approveButton.addEventListener("click", async () => {
-        const ids = rows.filter(box => box.checked).map(box => Number(box.dataset.id));
-        if (!ids.length || !confirm(`Duyệt ${ids.length} câu đã chọn?`)) return;
+        const ids = picked().filter(box => box.dataset.status === "PENDING").map(box => Number(box.dataset.id));
+        if (!ids.length || !confirm(`Duyệt ${ids.length} câu chờ duyệt đã chọn?`)) return;
         approveButton.disabled = true;
         try { const result = await api("/api/questions/approve", { method: "POST", body: JSON.stringify({ ids }) }); bulkNote = `Đã duyệt ${result.approved} câu.`; } catch (error) { bulkNote = error.message; }
         load();
       });
+      deleteButton.addEventListener("click", async () => {
+        const ids = picked().map(box => Number(box.dataset.id));
+        if (!ids.length || !confirm(`Xóa ${ids.length} câu đã chọn khỏi ngân hàng?\nCác đề đã tạo giữ bản sao riêng nên không bị ảnh hưởng. Không thể hoàn tác.`)) return;
+        deleteButton.disabled = true;
+        try { const result = await api("/api/questions/delete", { method: "POST", body: JSON.stringify({ ids }) }); bulkNote = `Đã xóa ${result.deleted} câu.`; } catch (error) { bulkNote = error.message; }
+        load();
+      });
       refreshBulk();
     }
+    document.querySelectorAll(".copies").forEach(button => button.addEventListener("click", () => openCopies(Number(button.dataset.id))));
     document.querySelectorAll(".approve").forEach(button => button.addEventListener("click", async () => { await api(`/api/questions/${button.dataset.id}`, { method: "PUT", body: JSON.stringify({ status: "APPROVED" }) }); load(); }));
     document.querySelectorAll(".edit").forEach(button => button.addEventListener("click", () => { const question=loadedQuestions.find(item=>item.id===Number(button.dataset.id));const dialog=document.querySelector("#edit-dialog");dialog.dataset.id=button.dataset.id;document.querySelector('#edit-form textarea').value=JSON.stringify(canonical(question),null,2);document.querySelector("#edit-message").className="message";dialog.showModal(); }));
     document.querySelectorAll(".remove").forEach(button => button.addEventListener("click", async () => { if (confirm("Xóa câu hỏi này?")) { await api(`/api/questions/${button.dataset.id}`, { method: "DELETE" }); load(); } }));
@@ -331,6 +362,7 @@ async function bankPage() {
   document.querySelector("#filters").addEventListener("change", load);
   if (me.role === "ADMIN") {
     document.querySelector("#close-edit").addEventListener("click",()=>document.querySelector("#edit-dialog").close());
+    document.querySelector("#close-copies").addEventListener("click",()=>document.querySelector("#copies-dialog").close());
     document.querySelector("#edit-form").addEventListener("submit",async event=>{event.preventDefault();const message=document.querySelector("#edit-message");try{const question=JSON.parse(new FormData(event.target).get("question"));await api(`/api/questions/${document.querySelector("#edit-dialog").dataset.id}`,{method:"PUT",body:JSON.stringify({question})});document.querySelector("#edit-dialog").close();load();}catch(error){showMessage(message,error.message,true);}});
     document.querySelector("#open-import").addEventListener("click", () => { const panel = document.querySelector("#import-panel"); panel.style.display = panel.style.display === "none" ? "block" : "none"; });
     const showReport = (message, report) => { message.innerHTML = importReportHtml(report); message.className = `message show${report.errors.length ? " error" : ""}`; };
