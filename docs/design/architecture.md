@@ -58,8 +58,9 @@ JSON (hoặc TXT cũ) → tools/check_bank → JsonExtractor/TxtExtractor + Bank
 | Nhập, sửa, duyệt ngân hàng câu hỏi (kể cả độ khó) | Có | Không |
 | Tạo và phát hành đề, xem trước đề | Có | Không |
 | Xem danh sách đề đã phát hành | Có | Có |
-| Ôn tập, thi, nộp bài, xem kết quả | Không | Có |
-| Đánh dấu câu và tập "Cần làm lại" | Không | Có |
+| Thi, nộp bài, xem kết quả, làm lại tập "Cần làm lại" | Không | Có |
+| Đánh dấu câu (lúc thi) | Không | Có |
+| Tải và xóa tóm tắt lý thuyết (markdown) của chương; xem tóm tắt | Tải/xóa và xem | Chỉ xem |
 
 - Đề do Admin tạo (`created_by` trỏ tới một Admin) được **phát hành ngay** và hiện cho mọi Student.
   `GET /api/exams` trả cùng danh sách, kèm trạng thái làm bài riêng của người đang đăng nhập.
@@ -96,10 +97,10 @@ Hai file schema: [`schema.sql`](../../src/main/resources/schema.sql) (SQLite) v�
 | Bảng | Vai trò |
 |---|---|
 | `users`, `sessions` | Tài khoản (tên đăng nhập duy nhất theo `lower(username)`); phiên lưu băm SHA-256 của token, hạn 12 giờ |
-| `courses`, `topics`, `materials` | Môn học (có `code`), chủ đề, nguồn nạp |
+| `courses`, `topics`, `materials` | Môn học (có `code`), chủ đề (kèm `summary`, tóm tắt lý thuyết markdown), nguồn nạp |
 | `questions`, `options`, `tags`, `question_tags` | **Cả ngân hàng lẫn bản sao của đề.** Câu ngân hàng có `exam_id` null; bản sao có `exam_id` (khóa ngoại tới `exams`, `ON DELETE CASCADE`) và `source_question_id` (câu nguồn, `ON DELETE SET NULL`). `external_id` là ID trong file nhập, `content_hash` chống trùng, `source` ghi nguồn |
 | `exams`, `exam_questions` | Đề đã phát hành; `exam_questions` trỏ vào **bản sao** của đề, kèm thứ tự câu |
-| `attempts`, `answers` | Lượt thi (`status` `IN_PROGRESS`/`SUBMITTED`/`EXPIRED`, `expires_at`, `max_score` là số câu lúc nộp) và câu trả lời (trỏ vào bản sao đã làm) |
+| `attempts`, `answers` | Lượt thi (`kind` `EXAM`/`REVIEW`, `status` `IN_PROGRESS`/`SUBMITTED`/`EXPIRED`, `expires_at`, `max_score` là số câu lúc nộp) và câu trả lời (trỏ vào bản sao đã làm) |
 | `user_question_state` | Tập "Cần làm lại": `(user_id, question_id, flagged, wrong_pending, updated_at)`, `question_id` là một bản sao trong một đề |
 
 - Mọi truy vấn của **ngân hàng** (danh sách, đếm, tạo đề, dò trùng khi nhập, duyệt hàng loạt) thêm điều kiện `exam_id IS NULL`, nên bản sao không lẫn vào ngân hàng.
@@ -138,35 +139,47 @@ Mã topic theo slide `OOP23/Slide/Bai 01..12`: `OOP-01-TongQuan`, `OOP-02-JavaUM
   ưu tiên câu ít được dùng nhất để giảm trùng giữa các đề. Trên Neon (87 câu IT3100): mỗi đề phủ 8–10 chủ đề, mỗi câu dùng 2–5 lần,
   hai đề trùng nhau trung bình 8,8 câu. Muốn các đề khác nhau hơn thì chỉnh trọng số trong `BlueprintExamSelector`.
 
-### 6.4 Hai chế độ làm bài
+### 6.4 Thi và làm lại tập
 
-| | Ôn tập (`practice`; `review` cho tập cần làm lại) | Thi (`exam`) |
+Chỉ còn hai kiểu làm bài (chế độ "ôn tập" chấm từng câu đã bỏ), cả hai đều là **lượt nộp có thống kê** (`attempts.kind`: `EXAM` hoặc `REVIEW`).
+
+| | Thi (`EXAM`) | Làm lại tập (`REVIEW`) |
 |---|---|---|
-| Giờ | Không | `POST /api/attempts/start` tạo lượt `IN_PROGRESS`; server giữ `expires_at` |
-| Phản hồi | Chấm từng câu (`/api/practice/check`), hiện đáp án và lời giải ngay | Chỉ chấm khi nộp |
-| Điểm | Không tạo lượt làm, không vào lịch sử | Tính điểm, vào lịch sử và thống kê chủ đề |
-| Tập "Cần làm lại" | Cập nhật theo §6.5 | Cập nhật theo §6.5 |
+| Câu hỏi | Các câu của một đề | Các câu đang trong tập "Cần làm lại" của học viên |
+| Giờ | `POST /api/attempts/start` tạo lượt `IN_PROGRESS`; server giữ `expires_at` | Không tính giờ |
+| Trong lúc làm | Có nút đánh dấu; không có đáp án | Không có đáp án, giải thích hay đánh dấu |
+| Nộp | `POST /api/attempts` | `POST /api/review/submit` |
+| Sau khi nộp | Điểm và tutorial 4 nấc | Điểm, tutorial 4 nấc và **báo cáo ngắn** (§6.5) |
+| Tập "Cần làm lại" | Câu sai vào tập; câu đúng **không** đổi gì | Câu đúng rời tập, câu sai ở lại |
+| Lưu ở | `attempts.exam_id` = đề thi | `attempts.exam_id` = đề **chứa riêng** của học viên (`created_by` là học viên nên không bao giờ hiện ở danh sách đề) |
 
-- Bắt đầu lại khi lượt cũ còn hạn thì **tiếp tục lượt cũ** (tải lại trang không reset đồng hồ).
-- Nộp trễ quá 30 giây → `409`, lượt `EXPIRED`; nộp khi chưa `start` → `400`.
-- Chấm ôn tập chỉ áp dụng cho bản sao thuộc một đề đã phát hành hoặc đang trong tập của chính người dùng (không phụ thuộc trạng thái duyệt của câu ngân hàng).
-- `GET /api/exams/:id` không trả đáp án; đáp án và lời giải chỉ trả sau khi nộp hoặc kiểm tra từng câu.
+- Thi: bắt đầu lại khi lượt cũ còn hạn thì **tiếp tục lượt cũ**; nộp trễ quá 30 giây → `409`, lượt `EXPIRED`; nộp khi chưa `start` → `400`.
+- Bảng đề của học viên có cột **Điểm** (`score`/`maxScore` của lượt thi `EXAM` nộp gần nhất).
+- `GET /api/exams/:id` không trả đáp án; đáp án và lời giải chỉ trả sau khi nộp.
 
 ### 6.5 Tập "Câu hỏi cần làm lại"
 
-- `flagged`: người dùng tự bật/tắt, **bám dính** tới khi tự bỏ. `wrong_pending`: tự động, chấm sai → bật, chấm đúng → tắt.
-- Câu thuộc tập khi `flagged OR wrong_pending`; cả hai false → xóa dòng.
+- Một dòng `user_question_state` là một câu trong tập. `flagged`: học viên tự đánh dấu **lúc thi** (bật/tắt). `wrong_pending`: tự động bật khi làm sai trong một lần **thi**.
+  Câu thuộc tập khi `flagged OR wrong_pending`; bỏ đánh dấu một câu không còn sai thì dòng bị xóa.
 - **Đúng** = điểm đầy đủ 1,0 (TF đúng 3/4 = 0,5 vẫn là sai). Bỏ trống hoặc hết giờ = sai.
-- Một quy tắc duy nhất cho **mọi lần chấm ở mọi chế độ**. Làm đúng mà còn `flagged` → giữ; đúng và không `flagged` → rời tập; sai → giữ/thêm.
-- Mục trong tập trỏ vào **bản sao** trong một đề, nên cùng một câu ngân hàng có thể xuất hiện nhiều lần (mỗi đề một lần, kèm tên đề); làm đúng ở bản sao nào chỉ tắt mục của bản sao đó.
-- Xóa đề hoặc xóa bản sao thì mục tương ứng rời tập (khóa ngoại cascade). Sửa hay xóa câu ngân hàng không ảnh hưởng tập.
+- **Làm lại tập** (s0 là tập hiện tại, s1 là tập tạm sau khi nộp, ban đầu s1 = s0): câu đúng bị loại khỏi s1, câu sai giữ nguyên (không câu nào bị thêm); sau khi nộp s0 = s1.
+  Lượt nộp gồm đúng các câu đã gửi lên; câu được thêm vào tập trong lúc đang làm không bị đụng tới. Nộp câu không còn trong tập hoặc nộp rỗng → `400`.
+- Mục trong tập trỏ vào **bản sao** trong một đề, nên cùng một câu ngân hàng có thể xuất hiện nhiều lần (mỗi đề một lần, kèm tên đề); làm đúng ở bản sao nào chỉ loại mục của bản sao đó.
+- Xóa đề hoặc xóa bản sao thì mục tương ứng rời tập (khóa ngoại cascade), kể cả các câu trả lời của những lần làm lại liên quan; lượt làm lại nào hết câu trả lời cũng bị xóa. Sửa hay xóa câu ngân hàng không ảnh hưởng tập.
+- **Báo cáo ngắn** của một lần làm lại (`report` trong `GET /api/attempts/:id` và kết quả nộp): `correct`/`total`/`percent`, `remaining` (số câu còn trong tập), `previous` (lần làm lại trước, nếu có),
+  `byTopic` (sai/tổng theo chủ đề, kèm `hasSummary` để gợi ý ôn lý thuyết) và `wrongItems` (câu còn sai: đề rút gọn, tên đề, độ khó, `timesWrong` = số lần đã sai tính cả các bản sao cùng câu nguồn).
 
 ### 6.6 Tutorial 4 nấc sau khi nộp
 
 Dữ liệu: `questions.analysis/hint/reasoning/solution` và `options.explanation`. Chỉ `solution` bắt buộc.
 Trang kết quả che cả bốn thẻ; người học mở tuần tự **Phân tích → Hint → Suy nghĩ (kèm giải thích từng ý) → Lời giải**.
 
-### 6.7 Phiên đăng nhập và mật khẩu
+### 6.7 Tóm tắt lý thuyết theo chương
+
+`topics.summary` lưu nội dung markdown (tối đa 200.000 ký tự) do Admin tải lên từ file `.md`; chỉ cột có/không (`hasSummary`) đi kèm danh sách chủ đề, nội dung lấy riêng qua
+`GET /api/topics/:id/summary`. Trình duyệt tự dựng bản xem trước: bộ hiển thị markdown trong `app.js` thoát mọi HTML (không chèn thẻ thô), chỉ cho liên kết `http(s)`/nội bộ.
+
+### 6.8 Phiên đăng nhập và mật khẩu
 
 - Tên đăng nhập chuẩn hóa chữ thường; đăng ký trùng (kể cả đồng thời) trả `400`.
 - Phiên lưu DB, hạn 12 giờ, nên restart hoặc Render ngủ/thức không bắt đăng nhập lại; không lưu token thô.
@@ -214,7 +227,7 @@ tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.s
 
 ## 9. Kiểm thử
 
-`mvn test` chạy 77 test trên SQLite và Postgres nhúng:
+`mvn test` chạy 80 test trên SQLite và Postgres nhúng:
 
 - Bộ test "vàng" của giao thức nhập (`src/test/resources/bank/`: mỗi file mẫu có kết quả mong đợi trong `bank_tests.json`).
 - Luồng đầu-cuối và bộ chọn đề (`BlueprintExamSelector`).
@@ -222,5 +235,6 @@ tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.s
   không đổi tập của người kia, đọc dữ liệu người khác trả `403`, hết giờ trả `409`, tên trùng khác hoa/thường bị từ chối, phiên còn nguyên sau khi tạo lại `SessionStore`.
 - `ExamCopyTest` (SQLite và Postgres nhúng): đề chứa bản sao đủ nội dung/phương án/tag, ngân hàng không lẫn bản sao, sửa/xóa ngân hàng không đổi đề, kết quả cũ dựng từ câu trả lời, tạo lại đề không để bản sao mồ côi, chuyển dữ liệu cũ (kể cả DB chưa có cột mới) và chạy lại không đổi gì.
 - `ExamAdminTest` (SQLite và Postgres nhúng): sửa bản sao (tại chỗ và có giữ lịch sử), gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề cùng lượt làm; kết quả cũ không đổi.
+- `ReviewRunTest` (SQLite và Postgres nhúng): làm lại tập (đúng rời tập, sai/bỏ trống ở lại), báo cáo, so với lần trước, xóa đề kéo theo câu trả lời làm lại, không tạo lại được đề đã có người làm lại; `MultiUserFlowTest`/`MultiUserHttpTest` cũng kiểm tra quy tắc thi/làm lại và tóm tắt lý thuyết.
 - `DifficultyAndTopicGenerationTest`: chia đều theo chủ đề, tỷ lệ MCQ/TF, lọc độ khó trên cả bốn chiến lược, từ chối khoảng sai hoặc không đủ câu,
   tên đề, duyệt hàng loạt, migration DB cũ trên cả SQLite và Postgres nhúng.

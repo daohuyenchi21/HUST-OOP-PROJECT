@@ -25,7 +25,11 @@ import com.google.gson.JsonParser;
 
 public final class GradingService {
     public record SubmittedAnswer(long questionId,JsonElement selected){}
-    public record Submission(Attempt attempt,double maxScore,List<Map<String,Object>> results){}
+    /** {@code report}: báo cáo ngắn của một lần làm lại tập câu hỏi (null với lượt thi thường). */
+    public record Submission(Attempt attempt,double maxScore,List<Map<String,Object>> results,Map<String,Object> report){
+        public Submission(Attempt attempt,double maxScore,List<Map<String,Object>> results){this(attempt,maxScore,results,null);}
+        public Submission withReport(Map<String,Object> value){return new Submission(attempt,maxScore,results,value);}
+    }
     private final ExamDao exams;private final AttemptDao attempts;
     public GradingService(ExamDao exams,AttemptDao attempts){this.exams=exams;this.attempts=attempts;}
     public Map<String,Object> start(long examId,long studentId){

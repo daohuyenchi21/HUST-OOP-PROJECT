@@ -42,6 +42,8 @@ public final class ExamDao {
                     if (r.next() && r.getLong(1) > 0) throw new IllegalArgumentException("Không thể tạo lại đề đã có lượt nộp");
                 }
             }
+            if (scalar(c, "SELECT COUNT(*) FROM answers a JOIN questions q ON q.id=a.question_id WHERE q.exam_id=?", examId) > 0)
+                throw new IllegalArgumentException("Không thể tạo lại đề đã có học viên làm lại các câu của đề");
             try (PreparedStatement s = c.prepareStatement("UPDATE exams SET title=?,exam_type=?,time_limit_sec=? WHERE id=?")) {
                 s.setString(1, title);s.setString(2, type);s.setInt(3, timeLimitSec);s.setLong(4, examId);
                 if (s.executeUpdate() == 0) throw new IllegalArgumentException("Không tìm thấy đề");
@@ -157,6 +159,9 @@ public final class ExamDao {
     public void deleteExam(long examId) {
         database.transaction(c -> {
             try (PreparedStatement s = c.prepareStatement("DELETE FROM attempts WHERE exam_id=?")) { s.setLong(1, examId); s.executeUpdate(); }
+            // Các lần làm lại tập có thể đã trả lời bản sao của đề này: bỏ các câu trả lời đó, rồi bỏ lượt làm lại nào không còn câu trả lời.
+            try (PreparedStatement s = c.prepareStatement("DELETE FROM answers WHERE question_id IN (SELECT id FROM questions WHERE exam_id=?)")) { s.setLong(1, examId); s.executeUpdate(); }
+            try (PreparedStatement s = c.prepareStatement("DELETE FROM attempts WHERE kind='REVIEW' AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.attempt_id=attempts.id)")) { s.executeUpdate(); }
             try (PreparedStatement s = c.prepareStatement("DELETE FROM exams WHERE id=?")) {
                 s.setLong(1, examId);
                 if (s.executeUpdate() == 0) throw new IllegalArgumentException("Không tìm thấy đề");
@@ -184,6 +189,24 @@ public final class ExamDao {
     }
 
     public boolean hasAnswers(long copyId) { return database.use(c -> answered(c, copyId)); }
+
+    /**
+     * Đề chứa riêng của học viên để lưu các lần làm lại tập câu hỏi (khóa ngoại của lượt thi cần một đề). Do học viên tạo nên không bao giờ
+     * được coi là đề đã phát hành (chỉ đề do Admin tạo mới hiện ở danh sách). Tạo khi cần.
+     */
+    public long reviewContainer(long userId) {
+        return database.transaction(c -> {
+            try (PreparedStatement s = c.prepareStatement("SELECT id FROM exams WHERE created_by=? ORDER BY id LIMIT 1")) {
+                s.setLong(1, userId);
+                try (ResultSet r = s.executeQuery()) { if (r.next()) return r.getLong(1); }
+            }
+            try (PreparedStatement s = c.prepareStatement("INSERT INTO exams(title,exam_type,time_limit_sec,created_by,created_at) VALUES(?,?,?,?,?)", Statement.RETURN_GENERATED_KEYS)) {
+                s.setString(1, "Tập câu hỏi cần làm lại"); s.setString(2, "MIXED"); s.setInt(3, 0); s.setLong(4, userId); s.setString(5, Instant.now().toString());
+                s.executeUpdate();
+                try (ResultSet r = s.getGeneratedKeys()) { r.next(); return r.getLong(1); }
+            }
+        });
+    }
 
     public Optional<Exam> findById(long id){return database.use(c->{try(PreparedStatement s=c.prepareStatement("SELECT * FROM exams WHERE id=?")){s.setLong(1,id);try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(new Exam(r.getLong("id"),r.getString("title"),r.getString("exam_type"),r.getInt("time_limit_sec"),r.getLong("created_by"),r.getString("created_at"))):Optional.empty();}}});}
 

@@ -208,3 +208,15 @@ pre.code { margin: 10px 0; padding: 12px 14px; overflow-x: auto; white-space: pr
 .q-fold > summary { cursor: pointer; list-style-position: outside; }
 .q-fold[open] > summary { margin-bottom: 10px; }
 .q-fold .q-detail { border-left: 3px solid var(--line); padding-left: 12px; }
+
+dialog.wide { width: min(860px, 94vw); }
+.md { line-height: 1.65; }
+.md h3, .md h4, .md h5, .md h6 { margin: 18px 0 8px; }
+.md p { margin: 8px 0; }
+.md ul, .md ol { padding-left: 24px; margin: 8px 0; }
+.md blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid var(--line); color: var(--muted, #5a6b66); background: rgba(0,0,0,.025); }
+.md code { background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+.md pre.code code { background: transparent; padding: 0; }
+.md table { border-collapse: collapse; margin: 10px 0; }
+.md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }

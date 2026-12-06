@@ -1,7 +1,7 @@
 # SmartExam
 
 Website luyện thi và làm đề trắc nghiệm môn **Lập trình hướng đối tượng (IT3100, HUST)**. Admin nhập ngân hàng câu hỏi và tạo đề;
-học viên ôn tập không tính giờ hoặc thi tính giờ có điểm, và có một tập **"Câu hỏi cần làm lại"** riêng cho từng người.
+học viên thi tính giờ có điểm rồi làm lại tập **"Câu hỏi cần làm lại"** (câu sai hoặc đã đánh dấu) riêng cho từng người, và đọc tóm tắt lý thuyết từng chương.
 
 - **Bản đang chạy:** <https://hust-oop-project.onrender.com/> (Render Free tự ngủ khi không có người dùng, lần mở đầu có thể chờ 30–60 giây).
 - **Công nghệ:** Java 17 (`com.sun.net.httpserver`), Gson, HikariCP, JDBC; frontend HTML/CSS/JavaScript thuần (không framework).
@@ -21,15 +21,17 @@ học viên ôn tập không tính giờ hoặc thi tính giờ có điểm, và
 **Admin**
 - Nhập câu hỏi từ file JSON (khuyến nghị) hoặc TXT cũ, có chế độ kiểm tra trước (không ghi DB) và báo lỗi kèm vị trí, mã lỗi.
 - Duyệt câu hỏi từng câu hoặc **hàng loạt** (chọn nhiều, hoặc "Chọn tất cả câu chờ duyệt"); chỉ câu `APPROVED` mới dùng để tạo đề.
-- Quản lý môn học, topic, tag.
+- Quản lý môn học, topic, tag; tải **file markdown tóm tắt lý thuyết** cho từng chương.
+- Quản lý nội dung từng đề (mỗi đề giữ bản sao câu hỏi riêng): sửa, gỡ, thêm câu, đồng bộ từ ngân hàng, xóa đề.
 - Tạo đề với **tên tùy chọn** và bốn chiến lược: **Ngẫu nhiên**, **Theo chương** (chia đều số câu), **Cân bằng độ khó** (tỷ lệ 35/50/15), **Phần yếu**;
   lọc theo **khoảng độ khó 1–10**. Tạo hàng loạt bằng công cụ `make_exams`.
 - Mỗi câu có **độ khó thang 1–10**, hiển thị nhãn và có bộ lọc ([`docs/reference/difficulty.md`](docs/reference/difficulty.md)).
 
 **Học viên**
-- **Ôn tập:** không tính giờ, bấm **Kiểm tra** để biết đúng/sai và xem lời giải ngay từng câu.
-- **Thi:** tính giờ do server giữ, chấm điểm khi nộp, xem lời giải theo từng bước (Phân tích → Hint → Suy nghĩ → Lời giải).
-- **Đánh dấu làm lại (★)** ở mọi chế độ và tập **Cần làm lại**: câu làm sai hoặc đã đánh dấu; làm đúng thì rời tập.
+- **Thi:** tính giờ do server giữ, chấm điểm khi nộp, xem lời giải theo từng bước (Phân tích → Hint → Suy nghĩ → Lời giải). Bảng đề có cột **Điểm** của từng đề.
+- **Đánh dấu làm lại (★)** lúc thi; câu làm sai khi thi tự vào tập **Cần làm lại**.
+- **Làm lại tập:** một lượt nộp bài có thống kê (không đáp án trong lúc làm); câu đúng rời tập, câu sai ở lại; sau khi nộp có **báo cáo ngắn** (sai theo chủ đề, câu còn sai).
+- **Môn học:** xem tóm tắt lý thuyết (markdown) của từng chương.
 
 Phân quyền và quy tắc chi tiết: [`docs/design/architecture.md`](docs/design/architecture.md). Hướng dẫn từng vai trò:
 [Admin](docs/guides/admin-guide.md), [học viên](docs/guides/student-guide.md).

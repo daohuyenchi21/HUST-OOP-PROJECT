@@ -10,6 +10,12 @@ Học viên làm bài thế nào xem [`student-guide.md`](student-guide.md).
 3. **Duyệt** câu `PENDING` thành `APPROVED`; chỉ câu đã duyệt mới dùng được để tạo đề.
 4. **Tạo đề** và xem trước tại **Đề thi**.
 
+## Tóm tắt lý thuyết từng chương
+
+Mở **Môn học**: mỗi chủ đề có cột **Lý thuyết**. Với Admin có thêm nút **Tải file .md** (hoặc **Thay file .md**) để chọn file markdown tóm tắt chương, và **Xóa tóm tắt**.
+Học viên bấm **Xem tóm tắt** để đọc bản hiển thị của file (tiêu đề, đoạn, danh sách, bảng, trích dẫn, khối mã, in đậm/nghiêng, liên kết `http(s)`; HTML thô bị thoát nên không chạy được).
+Mỗi chương một file, tối đa 200.000 ký tự, mã hóa UTF-8. Báo cáo sau khi học viên làm lại tập cũng gợi ý "Ôn lý thuyết" cho các chương có tóm tắt.
+
 ## Nhập câu hỏi
 
 Mở **Ngân hàng** → **+ Nhập câu hỏi**:

@@ -1,11 +1,15 @@
 package com.smartexam.web;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.sun.net.httpserver.HttpExchange;
 import com.smartexam.model.User;
+import com.smartexam.service.GradingService;
 import com.smartexam.service.ReviewService;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public final class ReviewHandler {
@@ -32,10 +36,16 @@ public final class ReviewHandler {
         HttpUtil.sendEmpty(e, 204);
     }
 
-    public void check(HttpExchange e, Map<String, String> p) throws IOException {
+    /** Nộp một lần làm lại tập: body {"answers":[{"questionId":N,"selected":...}]}. */
+    public void submit(HttpExchange e, Map<String, String> p) throws IOException {
         User user = student(e);
         JsonObject body = HttpUtil.json(e);
-        if (!body.has("questionId")) throw new IllegalArgumentException("Thiếu questionId");
-        HttpUtil.sendJson(e, 200, reviews.check(user.getId(), body.get("questionId").getAsLong(), body.get("selected")));
+        if (!body.has("answers") || !body.get("answers").isJsonArray()) throw new IllegalArgumentException("Thiếu danh sách answers");
+        List<GradingService.SubmittedAnswer> answers = new ArrayList<>();
+        for (JsonElement element : body.getAsJsonArray("answers")) {
+            JsonObject answer = element.getAsJsonObject();
+            answers.add(new GradingService.SubmittedAnswer(answer.get("questionId").getAsLong(), answer.has("selected") ? answer.get("selected") : null));
+        }
+        HttpUtil.sendJson(e, 201, reviews.submitRun(user.getId(), answers));
     }
 }

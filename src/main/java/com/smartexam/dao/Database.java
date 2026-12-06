@@ -173,7 +173,7 @@ public final class Database implements AutoCloseable {
         if (!hasColumn("attempts", "expires_at")) execute("ALTER TABLE attempts ADD COLUMN expires_at TEXT");
         widenDifficultyCheckSqlite();
         addExamCopyColumnsSqlite();
-        execute("PRAGMA user_version = 5");
+        execute("PRAGMA user_version = 6");
     }
 
     /** Mô hình bản sao: câu hỏi thuộc đề (exam_id), nhớ câu nguồn (source_question_id) và điểm tối đa của từng lượt thi. */
@@ -181,6 +181,8 @@ public final class Database implements AutoCloseable {
         if (!hasColumn("questions", "exam_id")) execute("ALTER TABLE questions ADD COLUMN exam_id INTEGER REFERENCES exams(id) ON DELETE CASCADE");
         if (!hasColumn("questions", "source_question_id")) execute("ALTER TABLE questions ADD COLUMN source_question_id INTEGER REFERENCES questions(id) ON DELETE SET NULL");
         if (!hasColumn("attempts", "max_score")) execute("ALTER TABLE attempts ADD COLUMN max_score REAL NOT NULL DEFAULT 0");
+        if (!hasColumn("attempts", "kind")) execute("ALTER TABLE attempts ADD COLUMN kind TEXT NOT NULL DEFAULT 'EXAM'");
+        if (!hasColumn("topics", "summary")) execute("ALTER TABLE topics ADD COLUMN summary TEXT");
         createCopyIndexes();
     }
 
@@ -190,6 +192,8 @@ public final class Database implements AutoCloseable {
                 statement.execute("ALTER TABLE questions ADD COLUMN IF NOT EXISTS exam_id BIGINT REFERENCES exams(id) ON DELETE CASCADE");
                 statement.execute("ALTER TABLE questions ADD COLUMN IF NOT EXISTS source_question_id BIGINT REFERENCES questions(id) ON DELETE SET NULL");
                 statement.execute("ALTER TABLE attempts ADD COLUMN IF NOT EXISTS max_score DOUBLE PRECISION NOT NULL DEFAULT 0");
+                statement.execute("ALTER TABLE attempts ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'EXAM'");
+                statement.execute("ALTER TABLE topics ADD COLUMN IF NOT EXISTS summary TEXT");
             }
             return null;
         });

@@ -51,7 +51,7 @@ class ExamAdminTest {
             new WeaknessExamGenerator(questions, attempts), new BalancedExamGenerator(questions));
         UserDao users = new UserDao(database);
         Env env = new Env(database, questions, exams, bank, examService, new ExamAdminService(exams, questions, bank), new GradingService(exams, attempts),
-            new ReviewService(new ReviewDao(database), questions, exams), new AuthService(users), users.findByUsername("admin").orElseThrow().getId(), topics.findAll().get(1).name());
+            new ReviewService(new ReviewDao(database), questions, exams, attempts, topics), new AuthService(users), users.findByUsername("admin").orElseThrow().getId(), topics.findAll().get(1).name());
         QuestionService.ImportReport report = bank.importContent("a.json", bankJson(env.topicName(), "v1"));
         assertEquals(0, report.errors().size(), report.errors().toString());
         report.ids().forEach(bank::approve);

@@ -6,6 +6,7 @@ import com.smartexam.model.Course;
 import com.smartexam.model.Topic;
 import com.smartexam.util.Validator;
 import java.util.List;
+import java.util.Map;
 
 public final class CourseService {
     private final CourseDao courses;private final TopicDao topics;
@@ -41,4 +42,13 @@ public final class CourseService {
     public void deleteCourse(long id){courses.delete(id);}
     public void updateTopic(long id,String name,int order){topics.update(id,Validator.required(name,"Tên topic"),order);}
     public void deleteTopic(long id){topics.delete(id);}
+    /** Tóm tắt lý thuyết (markdown) của một chương. */
+    public Map<String,Object> summary(long topicId){
+        Topic topic=topics.findById(topicId).orElseThrow(()->new IllegalArgumentException("Không tìm thấy chủ đề"));
+        Map<String,Object> value=new java.util.LinkedHashMap<>();value.put("topicId",topic.id());value.put("name",topic.name());value.put("markdown",topics.summary(topicId).orElse(""));return value;
+    }
+    public void setSummary(long topicId,String markdown){
+        if(markdown!=null&&markdown.length()>TopicDao.MAX_SUMMARY_CHARS)throw new IllegalArgumentException("Tóm tắt tối đa "+TopicDao.MAX_SUMMARY_CHARS+" ký tự");
+        topics.setSummary(topicId,markdown);
+    }
 }

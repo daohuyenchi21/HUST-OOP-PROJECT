@@ -18,7 +18,10 @@ Bảng đầy đủ các endpoint của SmartExam (định nghĩa trong [`Server
 
 | Method | Endpoint | Quyền | Chức năng |
 |---|---|---|---|
-| `GET` | `/api/courses`, `/api/topics`, `/api/tags` | User | Danh sách (`/api/topics?courseId=`) |
+| `GET` | `/api/courses`, `/api/topics`, `/api/tags` | User | Danh sách (`/api/topics?courseId=`); mỗi chủ đề có `hasSummary` |
+| `GET` | `/api/topics/:id/summary` | User | Tóm tắt lý thuyết của chương: `{topicId, name, markdown}` (`markdown` rỗng nếu chưa có) |
+| `PUT` | `/api/topics/:id/summary` | Admin | Đặt tóm tắt, body `{"markdown": "..."}` (tối đa 200.000 ký tự, không rỗng) |
+| `DELETE` | `/api/topics/:id/summary` | Admin | Xóa tóm tắt |
 | `POST` / `PUT` / `DELETE` | `/api/courses`, `/api/topics`, `/api/tags` (và `/:id`) | Admin | Tạo, sửa, xóa |
 
 ## Ngân hàng câu hỏi (Admin)
@@ -85,12 +88,13 @@ một hàng lịch sử trước khi sửa, còn id của bản sao hiện hành
 | `POST` | `/api/attempts/start` | Body `{examId}`; bắt đầu hoặc tiếp tục lượt thi, trả `attemptId`, `expiresAt`, `serverNow` |
 | `POST` | `/api/attempts` | Body `{examId, answers[]}`; nộp và chấm, trả điểm và tutorial. Phải đã `start`; nộp trễ quá 30 giây → `409` |
 | `GET` | `/api/attempts/:id` | Kết quả một lượt đã nộp (chủ sở hữu hoặc Admin) |
-| `POST` | `/api/practice/check` | Body `{questionId, selected}`; chấm một câu ở chế độ ôn tập, trả đáp án và lời giải |
+| `POST` | `/api/review/submit` | Nộp một lần làm lại tập: body `{"answers":[{"questionId":N,"selected":...}]}`; mọi câu phải đang trong tập, câu `selected: null` là bỏ trống (sai). Lưu thành lượt `kind = REVIEW`, trả điểm, kết quả từng câu và `report` |
 | `GET` | `/api/review-set` | Tập "Cần làm lại" của chính người gọi (không kèm đáp án). Mỗi mục là một **bản sao trong một đề**, có `examId` và `examTitle` |
 | `PUT` | `/api/review-set/:questionId` | Body `{flagged}`; bật/tắt đánh dấu |
 | `GET` | `/api/stats/:studentId` | Mức nắm vững theo chủ đề/tag, `SUM(score)/SUM(max)` (chủ sở hữu hoặc Admin) |
 
 Mọi `questionId` trong đề, trong lượt thi và trong tập "Cần làm lại" là id của **bản sao** thuộc đề, không phải id câu ngân hàng.
-`GET /api/attempts/:id` dựng kết quả từ chính các câu mà lượt đó đã trả lời và trả `maxScore` lúc nộp, nên không đổi khi đề được sửa về sau.
+`GET /api/attempts/:id` dựng kết quả từ chính các câu mà lượt đó đã trả lời và trả `maxScore` lúc nộp, nên không đổi khi đề được sửa về sau. Với lần làm lại (`attempt.kind = REVIEW`) còn có `report` (xem [`../design/architecture.md`](../design/architecture.md) §6.5).
+Chế độ "ôn tập" (`/api/practice/check`) đã bỏ.
 
 Đáp án và lời giải chỉ được trả sau khi nộp bài hoặc kiểm tra từng câu.

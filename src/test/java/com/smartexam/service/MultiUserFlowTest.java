@@ -81,7 +81,7 @@ class MultiUserFlowTest {
             ExamService examService = new ExamService(exams, topics, new RandomExamGenerator(questions), new TopicExamGenerator(questions), new WeaknessExamGenerator(questions, attempts));
             long examId = examService.generate(new GenerationRequest(2, List.of(), List.of(), "MIXED", "RANDOM", 600), admin.getId());
             GradingService grading = new GradingService(exams, attempts);
-            ReviewService reviews = new ReviewService(new ReviewDao(database), questions, exams);
+            ReviewService reviews = new ReviewService(new ReviewDao(database), questions, exams, attempts, topics);
             List<Question> examQuestions = exams.questions(examId);
             Question q1 = examQuestions.get(0), q2 = examQuestions.get(1);
 
@@ -113,40 +113,56 @@ class MultiUserFlowTest {
             assertEquals(Set.of(q1.getId(), q2.getId()), reviewIds(reviews, alice.getId()));
             assertTrue(reviewIds(reviews, bob.getId()).isEmpty());
 
-            // --- làm đúng ở ôn tập -> pop; đang flagged thì làm đúng vẫn giữ ---
-            reviews.check(alice.getId(), q1.getId(), correct(q1));
-            assertEquals(Set.of(q2.getId()), reviewIds(reviews, alice.getId()));
+            // --- bật/tắt đánh dấu chỉ đổi cờ; câu còn sai thì vẫn ở trong tập ---
             reviews.setFlag(alice.getId(), q1.getId(), true);
-            assertEquals(Set.of(q1.getId(), q2.getId()), reviewIds(reviews, alice.getId()));
-            reviews.check(alice.getId(), q1.getId(), correct(q1));
-            assertEquals(Set.of(q1.getId(), q2.getId()), reviewIds(reviews, alice.getId()), "flagged phải bám dính dù làm đúng");
             reviews.setFlag(alice.getId(), q1.getId(), false);
-            assertEquals(Set.of(q2.getId()), reviewIds(reviews, alice.getId()), "bỏ flag và không còn sai -> pop");
+            assertEquals(Set.of(q1.getId(), q2.getId()), reviewIds(reviews, alice.getId()), "q1 vẫn sai, chưa được làm lại");
 
-            // --- vẫn làm sai thì giữ; làm đúng thì pop ---
-            reviews.check(alice.getId(), q2.getId(), wrong(q2));
+            // --- thi lại và làm đúng KHÔNG đưa câu ra khỏi tập: chỉ lần làm lại tập mới làm việc đó ---
+            grading.start(examId, alice.getId());
+            grading.submit(examId, alice.getId(), List.of(
+                new GradingService.SubmittedAnswer(q1.getId(), correct(q1)),
+                new GradingService.SubmittedAnswer(q2.getId(), correct(q2))), true);
+            assertEquals(Set.of(q1.getId(), q2.getId()), reviewIds(reviews, alice.getId()), "làm đúng khi thi không đưa câu ra khỏi tập");
+
+            // --- làm lại tập: câu đúng rời tập, câu sai ở lại; lượt được lưu như một lượt đã nộp ---
+            GradingService.Submission run1 = reviews.submitRun(alice.getId(), List.of(
+                new GradingService.SubmittedAnswer(q1.getId(), correct(q1)),
+                new GradingService.SubmittedAnswer(q2.getId(), wrong(q2))));
+            assertTrue(run1.attempt().isReview());
+            assertEquals(2.0, run1.maxScore());
+            assertEquals(1.0, run1.attempt().score());
             assertEquals(Set.of(q2.getId()), reviewIds(reviews, alice.getId()));
-            reviews.check(alice.getId(), q2.getId(), correct(q2));
+            assertEquals(1, ((Number) run1.report().get("correct")).intValue());
+            assertEquals(1, ((Number) run1.report().get("remaining")).intValue());
+            assertTrue(attempts.history(alice.getId()).stream().anyMatch(a -> a.id() == run1.attempt().id() && a.isReview()));
+            assertTrue(examService.list(alice.getId()).stream().noneMatch(e -> e.title().equals("Tập câu hỏi cần làm lại")), "đề chứa riêng không hiện ở danh sách đề");
+            assertThrows(IllegalArgumentException.class, () -> reviews.submitRun(alice.getId(), List.of(
+                new GradingService.SubmittedAnswer(q1.getId(), correct(q1)))), "q1 đã rời tập");
+            assertThrows(IllegalArgumentException.class, () -> reviews.submitRun(alice.getId(), List.of()));
+
+            // --- bỏ trống tính là sai; TF đúng 3/4 (0,5 điểm) vẫn tính là sai; q2 ở lại ---
+            reviews.submitRun(alice.getId(), List.of(new GradingService.SubmittedAnswer(q2.getId(), null)));
+            assertEquals(Set.of(q2.getId()), reviewIds(reviews, alice.getId()));
+            if (q2 instanceof TrueFalseQuestion tf) {
+                JsonArray partial = new JsonArray();
+                List<TrueFalseQuestion.Statement> st = tf.getStatements();
+                for (int i = 0; i < 4; i++) partial.add(i == 0 ? !st.get(i).answer() : st.get(i).answer());
+                reviews.submitRun(alice.getId(), List.of(new GradingService.SubmittedAnswer(q2.getId(), partial)));
+                assertEquals(Set.of(q2.getId()), reviewIds(reviews, alice.getId()));
+            }
+            GradingService.Submission run3 = reviews.submitRun(alice.getId(), List.of(new GradingService.SubmittedAnswer(q2.getId(), correct(q2))));
             assertTrue(reviewIds(reviews, alice.getId()).isEmpty());
+            assertTrue(run3.report().containsKey("previous"), "báo cáo so với lần làm lại trước");
 
             // --- bob có tập riêng, độc lập với alice ---
-            reviews.check(bob.getId(), q1.getId(), wrong(q1));
+            reviews.setFlag(bob.getId(), q1.getId(), true);
             reviews.setFlag(bob.getId(), q2.getId(), true);
             assertEquals(Set.of(q1.getId(), q2.getId()), reviewIds(reviews, bob.getId()));
             assertTrue(reviewIds(reviews, alice.getId()).isEmpty());
 
-            // --- TF đúng 3/4 (0.5 điểm) vẫn tính là sai ---
-            if (q1 instanceof TrueFalseQuestion || q2 instanceof TrueFalseQuestion) {
-                Question tf = q1 instanceof TrueFalseQuestion ? q1 : q2;
-                JsonArray partial = new JsonArray();
-                List<TrueFalseQuestion.Statement> st = ((TrueFalseQuestion) tf).getStatements();
-                for (int i = 0; i < 4; i++) partial.add(i == 0 ? !st.get(i).answer() : st.get(i).answer());
-                reviews.check(alice.getId(), tf.getId(), partial);
-                assertTrue(reviewIds(reviews, alice.getId()).contains(tf.getId()));
-            }
-
-            // --- câu ngoài đề đã phát hành, không nằm trong tập -> bị chặn ---
-            assertThrows(IllegalArgumentException.class, () -> reviews.check(alice.getId(), 999999, new JsonPrimitive(0)));
+            // --- câu không thuộc đề nào -> không đánh dấu được ---
+            assertThrows(IllegalArgumentException.class, () -> reviews.setFlag(alice.getId(), 999999, true));
 
             // --- hết giờ: nộp trễ quá 30 giây -> ExamExpiredException; lượt làm bị đánh dấu EXPIRED ---
             grading.start(examId, bob.getId());

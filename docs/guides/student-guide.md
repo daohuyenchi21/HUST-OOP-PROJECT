@@ -4,29 +4,30 @@ Mở <https://hust-oop-project.onrender.com/> (lần mở đầu có thể chờ
 Bấm **Đăng ký** ở trang đăng nhập để tạo tài khoản (tên đăng nhập không phân biệt hoa/thường).
 Học viên không mở được Ngân hàng câu hỏi và không tạo được đề; những việc đó là của Admin ([`admin-guide.md`](admin-guide.md)).
 
-## Làm một đề
+Có hai việc chính: **thi** một đề, và **làm lại** các câu bạn đã làm sai hoặc đánh dấu. Không còn chế độ ôn tập từng câu.
 
-1. Mở **Đề thi** trên thanh điều hướng, chọn một đề.
-2. Chọn chế độ:
-   - **Ôn tập:** không tính giờ. Bấm **Kiểm tra** ở từng câu để biết đúng/sai và xem lời giải ngay. Không ghi điểm.
-   - **Thi:** tính giờ và điểm. Theo dõi đồng hồ rồi bấm **Nộp bài**.
-3. Muốn xem lại câu nào, bấm **☆ Đánh dấu để làm lại** (ở mọi chế độ). Câu đánh dấu có sao trên thanh số câu.
-4. Sau khi nộp, xem điểm và mở lần lượt **Phân tích → Hint → Suy nghĩ → Lời giải**. Mỗi bước chỉ mở được sau khi đã mở bước bên trái.
-5. Từ danh sách đề, dùng **Xem kết quả** hoặc **Làm lại**.
+## Môn học và tóm tắt lý thuyết
 
-## Quy tắc chế độ Thi
+Mở **Môn học**: mỗi chủ đề (chương) có cột **Lý thuyết**. Nếu Admin đã tải lên tóm tắt, bấm **Xem tóm tắt** để đọc bản hiển thị của file markdown
+(tiêu đề, danh sách, bảng, khối mã...). Chủ đề chưa có tóm tắt hiện "Chưa có".
 
-- Bấm **Thi** là server ghi giờ bắt đầu và hạn nộp. Tải lại trang không làm đồng hồ chạy lại; mở lại đề đang làm thì tiếp tục lượt cũ.
-- Nộp sau hạn quá 30 giây bị từ chối. Chỉ lượt đã nộp mới vào lịch sử điểm.
-- Câu Đúng/Sai có 4 mệnh đề, điểm theo số mệnh đề đúng: 4 → 1,0; 3 → 0,5; 2 → 0,25; 1 → 0,1; 0 → 0. Câu trắc nghiệm đúng là 1 điểm.
+## Thi một đề
 
-## Tập "Câu hỏi cần làm lại"
+1. Mở **Đề thi**, chọn **Thi** (hoặc **Thi lại**). Bảng đề có cột **Điểm** là điểm của lượt nộp gần nhất của bạn (x / y và phần trăm).
+2. Server tính giờ. Tải lại trang không làm đồng hồ chạy lại; mở lại đề đang làm thì tiếp tục lượt cũ. Nộp sau hạn quá 30 giây bị từ chối.
+3. Muốn làm lại câu nào, bấm **☆ Đánh dấu để làm lại** ngay lúc thi. Câu đánh dấu có sao trên thanh số câu. **Chỉ lúc thi mới đánh dấu được.**
+4. Bấm **Nộp bài**. Câu làm sai tự vào tập "Cần làm lại". Xem điểm và mở lần lượt **Phân tích → Hint → Suy nghĩ → Lời giải** (mỗi bước chỉ mở được sau khi mở bước bên trái).
+5. Câu Đúng/Sai có 4 mệnh đề, điểm theo số mệnh đề đúng: 4 → 1,0; 3 → 0,5; 2 → 0,25; 1 → 0,1; 0 → 0. Câu trắc nghiệm đúng là 1 điểm.
+   Làm đúng khi thi **không** đưa câu ra khỏi tập; chỉ lần làm lại mới làm việc đó.
 
-Mỗi học viên có một tập riêng, vào mục **Cần làm lại**.
+## Làm lại tập "Câu hỏi cần làm lại"
 
-- Câu thuộc tập khi **đã đánh dấu** hoặc **làm sai chưa sửa**.
-- "Đúng" nghĩa là đạt trọn điểm (1,0). Câu Đúng/Sai trả lời đúng 3/4 mệnh đề (0,5 điểm), bỏ trống hoặc hết giờ đều tính là sai.
-- Làm sai ở bất kỳ chế độ nào thì câu vào tập. Làm đúng thì câu rời tập, **trừ khi** bạn vẫn đang đánh dấu nó.
-- Câu đánh dấu được giữ cho tới khi bạn tự bỏ đánh dấu.
+Mỗi học viên có một tập riêng, vào mục **Cần làm lại**. Mỗi câu trong tập là một câu trong **một đề cụ thể** (có ghi tên đề), nên cùng một câu có thể xuất hiện nhiều lần nếu nó nằm trong nhiều đề.
+
+- Một lần làm lại là **một lượt nộp bài có thống kê**, không tính giờ. Trong lúc làm **không** có đáp án, giải thích hay nút đánh dấu.
+- Gọi s0 là tập hiện tại. Khi nộp: câu **đúng** rời tập, câu **sai** hoặc **bỏ trống** ở lại (Đúng/Sai đúng 3/4 mệnh đề vẫn là sai). Sau đó s0 là tập còn lại.
+- Sau khi nộp bạn thấy **báo cáo ngắn**: đúng bao nhiêu câu, còn bao nhiêu câu trong tập, so với lần làm lại trước, thống kê sai theo chủ đề (kèm nút **Ôn lý thuyết** nếu chương có tóm tắt)
+  và danh sách câu còn sai (đề nào, độ khó, đã sai bao nhiêu lần). Bấm câu để xem đáp án và lời giải ngay bên dưới.
+- Lượt làm lại nằm trong lịch sử ở trang **Tổng quan** (có nhãn "làm lại") nhưng không tính vào điểm trung bình các đề thi.
 
 Điểm, lượt làm và tập "Cần làm lại" của bạn tách riêng khỏi các học viên khác.

@@ -33,6 +33,8 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MultiUserHttpTest {
     @TempDir Path tempDir;
@@ -111,14 +113,40 @@ class MultiUserHttpTest {
             long q1 = examQuestions.get(0).getId();
             assertEquals(204, bob.send("PUT", "/api/review-set/" + q1, Map.of("flagged", true)).status());
             assertEquals(1, bob.send("GET", "/api/review-set", null).array().size());
-            JsonObject check = new JsonObject();
-            check.addProperty("questionId", q1);
-            check.add("selected", MultiUserFlowTest.correct(examQuestions.get(0)));
-            Reply checked = alice.send("POST", "/api/practice/check", check);
-            assertEquals(200, checked.status());
-            assertEquals(1.0, checked.json().get("score").getAsDouble());
+            JsonObject answer = new JsonObject();
+            answer.addProperty("questionId", q1);
+            answer.add("selected", MultiUserFlowTest.correct(examQuestions.get(0)));
+            JsonArray answers = new JsonArray();
+            answers.add(answer);
+            JsonObject run = new JsonObject();
+            run.add("answers", answers);
+            assertEquals(404, alice.send("POST", "/api/practice/check", answer).status(), "chế độ ôn tập đã bỏ");
+            assertEquals(403, admin.send("POST", "/api/review/submit", run).status());
+            Reply ran = alice.send("POST", "/api/review/submit", run);
+            assertEquals(201, ran.status());
+            assertEquals("REVIEW", ran.json().getAsJsonObject("attempt").get("kind").getAsString());
+            assertEquals(1.0, ran.json().getAsJsonObject("attempt").get("score").getAsDouble());
+            long runId = ran.json().getAsJsonObject("attempt").get("id").getAsLong();
+            Reply again = alice.send("GET", "/api/attempts/" + runId, null);
+            assertEquals(200, again.status());
+            assertTrue(again.json().has("report"), "kết quả làm lại có báo cáo");
+            assertEquals(403, bob.send("GET", "/api/attempts/" + runId, null).status());
             assertEquals(1, alice.send("GET", "/api/review-set", null).array().size());
             assertEquals(1, bob.send("GET", "/api/review-set", null).array().size());
+
+            // --- tóm tắt lý thuyết (markdown) theo chương: admin tải lên, học viên chỉ xem ---
+            long topicId = admin.send("GET", "/api/topics", null).array().get(0).getAsJsonObject().get("id").getAsLong();
+            assertFalse(alice.send("GET", "/api/topics", null).array().get(0).getAsJsonObject().get("hasSummary").getAsBoolean());
+            assertEquals("", alice.send("GET", "/api/topics/" + topicId + "/summary", null).json().get("markdown").getAsString());
+            assertEquals(403, alice.send("PUT", "/api/topics/" + topicId + "/summary", Map.of("markdown", "# x")).status());
+            assertEquals(400, admin.send("PUT", "/api/topics/" + topicId + "/summary", Map.of("other", "x")).status());
+            assertEquals(204, admin.send("PUT", "/api/topics/" + topicId + "/summary", Map.of("markdown", "# Tóm tắt\n\n- ý 1")).status());
+            assertTrue(alice.send("GET", "/api/topics", null).array().get(0).getAsJsonObject().get("hasSummary").getAsBoolean());
+            assertEquals("# Tóm tắt\n\n- ý 1", alice.send("GET", "/api/topics/" + topicId + "/summary", null).json().get("markdown").getAsString());
+            assertEquals(400, admin.send("PUT", "/api/topics/" + topicId + "/summary", Map.of("markdown", "x".repeat(200_001))).status());
+            assertEquals(403, alice.send("DELETE", "/api/topics/" + topicId + "/summary", null).status());
+            assertEquals(204, admin.send("DELETE", "/api/topics/" + topicId + "/summary", null).status());
+            assertFalse(alice.send("GET", "/api/topics", null).array().get(0).getAsJsonObject().get("hasSummary").getAsBoolean());
 
             assertEquals(201, bob.send("POST", "/api/attempts/start", Map.of("examId", examId)).status());
             try (Connection c = DriverManager.getConnection("jdbc:sqlite:" + dbPath);

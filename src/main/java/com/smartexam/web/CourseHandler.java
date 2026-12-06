@@ -16,5 +16,8 @@ public final class CourseHandler {
     public void updateCourse(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);JsonObject b=HttpUtil.json(e);service.updateCourse(Long.parseLong(p.get("id")),b.has("code")?b.get("code").getAsString():null,b.get("name").getAsString());HttpUtil.sendEmpty(e,204);}
     public void deleteCourse(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);service.deleteCourse(Long.parseLong(p.get("id")));HttpUtil.sendEmpty(e,204);}
     public void updateTopic(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);JsonObject b=HttpUtil.json(e);service.updateTopic(Long.parseLong(p.get("id")),b.get("name").getAsString(),b.get("orderIndex").getAsInt());HttpUtil.sendEmpty(e,204);}
+    public void summary(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireUser(e);HttpUtil.sendJson(e,200,service.summary(Long.parseLong(p.get("id"))));}
+    public void setSummary(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);JsonObject b=HttpUtil.json(e);if(!b.has("markdown"))throw new WebException(400,"Thiếu nội dung markdown");service.setSummary(Long.parseLong(p.get("id")),b.get("markdown").getAsString());HttpUtil.sendEmpty(e,204);}
+    public void clearSummary(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);service.setSummary(Long.parseLong(p.get("id")),null);HttpUtil.sendEmpty(e,204);}
     public void deleteTopic(HttpExchange e,Map<String,String> p)throws IOException{sessions.requireAdmin(e);service.deleteTopic(Long.parseLong(p.get("id")));HttpUtil.sendEmpty(e,204);}
 }

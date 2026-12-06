@@ -11,6 +11,12 @@ import java.util.Map;
 final class QuestionView {
     private QuestionView() {}
 
+    /** Rút gọn đề bài để xem nhanh: khối mã thành "‹mã›", gộp khoảng trắng, cắt bớt. */
+    static String preview(String content, int max) {
+        String text = (content == null ? "" : content).replaceAll("(?s)```[^\\n]*\\n.*?\\n?```", " ‹mã› ").replaceAll("\\s+", " ").strip();
+        return text.length() > max ? text.substring(0, max - 1) + "…" : text;
+    }
+
     static Map<String, Object> of(Question question) {
         Map<String, Object> value = new LinkedHashMap<>();
         value.put("id", question.getId());

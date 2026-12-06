@@ -9,7 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** Tập "câu hỏi cần làm lại" của từng người dùng: thuộc tập khi flagged (tự đánh dấu) hoặc wrong_pending (làm sai gần nhất). */
+/**
+ * Tập "câu hỏi cần làm lại" của từng học viên: một câu vào tập khi làm sai trong một lần THI (wrong_pending) hoặc khi tự đánh dấu lúc thi (flagged),
+ * và chỉ rời tập khi làm đúng trong một lần LÀM LẠI tập (hoặc bỏ đánh dấu khi không còn sai).
+ */
 public final class ReviewDao {
     public record Entry(long questionId, boolean flagged, boolean wrongPending) {}
 
@@ -17,27 +20,35 @@ public final class ReviewDao {
 
     public ReviewDao(Database database) { this.database = database; }
 
+    /**
+     * Sau một lượt THI: câu làm sai vào tập (wrong_pending). Câu làm đúng không đổi gì: chỉ lần làm lại tập mới đưa câu ra khỏi tập.
+     */
     static void applyResults(Connection c, long userId, List<AttemptDao.ScoredAnswer> answers) throws SQLException {
         String now = Instant.now().toString();
-        for (AttemptDao.ScoredAnswer answer : answers) applyResult(c, userId, answer.questionId(), answer.score() >= 1.0, now);
-    }
-
-    static void applyResult(Connection c, long userId, long questionId, boolean correct, String now) throws SQLException {
-        if (!correct) {
+        for (AttemptDao.ScoredAnswer answer : answers) {
+            if (answer.score() >= 1.0) continue;
             try (PreparedStatement s = c.prepareStatement(
                 "INSERT INTO user_question_state(user_id,question_id,flagged,wrong_pending,updated_at) VALUES(?,?,0,1,?) "
                     + "ON CONFLICT(user_id,question_id) DO UPDATE SET wrong_pending=1, updated_at=excluded.updated_at")) {
-                s.setLong(1, userId); s.setLong(2, questionId); s.setString(3, now);
+                s.setLong(1, userId); s.setLong(2, answer.questionId()); s.setString(3, now);
                 s.executeUpdate();
             }
-            return;
         }
-        try (PreparedStatement s = c.prepareStatement(
-            "UPDATE user_question_state SET wrong_pending=0, updated_at=? WHERE user_id=? AND question_id=?")) {
-            s.setString(1, now); s.setLong(2, userId); s.setLong(3, questionId);
-            s.executeUpdate();
+    }
+
+    /**
+     * Sau một lần LÀM LẠI tập: s1 bắt đầu bằng s0; câu đúng bị loại khỏi s1, câu sai giữ nguyên; rồi s0 = s1.
+     * Câu được thêm vào tập trong lúc đang làm (không có trong lượt) không bị đụng tới.
+     */
+    static void applyReviewRun(Connection c, long userId, List<AttemptDao.ScoredAnswer> answers) throws SQLException {
+        try (PreparedStatement s = c.prepareStatement("DELETE FROM user_question_state WHERE user_id=? AND question_id=?")) {
+            for (AttemptDao.ScoredAnswer answer : answers) {
+                if (answer.score() < 1.0) continue;
+                s.setLong(1, userId); s.setLong(2, answer.questionId());
+                s.addBatch();
+            }
+            s.executeBatch();
         }
-        deleteIfClear(c, userId, questionId);
     }
 
     private static void deleteIfClear(Connection c, long userId, long questionId) throws SQLException {
@@ -48,8 +59,14 @@ public final class ReviewDao {
         }
     }
 
-    public void recordCheck(long userId, long questionId, boolean correct) {
-        database.transaction(c -> { applyResult(c, userId, questionId, correct, Instant.now().toString()); return null; });
+    /** Số câu hiện có trong tập của học viên. */
+    public int count(long userId) {
+        return database.use(c -> {
+            try (PreparedStatement s = c.prepareStatement("SELECT COUNT(*) FROM user_question_state st JOIN questions q ON q.id=st.question_id AND q.exam_id IS NOT NULL WHERE st.user_id=?")) {
+                s.setLong(1, userId);
+                try (ResultSet r = s.executeQuery()) { r.next(); return r.getInt(1); }
+            }
+        });
     }
 
     public void setFlag(long userId, long questionId, boolean flagged) {

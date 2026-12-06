@@ -60,7 +60,7 @@ class ExamCopyTest {
         UserDao users = new UserDao(database);
         var topic = topics.findAll().get(1);
         return new Env(database, questions, exams, attempts, reviewDao, bank, examService, new GradingService(exams, attempts),
-            new ReviewService(reviewDao, questions, exams), new AuthService(users), users.findByUsername("admin").orElseThrow().getId(),
+            new ReviewService(reviewDao, questions, exams, attempts, topics), new AuthService(users), users.findByUsername("admin").orElseThrow().getId(),
             topic.name(), topic.id());
     }
 
@@ -186,7 +186,8 @@ class ExamCopyTest {
         assertTrue(after.getContent().endsWith("v1"), "bản sao giữ nội dung lúc tạo đề");
         assertEquals(5, env.exams().questions(examId).size());
         assertEquals(copies.stream().map(Question::getContent).toList(), env.exams().questions(examId).stream().map(Question::getContent).toList());
-        assertEquals(1.0, env.reviews().check(alice.getId(), q3.getId(), pick(1)).get("score"), "ôn tập chấm theo bản sao dù ngân hàng đã đổi");
+        GradingService.Submission run = env.reviews().submitRun(alice.getId(), List.of(new GradingService.SubmittedAnswer(q1.getId(), pick(1))));
+        assertEquals(1.0, run.attempt().score(), "làm lại chấm theo bản sao dù câu ngân hàng đã bị xóa");
         assertEquals(5, env.grading().review(submission.attempt().id(), alice.getId(), false).results().size());
 
         // --- kết quả cũ dựng từ câu trả lời: câu bị gỡ khỏi đề vẫn hiện, điểm tối đa giữ nguyên ---

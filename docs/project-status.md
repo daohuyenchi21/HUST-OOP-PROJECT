@@ -15,12 +15,12 @@ Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
 ## Đã hoàn thành
 
 - Neon Postgres + Render, bản công khai đang chạy; `tools/run.cmd`, `tools/make_exams.cmd` tự đọc `neon.env`.
-- Ôn tập / Thi, đánh dấu ★ ở mọi chế độ, tập "Cần làm lại", 10 đề cuối kỳ (30 câu / 45 phút).
+- Thi tính giờ, đánh dấu ★ lúc thi, tập "Cần làm lại" làm như một lượt nộp có báo cáo (đã bỏ chế độ Ôn tập từng câu), cột Điểm ở bảng đề, tóm tắt lý thuyết markdown theo chương, 10 đề cuối kỳ (30 câu / 45 phút).
 - Độ khó 1–10: [`reference/difficulty.md`](reference/difficulty.md). Tạo đề bốn chiến lược, lọc độ khó, tên đề tùy chọn.
 - Ngân hàng IT3100 trên Neon: 120 câu, tất cả đã duyệt (87 gốc + 33 từ `04-12.json`, xem [`reports/import-04-12.md`](reports/import-04-12.md)).
 - Duyệt hàng loạt ở trang Ngân hàng (`POST /api/questions/approve`).
 - **Đề chứa bản sao câu hỏi** (giai đoạn 1 của thiết kế tách đề khỏi ngân hàng): tạo đề chép từng câu thành bản sao của đề, kết quả cũ dựng từ chính câu trả lời, tập "Cần làm lại" trỏ vào bản sao, chuyển dữ liệu cũ tự động khi khởi động; trang **Quản lý đề** (sửa/gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề); trang Ngân hàng chọn nhiều câu (cả đã duyệt), xóa hàng loạt, xem rút gọn và đồng bộ sang đề. **Chưa áp dụng cho Neon** (xem mục "Việc còn lại").
-- 77 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
+- 80 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
 - Tài liệu theo vai trò: xem [`README.md`](README.md).
 
 ## Việc còn lại
