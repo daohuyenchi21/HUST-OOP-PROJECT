@@ -59,6 +59,22 @@ chạy trong một transaction, tối đa 5000 `id` mỗi lần; danh sách rỗ
 | `minDifficulty`, `maxDifficulty` | `1`, `10` | Khoảng độ khó, `min <= max` |
 | `title` | tự đặt, ví dụ "Ôn tập · 20 câu" | Tên đề, tối đa 120 ký tự |
 
+## Quản lý nội dung đề (Admin)
+
+Mỗi đề giữ bản sao riêng của câu hỏi nên các thao tác dưới đây chỉ ảnh hưởng đề được chọn. Lượt thi đã nộp không đổi: bản sao đã có người làm được giữ lại thành
+một hàng lịch sử trước khi sửa, còn id của bản sao hiện hành không đổi.
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| `GET` | `/api/exams/:id/manage` | Nội dung đầy đủ của đề (kèm đáp án) cho trình quản lý: từng câu, đã có lượt làm chưa, còn câu nguồn không, có khác ngân hàng không; kèm `impact` (số lượt làm, số học viên, số mục "cần làm lại") |
+| `PUT` | `/api/exams/:id/questions/:questionId` | Sửa một bản sao, body `{"question": {...}}` cùng định dạng trình sửa câu ngân hàng |
+| `POST` | `/api/exams/:id/questions/:questionId/sync` | Cập nhật bản sao theo câu nguồn hiện tại trong ngân hàng (`400` nếu câu nguồn đã bị xóa) |
+| `DELETE` | `/api/exams/:id/questions/:questionId` | Gỡ bản sao khỏi đề (đề phải còn ít nhất 1 câu); mục "cần làm lại" trỏ vào nó bị xóa |
+| `POST` | `/api/exams/:id/questions` | Thêm một câu đã duyệt của ngân hàng vào cuối đề, body `{"questionId": N}`, trả `{"copyId": M}` |
+| `DELETE` | `/api/exams/:id` | Xóa đề cùng bản sao, lượt làm, câu trả lời và mục "cần làm lại" liên quan (không hoàn tác được) |
+| `GET` | `/api/questions/:id/copies` | Các đề đang có bản sao của một câu ngân hàng, kèm `answered` và `differs` (khác ngân hàng) |
+| `POST` | `/api/questions/:id/sync` | Đồng bộ câu ngân hàng sang bản sao trong các đề chọn, body `{"examIds": [...]}`, trả `{"synced": N}` |
+
 ## Làm bài (Student)
 
 | Method | Endpoint | Chức năng |

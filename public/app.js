@@ -81,9 +81,118 @@ function examTable(exams) {
   if (!exams.length) return `<div class="empty">Chưa có đề thi nào được Admin phát hành.</div>`;
   return `<div class="table-wrap"><table><thead><tr><th>Đề thi</th><th>Số câu</th><th>Thời gian</th><th>Trạng thái</th><th></th></tr></thead><tbody>${exams.map(exam => {
     const status = me.role === "ADMIN" ? `<span class="badge">Đã phát hành</span>` : exam.attemptId ? `<span class="badge">Đã nộp · ${exam.score.toFixed(2)}${exam.maxScore ? " / " + exam.maxScore : ""} điểm</span>` : `<span class="badge pending">Chưa làm</span>`;
-    const actions = me.role === "ADMIN" ? `<a class="btn small secondary" href="/exam-take.html?id=${exam.id}">Xem trước</a>` : `${exam.attemptId ? `<a class="btn small secondary" href="/result.html?attemptId=${exam.attemptId}">Xem kết quả</a>` : ""}<a class="btn small secondary" href="/exam-take.html?id=${exam.id}&mode=practice">Ôn tập</a><a class="btn small" href="/exam-take.html?id=${exam.id}&mode=exam">${exam.attemptId ? "Thi lại" : "Thi"}</a>`;
+    const actions = me.role === "ADMIN" ? `<a class="btn small secondary" href="/exam-take.html?id=${exam.id}">Xem trước</a><a class="btn small secondary" href="/exam-manage.html?examId=${exam.id}">Quản lý</a>` : `${exam.attemptId ? `<a class="btn small secondary" href="/result.html?attemptId=${exam.attemptId}">Xem kết quả</a>` : ""}<a class="btn small secondary" href="/exam-take.html?id=${exam.id}&mode=practice">Ôn tập</a><a class="btn small" href="/exam-take.html?id=${exam.id}&mode=exam">${exam.attemptId ? "Thi lại" : "Thi"}</a>`;
     return `<tr><td><strong>${escapeHtml(exam.title)}</strong><div class="muted">Tạo ngày ${new Date(exam.createdAt).toLocaleDateString("vi-VN")}</div></td><td>${exam.questionCount}</td><td>${Math.round(exam.timeLimitSec / 60)} phút</td><td>${status}</td><td><div style="display:flex;gap:7px;flex-wrap:wrap">${actions}</div></td></tr>`;
   }).join("")}</tbody></table></div>`;
+}
+
+// Rút gọn đề bài để xem nhanh: bỏ khối mã, gộp khoảng trắng, cắt bớt.
+const previewText = (value, max = 140) => {
+  const text = String(value ?? "").replace(/```[^\n]*\n[\s\S]*?\n?```/g, " ‹mã› ").replace(/\s+/g, " ").trim();
+  return text.length > max ? text.slice(0, max - 1) + "…" : text;
+};
+
+// Câu hỏi -> JSON của trình sửa (cùng định dạng với file nhập).
+function editorJson(question, topicNames) {
+  const common = { ...(question.externalId ? { id: question.externalId } : {}), ...(question.source ? { source: question.source } : {}), topic: topicNames.get(question.topicId), type: question.qtype, content: question.content, difficulty: question.difficulty, tags: question.tags, analysis: question.analysis, hint: question.hint, reasoning: question.reasoning, solution: question.solution };
+  if (question.qtype === "MCQ") return { ...common, options: question.options.map(option => option.text), answer: question.correctIndex, explanations: Object.fromEntries(question.options.map((option, index) => ["ABCD"[index], option.explanation]).filter(([, value]) => value)) };
+  return { ...common, statements: question.statements.map(statement => ({ text: statement.text, answer: statement.answer, explanation: statement.explanation })) };
+}
+
+// Các lựa chọn của một câu (có đánh dấu đáp án đúng) để xem trong trình quản lý.
+function answerList(question) {
+  if (question.qtype === "MCQ") return `<ol class="answer-list" type="A">${question.options.map((option, index) => `<li class="${index === question.correctIndex ? "correct" : ""}">${richText(option.text)}${index === question.correctIndex ? " ✓" : ""}</li>`).join("")}</ol>`;
+  return `<ol class="answer-list" type="a">${question.statements.map(statement => `<li class="${statement.answer ? "correct" : ""}">${richText(statement.text)} — <strong>${statement.answer ? "Đúng" : "Sai"}</strong></li>`).join("")}</ol>`;
+}
+
+async function examManagePage() {
+  if (me.role !== "ADMIN") throw new Error("Chỉ Admin được quản lý đề");
+  const examId = new URLSearchParams(location.search).get("examId");
+  if (!examId) throw new Error("Thiếu mã đề");
+  const topicNames = new Map((await api("/api/topics")).map(topic => [topic.id, topic.name]));
+  const host = document.querySelector("#manage");
+  const render = async () => {
+    const { exam, impact, questions } = await api(`/api/exams/${examId}/manage`);
+    const present = new Set(questions.map(item => item.question.sourceQuestionId).filter(Boolean));
+    host.innerHTML = `
+      <section class="panel" style="margin-bottom:18px">
+        <div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap">
+          <div><h2>${escapeHtml(exam.title)}</h2><div class="muted">${questions.length} câu · ${impact.attempts} lượt làm của ${impact.students} học viên · ${impact.reviewEntries} mục "cần làm lại"</div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small secondary" href="/exam-take.html?id=${exam.id}">Xem trước</a><button class="btn small secondary" id="add-question" type="button">+ Thêm câu từ ngân hàng</button><button class="btn small danger" id="delete-exam" type="button">Xóa đề</button></div>
+        </div>
+        <p class="muted" style="margin:10px 0 0">Mỗi đề giữ bản sao riêng của câu hỏi: sửa ở đây chỉ ảnh hưởng đề này, kết quả học viên đã nộp được giữ nguyên.</p>
+      </section>
+      <div id="manage-message" class="message"></div>
+      ${questions.map((item, index) => {
+        const q = item.question;
+        const flags = [item.answered ? `<span class="badge">Đã có lượt làm</span>` : "", !item.hasSource ? `<span class="badge pending">Mất câu nguồn</span>` : item.differsFromSource ? `<span class="badge pending">Khác ngân hàng</span>` : ""].join(" ");
+        return `<details class="result-item"><summary>Câu ${index + 1} · ${q.qtype} · ${difficultyBadge(q.difficulty)} — ${escapeHtml(previewText(q.content))} ${flags}</summary><div class="result-body">
+          <div class="question-content">${richText(q.content)}</div>${answerList(q)}
+          ${q.solution ? `<div class="muted"><strong>Lời giải:</strong> ${richText(q.solution)}</div>` : ""}
+          <div class="tags" style="margin:8px 0">${q.tags.map(tag => `<span class="badge">${escapeHtml(tag)}</span>`).join("")}</div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn small secondary" data-act="edit" data-id="${q.id}">Sửa</button><button class="btn small secondary" data-act="sync" data-id="${q.id}" ${item.hasSource && item.differsFromSource ? "" : "disabled"} title="Cập nhật theo câu hiện tại trong ngân hàng">Đồng bộ từ ngân hàng</button><button class="btn small danger" data-act="remove" data-id="${q.id}">Gỡ khỏi đề</button></div>
+        </div></details>`;
+      }).join("")}
+      <dialog id="edit-dialog"><div class="dialog-head"><h2>Sửa câu trong đề</h2><button class="icon-btn" id="close-edit" type="button" title="Đóng">×</button></div><form id="edit-form" class="dialog-body"><div class="field"><label>JSON câu hỏi</label><textarea name="question" style="min-height:420px" required></textarea></div><div id="edit-message" class="message"></div><button class="btn" type="submit">Lưu thay đổi</button></form></dialog>
+      <dialog id="add-dialog"><div class="dialog-head"><h2>Thêm câu từ ngân hàng</h2><button class="icon-btn" id="close-add" type="button" title="Đóng">×</button></div><div class="dialog-body"><div class="field"><label>Lọc theo nội dung</label><input id="add-filter" placeholder="Gõ để lọc..."></div><div id="add-list" class="muted">Đang tải...</div></div></dialog>`;
+    const byId = new Map(questions.map(item => [item.question.id, item]));
+    const message = document.querySelector("#manage-message");
+    const guard = async work => { try { await work(); } catch (error) { showMessage(message, error.message, true); window.scrollTo({ top: 0, behavior: "smooth" }); } };
+    host.querySelectorAll("[data-act]").forEach(button => button.addEventListener("click", () => guard(async () => {
+      const id = Number(button.dataset.id), item = byId.get(id);
+      if (button.dataset.act === "edit") {
+        const dialog = document.querySelector("#edit-dialog");
+        dialog.dataset.id = id;
+        dialog.querySelector("textarea").value = JSON.stringify(editorJson(item.question, topicNames), null, 2);
+        document.querySelector("#edit-message").className = "message";
+        dialog.showModal();
+      } else if (button.dataset.act === "sync") {
+        if (!confirm("Cập nhật câu này theo bản hiện tại trong ngân hàng?" + (item.answered ? "\nKết quả học viên đã nộp vẫn giữ nguyên." : ""))) return;
+        await api(`/api/exams/${examId}/questions/${id}/sync`, { method: "POST" });
+        await render();
+      } else {
+        if (!confirm("Gỡ câu này khỏi đề?" + (item.answered ? "\nKết quả học viên đã nộp vẫn giữ nguyên, nhưng đề mới sẽ không còn câu này." : "") + "\nMục \"cần làm lại\" trỏ vào câu này sẽ bị xóa.")) return;
+        await api(`/api/exams/${examId}/questions/${id}`, { method: "DELETE" });
+        await render();
+      }
+    })));
+    document.querySelector("#close-edit").addEventListener("click", () => document.querySelector("#edit-dialog").close());
+    document.querySelector("#edit-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const dialog = document.querySelector("#edit-dialog"), box = document.querySelector("#edit-message");
+      try {
+        const question = JSON.parse(new FormData(event.target).get("question"));
+        await api(`/api/exams/${examId}/questions/${dialog.dataset.id}`, { method: "PUT", body: JSON.stringify({ question }) });
+        dialog.close();
+        await render();
+      } catch (error) { showMessage(box, error.message, true); }
+    });
+    document.querySelector("#delete-exam").addEventListener("click", () => guard(async () => {
+      const text = `Xóa đề "${exam.title}"?\nSẽ mất ${impact.attempts} lượt làm của ${impact.students} học viên và ${impact.reviewEntries} mục "cần làm lại". Không thể hoàn tác.`;
+      if (!confirm(text)) return;
+      await api(`/api/exams/${examId}`, { method: "DELETE" });
+      location.href = "/exams.html";
+    }));
+    document.querySelector("#close-add").addEventListener("click", () => document.querySelector("#add-dialog").close());
+    document.querySelector("#add-question").addEventListener("click", () => guard(async () => {
+      const dialog = document.querySelector("#add-dialog"), list = document.querySelector("#add-list"), filter = document.querySelector("#add-filter");
+      dialog.showModal();
+      const bank = await api("/api/questions?status=APPROVED");
+      const paint = () => {
+        const needle = filter.value.trim().toLowerCase();
+        const shown = bank.filter(q => !needle || q.content.toLowerCase().includes(needle)).slice(0, 60);
+        list.innerHTML = shown.length ? shown.map(q => `<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><div><span class="badge ${q.qtype === "TF" ? "tf" : ""}">${q.qtype}</span> ${difficultyBadge(q.difficulty)} ${escapeHtml(previewText(q.content, 110))}</div><button class="btn small" data-add="${q.id}" ${present.has(q.id) ? "disabled" : ""}>${present.has(q.id) ? "Đã có" : "Thêm"}</button></div>`).join("") + (bank.length > 60 ? `<div class="muted" style="padding-top:8px">Chỉ hiện 60 câu đầu, hãy lọc thêm.</div>` : "") : `<div class="empty">Không có câu phù hợp.</div>`;
+        list.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", () => guard(async () => {
+          await api(`/api/exams/${examId}/questions`, { method: "POST", body: JSON.stringify({ questionId: Number(button.dataset.add) }) });
+          dialog.close();
+          await render();
+        })));
+      };
+      filter.oninput = paint;
+      paint();
+    }));
+  };
+  await render();
 }
 
 async function authPage() {
@@ -388,7 +497,7 @@ async function start() {
   if (page === "auth") return authPage();
   try { me = await api("/api/me"); } catch (_) { location.href = "/"; return; }
   nav();
-  const pages = { dashboard: dashboardPage, courses: coursesPage, bank: bankPage, exams: examsPage, "exam-new": examNewPage, "exam-take": examTakePage, result: resultPage };
+  const pages = { dashboard: dashboardPage, courses: coursesPage, bank: bankPage, exams: examsPage, "exam-new": examNewPage, "exam-manage": examManagePage, "exam-take": examTakePage, result: resultPage };
   try { await pages[page](); } catch (error) { const main=document.querySelector("main");main.innerHTML=`<div class="panel"><h2>Không thể tải trang</h2><p class="muted">${escapeHtml(error.message)}</p><a class="btn secondary" href="/dashboard.html">Về tổng quan</a></div>`; }
 }
 

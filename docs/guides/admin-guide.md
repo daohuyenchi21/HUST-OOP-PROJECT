@@ -68,6 +68,19 @@ Không đủ câu trong bộ lọc thì báo `Ngân hàng chỉ có N câu phù 
 
 Đề đã tạo chưa đổi tên được; đề chưa có lượt nộp có thể tạo lại câu (`PUT /api/exams/:id/regenerate`, xem [`../reference/api.md`](../reference/api.md)).
 
+## Quản lý nội dung một đề
+
+Mỗi đề giữ **bản sao riêng** của từng câu hỏi lúc tạo đề. Vì vậy sửa, xóa hay nhập lại câu trong ngân hàng **không làm đổi** các đề đã tạo, và ngược lại.
+Để sửa một đề, mở **Đề thi → Quản lý** của đề đó:
+
+- **Xem nhanh:** mỗi câu hiện một dòng rút gọn (mã nguồn thu gọn thành "‹mã›"); bấm vào dòng để xem đủ đề, phương án (đáp án đúng có dấu ✓) và lời giải.
+  Nhãn "Đã có lượt làm" và "Khác ngân hàng" / "Mất câu nguồn" giúp nhận ra câu cần chú ý.
+- **Sửa:** hộp JSON giống trình sửa của ngân hàng. Kết quả học viên đã nộp **giữ nguyên** (hiện đúng nội dung và điểm lúc làm); lượt làm và ôn tập sau đó dùng bản đã sửa.
+- **Đồng bộ từ ngân hàng:** cập nhật bản sao theo bản hiện tại của câu nguồn trong ngân hàng (tùy chọn, dùng khi bạn đã sửa câu ở ngân hàng và muốn các đề dùng theo).
+- **Gỡ khỏi đề:** đề phải còn ít nhất một câu. Mục "cần làm lại" của học viên trỏ vào câu đó bị xóa; kết quả đã nộp vẫn đủ câu cũ.
+- **Thêm câu từ ngân hàng:** chọn câu đã duyệt, được chép thành bản sao ở cuối đề.
+- **Xóa đề:** xóa cả bản sao, lượt làm và mục "cần làm lại" liên quan (hộp xác nhận ghi rõ số lượt làm, số học viên, số mục sẽ mất). Không hoàn tác được.
+
 ## Tạo nhiều đề cùng lúc (dòng lệnh)
 
 Công cụ `make_exams` nhập ngân hàng, duyệt câu vừa nhập và tạo hàng loạt đề (ví dụ 10 đề cuối kỳ OOP). Cách chạy và tham số:

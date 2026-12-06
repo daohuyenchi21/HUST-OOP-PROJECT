@@ -13,6 +13,10 @@ import java.util.Optional;
 
 public final class ExamDao {
     public record ExamSummary(Exam exam, int questionCount, Long attemptId, Double score, Double maxScore) {}
+    /** Thứ sẽ mất khi xóa đề: lượt làm, số học viên đã làm, mục "cần làm lại" trỏ vào bản sao của đề. */
+    public record Impact(int attempts, int students, int reviewEntries) {}
+    /** Một bản sao của câu ngân hàng nằm trong một đề; {@code answered} nghĩa là đã có học viên nộp bài với bản sao này. */
+    public record CopyUsage(long examId, String examTitle, long copyId, boolean answered) {}
 
     private final Database database;
     private final QuestionDao questionDao;
@@ -63,6 +67,123 @@ public final class ExamDao {
             s.executeBatch();
         }
     }
+
+    private static boolean answered(java.sql.Connection c, long copyId) throws java.sql.SQLException {
+        try (PreparedStatement s = c.prepareStatement("SELECT 1 FROM answers WHERE question_id=? LIMIT 1")) {
+            s.setLong(1, copyId);
+            try (ResultSet r = s.executeQuery()) { return r.next(); }
+        }
+    }
+
+    private static void requireInExam(java.sql.Connection c, long examId, long copyId) throws java.sql.SQLException {
+        try (PreparedStatement s = c.prepareStatement("SELECT 1 FROM exam_questions WHERE exam_id=? AND question_id=?")) {
+            s.setLong(1, examId); s.setLong(2, copyId);
+            try (ResultSet r = s.executeQuery()) { if (!r.next()) throw new IllegalArgumentException("Câu hỏi không thuộc đề này"); }
+        }
+    }
+
+    private static long scalar(java.sql.Connection c, String sql, long... params) throws java.sql.SQLException {
+        try (PreparedStatement s = c.prepareStatement(sql)) {
+            for (int i = 0; i < params.length; i++) s.setLong(i + 1, params[i]);
+            try (ResultSet r = s.executeQuery()) { r.next(); return r.getLong(1); }
+        }
+    }
+
+    /**
+     * Thay nội dung một bản sao trong đề. Nếu đã có lượt thi dùng bản sao này, bản cũ được giữ lại thành một hàng lịch sử
+     * (không còn nằm trong đề) và các câu trả lời cũ chuyển sang đó, nên kết quả đã nộp giữ nguyên. Id của bản sao hiện hành
+     * không đổi để bài đang làm dở và tập "cần làm lại" vẫn trỏ đúng. Trả về id hàng lịch sử, hoặc 0 nếu không cần giữ.
+     */
+    public long updateCopy(long examId, long copyId, Question content) {
+        return database.transaction(c -> {
+            requireInExam(c, examId, copyId);
+            long history = 0;
+            if (answered(c, copyId)) {
+                Long source = null;
+                try (PreparedStatement s = c.prepareStatement("SELECT source_question_id FROM questions WHERE id=?")) {
+                    s.setLong(1, copyId);
+                    try (ResultSet r = s.executeQuery()) { if (r.next() && r.getObject(1) != null) source = r.getLong(1); }
+                }
+                history = QuestionDao.cloneRow(c, copyId, examId, source);
+                try (PreparedStatement s = c.prepareStatement("UPDATE answers SET question_id=? WHERE question_id=?")) {
+                    s.setLong(1, history); s.setLong(2, copyId); s.executeUpdate();
+                }
+            }
+            questionDao.replace(c, copyId, content);
+            try (PreparedStatement s = c.prepareStatement("UPDATE questions SET status='APPROVED' WHERE id=?")) { s.setLong(1, copyId); s.executeUpdate(); }
+            return history;
+        });
+    }
+
+    /** Gỡ một bản sao khỏi đề (đề phải còn ít nhất một câu). Mục "cần làm lại" trỏ vào nó bị xóa; bản sao đã có người làm được giữ lại cho kết quả cũ. */
+    public void removeQuestion(long examId, long copyId) {
+        database.transaction(c -> {
+            requireInExam(c, examId, copyId);
+            if (scalar(c, "SELECT COUNT(*) FROM exam_questions WHERE exam_id=?", examId) <= 1) throw new IllegalArgumentException("Đề phải còn ít nhất một câu");
+            try (PreparedStatement s = c.prepareStatement("DELETE FROM user_question_state WHERE question_id=?")) { s.setLong(1, copyId); s.executeUpdate(); }
+            try (PreparedStatement s = c.prepareStatement("DELETE FROM exam_questions WHERE exam_id=? AND question_id=?")) { s.setLong(1, examId); s.setLong(2, copyId); s.executeUpdate(); }
+            if (!answered(c, copyId)) {
+                try (PreparedStatement s = c.prepareStatement("DELETE FROM questions WHERE id=?")) { s.setLong(1, copyId); s.executeUpdate(); }
+            }
+            return null;
+        });
+    }
+
+    /** Thêm một câu đã duyệt của ngân hàng vào cuối đề (chép thành bản sao). Trả về id bản sao. */
+    public long addQuestion(long examId, long bankQuestionId) {
+        return database.transaction(c -> {
+            if (scalar(c, "SELECT COUNT(*) FROM exams WHERE id=?", examId) == 0) throw new IllegalArgumentException("Không tìm thấy đề");
+            if (scalar(c, "SELECT COUNT(*) FROM questions WHERE id=? AND exam_id IS NULL AND status='APPROVED'", bankQuestionId) == 0)
+                throw new IllegalArgumentException("Chỉ thêm được câu đã duyệt của ngân hàng");
+            if (scalar(c, "SELECT COUNT(*) FROM questions q JOIN exam_questions eq ON eq.question_id=q.id WHERE eq.exam_id=? AND q.source_question_id=?", examId, bankQuestionId) > 0)
+                throw new IllegalArgumentException("Đề đã có câu này");
+            long copyId = QuestionDao.cloneForExam(c, bankQuestionId, examId);
+            long order = scalar(c, "SELECT COALESCE(MAX(q_order),0)+1 FROM exam_questions WHERE exam_id=?", examId);
+            try (PreparedStatement s = c.prepareStatement("INSERT INTO exam_questions(exam_id,question_id,q_order) VALUES(?,?,?)")) {
+                s.setLong(1, examId); s.setLong(2, copyId); s.setLong(3, order); s.executeUpdate();
+            }
+            return copyId;
+        });
+    }
+
+    public Impact impact(long examId) {
+        return database.use(c -> new Impact(
+            (int) scalar(c, "SELECT COUNT(*) FROM attempts WHERE exam_id=?", examId),
+            (int) scalar(c, "SELECT COUNT(DISTINCT student_id) FROM attempts WHERE exam_id=?", examId),
+            (int) scalar(c, "SELECT COUNT(*) FROM user_question_state s JOIN questions q ON q.id=s.question_id WHERE q.exam_id=?", examId)));
+    }
+
+    /** Xóa hẳn một đề cùng bản sao, lượt làm, câu trả lời và mục "cần làm lại" liên quan (một transaction). */
+    public void deleteExam(long examId) {
+        database.transaction(c -> {
+            try (PreparedStatement s = c.prepareStatement("DELETE FROM attempts WHERE exam_id=?")) { s.setLong(1, examId); s.executeUpdate(); }
+            try (PreparedStatement s = c.prepareStatement("DELETE FROM exams WHERE id=?")) {
+                s.setLong(1, examId);
+                if (s.executeUpdate() == 0) throw new IllegalArgumentException("Không tìm thấy đề");
+            }
+            return null;
+        });
+    }
+
+    /** Các bản sao hiện hành (đang nằm trong đề) của một câu ngân hàng. */
+    public List<CopyUsage> copiesOfSource(long bankQuestionId) {
+        return database.use(c -> {
+            List<CopyUsage> values = new ArrayList<>();
+            String sql = "SELECT q.exam_id, e.title, q.id FROM questions q JOIN exams e ON e.id=q.exam_id JOIN exam_questions eq ON eq.exam_id=e.id AND eq.question_id=q.id "
+                + "WHERE q.source_question_id=? ORDER BY e.id";
+            try (PreparedStatement s = c.prepareStatement(sql)) {
+                s.setLong(1, bankQuestionId);
+                try (ResultSet r = s.executeQuery()) {
+                    while (r.next()) values.add(new CopyUsage(r.getLong(1), r.getString(2), r.getLong(3), false));
+                }
+            }
+            List<CopyUsage> result = new ArrayList<>();
+            for (CopyUsage usage : values) result.add(new CopyUsage(usage.examId(), usage.examTitle(), usage.copyId(), answered(c, usage.copyId())));
+            return result;
+        });
+    }
+
+    public boolean hasAnswers(long copyId) { return database.use(c -> answered(c, copyId)); }
 
     public Optional<Exam> findById(long id){return database.use(c->{try(PreparedStatement s=c.prepareStatement("SELECT * FROM exams WHERE id=?")){s.setLong(1,id);try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(new Exam(r.getLong("id"),r.getString("title"),r.getString("exam_type"),r.getInt("time_limit_sec"),r.getLong("created_by"),r.getString("created_at"))):Optional.empty();}}});}
 

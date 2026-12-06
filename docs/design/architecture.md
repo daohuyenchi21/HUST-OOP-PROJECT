@@ -185,6 +185,8 @@ Trang kết quả che cả bốn thẻ; người học mở tuần tự **Phân 
 | Mỗi câu nhập có `id` ổn định | Cho phép nhập lại để sửa nội dung/độ khó mà không tạo bản trùng |
 | **Đề giữ bản sao câu hỏi, không trỏ vào ngân hàng** | Sửa/xóa/nhập lại ngân hàng (kể cả câu về `PENDING`) không làm đổi đề đã phát hành, kết quả cũ hay tập "Cần làm lại"; xóa câu ngân hàng không còn bị khóa ngoại chặn |
 | Kết quả của lượt đã nộp dựng từ chính các `answers` của lượt đó, điểm tối đa lưu ở `attempts.max_score` | Sửa hoặc xóa câu trong đề về sau không đổi kết quả cũ |
+| Sửa bản sao đã có người làm: chép bản cũ thành hàng lịch sử, chuyển `answers` sang đó, rồi sửa tại chỗ bản hiện hành (id không đổi) | Kết quả cũ giữ nguyên; bài đang làm dở, `exam_questions` và tập "cần làm lại" vẫn trỏ đúng id; chỉ tốn thêm một hàng khi thật sự có sửa |
+| Xóa đề xóa luôn lượt làm (`attempts`) trong cùng transaction | Khóa ngoại `attempts.exam_id` và `answers.question_id` không cascade, nên phải xóa tường minh; người dùng được cảnh báo số liệu sẽ mất trước khi xóa |
 | SQLite dùng một kết nối tuần tự hóa | Tránh khóa file khi nhiều request |
 
 Ý tưởng ban đầu: bản thu gọn của Moodle (ôn tập từ tài liệu có sẵn → sinh đề cá nhân hóa) cho nội dung OOP HUST.
@@ -212,12 +214,13 @@ tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.s
 
 ## 9. Kiểm thử
 
-`mvn test` chạy 75 test trên SQLite và Postgres nhúng:
+`mvn test` chạy 77 test trên SQLite và Postgres nhúng:
 
 - Bộ test "vàng" của giao thức nhập (`src/test/resources/bank/`: mỗi file mẫu có kết quả mong đợi trong `bank_tests.json`).
 - Luồng đầu-cuối và bộ chọn đề (`BlueprintExamSelector`).
 - Hai người dùng ở tầng service và HTTP (`MultiUserFlowTest`, `MultiUserHttpTest`): điểm và lượt làm tách biệt, đánh dấu/làm sai của người này
   không đổi tập của người kia, đọc dữ liệu người khác trả `403`, hết giờ trả `409`, tên trùng khác hoa/thường bị từ chối, phiên còn nguyên sau khi tạo lại `SessionStore`.
 - `ExamCopyTest` (SQLite và Postgres nhúng): đề chứa bản sao đủ nội dung/phương án/tag, ngân hàng không lẫn bản sao, sửa/xóa ngân hàng không đổi đề, kết quả cũ dựng từ câu trả lời, tạo lại đề không để bản sao mồ côi, chuyển dữ liệu cũ (kể cả DB chưa có cột mới) và chạy lại không đổi gì.
+- `ExamAdminTest` (SQLite và Postgres nhúng): sửa bản sao (tại chỗ và có giữ lịch sử), gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề cùng lượt làm; kết quả cũ không đổi.
 - `DifficultyAndTopicGenerationTest`: chia đều theo chủ đề, tỷ lệ MCQ/TF, lọc độ khó trên cả bốn chiến lược, từ chối khoảng sai hoặc không đủ câu,
   tên đề, duyệt hàng loạt, migration DB cũ trên cả SQLite và Postgres nhúng.

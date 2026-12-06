@@ -181,7 +181,7 @@ public final class QuestionDao implements GenericDao<Question> {
         }
     }
 
-    private void replace(Connection connection, long id, Question question) throws java.sql.SQLException {
+    void replace(Connection connection, long id, Question question) throws java.sql.SQLException {
         try (PreparedStatement statement = connection.prepareStatement(
             "UPDATE questions SET topic_id=?,qtype=?,content=?,difficulty=?,status=?,analysis=?,hint=?,reasoning=?,solution=?,external_id=?,source=?,content_hash=? WHERE id=?")) {
             bindQuestion(statement, question);
@@ -219,26 +219,32 @@ public final class QuestionDao implements GenericDao<Question> {
      * {@code source_question_id}. Dùng chung cho tạo đề, đồng bộ và chuyển dữ liệu cũ nên chỉ dùng SQL chuẩn cho cả SQLite lẫn Postgres.
      */
     static long cloneForExam(Connection connection, long sourceId, long examId) throws java.sql.SQLException {
+        return cloneRow(connection, sourceId, examId, sourceId);
+    }
+
+    /** Chép một hàng câu hỏi (kèm phương án, tag) thành hàng mới thuộc đề {@code examId}, ghi {@code newSourceId} làm câu nguồn (có thể null). */
+    static long cloneRow(Connection connection, long fromId, long examId, Long newSourceId) throws java.sql.SQLException {
         long id;
         try (PreparedStatement statement = connection.prepareStatement(
             "INSERT INTO questions(topic_id,qtype,content,difficulty,status,analysis,hint,reasoning,solution,external_id,source,content_hash,exam_id,source_question_id) "
-                + "SELECT topic_id,qtype,content,difficulty,status,analysis,hint,reasoning,solution,external_id,source,content_hash,CAST(? AS BIGINT),id FROM questions WHERE id=?",
+                + "SELECT topic_id,qtype,content,difficulty,status,analysis,hint,reasoning,solution,external_id,source,content_hash,CAST(? AS BIGINT),CAST(? AS BIGINT) FROM questions WHERE id=?",
             Statement.RETURN_GENERATED_KEYS)) {
             statement.setLong(1, examId);
-            statement.setLong(2, sourceId);
+            if (newSourceId == null) statement.setNull(2, java.sql.Types.BIGINT); else statement.setLong(2, newSourceId);
+            statement.setLong(3, fromId);
             if (statement.executeUpdate() == 0) throw new IllegalArgumentException("Không tìm thấy câu hỏi để chép");
             try (ResultSet keys = statement.getGeneratedKeys()) { keys.next(); id = keys.getLong(1); }
         }
         try (PreparedStatement statement = connection.prepareStatement(
             "INSERT INTO options(question_id,idx,text,is_correct,explanation) SELECT CAST(? AS BIGINT),idx,text,is_correct,explanation FROM options WHERE question_id=?")) {
             statement.setLong(1, id);
-            statement.setLong(2, sourceId);
+            statement.setLong(2, fromId);
             statement.executeUpdate();
         }
         try (PreparedStatement statement = connection.prepareStatement(
             "INSERT INTO question_tags(question_id,tag_id) SELECT CAST(? AS BIGINT),tag_id FROM question_tags WHERE question_id=?")) {
             statement.setLong(1, id);
-            statement.setLong(2, sourceId);
+            statement.setLong(2, fromId);
             statement.executeUpdate();
         }
         return id;

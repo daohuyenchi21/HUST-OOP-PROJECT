@@ -147,6 +147,14 @@ public final class QuestionService {
     public void update(long id, String json) {
         Question current = questions.findById(id).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy câu hỏi"));
         if (current.isExamCopy()) throw new IllegalArgumentException("Câu này là bản sao thuộc một đề, hãy sửa trong đề");
+        questions.replace(id, rebuild(current, json, true));
+    }
+
+    /**
+     * Dựng câu hỏi đã sửa từ JSON của trình sửa (kiểm tra như khi nhập). {@code checkExternalId} bật kiểm tra ID nhập không trùng
+     * câu khác trong ngân hàng; bản sao trong đề không cần kiểm tra này. Giữ nguyên trạng thái của câu hiện tại.
+     */
+    public Question rebuild(Question current, String json, boolean checkExternalId) {
         Topic currentTopic = topics.findById(current.getTopicId()).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy topic của câu hỏi"));
         ExtractionResult result = new JsonExtractor().extract("{\"questions\":[" + json + "]}");
         if (result.questions().size() != 1) {
@@ -156,12 +164,12 @@ public final class QuestionService {
         QuestionDraft draft = result.questions().get(0);
         Topic topic = topics.findByCourseAndName(currentTopic.courseId(), draft.topic())
             .orElseThrow(() -> new ImportException("UNKNOWN_TOPIC", "Topic không tồn tại trong môn này: " + draft.topic()));
-        if (draft.externalId() != null) {
-            questions.findByExternalId(currentTopic.courseId(), draft.externalId()).filter(other -> other.getId() != id).ifPresent(other -> {
+        if (checkExternalId && draft.externalId() != null) {
+            questions.findByExternalId(currentTopic.courseId(), draft.externalId()).filter(other -> other.getId() != current.getId()).ifPresent(other -> {
                 throw new ImportException("DUPLICATE_ID", "ID '" + draft.externalId() + "' đã thuộc câu #" + other.getId());
             });
         }
-        questions.replace(id, toQuestion(draft, topic.id(), current.getStatus()));
+        return toQuestion(draft, topic.id(), current.getStatus());
     }
 
     /** Xóa câu của ngân hàng. Các đề giữ bản sao riêng nên không bị ảnh hưởng. */
