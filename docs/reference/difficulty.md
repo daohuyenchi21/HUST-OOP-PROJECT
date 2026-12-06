@@ -17,7 +17,7 @@ Thang đầy đủ 1–10 dùng để lọc theo khoảng ("từ 4 đến 8") �
 ## Cách chấm (rubric)
 
 Mỗi câu được đọc và chấm theo mức người học cần suy luận, không theo độ dài đề. Mã lý do ghi trong cột `reason` của
-[`difficulty_ratings.csv`](./difficulty_ratings.csv):
+[`difficulty-ratings.csv`](difficulty-ratings.csv):
 
 | Mã | Ý nghĩa | Ảnh hưởng tới điểm |
 |---|---|---|
@@ -37,8 +37,8 @@ Câu Đúng/Sai thường cao hơn MCQ cùng chủ đề vì phải đúng cả 
 ## Kết quả chấm lại (321 câu)
 
 Đã chấm lại **toàn bộ** câu trong `data/banks/` (file JSON). 289/321 câu có độ khó khác giá trị cũ (thang cũ chỉ có 1–3 và
-phần lớn được gán chưa cân nhắc từng câu). 33 câu bổ sung từ `04-12.json` (xem [`import-04-12.md`](import-04-12.md)) được chấm theo cùng rubric
-và có trong `difficulty_ratings.csv` (tổng 354 dòng); các bảng thống kê dưới đây tính cho 321 câu ban đầu.
+phần lớn được gán chưa cân nhắc từng câu). 33 câu bổ sung từ `04-12.json` (xem [`../reports/import-04-12.md`](../reports/import-04-12.md)) được chấm theo cùng rubric
+và có trong `difficulty-ratings.csv` (tổng 354 dòng); các bảng thống kê dưới đây tính cho 321 câu ban đầu.
 
 | Ngân hàng | Số câu | Dễ 1–3 | Vừa 4–5 | Khó 6–10 | Trung bình |
 |---|---:|---:|---:|---:|---:|
@@ -64,15 +64,16 @@ Các câu khó nhất của IT3100 (8/10): `oop-img-q12` (nạp chồng với by
   `Ngân hàng chỉ có N câu phù hợp, cần M`.
 - **Chiến lược Cân bằng:** rải đều chủ đề và bám tỷ lệ dễ/vừa/khó 35/50/15 (cùng bộ chọn với `make_exams`).
 - **Chiến lược Theo chương:** chia đều số câu cho các chủ đề đã chọn.
-- **API:** `POST /api/exams/generate` nhận thêm `minDifficulty`, `maxDifficulty` (mặc định 1 và 10).
+- **API:** `minDifficulty`, `maxDifficulty` (mặc định 1 và 10), xem [`api.md`](api.md).
 - **Trang Ngân hàng:** mỗi câu có nhãn "Độ khó N/10" (xanh/vàng/đỏ theo nhóm) và bộ lọc theo khoảng độ khó.
   Admin sửa độ khó trong hộp **Sửa câu hỏi** (trường `difficulty`).
 
 ## Cập nhật dữ liệu đã nhập
 
-Độ khó nằm trong file JSON (`data/banks/**.json`). Nhập lại file là an toàn: câu có `id` được cập nhật tại chỗ, kể cả độ khó.
-Với Neon: `tools\make_exams.cmd --import data\banks\IT3100-oop\IT3100-oop.json` (không cần `--approve-imported`
-vì chỉ cập nhật câu đã có). Khi app khởi động, ràng buộc cũ `difficulty BETWEEN 1 AND 3` của DB đang có (SQLite hoặc
-Postgres) được nới lên 1–10 tự động.
+Độ khó nằm trong file JSON (`data/banks/**.json`). Nhập lại file là an toàn: câu có `id` đã tồn tại được ghi đè tại chỗ, kể cả độ khó.
+Với Neon: `tools\make_exams.cmd --import data\banks\IT3100-oop\IT3100-oop.json --approve-imported`.
+**Cần `--approve-imported`** (hoặc duyệt hàng loạt trên trang **Ngân hàng** sau đó): đổi độ khó làm câu `APPROVED` quay về `PENDING`
+(cảnh báo `REAPPROVAL`), và câu `PENDING` không được dùng để tạo đề. Xem [`../operations/deploy.md`](../operations/deploy.md) mục 5.
+Khi app khởi động, ràng buộc cũ `difficulty BETWEEN 1 AND 3` của DB đang có (SQLite hoặc Postgres) được nới lên 1–10 tự động.
 
 Các file `.txt` cũ trong `data/banks/IT3080/` **chưa** được chấm lại (`D:` vẫn là 1–3); hãy nhập bằng file `.json`.

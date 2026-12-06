@@ -1,7 +1,7 @@
-# Định dạng file câu hỏi SmartExam (JSON) — bản chính thức
+# Định dạng file câu hỏi (JSON v2)
 
-Đây là **định dạng duy nhất và chính thức** để soạn và upload câu hỏi vào SmartExam: file `.json`,
-mã hóa UTF-8. SmartExam đọc file qua `JsonExtractor`; dữ liệu đọc được đi qua **cùng một bộ kiểm tra
+Đây là **định dạng chính thức** để soạn và upload câu hỏi vào SmartExam: file `.json`, mã hóa UTF-8
+(TXT v2 cũ chỉ còn tương thích ngược, xem phụ lục cuối trang). SmartExam đọc file qua `JsonExtractor`; dữ liệu đọc được đi qua **cùng một bộ kiểm tra
 ngữ nghĩa** (`BankValidator`) nên mọi đường nhập (upload file, dán nội dung, dòng lệnh) đều chấp nhận
 và từ chối đúng cùng một tập câu. Chỉ Admin có quyền nhập và duyệt câu hỏi.
 
@@ -140,8 +140,8 @@ Nhập lại một file là an toàn:
 |---|---|
 | Câu có `id` chưa tồn tại trong môn | Thêm mới, trạng thái `PENDING` |
 | Câu có `id` đã tồn tại, nội dung **không đổi** | Bỏ qua (`skipped`) |
-| Câu có `id` đã tồn tại, nội dung **đổi** | Cập nhật tại chỗ (giữ nguyên id trong DB). Nếu câu đang `APPROVED` thì về `PENDING` kèm cảnh báo `REAPPROVAL` |
-| Câu không có `id`, trùng nội dung (loại, đề, lựa chọn, đáp án) với câu đã có trong cùng môn | Bỏ qua, cảnh báo `DUPLICATE_CONTENT` |
+| Câu có `id` đã tồn tại, nội dung **đổi** (kể cả chỉ đổi độ khó, tag, lời giải hay nguồn) | **Ghi đè** câu cũ: giữ nguyên id trong DB, thay nội dung, độ khó, lời giải, tag và tạo lại các lựa chọn. Nếu câu đang `APPROVED` thì về `PENDING` kèm cảnh báo `REAPPROVAL`, nên phải duyệt lại |
+| Câu không có `id`, **hoặc có `id` mới**, mà trùng nội dung (loại, đề, lựa chọn, đáp án) với một câu khác đã có trong cùng môn | Bỏ qua, cảnh báo `DUPLICATE_CONTENT`; câu đã có được giữ nguyên, **không bị ghi đè** (tag, độ khó của bản mới không được áp dụng) |
 | Hai câu cùng `id` trong một file | Câu sau bị `DUPLICATE_ID` |
 
 `id` duy nhất trong một môn. Nên đặt có quy ước, ví dụ `oop-20221-q07` (môn–kì thi–số câu).
@@ -177,23 +177,15 @@ Lỗi (câu bị bỏ):
 Cảnh báo (không chặn): `NEW_TAG`, `TOO_MANY_TAGS`, `DUPLICATE_CONTENT`, `REAPPROVAL`, và
 `LOW_COVERAGE` (chỉ do `check_bank`).
 
-## 9. Upload vào hệ thống
+## 9. Nhập vào hệ thống
 
-### Qua giao diện web
+- **Qua giao diện web** (Admin → Ngân hàng → **+ Nhập câu hỏi**, chọn một hoặc nhiều file, **Kiểm tra trước**, rồi **Tải lên và nhập**):
+  xem [`../guides/admin-guide.md`](../guides/admin-guide.md). Mỗi file ≤ 2 MB; mỗi file được xử lý độc lập.
+- **Qua API** (`POST /api/materials/upload`, `/api/questions/import`, `/api/questions/validate`): xem [`api.md`](api.md).
+  Mỗi request chỉ nhận một file.
+- Câu mới luôn ở `PENDING`; Admin duyệt thành `APPROVED` thì mới dùng được để tạo đề. Bản file đã upload được giữ tại `data/materials/` để truy vết nguồn.
 
-1. Đăng nhập Admin, mở **Ngân hàng** → bấm **"+ Nhập câu hỏi"**.
-2. Ô **Chọn file**: có thể chọn **một hoặc nhiều** file `.json` cùng lúc (giữ Ctrl/Shift khi chọn
-   trong hộp thoại hệ điều hành). Mỗi file được xử lý độc lập — file nào lỗi không chặn các file khác,
-   báo cáo gộp lại hiển thị theo từng file.
-3. Bấm **Kiểm tra trước (không lưu)** để xem trước số câu mới/cập nhật/bỏ qua và lỗi/cảnh báo, chưa
-   ghi DB.
-4. Sửa file nếu còn lỗi, chọn lại rồi bấm **Kiểm tra trước** lần nữa cho tới khi sạch lỗi.
-5. Bấm **Tải lên và nhập** để ghi thật. Câu mới luôn ở trạng thái `PENDING`.
-6. Cũng có thể dán nội dung JSON trực tiếp vào ô **Nội dung chuẩn** (không cần file) ở cùng panel.
-
-Giới hạn: mỗi file ≤ 2MB.
-
-### Qua dòng lệnh (kiểm tra, không ghi DB)
+### Kiểm tra bằng dòng lệnh (`check_bank`, không ghi DB)
 
 Chạy tại thư mục `PROJECT` (cần JDK 17+ và Maven):
 
@@ -213,23 +205,47 @@ Kết quả gồm số câu mới/cập nhật/bỏ qua của từng file, lỗi
 độ phủ topic × loại × độ khó, và mã thoát `0` (đạt) hoặc `1` (có lỗi). Lệnh này **không bao giờ ghi
 vào DB thật đang chạy** — chỉ dùng để kiểm tra trước khi upload qua web.
 
-### Qua API (script/curl)
+## Phụ lục: TXT v2 (định dạng cũ, chỉ để tương thích ngược)
 
-| Endpoint | Dùng khi |
-|---|---|
-| `POST /api/materials/upload` (`?dryRun=true` để chỉ kiểm tra) | Upload 1 file `.json` (đi kèm cookie session Admin) |
-| `POST /api/questions/import` | Import nội dung JSON dán trực tiếp (JSON body `{"content": "..."}`) |
-| `POST /api/questions/validate` | Kiểm tra nội dung dán trực tiếp, không ghi DB |
+`TxtExtractor` vẫn đọc được TXT v2 và đi qua cùng bộ kiểm tra như JSON, nhưng định dạng này không được khuyến nghị cho dữ liệu mới.
 
-Mỗi request chỉ nhận 1 file; upload nhiều file nghĩa là gọi API nhiều lần (giao diện web đã tự làm
-việc này khi chọn nhiều file ở bước trên).
+- `#COURSE` chọn môn (bỏ qua nếu hệ thống chỉ có một môn); `#TOPIC` bắt buộc trước block đầu và chỉ duy nhất trong một môn.
+- `#TAGS` của file và `TAGS:` của block được **gộp** (union), chữ thường.
+- Block kết thúc bằng `---`. Header `[MCQ|D:1|ID:khóa-ổn-định]` hoặc `[TF|D:2]` (`D` là độ khó 1–10).
+- MCQ: `Q`, `A`–`D`, `ANS` (A–D). TF: `Q`, `a`–`d`, `ANS` (ví dụ `D S D S`). `SOLUTION` bắt buộc.
+- Tùy chọn: `HINT`, `ANALYSIS`, `REASONING`, `EXPLAIN_A..D`, `SRC`. Dòng tiếp nối giữ xuống dòng; code đặt trong khối ```` ``` ````.
+- Đọc chặt: dòng lạ, khóa lạ, chỉ thị lạ, tham số header lạ đều báo lỗi có số dòng và mã lỗi. Sai một block thì bỏ block đó, giữ các block đúng.
+- `ID` cho phép nhập lại an toàn (cập nhật tại chỗ); câu không có `ID` bị bỏ qua nếu trùng nội dung.
 
-## 10. Từ file JSON đến đề thi
+Ví dụ (khớp `data/samples/sample_mixed.txt`):
 
-1. Soạn file `.json` theo đặc tả trên, chạy `check_bank` cho đến khi không còn lỗi.
-2. Admin mở **Ngân hàng**, chọn **Nhập câu hỏi**, dùng **Kiểm tra trước** rồi **Tải lên và nhập**.
-3. Đọc báo cáo: số câu mới/cập nhật/bỏ qua, lỗi (kèm vị trí) và cảnh báo.
-4. Duyệt câu `PENDING` thành `APPROVED`; chỉ câu `APPROVED` được dùng để tạo đề.
-5. Mở **Tạo đề**, chọn loại đề, số câu, thời gian, strategy, topic và tag. Đề được phát hành ngay.
+```text
+#SCHEMA: 2
+#COURSE: IT3100
+#TOPIC: OOP-03-TruuTuongDongGoi
+#TAGS: midterm, ly-thuyet
+[MCQ|D:1|ID:sample-mcq-dong-goi]
+TAGS: midterm, code-tracing
+Q: Tính đóng gói là gì?
+A. Che giấu dữ liệu bên trong đối tượng
+B. Kế thừa từ lớp cha
+C. Đa hình lúc runtime
+D. Trừu tượng hóa giao diện
+ANS: A
+HINT: Nhớ 4 tính chất OOP.
+SOLUTION: A đúng vì đóng gói là che giấu dữ liệu. B/C/D là tính chất khác.
+---
+#TOPIC: OOP-06-KetTapKeThua
+[TF|D:2]
+Q: Cho lớp Dog extends Animal, xét các nhận định:
+a. Dog kế thừa thuộc tính của Animal
+b. Java cho phép Dog extends 2 lớp
+c. Có thể override phương thức của Animal
+d. Mọi Animal đều là Dog
+ANS: D S D S
+HINT: Java đơn kế thừa lớp.
+SOLUTION: a-Đúng, b-Sai, c-Đúng, d-Sai.
+---
+```
 
-Bản file đã upload được giữ tại `data/materials/` để truy vết nguồn nhập.
+Chuyển TXT sang JSON: `tools/check_bank.sh --to-json out.json file.txt`.

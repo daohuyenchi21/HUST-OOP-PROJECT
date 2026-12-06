@@ -14,7 +14,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Đọc TXT v2 (xem {@code txt_format.md}).
+ * Đọc TXT v2 (xem {@code docs/reference/question-format.md}, phụ lục TXT v2).
  *
  * <p>Mã lỗi cú pháp: NO_BLOCKS, UNKNOWN_DIRECTIVE, BAD_SCHEMA, OUTSIDE_BLOCK, BAD_HEADER, BAD_DIFFICULTY,
  * BAD_ID, UNKNOWN_KEY, UNRECOGNIZED_LINE, DUPLICATE_KEY, UNCLOSED_FENCE, FENCE_OUTSIDE_FIELD,

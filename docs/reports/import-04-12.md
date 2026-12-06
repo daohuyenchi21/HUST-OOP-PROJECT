@@ -1,7 +1,7 @@
 # Báo cáo xử lý `data/banks/IT3100-oop/04-12.json`
 
 File trích thô ban đầu có **93 câu** (57 MCQ + 36 TF; báo cáo kèm theo ghi 57 câu là số cũ). Sau khi đối chiếu với
-[`txt_format.md`](txt_format.md), với ngân hàng hiện có (`IT3100-oop.json`) và với bản gốc trong
+[`question-format.md`](../reference/question-format.md), với ngân hàng hiện có (`IT3100-oop.json`) và với bản gốc trong
 `data/OOP Tests/tr-dat-data/*.pdf`, file đã được làm lại thành **33 câu hợp lệ và chưa có trong ngân hàng**
 (đợt 1: 19 câu; đợt 2: thêm 14 câu dựng lại từ ảnh trong PDF).
 Bản thô được giữ ở `data/OOP Tests/tr-dat-data/04-12.raw.json` (cùng báo cáo cũ `_uncertain_report.md`) để đối chiếu; thư mục này không bị nhập.
@@ -24,7 +24,7 @@ Bộ kiểm tra `check_bank` **không báo lỗi định dạng** (93 câu, 0 l�
 | **Thiếu mã nguồn** trong đề (chỉ có mệnh đề) | Câu phải tự đứng được | `oop-20232-q05/07/15/16/19` |
 | MCQ có **hai đáp án cùng đúng** | §5: đúng một đáp án đúng | `oop-baitap-q01` (cả `1MyNumber` và `case` đều không hợp lệ) |
 | **Nhãn nguồn sai** ("Câu N" lệch so với PDF) | Truy vết được nguồn | hầu hết câu 20241 từ Câu 26 trở đi, nhiều câu 20232 (ví dụ nhãn "Câu 25 - generic programming" không tồn tại trong PDF) |
-| Độ khó theo thang cũ 1–3 | Thang 1–10 ([`difficulty.md`](difficulty.md)) | 93 câu |
+| Độ khó theo thang cũ 1–3 | Thang 1–10 ([`difficulty.md`](../reference/difficulty.md)) | 93 câu |
 
 ## 2. Cách xử lý và số liệu đối chiếu
 
@@ -94,13 +94,13 @@ PDF đề 20232 là ảnh chụp màn hình (một câu mỗi trang, đáp án t
 20241 Câu 34 / 20232 Câu 48 (= `oop-20221-q11`), 20232 Câu 1 (= `oop-20221-q05`), Câu 83 (= `oop-20221-q20`),
 Câu 84 (= `oop-20221-q23`), Câu 96–100 (= `oop-20202-q07..q11`), Câu 59 (= `oop-img-q16`).
 
-Độ khó của 33 câu đã được thêm vào [`difficulty_ratings.csv`](difficulty_ratings.csv).
+Độ khó của 33 câu đã được thêm vào [`difficulty-ratings.csv`](../reference/difficulty-ratings.csv).
 
 ## 5. Nhập lên Neon
 
 - Đợt 1: `+19 mới, 0 cập nhật, 0 lỗi`.
 - Đợt 2: `+14 mới, 0 cập nhật, 19 bỏ qua, 0 lỗi` (19 câu đợt 1 giữ nguyên; 87 câu đã duyệt và 10 đề không thay đổi).
-- Cả 33 câu ở trạng thái `PENDING`: admin cần **Duyệt** trên trang Ngân hàng (có thể tick chọn nhiều câu hoặc bấm "Chọn tất cả câu chờ duyệt" rồi "Duyệt N câu đã chọn") trước khi dùng để tạo đề.
+- Cả 33 câu ở trạng thái `PENDING`: admin cần **Duyệt** trên trang Ngân hàng (có thể tick chọn nhiều câu hoặc bấm "Chọn tất cả câu chờ duyệt" rồi "Duyệt N câu đã chọn") trước khi dùng để tạo đề. **Cập nhật 2026-12-06:** kiểm tra Neon cho thấy cả 33 câu đã `APPROVED` (ngân hàng 120 câu, không còn câu chờ duyệt); xem [`../operations/database.md`](../operations/database.md).
 
 ## 6. Điều còn chưa chắc / việc nên làm
 

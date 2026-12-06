@@ -12,7 +12,7 @@ import java.util.Random;
 /**
  * Chọn câu cho một loạt đề: câu ít được dùng nhất trước (giảm trùng giữa các đề), rải đều theo topic
  * (trọng số căn bậc hai của số câu mỗi topic) và bám tỷ lệ độ khó 35/50/15. Cùng seed cho cùng kết quả.
- * Độ khó thang 1..10 chia làm 3 nhóm: dễ 1-3, vừa 4-5, khó 6-10 (xem docs/difficulty.md).
+ * Độ khó thang 1..10 chia làm 3 nhóm: dễ 1-3, vừa 4-5, khó 6-10 (xem docs/reference/difficulty.md).
  */
 public final class BlueprintExamSelector {
     private static final double[] TARGET_DIFFICULTY = {0.35, 0.50, 0.15};

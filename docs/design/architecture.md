@@ -1,0 +1,217 @@
+# Kiến trúc và đặc tả SmartExam
+
+Tài liệu mô tả **hệ thống hiện tại**: kiến trúc, mô hình dữ liệu và các quy tắc nghiệp vụ đã chốt.
+Cách dùng xem [`../guides/`](../guides/); API xem [`../reference/api.md`](../reference/api.md);
+tiến độ và việc còn lại xem [`../project-status.md`](../project-status.md).
+
+## Mục lục
+
+1. [Công nghệ và ràng buộc](#1-công-nghệ-và-ràng-buộc)
+2. [Kiến trúc phân lớp](#2-kiến-trúc-phân-lớp)
+3. [Phân quyền](#3-phân-quyền)
+4. [Mô hình miền](#4-mô-hình-miền)
+5. [Cơ sở dữ liệu](#5-cơ-sở-dữ-liệu)
+6. [Quy tắc nghiệp vụ](#6-quy-tắc-nghiệp-vụ)
+7. [Quyết định thiết kế](#7-quyết-định-thiết-kế)
+8. [Cấu trúc mã nguồn](#8-cấu-trúc-mã-nguồn)
+9. [Kiểm thử](#9-kiểm-thử)
+
+## 1. Công nghệ và ràng buộc
+
+| Mục | Chi tiết |
+|---|---|
+| Ngôn ngữ | Java 17 (backend); HTML/CSS/JavaScript thuần (frontend, không framework) |
+| Backend | `com.sun.net.httpserver.HttpServer` (không Spring), Gson, JDBC + HikariCP |
+| CSDL | SQLite (chạy trên máy, mặc định) hoặc **Postgres/Neon** khi có `DATABASE_URL` |
+| Build | Maven 3.9+ (`pom.xml`, `exec-maven-plugin`) |
+| Kiểm thử | JUnit 5; Postgres nhúng (zonky) nên không cần tài khoản Neon |
+| Triển khai | `Dockerfile` → Render Web Service Free; dữ liệu ở Neon (Singapore) |
+
+Ràng buộc đã chốt từ đầu: Java thuần, chi phí 0 đồng, không AI/OCR (chỉ nhập file chuẩn `.json`, hoặc `.txt` cũ),
+frontend gọi JSON API của cùng server. Bản công khai: <https://hust-oop-project.onrender.com/>.
+
+## 2. Kiến trúc phân lớp
+
+```text
+Browser (public/*.html + app.js, fetch JSON)
+  → web      Server, Router, *Handler, SessionStore          (chỉ parse request, gọi service)
+  → service  AuthService, QuestionService, ExamService, ExamGenerator, GradingService, ReviewService
+  → dao      Database (hai dialect) + *Dao                    (chỉ truy cập dữ liệu)
+  → SQLite smartexam.db  hoặc  Postgres/Neon (DATABASE_URL)
+```
+
+Production là **một** dịch vụ Java phục vụ cả API lẫn `public/` (cùng origin, không cần CORS).
+
+Luồng dữ liệu câu hỏi:
+
+```text
+JSON (hoặc TXT cũ) → tools/check_bank → JsonExtractor/TxtExtractor + BankValidator
+  → QuestionService (môn/topic, ID, chống trùng) → DB (PENDING) → Admin duyệt (APPROVED)
+  → Admin tạo đề → Student làm bài → tutorial 4 nấc sau khi nộp
+```
+
+## 3. Phân quyền
+
+| Chức năng | Admin | Student |
+|---|:---:|:---:|
+| Quản lý môn học, topic, tag | Có | Chỉ xem |
+| Nhập, sửa, duyệt ngân hàng câu hỏi (kể cả độ khó) | Có | Không |
+| Tạo và phát hành đề, xem trước đề | Có | Không |
+| Xem danh sách đề đã phát hành | Có | Có |
+| Ôn tập, thi, nộp bài, xem kết quả | Không | Có |
+| Đánh dấu câu và tập "Cần làm lại" | Không | Có |
+
+- Đề do Admin tạo (`created_by` trỏ tới một Admin) được **phát hành ngay** và hiện cho mọi Student.
+  `GET /api/exams` trả cùng danh sách, kèm trạng thái làm bài riêng của người đang đăng nhập.
+- Chưa đăng nhập trả `401`, sai quyền trả `403`. Admin không nộp bài.
+- Mọi trạng thái cá nhân khóa theo `user_id` lấy từ phiên, không bao giờ từ body hoặc URL của request.
+
+## 4. Mô hình miền
+
+```text
+User {id, username, passwordHash, role} <|-- Student, Admin
+Course 1─* Topic 1─* Question          Topic 1─* LearningMaterial
+
+Question {id, topicId, qtype, content, difficulty 1–10, status PENDING/APPROVED,
+          tags[], analysis?, hint?, reasoning?, solution?}
+  + validateAnswer(), calculateScore()   (abstract)
+  <|-- MultipleChoiceQuestion {options[4], correctIndex}          điểm 0/1
+  <|-- TrueFalseQuestion {statements[4] {text, correctBool}}       điểm theo số ý đúng k: 4→1,0 · 3→0,5 · 2→0,25 · 1→0,1 · 0→0
+
+Tag {name, type EXAM/SKILL} *─* Question          (lọc chương dùng topicId, không dùng tag)
+Exam {title, examType MIDTERM/FINAL/MIXED, createdBy, timeLimitSec} 1─* ExamQuestion {order}
+Attempt {examId, studentId, status, startedAt, expiresAt, submittedAt, score} 1─* Answer {questionId, selected, score}
+```
+
+Mẫu thiết kế dùng trong mã: Strategy (`ExamGenerator`: Random/Topic/Balanced/Weakness), Factory (`ExtractorFactory`),
+DAO, Service. Phân tích OOP chi tiết xem [`oop-design.md`](oop-design.md).
+
+## 5. Cơ sở dữ liệu
+
+Hai file schema: [`schema.sql`](../../src/main/resources/schema.sql) (SQLite) và
+[`schema-postgres.sql`](../../src/main/resources/schema-postgres.sql) (Postgres: `AUTOINCREMENT` → `GENERATED ... AS IDENTITY`).
+`INSERT OR IGNORE` được thay bằng `ON CONFLICT DO NOTHING` nên cùng mã chạy được cả hai.
+
+| Bảng | Vai trò |
+|---|---|
+| `users`, `sessions` | Tài khoản (tên đăng nhập duy nhất theo `lower(username)`); phiên lưu băm SHA-256 của token, hạn 12 giờ |
+| `courses`, `topics`, `materials` | Môn học (có `code`), chủ đề, nguồn nạp |
+| `questions`, `options`, `tags`, `question_tags` | Ngân hàng câu hỏi. `external_id` là ID trong file nhập, `content_hash` chống trùng, `source` ghi nguồn |
+| `exams`, `exam_questions` | Đề đã phát hành và thứ tự câu |
+| `attempts`, `answers` | Lượt thi (`status` `IN_PROGRESS`/`SUBMITTED`/`EXPIRED`, `expires_at`) và câu trả lời |
+| `user_question_state` | Tập "Cần làm lại": `(user_id, question_id, flagged, wrong_pending, updated_at)` |
+
+- `questions.difficulty` có ràng buộc `CHECK 1..10`. DB cũ (thang 1–3) được nới tự động khi khởi động:
+  SQLite sửa `sqlite_master` kèm tăng `schema_version` (`user_version = 4`), Postgres thay constraint `questions_difficulty_check`.
+- Câu trả lời MCQ lưu `"0".."3"`; TF lưu mảng JSON `"[1,0,1,0]"`.
+- Postgres dùng pool HikariCP (~5 kết nối, chuỗi `-pooler`, `sslmode=require`) và đợi Neon thức dậy từ scale-to-zero (truy vấn đầu 0,5–2 giây).
+  SQLite giữ một kết nối tuần tự hóa.
+- Không có công cụ sao chép dữ liệu giữa hai loại DB: dựng DB mới, seed admin, nhập lại `data/banks/**/*.json` rồi duyệt.
+- Dung lượng và cách theo dõi bản Neon: [`../operations/database.md`](../operations/database.md).
+
+## 6. Quy tắc nghiệp vụ
+
+### 6.1 Nhập câu hỏi
+
+Đặc tả file và mã lỗi: [`../reference/question-format.md`](../reference/question-format.md). Điểm chính:
+câu mới luôn `PENDING`, chỉ câu `APPROVED` được tạo đề; câu có `id` được cập nhật tại chỗ khi nhập lại,
+câu không có `id` bị bỏ qua nếu trùng nội dung; một câu lỗi không làm mất các câu đúng trong cùng file.
+
+### 6.2 Chủ đề (môn OOP IT3100)
+
+Mã topic theo slide `OOP23/Slide/Bai 01..12`: `OOP-01-TongQuan`, `OOP-02-JavaUML`, `OOP-03-TruuTuongDongGoi`, `OOP-04-KhoiTaoDT`,
+`OOP-05-XayDungLop`, `OOP-06-KetTapKeThua`, `OOP-07-KyThuatKeThua`, `OOP-08-DaHinh`, `OOP-09-Generic`, `OOP-10-Exception`,
+`OOP-11-JavaFX`, `OOP-12-ClassDiagram`. Tag mẫu: loại đề `midterm`/`final`, kỹ năng `ly-thuyet`/`code-tracing`/`code-writing`.
+`examType` chỉ là nhãn gợi ý (giữa kỳ: chủ đề 01–07, cuối kỳ: 07–12); việc lọc chương dùng `topicIds`.
+
+### 6.3 Sinh đề
+
+- Mặc định 65% MCQ và 35% Đúng/Sai, tùy số câu đã duyệt đáp ứng bộ lọc.
+- Bốn chiến lược: **RANDOM**; **TOPIC** (chia đều số câu cho các chủ đề đã chọn bằng cách xoay vòng, chênh tối đa 1 câu);
+  **BALANCED** (`BlueprintExamSelector`: rải đều chủ đề, bám tỷ lệ dễ/vừa/khó 35/50/15); **WEAKNESS** (ưu tiên phần yếu của người dùng).
+- Lọc khoảng độ khó `minDifficulty..maxDifficulty` (mặc định 1..10); không đủ câu thì báo `Ngân hàng chỉ có N câu phù hợp, cần M`.
+  Thang và rubric: [`../reference/difficulty.md`](../reference/difficulty.md).
+- Tên đề tùy chọn (`title`, tối đa 120 ký tự, cắt khoảng trắng hai đầu); để trống thì tự đặt, ví dụ "Ôn tập · 20 câu".
+- **10 đề cuối kỳ OOP** tạo bằng `tools/make_exams` (cùng `BlueprintExamSelector`): mặc định 30 câu (20 MCQ + 10 TF) / 45 phút,
+  ưu tiên câu ít được dùng nhất để giảm trùng giữa các đề. Trên Neon (87 câu IT3100): mỗi đề phủ 8–10 chủ đề, mỗi câu dùng 2–5 lần,
+  hai đề trùng nhau trung bình 8,8 câu. Muốn các đề khác nhau hơn thì chỉnh trọng số trong `BlueprintExamSelector`.
+
+### 6.4 Hai chế độ làm bài
+
+| | Ôn tập (`practice`; `review` cho tập cần làm lại) | Thi (`exam`) |
+|---|---|---|
+| Giờ | Không | `POST /api/attempts/start` tạo lượt `IN_PROGRESS`; server giữ `expires_at` |
+| Phản hồi | Chấm từng câu (`/api/practice/check`), hiện đáp án và lời giải ngay | Chỉ chấm khi nộp |
+| Điểm | Không tạo lượt làm, không vào lịch sử | Tính điểm, vào lịch sử và thống kê chủ đề |
+| Tập "Cần làm lại" | Cập nhật theo §6.5 | Cập nhật theo §6.5 |
+
+- Bắt đầu lại khi lượt cũ còn hạn thì **tiếp tục lượt cũ** (tải lại trang không reset đồng hồ).
+- Nộp trễ quá 30 giây → `409`, lượt `EXPIRED`; nộp khi chưa `start` → `400`.
+- Chấm ôn tập chỉ áp dụng cho câu `APPROVED` thuộc một đề đã phát hành hoặc đang trong tập của chính người dùng.
+- `GET /api/exams/:id` không trả đáp án; đáp án và lời giải chỉ trả sau khi nộp hoặc kiểm tra từng câu.
+
+### 6.5 Tập "Câu hỏi cần làm lại"
+
+- `flagged`: người dùng tự bật/tắt, **bám dính** tới khi tự bỏ. `wrong_pending`: tự động, chấm sai → bật, chấm đúng → tắt.
+- Câu thuộc tập khi `flagged OR wrong_pending`; cả hai false → xóa dòng.
+- **Đúng** = điểm đầy đủ 1,0 (TF đúng 3/4 = 0,5 vẫn là sai). Bỏ trống hoặc hết giờ = sai.
+- Một quy tắc duy nhất cho **mọi lần chấm ở mọi chế độ**. Làm đúng mà còn `flagged` → giữ; đúng và không `flagged` → rời tập; sai → giữ/thêm.
+- Câu bị xóa rời tập (khóa ngoại cascade); câu không còn `APPROVED` bị ẩn khỏi phiên làm lại.
+
+### 6.6 Tutorial 4 nấc sau khi nộp
+
+Dữ liệu: `questions.analysis/hint/reasoning/solution` và `options.explanation`. Chỉ `solution` bắt buộc.
+Trang kết quả che cả bốn thẻ; người học mở tuần tự **Phân tích → Hint → Suy nghĩ (kèm giải thích từng ý) → Lời giải**.
+
+### 6.7 Phiên đăng nhập và mật khẩu
+
+- Tên đăng nhập chuẩn hóa chữ thường; đăng ký trùng (kể cả đồng thời) trả `400`.
+- Phiên lưu DB, hạn 12 giờ, nên restart hoặc Render ngủ/thức không bắt đăng nhập lại; không lưu token thô.
+- Với Postgres, app **từ chối khởi động** nếu `SMARTEXAM_ADMIN_PASSWORD` thiếu, ngắn hơn 8 ký tự hoặc là `admin123`.
+
+## 7. Quyết định thiết kế
+
+| Quyết định | Lý do |
+|---|---|
+| Phiên đăng nhập lưu bảng `sessions`, không lưu RAM | Render Free ngủ/restart sẽ làm mất phiên trong RAM |
+| Server giữ hạn giờ thi (`attempts.expires_at`) | Giờ ở trình duyệt có thể bị sửa; trước đây `started_at == submitted_at` |
+| Java server phục vụ luôn frontend, không tách sang GitHub Pages | Tách ra thì cookie thành cross-site (`SameSite=None` + CORS), nhiều trình duyệt chặn |
+| Bắt buộc đặt mật khẩu admin cho Postgres | Bản công khai không được để `admin123` |
+| `data/materials/` chỉ là bản sao tham khảo | Đĩa Render Free là tạm; câu hỏi đã nằm trong DB ngay khi nhập |
+| Handler chỉ parse JSON và gọi Service | Không viết SQL hay nghiệp vụ trong handler |
+| Mỗi câu nhập có `id` ổn định | Cho phép nhập lại để sửa nội dung/độ khó mà không tạo bản trùng |
+| SQLite dùng một kết nối tuần tự hóa | Tránh khóa file khi nhiều request |
+
+Ý tưởng ban đầu: bản thu gọn của Moodle (ôn tập từ tài liệu có sẵn → sinh đề cá nhân hóa) cho nội dung OOP HUST.
+
+## 8. Cấu trúc mã nguồn
+
+```text
+src/main/java/com/smartexam/
+  Main.java        Điểm vào: đọc biến môi trường, chọn SQLite/Postgres
+  model/           User (abstract) → Admin, Student; Question (abstract) → MultipleChoiceQuestion, TrueFalseQuestion;
+                   Course, Topic, Tag, Exam, ExamQuestion, Attempt, Answer...
+  dao/             Database (hai dialect), UserDao, CourseDao, TopicDao, QuestionDao, TagDao, ExamDao, AttemptDao, SessionDao, ReviewDao...
+  service/         AuthService, QuestionService, ExtractorFactory + JsonExtractor/TxtExtractor, BankValidator,
+                   ExamService, ExamGenerator (4 strategy), BlueprintExamSelector, GradingService, ReviewService, RecommendationService
+  web/             Server, Router, SessionStore, các *Handler
+  util/            JsonUtil, Password (SHA-256 + salt), Validator
+  tools/           MakeExams (nhập ngân hàng + tạo đề hàng loạt), CheckBank (kiểm tra, không ghi DB)
+src/main/resources/ schema.sql, schema-postgres.sql
+src/test/           Unit, đầu-cuối, hai người dùng, Postgres nhúng, bộ test "vàng" của giao thức nhập
+public/             8 màn hình web: index, dashboard, courses, bank, exams, exam-new, exam-take, result
+data/banks/         Ngân hàng câu hỏi JSON theo môn (IT3100-oop, IT3080)
+data/samples/       Dữ liệu mẫu cũ; tools/build_oop_bank.js tái tạo bộ 60 câu
+tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.sh
+```
+
+## 9. Kiểm thử
+
+`mvn test` chạy 68 test trên SQLite và Postgres nhúng:
+
+- Bộ test "vàng" của giao thức nhập (`src/test/resources/bank/`: mỗi file mẫu có kết quả mong đợi trong `bank_tests.json`).
+- Luồng đầu-cuối và bộ chọn đề (`BlueprintExamSelector`).
+- Hai người dùng ở tầng service và HTTP (`MultiUserFlowTest`, `MultiUserHttpTest`): điểm và lượt làm tách biệt, đánh dấu/làm sai của người này
+  không đổi tập của người kia, đọc dữ liệu người khác trả `403`, hết giờ trả `409`, tên trùng khác hoa/thường bị từ chối, phiên còn nguyên sau khi tạo lại `SessionStore`.
+- `DifficultyAndTopicGenerationTest`: chia đều theo chủ đề, tỷ lệ MCQ/TF, lọc độ khó trên cả bốn chiến lược, từ chối khoảng sai hoặc không đủ câu,
+  tên đề, duyệt hàng loạt, migration DB cũ trên cả SQLite và Postgres nhúng.

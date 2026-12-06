@@ -1,32 +1,38 @@
-# 🏗️ KIẾN TRÚC HƯỚNG ĐỐI TƯỢNG (OOP) – BTL MÔN LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG
+# Thiết kế hướng đối tượng (OOP) cho SmartExam
 
-**Dự án:** SmartExam – Website quản lý và làm đề thi OOP (IT3100)  
-**Thư mục:** `D:\Documents\hust-details\term-2026.1\OOP\PROJECT\sample-architecture-structure.md`  
-**Ngôn ngữ:** Java 17 + HTML/CSS/JavaScript (frontend)  
-**Mục tiêu:** Đề xuất cách áp dụng các tính chất & kỹ thuật OOP vào cấu trúc hiện tại để đạt chuẩn BTL OOP.
+Phân tích cách áp dụng 4 tính chất OOP và các design pattern vào SmartExam, kèm lộ trình refactor và checklist tự đánh giá cho bài tập lớn.
+Kiến trúc và quy tắc nghiệp vụ hiện tại: [`architecture.md`](architecture.md).
+
+> **Hiện trạng so với đề xuất (cập nhật 2026-12-06):** phần lớn tài liệu này là đề xuất thiết kế. Trong mã nguồn thực tế:
+> `User` trừu tượng với `Admin`/`Student` và `Question` trừu tượng với `MultipleChoiceQuestion`/`TrueFalseQuestion` (đa hình khi chấm điểm) đã có;
+> **Strategy** sinh đề là `ExamGenerator` với `RandomExamGenerator`, `TopicExamGenerator`, `BalancedExamGenerator`, `WeaknessExamGenerator`;
+> **Factory** là `ExtractorFactory`; các DAO là lớp cụ thể (`QuestionDao`, `ExamDao`...) dùng chung lớp `Database` hỗ trợ hai dialect (SQLite, Postgres),
+> nên các lớp `Sqlite*Dao` và interface DAO ở mục 4–5 **chưa được tách**.
+
+**Ngôn ngữ:** Java 17 + HTML/CSS/JavaScript (frontend).
 
 ---
 
-## 1. TỔ QUAN CẤU TRÚC HIỆN TẠI (từ README.md)
+## 1. Tổng quan cấu trúc hiện tại
+
+Cây thư mục đầy đủ: [`architecture.md`](architecture.md) §8.
 
 ```
 src/main/java/com/smartexam/
   model/      User, Question, Exam, Attempt...
-  dao/        Truy cập SQLite và transaction
+  dao/        Truy cập SQLite/Postgres và transaction
   service/    Import, Strategy sinh đề, chấm điểm, gợi ý
   web/        HttpServer, router, session cookie và handler
   util/       JSON, hash mật khẩu và validation
 src/test/java/                 Unit, integration và bộ test "vàng"
 public/                        8 màn hình web
-data/samples/                  Dữ liệu mẫu TXT/JSON
-smartexam.db                   SQLite database
 ```
 
-Cấu trúc đã có phân層 (layering) cơ bản, nhưng để được đánh giá cao về **OOP** trong BTL, cần chứng minh rõ ràng 4 trụ cột: **Đóng gói (Encapsulation), Kế thừa (Inheritance), Đa hình (Polymorphism), Trừu tượng hóa (Abstraction)** kèm các **design pattern** phù hợp.
+Cấu trúc đã có phân tầng (layering) cơ bản, nhưng để được đánh giá cao về **OOP** trong BTL, cần chứng minh rõ ràng 4 trụ cột: **Đóng gói (Encapsulation), Kế thừa (Inheritance), Đa hình (Polymorphism), Trừu tượng hóa (Abstraction)** kèm các **design pattern** phù hợp.
 
 ---
 
-## 2. MAPING 4 TRỦ CỐT OOP VÀO DỰ ÁN SMARTEXAM
+## 2. Ánh xạ 4 trụ cột OOP vào SmartExam
 
 ### 2.1. Đóng gói (Encapsulation)
 
@@ -229,7 +235,7 @@ public class MockQuestionDao implements QuestionDao {
 
 ---
 
-## 3. CÁC DESIGN PATTERN ĐỀ XUẤT CHO BTL OOP
+## 3. Các design pattern
 
 Dưới đây là các pattern nên áp dụng vào SmartExam để thể hiện kỹ năng OOP cao:
 
@@ -281,7 +287,7 @@ public class ExamService {
 
 ---
 
-## 4. ĐỀ XUẤT TÁCH RÀNG VÀ THỦ THUẬT OOP (Refactoring Roadmap)
+## 4. Lộ trình refactor
 
 ### Bước 1: Xây dựng hệ thống lớp Model (Domain Layer)
 
@@ -348,7 +354,7 @@ public class InvalidAnswerException extends ExamException { ... }
 
 ---
 
-## 5. MẪU CẤU TRÚC THƯ MỤC SAU KHI ÁP DỤNG OOP (đề xuất)
+## 5. Cấu trúc thư mục đề xuất sau refactor
 
 ```
 src/main/java/com/smartexam/
@@ -412,7 +418,7 @@ src/main/java/com/smartexam/
 
 ---
 
-## 6. CHECKLIST ĐÁNH GIÁ BTL OOP
+## 6. Checklist đánh giá BTL OOP
 
 Khi nộp BTL, sinh viên có thể tự kiểm tra với danh sách sau:
 
@@ -420,30 +426,20 @@ Khi nộp BTL, sinh viên có thể tự kiểm tra với danh sách sau:
 |----------|----------|---------|
 | Có ít nhất 3 cấp kế thừa (ví dụ: `Person → User → Admin/Student`) | | |
 | Có ít nhất 2 abstract class hoặc interface (`QuestionDao`, `ExamGenerationStrategy`) | | |
-| Có quá-load (overloading) hoặc ghi đè (overriding) rõ ràng | | `@Override` được sử dụng |
+| Có nạp chồng (overloading) hoặc ghi đè (overriding) rõ ràng | | `@Override` được sử dụng |
 | Tất cả trường dữ liệu nhạy cảm là `private` | | Có getter/setter hợp lý |
 | Có áp dụng ít nhất 2 design pattern (DAO, Strategy, Factory...) | | |
 | Có xử lý ngoại lệ bằng các lớp custom exception | | Không để `Exception` chung chung |
 | Có unit test cho các lớp OOP (JUnit) | | `src/test/java/` |
 | Phân tách rõ Model – DAO – Service – Web | | Không viết SQL trong handler |
-| Có dokumentation mô tả thiết kế OOP | | File này hoặc `DESIGN.md` |
+| Có tài liệu mô tả thiết kế OOP | | File này |
 
 ---
 
-## 7. LỢI ÍCH KHI ÁP DỤNG OOP VÀO SMARTEXAM
+## 7. Lợi ích
 
 1. **Dễ mở rộng:** Thêm loại câu hỏi mới (ví dụ: Tự luận) chỉ cần tạo lớp mới kế thừa `Question`, không sửa code cũ (Open/Closed Principle).
 2. **Dễ kiểm thử:** Dùng `MockQuestionDao` thay `SqliteQuestionDao` trong JUnit test, không cần database thật.
 3. **Bảo mật cao:** Mật khẩu không bao giờ được để public; quyền truy cập được kiểm tra trong lớp `User` và middleware.
 4. **Không dính liền (Loose coupling):** Service không phụ thuộc vào implementation của DAO, chỉ phụ thuộc vào interface.
 5. **Đẹp code, dễ bảo trì:** Mỗi class có trách nhiệm duy nhất (Single Responsibility Principle).
-
----
-
-> **Hiện trạng so với đề xuất (2026-12-04):** phần lớn tài liệu này là đề xuất thiết kế. Trong mã nguồn thực tế: `User` trừu tượng với `Admin`/`Student`
-> và `Question` trừu tượng với `MultipleChoiceQuestion`/`TrueFalseQuestion` (đa hình khi chấm điểm) đã có; **Strategy** sinh đề là `ExamGenerator` với
-> `RandomExamGenerator`, `TopicExamGenerator`, `BalancedExamGenerator`, `WeaknessExamGenerator`; **Factory** là `ExtractorFactory`;
-> các DAO là lớp cụ thể (`QuestionDao`, `ExamDao`...) dùng chung lớp `Database` hỗ trợ hai dialect (SQLite, Postgres), nên các lớp `Sqlite*Dao`
-> và interface DAO trong mục 4–5 chưa được tách. Chi tiết hiện trạng: [`plan.md`](plan.md) mục 3 và mục 12–14.
-
-> **Lưu ý:** File `PROJECT\README.md` hiện tại là tóm tắt dùng cho người dùng cuối. File này (`sample-architecture-structure.md`) là bổ trợ về **thiết kế hướng đối tượng**, sử dụng làm tài liệu tham khảo khi phân tích, thiết kế và triển khai BTL OOP.

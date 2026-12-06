@@ -1,0 +1,74 @@
+# API
+
+Bảng đầy đủ các endpoint của SmartExam (định nghĩa trong [`Server.java`](../../src/main/java/com/smartexam/web/Server.java)).
+Đây là **nơi duy nhất** liệt kê API; các tài liệu khác chỉ link về đây.
+
+- Mọi endpoint nằm dưới `/api`, trao đổi JSON, xác thực bằng cookie phiên (đặt khi `login`/`register`).
+- Chưa đăng nhập → `401`; sai quyền → `403`; dữ liệu sai → `400`; nộp trễ → `409`.
+- Quy tắc nghiệp vụ đằng sau các endpoint: [`../design/architecture.md`](../design/architecture.md) §6.
+
+## Xác thực
+
+| Method | Endpoint | Quyền | Chức năng |
+|---|---|---|---|
+| `POST` | `/api/register`, `/api/login`, `/api/logout` | Guest/User | Đăng ký (luôn tạo Student), đăng nhập, đăng xuất |
+| `GET` | `/api/me` | User | Người dùng hiện tại |
+
+## Danh mục (môn học, chủ đề, tag)
+
+| Method | Endpoint | Quyền | Chức năng |
+|---|---|---|---|
+| `GET` | `/api/courses`, `/api/topics`, `/api/tags` | User | Danh sách (`/api/topics?courseId=`) |
+| `POST` / `PUT` / `DELETE` | `/api/courses`, `/api/topics`, `/api/tags` (và `/:id`) | Admin | Tạo, sửa, xóa |
+
+## Ngân hàng câu hỏi (Admin)
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| `GET` | `/api/questions?topicId=&status=&qtype=&tag=` | Danh sách để quản trị, có lọc (cả lọc độ khó ở giao diện) |
+| `POST` | `/api/materials/upload` | Upload và nhập một file `.json`/`.txt` (≤ 2 MB); `?dryRun=true` chỉ kiểm tra |
+| `POST` | `/api/questions/import` | Nhập nội dung dán vào, body `{"content": "..."}` |
+| `POST` | `/api/questions/validate` | Kiểm tra nội dung dán vào, **không ghi DB** |
+| `PUT` / `DELETE` | `/api/questions/:id` | Sửa (kể cả độ khó, trạng thái, tag) hoặc xóa một câu |
+| `POST` | `/api/questions/approve` | Duyệt hàng loạt |
+
+`POST /api/questions/approve`: body `{"ids":[1,2,3]}`, trả `{"approved":N}`. Chỉ đổi câu đang `PENDING` (gọi lại không gây hại),
+chạy trong một transaction, tối đa 5000 `id` mỗi lần; danh sách rỗng hoặc quá dài trả `400`.
+
+Định dạng file và mã lỗi: [`question-format.md`](question-format.md).
+
+## Đề thi
+
+| Method | Endpoint | Quyền | Chức năng |
+|---|---|---|---|
+| `GET` | `/api/exams` | User | Toàn bộ đề do Admin tạo, kèm trạng thái làm bài của người gọi |
+| `GET` | `/api/exams/:id` | User | Chi tiết đề, **không kèm đáp án** |
+| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề |
+| `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Thay câu của đề chưa có lượt nộp, giữ nguyên `id` |
+
+`POST /api/exams/generate` nhận:
+
+| Trường | Mặc định | Ý nghĩa |
+|---|---|---|
+| `count` | `20` | Số câu, 1–100 |
+| `topicIds` | theo `examType` | Chủ đề được chọn; để trống thì dùng bộ chủ đề mặc định của loại đề |
+| `tags` | không lọc | Lọc theo tag |
+| `examType` | `MIXED` | Nhãn `MIDTERM`/`FINAL`/`MIXED` |
+| `strategy` | `RANDOM` | `RANDOM`, `TOPIC`, `BALANCED`, `WEAKNESS` |
+| `timeLimitSec` | `0` | Thời gian thi (giây) |
+| `minDifficulty`, `maxDifficulty` | `1`, `10` | Khoảng độ khó, `min <= max` |
+| `title` | tự đặt, ví dụ "Ôn tập · 20 câu" | Tên đề, tối đa 120 ký tự |
+
+## Làm bài (Student)
+
+| Method | Endpoint | Chức năng |
+|---|---|---|
+| `POST` | `/api/attempts/start` | Body `{examId}`; bắt đầu hoặc tiếp tục lượt thi, trả `attemptId`, `expiresAt`, `serverNow` |
+| `POST` | `/api/attempts` | Body `{examId, answers[]}`; nộp và chấm, trả điểm và tutorial. Phải đã `start`; nộp trễ quá 30 giây → `409` |
+| `GET` | `/api/attempts/:id` | Kết quả một lượt đã nộp (chủ sở hữu hoặc Admin) |
+| `POST` | `/api/practice/check` | Body `{questionId, selected}`; chấm một câu ở chế độ ôn tập, trả đáp án và lời giải |
+| `GET` | `/api/review-set` | Tập "Cần làm lại" của chính người gọi (không kèm đáp án) |
+| `PUT` | `/api/review-set/:questionId` | Body `{flagged}`; bật/tắt đánh dấu |
+| `GET` | `/api/stats/:studentId` | Mức nắm vững theo chủ đề/tag, `SUM(score)/SUM(max)` (chủ sở hữu hoặc Admin) |
+
+Đáp án và lời giải chỉ được trả sau khi nộp bài hoặc kiểm tra từng câu.

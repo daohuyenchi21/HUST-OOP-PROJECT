@@ -1,0 +1,44 @@
+# Tiến độ và việc còn lại
+
+Cập nhật 2026-12-06. Nhánh phát triển: `03-12-2026`. Bản chạy: <https://hust-oop-project.onrender.com/> (Render Free + Neon Postgres, Singapore).
+
+## Lịch sử các giai đoạn
+
+| Giai đoạn | Nội dung |
+|---|---|
+| 1 (kế hoạch 5–6 tuần) | Maven + SQLite, mô hình `User`/`Question`, nhập JSON/TXT, tạo đề 65/35, chấm điểm, tutorial 4 nấc, 80 câu mẫu từ `data/OOP Tests` |
+| 2 | Chuyển Neon Postgres (hai dialect, pool, schema, migration), phiên đăng nhập lưu DB, siết mật khẩu admin; chế độ Ôn tập/Thi (giờ do server giữ); tập "Cần làm lại"; 10 đề cuối kỳ; Dockerfile và deploy Render |
+| 3 | Độ khó thang 1–10 (chấm lại 321 câu), tạo đề Theo chương và Cân bằng, lọc khoảng độ khó; rà soát và nạp thêm 33 câu từ `04-12.json`; duyệt hàng loạt và đặt tên đề |
+
+Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
+
+## Đã hoàn thành
+
+- Neon Postgres + Render, bản công khai đang chạy; `tools/run.cmd`, `tools/make_exams.cmd` tự đọc `neon.env`.
+- Ôn tập / Thi, đánh dấu ★ ở mọi chế độ, tập "Cần làm lại", 10 đề cuối kỳ (30 câu / 45 phút).
+- Độ khó 1–10: [`reference/difficulty.md`](reference/difficulty.md). Tạo đề bốn chiến lược, lọc độ khó, tên đề tùy chọn.
+- Ngân hàng IT3100 trên Neon: 120 câu, tất cả đã duyệt (87 gốc + 33 từ `04-12.json`, xem [`reports/import-04-12.md`](reports/import-04-12.md)).
+- Duyệt hàng loạt ở trang Ngân hàng (`POST /api/questions/approve`).
+- 68 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
+- Tài liệu theo vai trò: xem [`README.md`](README.md).
+
+## Việc còn lại
+
+1. **Render:** xác nhận bản mới nhất (nút duyệt hàng loạt, ô tên đề) đã deploy; push chỉ có tác dụng nếu Render đang theo dõi nhánh đó.
+2. **Độ khó trên Neon:** 87 câu IT3100 gốc vẫn thang cũ 1–3. Nạp lại để áp thang 1–10:
+   `tools\make_exams.cmd --import data\banks\IT3100-oop\IT3100-oop.json --approve-imported`. Phải kèm `--approve-imported` (hoặc duyệt lại hàng loạt sau đó),
+   vì đổi độ khó khiến câu `APPROVED` quay về `PENDING` và biến khỏi đề mới (xem [`operations/deploy.md`](operations/deploy.md) mục 5).
+3. **IT3080 (Mạng máy tính, 234 câu)** chưa nạp lên Neon. Các file `.txt` cũ trong `data/banks/IT3080/` chưa chấm lại độ khó, chỉ nên nhập bằng `.json`.
+4. **Trích thêm câu hỏi từ PDF:** khoảng 70 câu của đề 20232 (dạng ảnh) và các PDF 20202, 20211, 20222, 20231 chưa trích; bài tập tổng hợp còn các bài
+   "Constructor chaining" (Bài 1–4) chưa chuyển thành câu hỏi.
+5. **Dockerfile** chạy được trên Render nhưng chưa từng build thử cục bộ (máy dev không có Docker).
+6. **Bảo mật:** đổi mật khẩu admin trên bản công khai sang mật khẩu mạnh trước khi chia sẻ link; xóa các tài khoản thử (`neontestA`, `neontestB`) trên Neon.
+7. **Chưa có:** tạo nhiều đề cùng lúc trên giao diện web (hiện chỉ có `make_exams`), gán mỗi đề chỉ cho Thi hoặc chỉ cho Ôn tập, đổi tên đề đã tạo.
+8. **Dọn repo:** `smartexam.db` có thay đổi cục bộ chưa commit (cố ý), thư mục `data/OOP Tests/tr-dat-data/` (bản thô và PDF) chưa được theo dõi bởi git.
+
+## Rủi ro đã biết
+
+- `HttpServer` đọc multipart thủ công: giới hạn 2 MB, chỉ `.json`/`.txt`, kiểm tra trước khi ghi.
+- SQLite khóa file: dùng một kết nối tuần tự hóa.
+- Handler không chứa nghiệp vụ: chỉ parse JSON và gọi Service.
+- Nhập tutorial 4 nấc tốn công: chỉ bắt buộc `solution`.
