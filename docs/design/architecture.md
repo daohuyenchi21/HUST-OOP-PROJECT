@@ -107,6 +107,7 @@ Hai file schema: [`schema.sql`](../../src/main/resources/schema.sql) (SQLite) v�
 - `questions.difficulty` có ràng buộc `CHECK 1..10`. DB cũ (thang 1–3) được nới tự động khi khởi động:
   SQLite sửa `sqlite_master` kèm tăng `schema_version` (`user_version = 4`), Postgres thay constraint `questions_difficulty_check`.
 - Câu trả lời MCQ lưu `"0".."3"`; TF lưu mảng JSON `"[1,0,1,0]"`.
+- Chi tiết code truy cập database (pool, giao dịch, migration, DAO): [`neon-access.md`](neon-access.md).
 - Postgres dùng pool HikariCP (~5 kết nối, chuỗi `-pooler`, `sslmode=require`) và đợi Neon thức dậy từ scale-to-zero (truy vấn đầu 0,5–2 giây).
   SQLite giữ một kết nối tuần tự hóa.
 - Không có công cụ sao chép dữ liệu giữa hai loại DB: dựng DB mới, seed admin, nhập lại `data/banks/**/*.json` rồi duyệt.

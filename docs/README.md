@@ -10,7 +10,7 @@ Tổng quan, chạy nhanh và bản đang chạy: [`../README.md`](../README.md)
 | Học viên | [`guides/student-guide.md`](guides/student-guide.md) |
 | Admin (nhập, duyệt câu hỏi, tạo đề) | [`guides/admin-guide.md`](guides/admin-guide.md) → [`reference/question-format.md`](reference/question-format.md) |
 | Người triển khai, vận hành | [`operations/deploy.md`](operations/deploy.md) → [`operations/database.md`](operations/database.md) |
-| Lập trình viên | [`design/architecture.md`](design/architecture.md) → [`reference/api.md`](reference/api.md) → [`reference/configuration.md`](reference/configuration.md) |
+| Lập trình viên | [`design/architecture.md`](design/architecture.md) → [`design/neon-access.md`](design/neon-access.md) → [`reference/api.md`](reference/api.md) → [`reference/configuration.md`](reference/configuration.md) |
 | Chấm bài tập lớn OOP | [`design/oop-design.md`](design/oop-design.md) |
 
 ## Mục lục
@@ -36,6 +36,7 @@ Tổng quan, chạy nhanh và bản đang chạy: [`../README.md`](../README.md)
 | File | Nội dung |
 |---|---|
 | [`architecture.md`](design/architecture.md) | Kiến trúc, phân quyền, mô hình dữ liệu, quy tắc nghiệp vụ, quyết định thiết kế |
+| [`neon-access.md`](design/neon-access.md) | Code truy cập Neon/Postgres: chuỗi kết nối, pool, giao dịch, schema, migration, DAO, khác biệt với SQLite |
 | [`oop-design.md`](design/oop-design.md) | 4 trụ cột OOP, design pattern, lộ trình refactor, checklist BTL |
 
 ### `operations/`: vận hành
