@@ -58,6 +58,7 @@ function showMessage(element, message, error = false) {
 }
 
 function nav() {
+  const activeKey = page === "exam-take" && new URLSearchParams(location.search).get("mode") === "review" ? "review" : page;
   const links = [
     ["dashboard", "/dashboard.html", "Tổng quan"],
     ["courses", "/courses.html", "Môn học"],
@@ -68,7 +69,7 @@ function nav() {
   document.querySelector("#nav").innerHTML = `
     <header class="topbar">
       <a class="brand" href="/dashboard.html">Smart<span>Exam</span></a>
-      <nav>${links.map(([key, href, label]) => `<a class="${page === key ? "active" : ""}" href="${href}">${label}</a>`).join("")}</nav>
+      <nav>${links.map(([key, href, label]) => `<a class="${activeKey === key ? "active" : ""}" href="${href}">${label}</a>`).join("")}</nav>
       <div class="account"><span class="account-name">${escapeHtml(me.username)} · ${me.role === "ADMIN" ? "Admin" : "Sinh viên"}</span><button class="icon-btn" id="logout" title="Đăng xuất" aria-label="Đăng xuất">↪</button></div>
     </header>`;
   document.querySelector("#logout").addEventListener("click", async () => {

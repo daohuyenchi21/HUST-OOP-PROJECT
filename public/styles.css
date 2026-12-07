@@ -220,3 +220,7 @@ dialog.wide { width: min(860px, 94vw); }
 .md table { border-collapse: collapse; margin: 10px 0; }
 .md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
 .md hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
+
+.auth-context .auth-quote p { margin: 0; color: #fff; font-size: 17px; font-weight: 750; line-height: 1.5; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+
+.auth-context .auth-quote cite { display: block; margin-top: 8px; color: #fff; font-size: 15px; font-style: normal; font-weight: 700; text-align: right; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
