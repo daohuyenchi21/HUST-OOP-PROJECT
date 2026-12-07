@@ -16,6 +16,13 @@ Mở **Môn học**: mỗi chủ đề có cột **Lý thuyết**. Với Admin c
 Học viên bấm **Xem tóm tắt** để đọc bản hiển thị của file (tiêu đề, đoạn, danh sách, bảng, trích dẫn, khối mã, in đậm/nghiêng, liên kết `http(s)`; HTML thô bị thoát nên không chạy được).
 Mỗi chương một file, tối đa 200.000 ký tự, mã hóa UTF-8. Báo cáo sau khi học viên làm lại tập cũng gợi ý "Ôn lý thuyết" cho các chương có tóm tắt.
 
+Nạp cả thư mục một lần từ dòng lệnh: tên file (bỏ `.md`) phải trùng tên chủ đề, ví dụ `OOP-08-DaHinh.md` vào chủ đề `OOP-08-DaHinh`; file nạp sau ghi đè tóm tắt cũ.
+
+```bash
+tools/import_summaries.sh data/summaries/IT3100-oop --check   # chỉ kiểm tra, không ghi DB
+tools\import_summaries.cmd data\summaries\IT3100-oop        # Windows; đọc neon.env nên ghi vào Neon thật
+```
+
 ## Nhập câu hỏi
 
 Mở **Ngân hàng** → **+ Nhập câu hỏi**:
@@ -101,6 +108,7 @@ Công cụ `make_exams` nhập ngân hàng, duyệt câu vừa nhập và tạo 
 | `data/banks/IT3100-oop/20251-de1.json`, `20251-de2.json` | 37 + 30 | Đề giữa kỳ 20251 (DE1, DE2) đã rà soát đáp án và gắn tag, xem [`../reports/review-quang-khai.md`](../reports/review-quang-khai.md); nhập ở trạng thái chờ duyệt |
 | `data/banks/IT3100-oop/04-12.json` | 33 | Bổ sung từ các đề 20241/20221/20232 và bài tập tổng hợp; xem [`../reports/import-04-12.md`](../reports/import-04-12.md) |
 | `data/banks/IT3080/*.json` | 234 | Mạng máy tính |
+| `data/summaries/IT3100-oop/OOP-01…12-*.md` | 12 file | Tóm tắt lý thuyết từng chương OOP (nguồn: 12 slide), nạp bằng `import_summaries` |
 | `data/samples/*.json` | 20 + 60 | Dữ liệu mẫu cũ (`tools/build_oop_bank.js` tái tạo bộ 60 câu) |
 
 Các file `.txt` cũ trong `data/banks/IT3080/` chưa chấm lại độ khó; chỉ nên nhập bằng file `.json`.

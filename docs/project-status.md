@@ -20,7 +20,8 @@ Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
 - Ngân hàng IT3100 trên Neon: 120 câu, tất cả đã duyệt (87 gốc + 33 từ `04-12.json`, xem [`reports/import-04-12.md`](reports/import-04-12.md)).
 - Duyệt hàng loạt ở trang Ngân hàng (`POST /api/questions/approve`).
 - **Đề chứa bản sao câu hỏi** (giai đoạn 1 của thiết kế tách đề khỏi ngân hàng): tạo đề chép từng câu thành bản sao của đề, kết quả cũ dựng từ chính câu trả lời, tập "Cần làm lại" trỏ vào bản sao, chuyển dữ liệu cũ tự động khi khởi động; trang **Quản lý đề** (sửa/gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề); trang Ngân hàng chọn nhiều câu (cả đã duyệt), xóa hàng loạt, xem rút gọn và đồng bộ sang đề. **Chưa áp dụng cho Neon** (xem mục "Việc còn lại").
-- 80 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
+- 12 file tóm tắt lý thuyết IT3100 (`data/summaries/IT3100-oop/`, tách từ 12 slide, thêm phần lưu ý khi thi) đã nạp lên Neon bằng `tools\import_summaries.cmd`; bộ dựng markdown nay hiển thị đúng chữ đậm bao quanh mã nội dòng.
+- 81 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
 - Tài liệu theo vai trò: xem [`README.md`](README.md).
 
 ## Việc còn lại

@@ -204,13 +204,16 @@ async function examManagePage() {
 
 // Hiển thị markdown an toàn (không chèn HTML thô): tiêu đề, đoạn, danh sách, bảng, trích dẫn, khối mã, in đậm/nghiêng, mã nội dòng, liên kết http(s).
 function renderMarkdown(source) {
-  const inline = text => text.split(/(`[^`]+`)/g).map((part, index) => {
-    if (index % 2) return `<code>${escapeHtml(part.slice(1, -1))}</code>`;
-    return escapeHtml(part)
+  // Mã nội dòng được tách ra trước (giữ nguyên chữ), định dạng đậm/nghiêng áp dụng cả khi bao quanh mã, rồi đặt mã trở lại.
+  const inline = text => {
+    const codes = [];
+    const masked = text.replace(/`([^`]+)`/g, (match, code) => { codes.push(`<code>${escapeHtml(code)}</code>`); return `\u0001${codes.length - 1}\u0001`; });
+    return escapeHtml(masked)
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/__([^_]+)__/g, "<strong>$1</strong>")
       .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>").replace(/(^|[^_\w])_([^_\s][^_]*)_(?![\w])/g, "$1<em>$2</em>")
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*|#[^\s)]*)\)/g, (match, label, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
-  }).join("");
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*|#[^\s)]*)\)/g, (match, label, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`)
+      .replace(/\u0001(\d+)\u0001/g, (match, index) => codes[Number(index)]);
+  };
   const lines = String(source ?? "").replace(/\r\n?/g, "\n").split("\n");
   const isTableSep = line => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line || "");
   const cells = line => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());

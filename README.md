@@ -77,7 +77,8 @@ src/main/resources/ schema.sql (SQLite), schema-postgres.sql (Postgres)
 src/test/java/      Unit, luồng đầu-cuối, hai người dùng, Postgres nhúng
 public/             Giao diện web (HTML/CSS/JS thuần)
 data/banks/         Ngân hàng câu hỏi (JSON) theo môn
-tools/              run.cmd, make_exams.cmd/.sh, check_bank.cmd/.sh
+data/summaries/     Tóm tắt lý thuyết (markdown) từng chương
+tools/              run.cmd, make_exams.cmd/.sh, check_bank.cmd/.sh, import_summaries.cmd/.sh
 docs/               Tài liệu
 Dockerfile          Image cho Render
 smartexam.db        Database SQLite mẫu (87 câu IT3100, 10 đề)
@@ -92,7 +93,7 @@ Cây đầy đủ và vai trò từng lớp: [`docs/design/architecture.md`](doc
 mvn test
 ```
 
-68 test, chạy trên **SQLite và Postgres nhúng** (không cần tài khoản Neon): bộ test "vàng" của giao thức nhập câu hỏi, luồng đầu-cuối, bộ chọn đề,
+81 test, chạy trên **SQLite và Postgres nhúng** (không cần tài khoản Neon): bộ test "vàng" của giao thức nhập câu hỏi, luồng đầu-cuối, bộ chọn đề,
 hai người dùng khác nhau (cô lập dữ liệu, `401/403/409`), tạo đề theo chủ đề/độ khó, duyệt hàng loạt và migration thang độ khó.
 Danh sách nhóm test: [`docs/design/architecture.md`](docs/design/architecture.md) §9.
 
