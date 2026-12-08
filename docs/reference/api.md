@@ -54,7 +54,8 @@ Kiểm tra trước (`dryRun` / `validate`) trả báo cáo như khi nhập (`im
 |---|---|---|---|
 | `GET` | `/api/exams` | User | Toàn bộ đề do Admin tạo, kèm trạng thái làm bài của người gọi (`score` và `maxScore` của lượt nộp gần nhất) |
 | `GET` | `/api/exams/:id` | User | Chi tiết đề, **không kèm đáp án** |
-| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề |
+| `GET` | `/api/exams/availability?courseId=&topicIds=&tags=&minDifficulty=&maxDifficulty=` | Admin | Thống kê câu đã duyệt của một môn theo bộ lọc (xem dưới bảng), dùng cho trang Tạo đề |
+| `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề của **một môn** |
 | `PUT` | `/api/exams/:id/regenerate` | Admin sở hữu | Thay câu của đề chưa có lượt nộp, giữ nguyên `id` |
 
 `POST /api/exams/generate` nhận:
@@ -62,13 +63,16 @@ Kiểm tra trước (`dryRun` / `validate`) trả báo cáo như khi nhập (`im
 | Trường | Mặc định | Ý nghĩa |
 |---|---|---|
 | `count` | `20` | Số câu, 1–100 |
-| `topicIds` | theo `examType` | Chủ đề được chọn; để trống thì dùng bộ chủ đề mặc định của loại đề |
-| `tags` | không lọc | Lọc theo tag |
+| `courseId` | suy ra | Môn của đề. Thiếu thì lấy theo các chủ đề đã chọn, hoặc môn duy nhất của hệ thống; hệ thống có nhiều môn mà không chọn môn và không chọn chủ đề thì báo lỗi. Trang Tạo đề luôn gửi `courseId` |
+| `topicIds` | mọi chủ đề của môn | Chủ đề được chọn; để trống thì lấy **tất cả chủ đề của môn**. Chủ đề không thuộc môn bị từ chối, một đề không lẫn hai môn |
+| `tags` | không lọc | Câu phải có **đủ mọi tag** trong danh sách (có thêm tag khác vẫn được) |
 | `examType` | `MIXED` | Nhãn `MIDTERM`/`FINAL`/`MIXED` |
 | `strategy` | `RANDOM` | `RANDOM`, `TOPIC`, `BALANCED`, `WEAKNESS` |
 | `timeLimitSec` | `0` | Thời gian thi (giây) |
 | `minDifficulty`, `maxDifficulty` | `1`, `10` | Khoảng độ khó, `min <= max` |
 | `title` | tự đặt, ví dụ "Ôn tập · 20 câu" | Tên đề, tối đa 120 ký tự |
+
+`GET /api/exams/availability` trả `{courseId, topics, tags, total, mcq, tf, easy, medium, hard}`. `topics` là `{id, name, orderIndex, count}` (số câu theo tag và độ khó đã chọn); `tags` là `{name, type, count, selected}` chỉ gồm tag có câu trong các chủ đề đang chọn, `count` là số câu còn lại nếu chọn thêm tag đó; `total` và các số còn lại tính theo cả chủ đề, tag và độ khó. Chủ đề không thuộc `courseId` trả `400`.
 
 ## Quản lý nội dung đề (Admin)
 

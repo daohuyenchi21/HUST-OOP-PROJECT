@@ -10,8 +10,11 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 import java.util.StringJoiner;
 
@@ -73,9 +76,9 @@ public final class QuestionDao implements GenericDao<Question> {
 
     public List<Question> approvedCandidates(List<Long> topicIds, List<String> tags, String qtype, int minDifficulty, int maxDifficulty) {
         return database.use(connection -> {
-            StringBuilder sql = new StringBuilder("SELECT DISTINCT q.* FROM questions q ");
+            StringBuilder sql = new StringBuilder("SELECT q.* FROM questions q ");
             List<Object> parameters = new ArrayList<>();
-            if (!tags.isEmpty()) sql.append("JOIN question_tags qt ON qt.question_id=q.id JOIN tags t ON t.id=qt.tag_id ");
+            List<String> wanted = tags.stream().map(tag -> tag.toLowerCase(Locale.ROOT)).distinct().toList();
             sql.append("WHERE q.exam_id IS NULL AND q.status='APPROVED' AND q.qtype=? ");
             parameters.add(qtype);
             sql.append("AND q.difficulty BETWEEN ? AND ? ");
@@ -85,9 +88,12 @@ public final class QuestionDao implements GenericDao<Question> {
                 sql.append("AND q.topic_id IN (").append(placeholders(topicIds.size())).append(") ");
                 parameters.addAll(topicIds);
             }
-            if (!tags.isEmpty()) {
-                sql.append("AND t.name IN (").append(placeholders(tags.size())).append(") ");
-                for (String tag : tags) parameters.add(tag.toLowerCase(Locale.ROOT));
+            if (!wanted.isEmpty()) {
+                // Câu phải có đủ mọi tag đã chọn (có thêm tag khác vẫn được).
+                sql.append("AND q.id IN (SELECT qt.question_id FROM question_tags qt JOIN tags t ON t.id=qt.tag_id WHERE t.name IN (")
+                    .append(placeholders(wanted.size())).append(") GROUP BY qt.question_id HAVING COUNT(DISTINCT t.name)=?) ");
+                parameters.addAll(wanted);
+                parameters.add(wanted.size());
             }
             List<Question> values = new ArrayList<>();
             try (PreparedStatement statement = connection.prepareStatement(sql.toString())) {
@@ -97,6 +103,39 @@ public final class QuestionDao implements GenericDao<Question> {
                 }
             }
             return values;
+        });
+    }
+
+    /** Thông tin gọn của một câu đã duyệt trong ngân hàng, để thống kê khi chọn bộ lọc tạo đề. */
+    public record Fact(long id, long topicId, String qtype, int difficulty, List<String> tags) {}
+
+    /** Mọi câu đã duyệt của ngân hàng thuộc một môn, kèm tag (hai truy vấn, không đọc nội dung câu). */
+    public List<Fact> approvedFacts(long courseId) {
+        return database.use(connection -> {
+            Map<Long, Fact> facts = new LinkedHashMap<>();
+            Map<Long, List<String>> tagsOf = new HashMap<>();
+            try (PreparedStatement statement = connection.prepareStatement(
+                "SELECT q.id, q.topic_id, q.qtype, q.difficulty FROM questions q JOIN topics t ON t.id=q.topic_id "
+                    + "WHERE q.exam_id IS NULL AND q.status='APPROVED' AND t.course_id=? ORDER BY q.id")) {
+                statement.setLong(1, courseId);
+                try (ResultSet r = statement.executeQuery()) {
+                    while (r.next()) {
+                        List<String> list = new ArrayList<>();
+                        tagsOf.put(r.getLong(1), list);
+                        facts.put(r.getLong(1), new Fact(r.getLong(1), r.getLong(2), r.getString(3), r.getInt(4), list));
+                    }
+                }
+            }
+            try (PreparedStatement statement = connection.prepareStatement(
+                "SELECT qt.question_id, g.name FROM question_tags qt JOIN tags g ON g.id=qt.tag_id "
+                    + "JOIN questions q ON q.id=qt.question_id JOIN topics t ON t.id=q.topic_id "
+                    + "WHERE q.exam_id IS NULL AND q.status='APPROVED' AND t.course_id=?")) {
+                statement.setLong(1, courseId);
+                try (ResultSet r = statement.executeQuery()) {
+                    while (r.next()) { List<String> list = tagsOf.get(r.getLong(1)); if (list != null) list.add(r.getString(2)); }
+                }
+            }
+            return new ArrayList<>(facts.values());
         });
     }
 

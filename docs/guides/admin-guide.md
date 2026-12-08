@@ -74,14 +74,15 @@ Mở **Tạo đề** và chọn:
 | Mục | Ghi chú |
 |---|---|
 | **Tên đề** | Không bắt buộc, tối đa 120 ký tự. Để trống thì hệ thống tự đặt, ví dụ "Ôn tập · 20 câu" |
-| Loại đề, số câu, thời gian | Loại đề chỉ là nhãn gợi ý (Giữa kỳ / Cuối kỳ / Hỗn hợp) |
+| Số câu, thời gian | Số câu 1–100 |
+| **1 · Môn học** | Chọn trước tiên; một đề chỉ lấy câu của **một môn** (trang nhớ môn lần chọn gần nhất). Đổi môn thì chủ đề và tag đổi theo |
 | **Chiến lược** | **Ngẫu nhiên**; **Theo chương** (chia đều số câu cho các chủ đề đã chọn); **Cân bằng độ khó** (rải đều chủ đề, tỷ lệ dễ/vừa/khó 35/50/15); **Phần yếu** |
-| Chủ đề | Chọn nhiều chủ đề; có nút Chọn tất cả / Bỏ chọn hết và bộ đếm |
+| **2 · Chủ đề** | Chỉ hiện chủ đề của môn đã chọn, kèm số câu đã duyệt. **Không chọn chủ đề nào = lấy tất cả chủ đề của môn.** Có nút Chọn tất cả / Bỏ chọn hết |
 | Độ khó từ … đến … | 1–10, áp dụng cho mọi chiến lược |
-| Tag | Lọc thêm theo tag |
+| **3 · Tag** | Bấm chọn tag để lọc. Câu được chọn phải có **đủ mọi tag** đã bấm (có thêm tag khác vẫn được). Chỉ hiện tag có câu trong các chủ đề đang chọn, gom theo Loại đề / Kỹ năng; số bên cạnh là số câu còn lại nếu chọn thêm tag đó. Có ô tìm tag |
 
 Bấm **Tạo đề**: đề được lưu và phát hành ngay. Tỷ lệ mặc định 65% MCQ + 35% Đúng/Sai, tùy số câu đã duyệt đáp ứng bộ lọc.
-Không đủ câu trong bộ lọc thì báo `Ngân hàng chỉ có N câu phù hợp, cần M`. Mở **Đề thi** để xem trước đề vừa tạo.
+Dưới phần chọn có dòng **N câu đã duyệt phù hợp bộ lọc** (MCQ / Đúng-Sai / dễ / vừa / khó), cập nhật ngay khi đổi môn, chủ đề, tag hay độ khó. Số câu cần lớn hơn N thì dòng này báo thiếu bao nhiêu và nút **Tạo đề** bị khóa; nếu vẫn gọi API thì server báo `Ngân hàng chỉ có N câu phù hợp, cần M`. Mở **Đề thi** để xem trước đề vừa tạo.
 
 Đề đã tạo chưa đổi tên được; đề chưa có lượt nộp có thể tạo lại câu (`PUT /api/exams/:id/regenerate`, xem [`../reference/api.md`](../reference/api.md)).
 

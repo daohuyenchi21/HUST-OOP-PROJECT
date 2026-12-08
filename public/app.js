@@ -644,20 +644,81 @@ async function bankPage() {
 
 async function examNewPage() {
   if (me.role !== "ADMIN") { location.href = "/exams.html"; return; }
-  const [topics, tags] = await Promise.all([api("/api/topics"), api("/api/tags")]);
+  const courses = await api("/api/courses");
+  const host = document.querySelector("#exam-new");
+  if (!courses.length) { host.innerHTML = `<div class="panel empty">Chưa có môn học nào. Hãy tạo môn và chủ đề ở mục Môn học trước.</div>`; return; }
   const requestedStrategy = new URLSearchParams(location.search).get("strategy") || "RANDOM";
-  document.querySelector("#exam-new").innerHTML = `<form id="generate-form" class="grid sidebar">
+  const remembered = Number(localStorage.getItem("smartexam:exam-course"));
+  const firstCourse = courses.find(course => course.id === remembered) || courses[0];
+  host.innerHTML = `<form id="generate-form" class="grid sidebar">
     <aside class="panel"><div class="field"><label for="title">Tên đề (không bắt buộc)</label><input id="title" name="title" type="text" maxlength="120" placeholder="Để trống để hệ thống tự đặt tên" autocomplete="off"></div><div class="field"><label for="count">Số câu</label><input id="count" name="count" type="number" min="1" max="100" value="20"></div><div class="field"><label for="minutes">Thời gian (phút)</label><input id="minutes" name="minutes" type="number" min="1" max="180" value="30"></div><div class="field"><span class="label">Chiến lược</span><div class="segmented">${[["RANDOM","Ngẫu nhiên"],["TOPIC","Theo chương"],["BALANCED","Cân bằng độ khó"],["WEAKNESS","Phần yếu"]].map(([value,label]) => `<label><input type="radio" name="strategy" value="${value}" ${value === requestedStrategy ? "checked" : ""}>${label}</label>`).join("")}</div><p class="muted" id="strategy-help" style="margin:6px 0 0;font-size:13px"></p></div><div class="field"><span class="label">Độ khó (thang 1-10)</span><div style="display:flex;gap:8px;align-items:center"><input id="minDifficulty" name="minDifficulty" type="number" min="1" max="10" value="1" style="width:72px"><span>đến</span><input id="maxDifficulty" name="maxDifficulty" type="number" min="1" max="10" value="10" style="width:72px"></div><p class="muted" style="margin:6px 0 0;font-size:13px">Dễ 1-3 · Vừa 4-5 · Khó 6-10. Chỉ chọn câu có độ khó trong khoảng này.</p></div><div id="generate-message" class="message"></div><button class="btn" type="submit" style="width:100%">Tạo đề</button></aside>
-    <section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Phạm vi chủ đề</h2><div style="display:flex;gap:8px"><button class="btn small secondary" type="button" id="topics-all">Chọn tất cả</button><button class="btn small secondary" type="button" id="topics-none">Bỏ chọn hết</button></div></div><p class="muted" id="topic-count" style="margin:6px 0 12px"></p><div class="checks" id="topic-checks">${topics.map(topic => `<label class="check"><input type="checkbox" name="topicIds" value="${topic.id}" checked><span><strong>${String(topic.orderIndex).padStart(2,"0")}</strong> · ${escapeHtml(topic.name)}</span></label>`).join("")}</div><h2 style="margin-top:25px">Tags</h2><div class="checks">${tags.map(tag => `<label class="check"><input type="checkbox" name="tags" value="${escapeHtml(tag.name)}"><span>${escapeHtml(tag.name)} <small class="muted">${tag.type}</small></span></label>`).join("")}</div></section></form>`;
-  const strategyHelp = { RANDOM: "Lấy ngẫu nhiên trong các chủ đề đã chọn.", TOPIC: "Chia đều số câu cho từng chủ đề đã chọn (mỗi chủ đề chênh nhau tối đa 1 câu).", BALANCED: "Rải đều chủ đề và bám tỷ lệ độ khó 35% dễ / 50% vừa / 15% khó.", WEAKNESS: "Ưu tiên chủ đề bạn làm yếu nhất." };
-  const refreshHints = () => { const picked = document.querySelectorAll('input[name="topicIds"]:checked').length; document.querySelector("#topic-count").textContent = `Đã chọn ${picked}/${topics.length} chủ đề`; const strategy = document.querySelector('input[name="strategy"]:checked'); document.querySelector("#strategy-help").textContent = strategyHelp[strategy ? strategy.value : "RANDOM"]; };
-  document.querySelector("#generate-form").addEventListener("change", refreshHints);
-  document.querySelector("#topics-all").addEventListener("click", () => { document.querySelectorAll('input[name="topicIds"]').forEach(box => { box.checked = true; }); refreshHints(); });
-  document.querySelector("#topics-none").addEventListener("click", () => { document.querySelectorAll('input[name="topicIds"]').forEach(box => { box.checked = false; }); refreshHints(); });
-  refreshHints();
-  document.querySelector("#generate-form").addEventListener("submit", async event => {
-    event.preventDefault(); const form = new FormData(event.target); const message = document.querySelector("#generate-message");
-    const payload = { title: String(form.get("title") || "").trim(), count: Number(form.get("count")), timeLimitSec: Number(form.get("minutes")) * 60, strategy: form.get("strategy"), minDifficulty: Number(form.get("minDifficulty")) || 1, maxDifficulty: Number(form.get("maxDifficulty")) || 10, topicIds: form.getAll("topicIds").map(Number), tags: form.getAll("tags") };
+    <section class="panel">
+      <h2 style="margin-top:0">1 · Môn học</h2>
+      <div class="field" style="margin-bottom:6px"><select id="course-select" name="courseId" aria-label="Môn học">${courses.map(course => `<option value="${course.id}" ${course.id === firstCourse.id ? "selected" : ""}>${escapeHtml(course.code)} · ${escapeHtml(course.name)}</option>`).join("")}</select></div>
+      <p class="muted" style="margin:0 0 18px;font-size:13px">Một đề chỉ lấy câu của một môn.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">2 · Chủ đề</h2><div style="display:flex;gap:8px"><button class="btn small secondary" type="button" id="topics-all">Chọn tất cả</button><button class="btn small secondary" type="button" id="topics-none">Bỏ chọn hết</button></div></div>
+      <p class="muted" id="topic-count" style="margin:6px 0 12px"></p>
+      <div class="checks" id="topic-checks"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:25px"><h2 style="margin:0">3 · Tag</h2><input type="search" id="tag-search" placeholder="Tìm tag..." autocomplete="off" style="max-width:200px"></div>
+      <p class="muted" style="margin:6px 0 12px">Câu được chọn phải có <strong>đủ mọi tag</strong> bạn bấm chọn (có thêm tag khác vẫn được). Không chọn tag = không lọc theo tag. Số bên cạnh là số câu còn lại nếu chọn thêm tag đó.</p>
+      <div id="tag-groups"></div>
+      <div class="availability" id="availability" aria-live="polite"></div>
+    </section></form>`;
+  const form = document.querySelector("#generate-form");
+  const strategyHelp = { RANDOM: "Lấy ngẫu nhiên trong các chủ đề đã chọn (không chọn chủ đề nào thì lấy cả môn).", TOPIC: "Chia đều số câu cho từng chủ đề đã chọn, hoặc cho mọi chủ đề của môn nếu không chọn (mỗi chủ đề chênh nhau tối đa 1 câu).", BALANCED: "Rải đều chủ đề và bám tỷ lệ độ khó 35% dễ / 50% vừa / 15% khó.", WEAKNESS: "Ưu tiên chủ đề bạn làm yếu nhất." };
+  const topicsChosen = new Set(), tagsChosen = new Set();
+  let facets = null, ticket = 0, tagFilter = "";
+  const submitButton = form.querySelector('button[type="submit"]');
+  const countInput = form.querySelector("#count");
+
+  const refreshStrategy = () => { const strategy = form.querySelector('input[name="strategy"]:checked'); form.querySelector("#strategy-help").textContent = strategyHelp[strategy ? strategy.value : "RANDOM"]; };
+  const renderTopics = () => {
+    const rows = facets.topics;
+    document.querySelector("#topic-count").textContent = topicsChosen.size ? `Đã chọn ${topicsChosen.size}/${rows.length} chủ đề` : `Chưa chọn chủ đề nào: lấy tất cả ${rows.length} chủ đề của môn`;
+    document.querySelector("#topic-checks").innerHTML = rows.map(topic => `<label class="check${topic.count ? "" : " dim"}"><input type="checkbox" name="topicIds" value="${topic.id}" ${topicsChosen.has(topic.id) ? "checked" : ""}><span><strong>${String(topic.orderIndex).padStart(2, "0")}</strong> · ${escapeHtml(topic.name)} <small class="muted">${topic.count} câu</small></span></label>`).join("");
+  };
+  const renderTags = () => {
+    const groups = [["EXAM", "Loại đề"], ["SKILL", "Kỹ năng"]];
+    const needle = tagFilter.trim().toLowerCase();
+    const known = new Set(groups.map(([type]) => type));
+    const html = groups.map(([type, label]) => {
+      const rows = facets.tags.filter(tag => (tag.type === type || (type === "SKILL" && !known.has(tag.type))) && (!needle || tag.name.includes(needle)));
+      return rows.length ? `<div class="tag-group"><div class="muted" style="font-size:12px;font-weight:700;margin:6px 0">${label}</div><div class="chips">${rows.map(tag => `<button type="button" class="chip${tag.selected ? " on" : ""}" data-tag="${escapeHtml(tag.name)}" ${!tag.selected && !tag.count ? "disabled" : ""}>${escapeHtml(tag.name)} <strong>${tag.count}</strong></button>`).join("")}</div></div>` : "";
+    }).join("");
+    document.querySelector("#tag-groups").innerHTML = html || `<p class="muted">${facets.tags.length ? "Không có tag khớp ô tìm." : "Các câu đã duyệt của môn này chưa có tag nào."}</p>`;
+  };
+  const renderAvailability = () => {
+    if (!facets) return;
+    const need = Number(countInput.value) || 0;
+    const enough = facets.total >= need;
+    document.querySelector("#availability").innerHTML = `<div class="avail ${enough ? "ok" : "short"}"><strong>${facets.total}</strong> câu đã duyệt phù hợp bộ lọc <span class="muted">(${facets.mcq} MCQ · ${facets.tf} Đúng/Sai · ${facets.easy} dễ · ${facets.medium} vừa · ${facets.hard} khó)</span>${enough ? "" : `<div>Cần ${need} câu, còn thiếu ${need - facets.total}. Nới bộ lọc hoặc giảm số câu.</div>`}</div>`;
+    submitButton.disabled = !enough || facets.total === 0;
+  };
+  const refresh = async () => {
+    const mine = ++ticket;
+    const params = new URLSearchParams({ courseId: form.querySelector("#course-select").value, topicIds: [...topicsChosen].join(","), tags: [...tagsChosen].join(","), minDifficulty: form.querySelector("#minDifficulty").value || 1, maxDifficulty: form.querySelector("#maxDifficulty").value || 10 });
+    try {
+      const data = await api(`/api/exams/availability?${params}`);
+      if (mine !== ticket) return;
+      facets = data; renderTopics(); renderTags(); renderAvailability();
+    } catch (error) { if (mine === ticket) { document.querySelector("#availability").innerHTML = `<div class="avail short">${escapeHtml(error.message)}</div>`; submitButton.disabled = true; } }
+  };
+
+  form.querySelector("#course-select").addEventListener("change", event => { localStorage.setItem("smartexam:exam-course", event.target.value); topicsChosen.clear(); tagsChosen.clear(); refresh(); });
+  document.querySelector("#topic-checks").addEventListener("change", event => { const box = event.target.closest('input[name="topicIds"]'); if (!box) return; const id = Number(box.value); if (box.checked) topicsChosen.add(id); else topicsChosen.delete(id); refresh(); });
+  document.querySelector("#topics-all").addEventListener("click", () => { facets.topics.forEach(topic => topicsChosen.add(topic.id)); refresh(); });
+  document.querySelector("#topics-none").addEventListener("click", () => { topicsChosen.clear(); refresh(); });
+  document.querySelector("#tag-groups").addEventListener("click", event => { const chip = event.target.closest("[data-tag]"); if (!chip) return; const tag = chip.dataset.tag; if (tagsChosen.has(tag)) tagsChosen.delete(tag); else tagsChosen.add(tag); refresh(); });
+  document.querySelector("#tag-search").addEventListener("input", event => { tagFilter = event.target.value; if (facets) renderTags(); });
+  form.addEventListener("change", event => { if (event.target.name === "strategy") refreshStrategy(); });
+  ["#minDifficulty", "#maxDifficulty"].forEach(selector => form.querySelector(selector).addEventListener("change", refresh));
+  countInput.addEventListener("input", renderAvailability);
+  refreshStrategy();
+  await refresh();
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault(); const data = new FormData(event.target); const message = document.querySelector("#generate-message");
+    const payload = { title: String(data.get("title") || "").trim(), count: Number(data.get("count")), timeLimitSec: Number(data.get("minutes")) * 60, strategy: data.get("strategy"), minDifficulty: Number(data.get("minDifficulty")) || 1, maxDifficulty: Number(data.get("maxDifficulty")) || 10, courseId: Number(data.get("courseId")), topicIds: [...topicsChosen], tags: [...tagsChosen] };
     try { const result = await api("/api/exams/generate", { method: "POST", body: JSON.stringify(payload) }); location.href = `/exam-take.html?id=${result.examId}`; } catch (error) { showMessage(message, error.message, true); }
   });
 }

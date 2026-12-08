@@ -131,6 +131,8 @@ Mã topic theo slide `OOP23/Slide/Bai 01..12`: `OOP-01-TongQuan`, `OOP-02-JavaUM
 
 ### 6.3 Sinh đề
 
+- Một đề chỉ lấy câu của **một môn** (`GenerationRequest.courseId`; thiếu thì suy ra từ chủ đề đã chọn hoặc môn duy nhất). `topicIds` trống là mọi chủ đề của môn; chủ đề không thuộc môn bị từ chối.
+  `tags` là các tag mà câu phải có **đủ** (`QuestionDao.approvedCandidates` dùng `GROUP BY … HAVING COUNT(DISTINCT tag)`). `GET /api/exams/availability` (`QuestionService.availability`) cho trang Tạo đề biết số câu phù hợp và số câu theo từng chủ đề/tag.
 - Mặc định 65% MCQ và 35% Đúng/Sai, tùy số câu đã duyệt đáp ứng bộ lọc.
 - Bốn chiến lược: **RANDOM**; **TOPIC** (chia đều số câu cho các chủ đề đã chọn bằng cách xoay vòng, chênh tối đa 1 câu);
   **BALANCED** (`BlueprintExamSelector`: rải đều chủ đề, bám tỷ lệ dễ/vừa/khó 35/50/15); **WEAKNESS** (ưu tiên phần yếu của người dùng).
@@ -230,7 +232,7 @@ tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.s
 
 ## 9. Kiểm thử
 
-`mvn test` chạy 84 test trên SQLite và Postgres nhúng:
+`mvn test` chạy 86 test trên SQLite và Postgres nhúng:
 
 - Bộ test "vàng" của giao thức nhập (`src/test/resources/bank/`: mỗi file mẫu có kết quả mong đợi trong `bank_tests.json`).
 - Luồng đầu-cuối và bộ chọn đề (`BlueprintExamSelector`).
@@ -239,6 +241,7 @@ tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.s
 - `ExamCopyTest` (SQLite và Postgres nhúng): đề chứa bản sao đủ nội dung/phương án/tag, ngân hàng không lẫn bản sao, sửa/xóa ngân hàng không đổi đề, kết quả cũ dựng từ câu trả lời, tạo lại đề không để bản sao mồ côi, chuyển dữ liệu cũ (kể cả DB chưa có cột mới) và chạy lại không đổi gì.
 - `ExamAdminTest` (SQLite và Postgres nhúng): sửa bản sao (tại chỗ và có giữ lịch sử), gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề cùng lượt làm; kết quả cũ không đổi.
 - `ReviewRunTest` (SQLite và Postgres nhúng): làm lại tập (đúng rời tập, sai/bỏ trống ở lại), báo cáo, so với lần trước, xóa đề kéo theo câu trả lời làm lại, không tạo lại được đề đã có người làm lại; `MultiUserFlowTest`/`MultiUserHttpTest` cũng kiểm tra quy tắc thi/làm lại và tóm tắt lý thuyết.
+- `ExamCourseFilterTest` (SQLite và Postgres nhúng): tạo đề theo môn (không lẫn môn, từ chối chủ đề khác môn, chủ đề trống là cả môn), tag phải có đủ, và thống kê `availability` theo chủ đề/tag/độ khó.
 - `ImportPreviewTest`: kiểm tra trước trả từng câu với trạng thái đúng (mới, cập nhật kèm câu cũ, bỏ qua, lỗi kèm JSON gốc), không ghi DB, giới hạn 500 block.
 - `ImportSummariesTest`: nạp tóm tắt theo tên chủ đề, `--check` không ghi, báo tên chủ đề lạ và file quá dài.
 - `DifficultyAndTopicGenerationTest`: chia đều theo chủ đề, tỷ lệ MCQ/TF, lọc độ khó trên cả bốn chiến lược, từ chối khoảng sai hoặc không đủ câu,

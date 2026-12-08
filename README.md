@@ -23,7 +23,7 @@ học viên thi tính giờ có điểm rồi làm lại tập **"Câu hỏi c�
 - Duyệt câu hỏi từng câu hoặc **hàng loạt** (chọn nhiều, hoặc "Chọn tất cả câu chờ duyệt"); chỉ câu `APPROVED` mới dùng để tạo đề.
 - Quản lý môn học, topic, tag; tải **file markdown tóm tắt lý thuyết** cho từng chương.
 - Quản lý nội dung từng đề (mỗi đề giữ bản sao câu hỏi riêng): sửa, gỡ, thêm câu, đồng bộ từ ngân hàng, xóa đề.
-- Tạo đề với **tên tùy chọn** và bốn chiến lược: **Ngẫu nhiên**, **Theo chương** (chia đều số câu), **Cân bằng độ khó** (tỷ lệ 35/50/15), **Phần yếu**;
+- Tạo đề theo thứ tự **môn học → chủ đề (trống là cả môn) → tag (câu phải có đủ tag đã chọn)**, có số câu phù hợp cập nhật ngay khi chọn; **tên tùy chọn** và bốn chiến lược: **Ngẫu nhiên**, **Theo chương** (chia đều số câu), **Cân bằng độ khó** (tỷ lệ 35/50/15), **Phần yếu**;
   lọc theo **khoảng độ khó 1–10**. Tạo hàng loạt bằng công cụ `make_exams`.
 - Mỗi câu có **độ khó thang 1–10**, hiển thị nhãn và có bộ lọc ([`docs/reference/difficulty.md`](docs/reference/difficulty.md)).
 
@@ -93,7 +93,7 @@ Cây đầy đủ và vai trò từng lớp: [`docs/design/architecture.md`](doc
 mvn test
 ```
 
-84 test, chạy trên **SQLite và Postgres nhúng** (không cần tài khoản Neon): bộ test "vàng" của giao thức nhập câu hỏi, luồng đầu-cuối, bộ chọn đề,
+86 test, chạy trên **SQLite và Postgres nhúng** (không cần tài khoản Neon): bộ test "vàng" của giao thức nhập câu hỏi, luồng đầu-cuối, bộ chọn đề,
 hai người dùng khác nhau (cô lập dữ liệu, `401/403/409`), tạo đề theo chủ đề/độ khó, duyệt hàng loạt và migration thang độ khó.
 Danh sách nhóm test: [`docs/design/architecture.md`](docs/design/architecture.md) §9.
 

@@ -227,6 +227,67 @@ public final class QuestionService {
         return raws;
     }
 
+    /**
+     * Thống kê các câu đã duyệt của một môn theo bộ lọc tạo đề, để giao diện cho biết còn bao nhiêu câu phù hợp.
+     * Chủ đề trống nghĩa là mọi chủ đề của môn; tag là các tag mà câu phải có đủ. Số theo chủ đề tính theo tag và độ khó đã chọn,
+     * số theo tag tính theo chủ đề, độ khó và các tag đã chọn (thêm tag đó vào), nên con số luôn là kết quả nếu bấm chọn tiếp.
+     */
+    public Map<String, Object> availability(long courseId, List<Long> topicIds, List<String> tagNames, int minDifficulty, int maxDifficulty) {
+        List<Topic> courseTopics = topics.findByCourse(courseId);
+        if (courseTopics.isEmpty()) throw new IllegalArgumentException("Môn học không tồn tại hoặc chưa có chủ đề");
+        int min = minDifficulty <= 0 ? 1 : minDifficulty, max = maxDifficulty <= 0 ? 10 : maxDifficulty;
+        Set<Long> courseTopicIds = courseTopics.stream().map(Topic::id).collect(Collectors.toSet());
+        Set<Long> chosenTopics = new HashSet<>();
+        for (Long id : topicIds == null ? List.<Long>of() : topicIds) {
+            if (!courseTopicIds.contains(id)) throw new IllegalArgumentException("Chủ đề " + id + " không thuộc môn đã chọn");
+            chosenTopics.add(id);
+        }
+        List<String> selected = (tagNames == null ? List.<String>of() : tagNames).stream().map(tag -> tag.toLowerCase(Locale.ROOT)).distinct().toList();
+        Map<String, String> tagType = tags.findAll().stream().collect(Collectors.toMap(Tag::name, Tag::type, (a, b) -> a));
+        List<QuestionDao.Fact> facts = questions.approvedFacts(courseId).stream().filter(f -> f.difficulty() >= min && f.difficulty() <= max).toList();
+        List<QuestionDao.Fact> byTags = facts.stream().filter(f -> f.tags().containsAll(selected)).toList();
+        List<QuestionDao.Fact> matching = byTags.stream().filter(f -> chosenTopics.isEmpty() || chosenTopics.contains(f.topicId())).toList();
+
+        Map<Long, Long> perTopic = byTags.stream().collect(Collectors.groupingBy(QuestionDao.Fact::topicId, Collectors.counting()));
+        List<Map<String, Object>> topicRows = new ArrayList<>();
+        for (Topic topic : courseTopics) {
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("id", topic.id()); row.put("name", topic.name()); row.put("orderIndex", topic.orderIndex());
+            row.put("count", perTopic.getOrDefault(topic.id(), 0L));
+            topicRows.add(row);
+        }
+        Map<String, Long> perTag = new java.util.TreeMap<>();
+        for (QuestionDao.Fact fact : byTags) {
+            if (!chosenTopics.isEmpty() && !chosenTopics.contains(fact.topicId())) continue;
+            for (String tag : fact.tags()) perTag.merge(tag, 1L, Long::sum);
+        }
+        // Với mỗi tag chưa chọn: số câu còn lại nếu chọn thêm tag đó = số câu trong "matching" có tag này (đã tính ở perTag).
+        List<Map<String, Object>> tagRows = new ArrayList<>();
+        for (Map.Entry<String, Long> entry : perTag.entrySet()) {
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("name", entry.getKey()); row.put("type", tagType.getOrDefault(entry.getKey(), "SKILL"));
+            row.put("count", entry.getValue()); row.put("selected", selected.contains(entry.getKey()));
+            tagRows.add(row);
+        }
+        for (String tag : selected) {
+            if (perTag.containsKey(tag)) continue;
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("name", tag); row.put("type", tagType.getOrDefault(tag, "SKILL")); row.put("count", 0L); row.put("selected", true);
+            tagRows.add(row);
+        }
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("courseId", courseId);
+        result.put("topics", topicRows);
+        result.put("tags", tagRows);
+        result.put("total", matching.size());
+        result.put("mcq", matching.stream().filter(f -> f.qtype().equals("MCQ")).count());
+        result.put("tf", matching.stream().filter(f -> f.qtype().equals("TF")).count());
+        result.put("easy", matching.stream().filter(f -> f.difficulty() <= 3).count());
+        result.put("medium", matching.stream().filter(f -> f.difficulty() >= 4 && f.difficulty() <= 5).count());
+        result.put("hard", matching.stream().filter(f -> f.difficulty() >= 6).count());
+        return result;
+    }
+
     public List<Question> search(Long topicId, String status, String type, String tag) { return questions.search(topicId, status, type, tag); }
 
     public void approve(long id) { questions.setStatus(id, "APPROVED"); }
