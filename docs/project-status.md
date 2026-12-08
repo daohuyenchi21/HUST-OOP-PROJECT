@@ -22,9 +22,10 @@ Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
 - **Đề chứa bản sao câu hỏi** (giai đoạn 1 của thiết kế tách đề khỏi ngân hàng): tạo đề chép từng câu thành bản sao của đề, kết quả cũ dựng từ chính câu trả lời, tập "Cần làm lại" trỏ vào bản sao, chuyển dữ liệu cũ tự động khi khởi động; trang **Quản lý đề** (sửa/gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề); trang Ngân hàng chọn nhiều câu (cả đã duyệt), xóa hàng loạt, xem rút gọn và đồng bộ sang đề. **Chưa áp dụng cho Neon** (xem mục "Việc còn lại").
 - 12 file tóm tắt lý thuyết IT3100 (`data/summaries/IT3100-oop/`, tách từ 12 slide, thêm phần lưu ý khi thi) đã nạp lên Neon bằng `tools\import_summaries.cmd`; bộ dựng markdown nay hiển thị đúng chữ đậm bao quanh mã nội dòng.
 - Tài liệu code truy cập Neon: [`design/neon-access.md`](design/neon-access.md); trang Quản lý đề có hàng câu hỏi thẳng cột.
-- Tạo đề theo thứ tự môn → chủ đề (trống là cả môn) → tag (đủ mọi tag), có thống kê số câu phù hợp; một đề chỉ thuộc một môn. Chưa lưu `course_id` vào bảng `exams` nên danh sách **Đề thi** chưa nhóm theo môn.
+- Tạo đề theo thứ tự môn → chủ đề (trống là cả môn) → tag (đủ mọi tag), có thống kê số câu phù hợp; một đề chỉ thuộc một môn. Đề lưu `course_id` nên trang **Đề thi** gom theo môn.
+- Tổng quan của học viên chia theo môn → chủ đề → tag; thành thạo theo lần trả lời gần nhất của từng câu, độ phủ, yếu nhất (ngưỡng 3 câu). Admin giữ giao diện cũ. Cột `exams.course_id` tự thêm và điền môn cho đề cũ khi khởi động (**chưa chạy trên Neon**).
 - Xem trước khi nhập câu hỏi: kiểm tra trước trả `preview` từng câu (mới/cập nhật/bỏ qua/lỗi), giao diện có bộ lọc, tìm kiếm và so sánh trước/sau cho câu cập nhật.
-- 86 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
+- 88 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
 - Tài liệu theo vai trò: xem [`README.md`](README.md).
 
 ## Việc còn lại

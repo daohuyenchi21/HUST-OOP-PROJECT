@@ -76,6 +76,7 @@ nhưng câu hỏi đã được trích vào DB ngay lúc upload.
 - **Đổi code:** push lên nhánh đã nối với Render; Render build lại image. Tính năng mới (ví dụ nút duyệt hàng loạt, ô tên đề) chỉ xuất hiện
   sau khi Render deploy xong. Khi khởi động, app tự nâng cấp schema (ví dụ nới ràng buộc độ khó lên 1–10).
 - **Nâng cấp lên mô hình "đề chứa bản sao" (một lần):** khi khởi động, app tự thêm cột/chỉ mục mới và **chép mỗi câu của mỗi đề thành bản sao**, rồi đổi liên kết của `exam_questions`, `answers` và tập "Cần làm lại" sang bản sao (một transaction, chạy lại không đổi gì). Với Neon, trước lần deploy đầu tiên của bản này nên tạo một **nhánh Neon** làm điểm khôi phục (Neon Console → Branches); migration dùng các câu SQL theo tập hợp nên rất nhanh (chạy thử trên Neon với 330 bản sao mất khoảng 0,5 giây). Chạy thử trước trên bản sao SQLite: `SMARTEXAM_DB=<bản-sao> mvn exec:java`.
+- **Môn của đề (một lần):** khi khởi động, app thêm cột `exams.course_id` và điền môn cho đề cũ từ môn của câu hỏi trong đề (một câu SQL theo tập hợp, chạy lại không đổi gì). Nên tạo nhánh Neon làm điểm khôi phục trước lần deploy này, như với migration bản sao câu hỏi.
 - **Đổi mật khẩu admin:** đổi biến môi trường **không** đổi mật khẩu tài khoản đã có; phải cập nhật trực tiếp trong bảng `users`.
   Không nên để mật khẩu đoán được trên bản công khai.
 - **Thử nghiệm không đụng dữ liệu thật:** `tools\run.cmd` và `tools\make_exams.cmd` luôn đọc `neon.env` (tức Neon thật). Muốn thử trên bản sao SQLite,

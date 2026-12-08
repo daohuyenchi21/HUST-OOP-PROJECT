@@ -81,7 +81,7 @@ Mở **Tạo đề** và chọn:
 | Độ khó từ … đến … | 1–10, áp dụng cho mọi chiến lược |
 | **3 · Tag** | Bấm chọn tag để lọc. Câu được chọn phải có **đủ mọi tag** đã bấm (có thêm tag khác vẫn được). Chỉ hiện tag có câu trong các chủ đề đang chọn, gom theo Loại đề / Kỹ năng; số bên cạnh là số câu còn lại nếu chọn thêm tag đó. Có ô tìm tag |
 
-Bấm **Tạo đề**: đề được lưu và phát hành ngay. Tỷ lệ mặc định 65% MCQ + 35% Đúng/Sai, tùy số câu đã duyệt đáp ứng bộ lọc.
+Bấm **Tạo đề**: đề được lưu kèm môn đã chọn và phát hành ngay; trang **Đề thi** gom đề theo môn. Tỷ lệ mặc định 65% MCQ + 35% Đúng/Sai, tùy số câu đã duyệt đáp ứng bộ lọc.
 Dưới phần chọn có dòng **N câu đã duyệt phù hợp bộ lọc** (MCQ / Đúng-Sai / dễ / vừa / khó), cập nhật ngay khi đổi môn, chủ đề, tag hay độ khó. Số câu cần lớn hơn N thì dòng này báo thiếu bao nhiêu và nút **Tạo đề** bị khóa; nếu vẫn gọi API thì server báo `Ngân hàng chỉ có N câu phù hợp, cần M`. Mở **Đề thi** để xem trước đề vừa tạo.
 
 Đề đã tạo chưa đổi tên được; đề chưa có lượt nộp có thể tạo lại câu (`PUT /api/exams/:id/regenerate`, xem [`../reference/api.md`](../reference/api.md)).

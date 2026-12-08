@@ -78,6 +78,7 @@ public final class Database implements AutoCloseable {
             initialize();
             if (postgres) { widenDifficultyCheckPostgres(); addExamCopyColumnsPostgres(); } else migrate();
             ExamCopyMigration.run(this);
+            ExamCourseBackfill.run(this);
             seed();
         } catch (SQLException | IOException exception) {
             throw new IllegalStateException("Không thể khởi tạo cơ sở dữ liệu", exception);
@@ -183,6 +184,7 @@ public final class Database implements AutoCloseable {
         if (!hasColumn("attempts", "max_score")) execute("ALTER TABLE attempts ADD COLUMN max_score REAL NOT NULL DEFAULT 0");
         if (!hasColumn("attempts", "kind")) execute("ALTER TABLE attempts ADD COLUMN kind TEXT NOT NULL DEFAULT 'EXAM'");
         if (!hasColumn("topics", "summary")) execute("ALTER TABLE topics ADD COLUMN summary TEXT");
+        if (!hasColumn("exams", "course_id")) execute("ALTER TABLE exams ADD COLUMN course_id INTEGER REFERENCES courses(id) ON DELETE SET NULL");
         createCopyIndexes();
     }
 
@@ -194,6 +196,7 @@ public final class Database implements AutoCloseable {
                 statement.execute("ALTER TABLE attempts ADD COLUMN IF NOT EXISTS max_score DOUBLE PRECISION NOT NULL DEFAULT 0");
                 statement.execute("ALTER TABLE attempts ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'EXAM'");
                 statement.execute("ALTER TABLE topics ADD COLUMN IF NOT EXISTS summary TEXT");
+                statement.execute("ALTER TABLE exams ADD COLUMN IF NOT EXISTS course_id BIGINT REFERENCES courses(id) ON DELETE SET NULL");
             }
             return null;
         });
@@ -207,7 +210,8 @@ public final class Database implements AutoCloseable {
             "CREATE INDEX IF NOT EXISTS idx_exam_questions_question ON exam_questions(question_id)",
             "CREATE INDEX IF NOT EXISTS idx_answers_question ON answers(question_id)",
             "CREATE INDEX IF NOT EXISTS idx_attempts_exam ON attempts(exam_id)",
-            "CREATE INDEX IF NOT EXISTS idx_state_question ON user_question_state(question_id)"}) {
+            "CREATE INDEX IF NOT EXISTS idx_state_question ON user_question_state(question_id)",
+            "CREATE INDEX IF NOT EXISTS idx_exams_course ON exams(course_id)"}) {
             if (postgres) use(c -> { try (Statement statement = c.createStatement()) { statement.execute(sql); } return null; });
             else execute(sql);
         }

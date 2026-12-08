@@ -99,7 +99,7 @@ Hai file schema: [`schema.sql`](../../src/main/resources/schema.sql) (SQLite) v�
 | `users`, `sessions` | Tài khoản (tên đăng nhập duy nhất theo `lower(username)`); phiên lưu băm SHA-256 của token, hạn 12 giờ |
 | `courses`, `topics`, `materials` | Môn học (có `code`), chủ đề (kèm `summary`, tóm tắt lý thuyết markdown), nguồn nạp |
 | `questions`, `options`, `tags`, `question_tags` | **Cả ngân hàng lẫn bản sao của đề.** Câu ngân hàng có `exam_id` null; bản sao có `exam_id` (khóa ngoại tới `exams`, `ON DELETE CASCADE`) và `source_question_id` (câu nguồn, `ON DELETE SET NULL`). `external_id` là ID trong file nhập, `content_hash` chống trùng, `source` ghi nguồn |
-| `exams`, `exam_questions` | Đề đã phát hành; `exam_questions` trỏ vào **bản sao** của đề, kèm thứ tự câu |
+| `exams`, `exam_questions` | Đề đã phát hành, `exams.course_id` là môn của đề (một đề chỉ thuộc một môn); `exam_questions` trỏ vào **bản sao** của đề, kèm thứ tự câu |
 | `attempts`, `answers` | Lượt thi (`kind` `EXAM`/`REVIEW`, `status` `IN_PROGRESS`/`SUBMITTED`/`EXPIRED`, `expires_at`, `max_score` là số câu lúc nộp) và câu trả lời (trỏ vào bản sao đã làm) |
 | `user_question_state` | Tập "Cần làm lại": `(user_id, question_id, flagged, wrong_pending, updated_at)`, `question_id` là một bản sao trong một đề |
 
@@ -183,7 +183,16 @@ Trang kết quả che cả bốn thẻ; người học mở tuần tự **Phân 
 `topics.summary` lưu nội dung markdown (tối đa 200.000 ký tự) do Admin tải lên từ file `.md`; chỉ cột có/không (`hasSummary`) đi kèm danh sách chủ đề, nội dung lấy riêng qua
 `GET /api/topics/:id/summary`. Trình duyệt tự dựng bản xem trước: bộ hiển thị markdown trong `app.js` thoát mọi HTML (không chèn thẻ thô), chỉ cho liên kết `http(s)`/nội bộ.
 
-### 6.8 Phiên đăng nhập và mật khẩu
+### 6.8 Tiến độ theo môn (Tổng quan của học viên)
+
+`ProgressService` (qua `GET /api/progress/:studentId[/courses/:courseId]`) tính theo **môn → chủ đề → tag**:
+
+- **Thành thạo** = điểm trung bình của **lần trả lời gần nhất** của từng câu đã gặp, gồm cả lượt thi và lượt làm lại. Các bản sao của một câu nguồn trong nhiều đề tính là **một câu** (khóa là `COALESCE(source_question_id, id)`).
+- **Độ phủ** = số câu đã gặp / số câu đã duyệt của ngân hàng. Chủ đề hoặc tag chỉ được xếp "yếu nhất" khi đã gặp ít nhất 3 câu.
+- Lượt thi tính vào môn theo `exams.course_id`; lượt làm lại nằm trong đề ẩn nên tính theo môn của câu đầu tiên trong lượt. Tập "cần làm lại" và các lượt làm lại hiện vẫn gộp mọi môn.
+- Trang Tổng quan của Admin giữ giao diện cũ (`GET /api/stats/:studentId`).
+
+### 6.9 Phiên đăng nhập và mật khẩu
 
 - Tên đăng nhập chuẩn hóa chữ thường; đăng ký trùng (kể cả đồng thời) trả `400`.
 - Phiên lưu DB, hạn 12 giờ, nên restart hoặc Render ngủ/thức không bắt đăng nhập lại; không lưu token thô.
@@ -232,7 +241,7 @@ tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.s
 
 ## 9. Kiểm thử
 
-`mvn test` chạy 86 test trên SQLite và Postgres nhúng:
+`mvn test` chạy 88 test trên SQLite và Postgres nhúng:
 
 - Bộ test "vàng" của giao thức nhập (`src/test/resources/bank/`: mỗi file mẫu có kết quả mong đợi trong `bank_tests.json`).
 - Luồng đầu-cuối và bộ chọn đề (`BlueprintExamSelector`).
@@ -241,6 +250,7 @@ tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.s
 - `ExamCopyTest` (SQLite và Postgres nhúng): đề chứa bản sao đủ nội dung/phương án/tag, ngân hàng không lẫn bản sao, sửa/xóa ngân hàng không đổi đề, kết quả cũ dựng từ câu trả lời, tạo lại đề không để bản sao mồ côi, chuyển dữ liệu cũ (kể cả DB chưa có cột mới) và chạy lại không đổi gì.
 - `ExamAdminTest` (SQLite và Postgres nhúng): sửa bản sao (tại chỗ và có giữ lịch sử), gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề cùng lượt làm; kết quả cũ không đổi.
 - `ReviewRunTest` (SQLite và Postgres nhúng): làm lại tập (đúng rời tập, sai/bỏ trống ở lại), báo cáo, so với lần trước, xóa đề kéo theo câu trả lời làm lại, không tạo lại được đề đã có người làm lại; `MultiUserFlowTest`/`MultiUserHttpTest` cũng kiểm tra quy tắc thi/làm lại và tóm tắt lý thuyết.
+- `ProgressServiceTest` (SQLite và Postgres nhúng): thành thạo theo lần trả lời gần nhất, bản sao cùng câu tính một lần, tag, ngưỡng 3 câu cho "yếu nhất", tách theo môn, môn của đề và `ExamCourseBackfill`.
 - `ExamCourseFilterTest` (SQLite và Postgres nhúng): tạo đề theo môn (không lẫn môn, từ chối chủ đề khác môn, chủ đề trống là cả môn), tag phải có đủ, và thống kê `availability` theo chủ đề/tag/độ khó.
 - `ImportPreviewTest`: kiểm tra trước trả từng câu với trạng thái đúng (mới, cập nhật kèm câu cũ, bỏ qua, lỗi kèm JSON gốc), không ghi DB, giới hạn 500 block.
 - `ImportSummariesTest`: nạp tóm tắt theo tên chủ đề, `--check` không ghi, báo tên chủ đề lạ và file quá dài.

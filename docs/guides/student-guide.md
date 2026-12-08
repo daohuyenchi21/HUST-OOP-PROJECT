@@ -11,9 +11,19 @@ Có hai việc chính: **thi** một đề, và **làm lại** các câu bạn �
 Mở **Môn học**: mỗi chủ đề (chương) có cột **Lý thuyết**. Nếu Admin đã tải lên tóm tắt, bấm **Xem tóm tắt** để đọc bản hiển thị của file markdown
 (tiêu đề, danh sách, bảng, khối mã...). Chủ đề chưa có tóm tắt hiện "Chưa có".
 
+## Tổng quan: tiến độ theo môn
+
+Trang **Tổng quan** chia theo **môn → chủ đề → tag**. Chọn tab môn ở đầu trang (trang nhớ môn bạn xem lần trước). Mỗi tab cho thấy:
+
+- **Đã gặp / câu đã duyệt**, **điểm trung bình** các đề thi của môn và số câu **cần làm lại** (có liên kết làm lại).
+- **Chủ đề**: mỗi dòng là một chương với số câu đã gặp trên số câu của chương, thanh và phần trăm **thành thạo**. Bấm một chủ đề để xem các **tag** của chủ đề đó (cùng cách tính) và nút **Ôn lý thuyết** nếu chương có tóm tắt.
+- **Ưu tiên tiếp theo**: chủ đề và tag yếu nhất (chỉ xét khi đã gặp ít nhất 3 câu), kèm lịch sử gần đây và các đề thi gần đây của môn.
+
+Thành thạo tính theo **lần trả lời gần nhất** của từng câu bạn đã gặp: làm lại câu sai và đúng thì tiến độ tăng lên. Cùng một câu nằm trong nhiều đề chỉ tính một lần.
+
 ## Thi một đề
 
-1. Mở **Đề thi**, chọn **Thi** (hoặc **Thi lại**). Bảng đề có cột **Điểm** là điểm của lượt nộp gần nhất của bạn (x / y và phần trăm).
+1. Mở **Đề thi**, chọn **Thi** (hoặc **Thi lại**). Bảng đề, gom theo môn, có cột **Điểm** là điểm của lượt nộp gần nhất của bạn (x / y và phần trăm).
 2. Server tính giờ. Tải lại trang không làm đồng hồ chạy lại; mở lại đề đang làm thì tiếp tục lượt cũ. Nộp sau hạn quá 30 giây bị từ chối.
 3. Muốn làm lại câu nào, bấm **☆ Đánh dấu để làm lại** ngay lúc thi. Câu đánh dấu có sao trên thanh số câu. **Chỉ lúc thi mới đánh dấu được.**
 4. Bấm **Nộp bài**. Câu làm sai tự vào tập "Cần làm lại". Xem điểm và mở lần lượt **Phân tích → Hint → Suy nghĩ → Lời giải** (mỗi bước chỉ mở được sau khi mở bước bên trái).

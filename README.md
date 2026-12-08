@@ -32,6 +32,7 @@ học viên thi tính giờ có điểm rồi làm lại tập **"Câu hỏi c�
 - **Đánh dấu làm lại (★)** lúc thi; câu làm sai khi thi tự vào tập **Cần làm lại**.
 - **Làm lại tập:** một lượt nộp bài có thống kê (không đáp án trong lúc làm); câu đúng rời tập, câu sai ở lại; sau khi nộp có **báo cáo ngắn** (sai theo chủ đề, câu còn sai).
 - **Môn học:** xem tóm tắt lý thuyết (markdown) của từng chương.
+- **Tổng quan theo môn:** chọn môn → xem tiến độ từng chủ đề → tag (thành thạo theo lần trả lời gần nhất của từng câu, độ phủ, chủ đề/tag yếu nhất); trang **Đề thi** gom đề theo môn.
 
 Phân quyền và quy tắc chi tiết: [`docs/design/architecture.md`](docs/design/architecture.md). Hướng dẫn từng vai trò:
 [Admin](docs/guides/admin-guide.md), [học viên](docs/guides/student-guide.md).
@@ -93,7 +94,7 @@ Cây đầy đủ và vai trò từng lớp: [`docs/design/architecture.md`](doc
 mvn test
 ```
 
-86 test, chạy trên **SQLite và Postgres nhúng** (không cần tài khoản Neon): bộ test "vàng" của giao thức nhập câu hỏi, luồng đầu-cuối, bộ chọn đề,
+88 test, chạy trên **SQLite và Postgres nhúng** (không cần tài khoản Neon): bộ test "vàng" của giao thức nhập câu hỏi, luồng đầu-cuối, bộ chọn đề,
 hai người dùng khác nhau (cô lập dữ liệu, `401/403/409`), tạo đề theo chủ đề/độ khó, duyệt hàng loạt và migration thang độ khó.
 Danh sách nhóm test: [`docs/design/architecture.md`](docs/design/architecture.md) §9.
 

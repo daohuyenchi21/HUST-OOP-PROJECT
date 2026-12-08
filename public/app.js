@@ -422,7 +422,71 @@ async function authPage() {
   });
 }
 
+// Tổng quan: Admin giữ giao diện cũ; học viên xem tiến độ theo môn → chủ đề → tag.
 async function dashboardPage() {
+  if (me.role === "ADMIN") return adminDashboardPage();
+  return studentDashboardPage();
+}
+
+const percent = value => value == null ? "—" : `${Math.round(value * 100)}%`;
+const masteryBar = value => `<div class="progress-track"><div class="progress-fill ${value == null ? "" : value < 0.5 ? "low" : value < 0.8 ? "mid" : "high"}" style="width:${value == null ? 0 : Math.round(value * 100)}%"></div></div>`;
+
+function courseProgressHtml(data, exams) {
+  const course = data.course;
+  const coverage = data.approved ? Math.round(data.answered / data.approved * 100) : 0;
+  const weakTopics = data.weakestTopics, weakTags = data.weakestTags;
+  const topicRow = topic => `<details class="topic-item">
+    <summary class="topic-line"><span class="tl-name"><strong>${String(topic.orderIndex).padStart(2, "0")}</strong> · ${escapeHtml(topic.name)}</span>
+      <span class="tl-cover muted">${topic.answered}/${topic.approved} câu</span>
+      <span class="tl-bar">${masteryBar(topic.mastery)}</span><strong class="tl-pct">${topic.mastery == null ? `<span class="muted">chưa làm</span>` : percent(topic.mastery)}</strong></summary>
+    <div class="topic-body">
+      ${topic.tags.length ? `<div class="muted" style="font-size:12px;font-weight:700;margin-bottom:6px">Tag trong chủ đề này</div>
+        <div class="tag-lines">${[...topic.tags].sort((a, b) => (b.answered > 0) - (a.answered > 0) || a.name.localeCompare(b.name)).map(tag => `<div class="tag-line"><span><span class="badge ${tag.type === "EXAM" ? "tf" : ""}">${escapeHtml(tag.name)}</span></span><span class="tl-cover muted">${tag.answered}/${tag.approved} câu</span><span class="tl-bar">${masteryBar(tag.mastery)}</span><strong class="tl-pct">${tag.mastery == null ? `<span class="muted">—</span>` : percent(tag.mastery)}</strong></div>`).join("")}</div>`
+        : `<div class="muted">Chủ đề này chưa có tag.</div>`}
+      ${topic.hasSummary ? `<div style="margin-top:10px"><button class="btn small secondary summary-open" type="button" data-id="${topic.id}" data-name="${escapeHtml(topic.name)}">Ôn lý thuyết</button></div>` : ""}
+    </div></details>`;
+  const history = data.history.map(item => `<a href="/result.html?attemptId=${item.id}" class="history-line"><span>${new Date(item.submittedAt).toLocaleDateString("vi-VN")}${item.kind === "REVIEW" ? " · làm lại" : ""}</span><strong>${item.score.toFixed(2)}${item.maxScore ? ` / ${item.maxScore}` : ""} điểm</strong></a>`).join("");
+  return `
+    <section class="grid three" style="margin-bottom:18px">
+      <div class="metric"><small>Đã gặp / câu đã duyệt</small><strong>${data.answered}/${data.approved}</strong><div class="muted" style="margin-top:6px">${coverage}% ngân hàng của môn</div></div>
+      <div class="metric"><small>Điểm trung bình các đề thi</small><strong>${data.averagePercent == null ? "—" : `${Math.round(data.averagePercent)}%`}</strong><div class="muted" style="margin-top:6px">${data.examAttempts} lượt thi</div></div>
+      <div class="metric"><small>Câu cần làm lại</small><strong>${data.reviewCount}</strong><div style="margin-top:6px">${data.reviewCount ? `<a href="/exam-take.html?mode=review">Làm lại ngay →</a>` : `<span class="muted">Không còn câu nào</span>`}</div></div>
+    </section>
+    <section class="grid dash-grid">
+      <div class="panel"><h2>Chủ đề</h2><p class="muted" style="margin:0 0 10px;font-size:13px">Thành thạo tính theo lần trả lời gần nhất của từng câu. Bấm một chủ đề để xem tag.</p>
+        <div class="topic-lines">${data.topics.map(topicRow).join("")}</div></div>
+      <div class="panel"><h2>Ưu tiên tiếp theo</h2>
+        ${weakTopics.length || weakTags.length ? `
+          ${weakTopics.length ? `<div class="muted" style="font-size:12px;font-weight:700">Chủ đề yếu nhất</div>${weakTopics.map(item => `<div class="weak-line"><strong>${escapeHtml(item.name)}</strong><span>${percent(item.mastery)} <small class="muted">(${item.answered} câu)</small></span></div>`).join("")}` : ""}
+          ${weakTags.length ? `<div class="muted" style="font-size:12px;font-weight:700;margin-top:12px">Tag yếu nhất</div>${weakTags.map(item => `<div class="weak-line"><span class="badge ${item.type === "EXAM" ? "tf" : ""}">${escapeHtml(item.name)}</span><span>${percent(item.mastery)} <small class="muted">(${item.answered} câu)</small></span></div>`).join("")}` : ""}`
+          : `<div class="empty">Chưa đủ dữ liệu: cần đã gặp ít nhất 3 câu trong một chủ đề hoặc tag.</div>`}
+        <h3 style="margin-top:28px">Lịch sử gần đây</h3>${history || `<div class="empty">Chưa có lượt nộp ở môn này.</div>`}</div>
+    </section>
+    <section class="panel" style="margin-top:18px"><div style="display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:14px"><h2 style="margin:0">Đề thi gần đây của ${escapeHtml(course.code)}</h2><a class="btn small secondary" href="/exams.html">Xem tất cả</a></div>
+      ${examTable(exams.filter(exam => exam.courseId === course.id).slice(0, 5))}</section>`;
+}
+
+async function studentDashboardPage() {
+  const [overview, exams] = await Promise.all([api(`/api/progress/${me.id}`), api("/api/exams")]);
+  const host = document.querySelector("#dashboard");
+  if (!overview.length) { host.innerHTML = `<div class="panel empty">Chưa có môn học nào.</div>`; return; }
+  const remembered = Number(localStorage.getItem("smartexam:dash-course"));
+  let current = (overview.find(course => course.id === remembered) || overview[0]).id;
+  const render = async () => {
+    const tabs = `<div class="course-tabs" role="tablist">${overview.map(course => `<button type="button" role="tab" class="course-tab${course.id === current ? " on" : ""}" data-course="${course.id}" aria-selected="${course.id === current}"><strong>${escapeHtml(course.code)}</strong><small>${escapeHtml(course.name.replace(/^.*? [–-] /, ""))}</small><span class="muted">đã gặp ${course.answered}/${course.approved} · ${course.mastery == null ? "chưa làm" : `thành thạo ${percent(course.mastery)}`}</span></button>`).join("")}</div>`;
+    host.innerHTML = `${tabs}<div id="course-progress"><div class="muted">Đang tải...</div></div>`;
+    host.querySelectorAll(".course-tab").forEach(button => button.addEventListener("click", () => { current = Number(button.dataset.course); localStorage.setItem("smartexam:dash-course", String(current)); render(); }));
+    try {
+      const data = await api(`/api/progress/${me.id}/courses/${current}`);
+      const target = document.querySelector("#course-progress");
+      target.innerHTML = courseProgressHtml(data, exams);
+      target.querySelectorAll(".summary-open").forEach(button => button.addEventListener("click", () => openSummary(Number(button.dataset.id), button.dataset.name)));
+    } catch (error) { document.querySelector("#course-progress").innerHTML = `<div class="panel empty">${escapeHtml(error.message)}</div>`; }
+  };
+  await render();
+}
+
+async function adminDashboardPage() {
   const [data, exams] = await Promise.all([api(`/api/stats/${me.id}`), api("/api/exams")]);
   const primary = document.querySelector("#dashboard-primary");
   if (me.role === "ADMIN") { primary.href = "/exam-new.html"; primary.textContent = "+ Tạo đề mới"; }
@@ -451,9 +515,16 @@ async function dashboardPage() {
 }
 
 async function examsPage() {
-  const exams = await api("/api/exams");
+  const [exams, courses] = await Promise.all([api("/api/exams"), api("/api/courses")]);
   if (me.role !== "ADMIN") document.querySelector("#exam-create").remove();
-  document.querySelector("#exams").innerHTML = `<section class="panel">${examTable(exams)}</section>`;
+  // Đề thi nhóm theo môn; đề chưa biết môn (đề cũ rỗng) nằm cuối.
+  const groups = courses.map(course => ({ title: course.code + " · " + course.name, items: exams.filter(exam => exam.courseId === course.id) }));
+  const orphans = exams.filter(exam => !courses.some(course => course.id === exam.courseId));
+  if (orphans.length) groups.push({ title: "Chưa rõ môn", items: orphans });
+  const shown = groups.filter(group => group.items.length);
+  const heading = group => shown.length > 1 || courses.length > 1 ? '<h2 style="margin-top:0">' + escapeHtml(group.title) + ' <small class="muted">' + group.items.length + ' đề</small></h2>' : "";
+  document.querySelector("#exams").innerHTML = !shown.length ? '<section class="panel">' + examTable([]) + '</section>'
+    : shown.map(group => '<section class="panel" style="margin-bottom:18px">' + heading(group) + examTable(group.items) + '</section>').join("");
 }
 
 async function coursesPage() {

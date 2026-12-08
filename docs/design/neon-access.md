@@ -31,6 +31,7 @@ Trình duyệt ──HTTP──▶ web/*Handler ──▶ service/*Service ─�
 | `dao/*Dao` | Viết SQL bằng `PreparedStatement`, ánh xạ dòng thành đối tượng `model/*` |
 | `dao/Database` | Mở kết nối/pool, cấp `Connection` cho DAO, quản lý giao dịch, tạo schema, migration, seed |
 | `dao/ExamCopyMigration` | Chuyển dữ liệu cũ sang mô hình "đề chứa bản sao" |
+| `dao/ExamCourseBackfill` | Điền `exams.course_id` (môn của đề) cho đề cũ |
 | `src/main/resources/schema-postgres.sql` | Schema khi chạy Postgres (còn `schema.sql` cho SQLite) |
 
 Cùng một mã nguồn chạy được cả hai database. Chọn bằng **chuỗi kết nối** lúc khởi động (mục 2); chỗ nào SQL của hai bên khác nhau thì được xử lý ở `Database` hoặc viết sao cho dùng chung được (mục 7).
@@ -127,6 +128,7 @@ if (postgres) { widenDifficultyCheckPostgres(); // 2. nâng cấp schema cũ (Po
                 addExamCopyColumnsPostgres(); }
 else migrate();                                 //    hoặc nâng cấp (SQLite)
 ExamCopyMigration.run(this);                    // 3. chuyển dữ liệu sang mô hình bản sao
+ExamCourseBackfill.run(this);                   //    điền môn cho đề cũ (exams.course_id)
 seed();                                         // 4. tạo dữ liệu mặc định nếu DB trống
 ```
 
@@ -200,6 +202,7 @@ Thư mục `src/main/java/com/smartexam/dao/`. Mỗi DAO nhận một `Database`
 | `QuestionDao` | `questions`, `options`, `question_tags` | Nhập, sửa, duyệt, xóa câu ngân hàng; `cloneForExam` chép câu thành bản sao của đề; mọi truy vấn ngân hàng lọc `exam_id IS NULL` |
 | `ExamDao` | `exams`, `exam_questions` | Tạo đề (chép bản sao), sửa/gỡ/thêm câu của đề, xóa đề kèm dữ liệu liên quan, `reviewContainer` (đề ẩn chứa lượt làm lại của từng học viên) |
 | `AttemptDao` | `attempts`, `answers` | Bắt đầu lượt thi (server giữ giờ), nộp bài, lưu lượt làm lại; thống kê |
+| `ProgressDao` | `answers`, `attempts`, `questions`, `question_tags` | Truy vấn cho trang Tổng quan: lần trả lời gần nhất của từng câu (theo câu nguồn), tag của câu đã làm, số câu ngân hàng theo chủ đề/tag, lượt nộp theo môn |
 | `ReviewDao` | `user_question_state` | Tập "cần làm lại" của từng học viên: thêm câu sai, đánh dấu, loại câu đúng |
 | `MaterialDao` | `materials` | Tài liệu tải lên |
 

@@ -3,8 +3,10 @@ package com.smartexam.dao;
 import com.smartexam.model.Exam;
 import com.smartexam.model.Question;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -30,8 +32,17 @@ public final class ExamDao {
                 try(ResultSet r=s.getGeneratedKeys()){r.next();id=r.getLong(1);}
             }
             linkCopies(c,id,questions);
+            setCourse(c,id,questions);
             return id;
         });
+    }
+
+    /** Môn của đề là môn của câu đầu tiên (đề chỉ lấy câu của một môn). */
+    private static void setCourse(Connection c, long examId, List<Question> questions) throws SQLException {
+        if (questions.isEmpty()) return;
+        try (PreparedStatement s = c.prepareStatement("UPDATE exams SET course_id=(SELECT course_id FROM topics WHERE id=?) WHERE id=?")) {
+            s.setLong(1, questions.get(0).getTopicId()); s.setLong(2, examId); s.executeUpdate();
+        }
     }
 
     public void replace(long examId, String title, String type, int timeLimitSec, List<Question> questions) {
@@ -55,6 +66,7 @@ public final class ExamDao {
                 s.setLong(1, examId);s.executeUpdate();
             }
             linkCopies(c, examId, questions);
+            setCourse(c, examId, questions);
             return null;
         });
     }
@@ -139,6 +151,8 @@ public final class ExamDao {
                 throw new IllegalArgumentException("Chỉ thêm được câu đã duyệt của ngân hàng");
             if (scalar(c, "SELECT COUNT(*) FROM questions q JOIN exam_questions eq ON eq.question_id=q.id WHERE eq.exam_id=? AND q.source_question_id=?", examId, bankQuestionId) > 0)
                 throw new IllegalArgumentException("Đề đã có câu này");
+            if (scalar(c, "SELECT COUNT(*) FROM exams e JOIN questions q ON q.id=? JOIN topics t ON t.id=q.topic_id WHERE e.id=? AND e.course_id IS NOT NULL AND e.course_id<>t.course_id", bankQuestionId, examId) > 0)
+                throw new IllegalArgumentException("Câu này thuộc môn khác với đề");
             long copyId = QuestionDao.cloneForExam(c, bankQuestionId, examId);
             long order = scalar(c, "SELECT COALESCE(MAX(q_order),0)+1 FROM exam_questions WHERE exam_id=?", examId);
             try (PreparedStatement s = c.prepareStatement("INSERT INTO exam_questions(exam_id,question_id,q_order) VALUES(?,?,?)")) {
@@ -208,7 +222,7 @@ public final class ExamDao {
         });
     }
 
-    public Optional<Exam> findById(long id){return database.use(c->{try(PreparedStatement s=c.prepareStatement("SELECT * FROM exams WHERE id=?")){s.setLong(1,id);try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(new Exam(r.getLong("id"),r.getString("title"),r.getString("exam_type"),r.getInt("time_limit_sec"),r.getLong("created_by"),r.getString("created_at"))):Optional.empty();}}});}
+    public Optional<Exam> findById(long id){return database.use(c->{try(PreparedStatement s=c.prepareStatement("SELECT * FROM exams WHERE id=?")){s.setLong(1,id);try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(new Exam(r.getLong("id"),r.getString("title"),r.getString("exam_type"),r.getInt("time_limit_sec"),r.getLong("created_by"),r.getString("created_at"),r.getObject("course_id")==null?null:r.getLong("course_id"))):Optional.empty();}}});}
 
     public List<ExamSummary> findPublished(long userId) {
         return database.use(c -> {
@@ -228,7 +242,7 @@ public final class ExamDao {
                 s.setLong(1, userId);s.setLong(2, userId);s.setLong(3, userId);
                 try (ResultSet r = s.executeQuery()) {
                     while (r.next()) {
-                        Exam exam = new Exam(r.getLong("id"), r.getString("title"), r.getString("exam_type"), r.getInt("time_limit_sec"), r.getLong("created_by"), r.getString("created_at"));
+                        Exam exam = new Exam(r.getLong("id"), r.getString("title"), r.getString("exam_type"), r.getInt("time_limit_sec"), r.getLong("created_by"), r.getString("created_at"), r.getObject("course_id") == null ? null : r.getLong("course_id"));
                         Long attemptId = r.getObject("attempt_id") == null ? null : r.getLong("attempt_id");
                         Double score = r.getObject("score") == null ? null : r.getDouble("score");
                         Double maxScore = r.getObject("max_score") == null ? null : r.getDouble("max_score");

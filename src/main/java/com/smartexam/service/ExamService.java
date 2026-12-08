@@ -17,7 +17,7 @@ import java.util.Map;
 
 public final class ExamService {
     public record ExamView(Exam exam,List<Map<String,Object>> questions){}
-    public record ExamListItem(long id,String title,String examType,int timeLimitSec,String createdAt,int questionCount,Long attemptId,Double score,Double maxScore){}
+    public record ExamListItem(long id,String title,String examType,int timeLimitSec,String createdAt,int questionCount,Long attemptId,Double score,Double maxScore,Long courseId){}
     public static final int MAX_TITLE=120;
     private record PreparedExam(String title,String type,int timeLimitSec,List<Question> questions){}
     private final ExamDao exams;private final TopicDao topics;private final Map<String,ExamGenerator> generators;
@@ -48,7 +48,7 @@ public final class ExamService {
         return new PreparedExam(title,type,time,selected);
     }
     public ExamView get(long id,long userId,boolean admin){Exam exam=exams.findById(id).orElseThrow(()->new IllegalArgumentException("Không tìm thấy đề"));if(!admin&&!exams.isPublished(id))throw new SecurityException("Bạn không có quyền xem đề này");return new ExamView(exam,exams.questions(id).stream().map(this::publicQuestion).toList());}
-    public List<ExamListItem> list(long userId){return exams.findPublished(userId).stream().map(item->new ExamListItem(item.exam().id(),item.exam().title(),item.exam().examType(),item.exam().timeLimitSec(),item.exam().createdAt(),item.questionCount(),item.attemptId(),item.score(),item.maxScore())).toList();}
+    public List<ExamListItem> list(long userId){return exams.findPublished(userId).stream().map(item->new ExamListItem(item.exam().id(),item.exam().title(),item.exam().examType(),item.exam().timeLimitSec(),item.exam().createdAt(),item.questionCount(),item.attemptId(),item.score(),item.maxScore(),item.exam().courseId())).toList();}
     /** Môn của đề: theo {@code courseId}, nếu không có thì theo các chủ đề đã chọn, nếu không có nữa thì môn duy nhất của hệ thống. Một đề chỉ thuộc một môn. */
     private long resolveCourse(GenerationRequest raw){
         if(raw.courseId()!=null){if(topics.findByCourse(raw.courseId()).isEmpty())throw new IllegalArgumentException("Môn học không tồn tại hoặc chưa có chủ đề");return raw.courseId();}

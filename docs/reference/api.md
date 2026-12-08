@@ -52,7 +52,7 @@ Kiểm tra trước (`dryRun` / `validate`) trả báo cáo như khi nhập (`im
 
 | Method | Endpoint | Quyền | Chức năng |
 |---|---|---|---|
-| `GET` | `/api/exams` | User | Toàn bộ đề do Admin tạo, kèm trạng thái làm bài của người gọi (`score` và `maxScore` của lượt nộp gần nhất) |
+| `GET` | `/api/exams` | User | Toàn bộ đề do Admin tạo, kèm `courseId` (môn của đề) và trạng thái làm bài của người gọi (`score` và `maxScore` của lượt nộp gần nhất) |
 | `GET` | `/api/exams/:id` | User | Chi tiết đề, **không kèm đáp án** |
 | `GET` | `/api/exams/availability?courseId=&topicIds=&tags=&minDifficulty=&maxDifficulty=` | Admin | Thống kê câu đã duyệt của một môn theo bộ lọc (xem dưới bảng), dùng cho trang Tạo đề |
 | `POST` | `/api/exams/generate` | Admin | Tạo và phát hành đề của **một môn** |
@@ -100,7 +100,11 @@ một hàng lịch sử trước khi sửa, còn id của bản sao hiện hành
 | `POST` | `/api/review/submit` | Nộp một lần làm lại tập: body `{"answers":[{"questionId":N,"selected":...}]}`; mọi câu phải đang trong tập, câu `selected: null` là bỏ trống (sai). Lưu thành lượt `kind = REVIEW`, trả điểm, kết quả từng câu và `report` |
 | `GET` | `/api/review-set` | Tập "Cần làm lại" của chính người gọi (không kèm đáp án). Mỗi mục là một **bản sao trong một đề**, có `examId` và `examTitle` |
 | `PUT` | `/api/review-set/:questionId` | Body `{flagged}`; bật/tắt đánh dấu |
-| `GET` | `/api/stats/:studentId` | Mức nắm vững theo chủ đề/tag, `SUM(score)/SUM(max)` (chủ sở hữu hoặc Admin) |
+| `GET` | `/api/stats/:studentId` | Mức nắm vững theo chủ đề/tag, `SUM(score)/SUM(max)` (chủ sở hữu hoặc Admin); dùng cho trang Tổng quan của Admin |
+| `GET` | `/api/progress/:studentId` | Mỗi môn một dòng `{id, code, name, approved, answered, mastery}` cho các tab của Tổng quan (chủ sở hữu hoặc Admin) |
+| `GET` | `/api/progress/:studentId/courses/:courseId` | Tiến độ một môn (xem dưới bảng) |
+
+`GET /api/progress/:studentId/courses/:courseId` trả `{course, approved, answered, examAttempts, averagePercent, reviewCount, topics, weakestTopics, weakestTags, history}`. `topics` là `{id, name, orderIndex, hasSummary, approved, answered, mastery, lastAt, tags}` với `tags` là `{name, type, approved, answered, mastery}`. **Thành thạo** là điểm trung bình của lần trả lời gần nhất của từng câu đã gặp (các bản sao của một câu trong nhiều đề tính là một câu, lượt làm lại được tính), `null` khi chưa gặp câu nào. Yếu nhất chỉ xét chủ đề/tag đã gặp ít nhất 3 câu.
 
 Mọi `questionId` trong đề, trong lượt thi và trong tập "Cần làm lại" là id của **bản sao** thuộc đề, không phải id câu ngân hàng.
 `GET /api/attempts/:id` dựng kết quả từ chính các câu mà lượt đó đã trả lời và trả `maxScore` lúc nộp, nên không đổi khi đề được sửa về sau. Với lần làm lại (`attempt.kind = REVIEW`) còn có `report` (xem [`../design/architecture.md`](../design/architecture.md) §6.5).
