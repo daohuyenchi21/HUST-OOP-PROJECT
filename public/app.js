@@ -134,7 +134,7 @@ async function examManagePage() {
       ${questions.map((item, index) => {
         const q = item.question;
         const flags = [item.answered ? `<span class="badge">Đã có lượt làm</span>` : "", !item.hasSource ? `<span class="badge pending">Mất câu nguồn</span>` : item.differsFromSource ? `<span class="badge pending">Khác ngân hàng</span>` : ""].join(" ");
-        return `<details class="result-item"><summary>Câu ${index + 1} · ${q.qtype} · ${difficultyBadge(q.difficulty)} — ${escapeHtml(previewText(q.content))} ${flags}</summary><div class="result-body">
+        return `<details class="result-item manage-item"><summary class="manage-row"><span class="mr-num">Câu ${index + 1}</span><span class="mr-type"><span class="badge ${q.qtype === "TF" ? "tf" : ""}">${q.qtype}</span></span><span class="mr-diff">${difficultyBadge(q.difficulty)}</span><span class="mr-text" title="${escapeHtml(previewText(q.content, 400))}">${escapeHtml(previewText(q.content))}</span><span class="mr-flags">${flags}</span></summary><div class="result-body">
           <div class="question-content">${richText(q.content)}</div>${answerList(q)}
           ${q.solution ? `<div class="muted"><strong>Lời giải:</strong> ${richText(q.solution)}</div>` : ""}
           <div class="tags" style="margin:8px 0">${q.tags.map(tag => `<span class="badge">${escapeHtml(tag)}</span>`).join("")}</div>
