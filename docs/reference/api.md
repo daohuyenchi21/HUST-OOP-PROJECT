@@ -29,9 +29,9 @@ Bảng đầy đủ các endpoint của SmartExam (định nghĩa trong [`Server
 | Method | Endpoint | Chức năng |
 |---|---|---|
 | `GET` | `/api/questions?topicId=&status=&qtype=&tag=` | Danh sách để quản trị, có lọc (cả lọc độ khó ở giao diện) |
-| `POST` | `/api/materials/upload` | Upload và nhập một file `.json`/`.txt` (≤ 2 MB); `?dryRun=true` chỉ kiểm tra |
+| `POST` | `/api/materials/upload` | Upload và nhập một file `.json`/`.txt` (≤ 2 MB); `?dryRun=true` chỉ kiểm tra và trả thêm `preview` (xem dưới bảng) |
 | `POST` | `/api/questions/import` | Nhập nội dung dán vào, body `{"content": "..."}` |
-| `POST` | `/api/questions/validate` | Kiểm tra nội dung dán vào, **không ghi DB** |
+| `POST` | `/api/questions/validate` | Kiểm tra nội dung dán vào, **không ghi DB**; trả thêm `preview` như `dryRun` |
 | `PUT` / `DELETE` | `/api/questions/:id` | Sửa (kể cả độ khó, trạng thái, tag) hoặc xóa một câu **của ngân hàng**. Xóa không bị chặn vì các đề giữ bản sao riêng; với bản sao thuộc đề trả `400` |
 | `POST` | `/api/questions/approve` | Duyệt hàng loạt |
 | `POST` | `/api/questions/delete` | Xóa hàng loạt câu của ngân hàng |
@@ -40,6 +40,11 @@ Bảng đầy đủ các endpoint của SmartExam (định nghĩa trong [`Server
 chạy trong một transaction, tối đa 5000 `id` mỗi lần; danh sách rỗng hoặc quá dài trả `400`.
 
 `POST /api/questions/delete`: body `{"ids":[1,2,3]}`, trả `{"deleted":N}`. Xóa trong một transaction, chỉ tính câu của ngân hàng (bản sao thuộc đề bị bỏ qua), tối đa 5000 `id` mỗi lần. Các đề giữ bản sao riêng nên không bị ảnh hưởng và việc xóa không bị chặn.
+
+Kiểm tra trước (`dryRun` / `validate`) trả báo cáo như khi nhập (`imported`, `updated`, `skipped`, `errors`, `warnings`) kèm bản xem trước từng câu:
+`preview` là mảng (tối đa 500 block đầu của file, `previewTotal` là tổng số) gồm các phần tử `{block, line, status, question, courseCode, topicName, existingId, existing, existingTopicName, raw, errors, warnings}`.
+`status` là `NEW` (sẽ thêm), `UPDATE` (ghi đè câu `existing`, dùng để so sánh trước/sau), `SKIP` (không đổi hoặc trùng nội dung, `existing` là câu đã có) hoặc `ERROR` (bị bỏ).
+`question` là câu đã đọc được (null nếu block không đọc được; khi đó `raw` là JSON gốc của block với file `.json`). Nhập thật không trả `preview`.
 
 Định dạng file và mã lỗi: [`question-format.md`](question-format.md).
 

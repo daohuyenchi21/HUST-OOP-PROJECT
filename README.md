@@ -93,7 +93,7 @@ Cây đầy đủ và vai trò từng lớp: [`docs/design/architecture.md`](doc
 mvn test
 ```
 
-81 test, chạy trên **SQLite và Postgres nhúng** (không cần tài khoản Neon): bộ test "vàng" của giao thức nhập câu hỏi, luồng đầu-cuối, bộ chọn đề,
+84 test, chạy trên **SQLite và Postgres nhúng** (không cần tài khoản Neon): bộ test "vàng" của giao thức nhập câu hỏi, luồng đầu-cuối, bộ chọn đề,
 hai người dùng khác nhau (cô lập dữ liệu, `401/403/409`), tạo đề theo chủ đề/độ khó, duyệt hàng loạt và migration thang độ khó.
 Danh sách nhóm test: [`docs/design/architecture.md`](docs/design/architecture.md) §9.
 

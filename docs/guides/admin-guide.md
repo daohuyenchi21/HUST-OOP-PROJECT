@@ -28,7 +28,10 @@ tools\import_summaries.cmd data\summaries\IT3100-oop        # Windows; đọc ne
 Mở **Ngân hàng** → **+ Nhập câu hỏi**:
 
 1. Chọn một hoặc nhiều file `.json` (khuyến nghị) hoặc `.txt` cũ, hoặc dán nội dung vào ô **Nội dung chuẩn**.
-2. Bấm **Kiểm tra trước (không lưu)** để xem số câu mới/cập nhật/bỏ qua cùng lỗi và cảnh báo mà chưa ghi DB. Sửa file và kiểm tra lại cho tới khi sạch lỗi.
+2. Bấm **Kiểm tra trước (không lưu)** để xem số câu mới/cập nhật/bỏ qua cùng lỗi và cảnh báo mà chưa ghi DB. Dưới báo cáo có bảng **Xem trước**, mỗi câu một hàng:
+   trạng thái (**Mới**, **Cập nhật**, **Bỏ qua**, **Lỗi**), loại, độ khó, đề rút gọn và mã lỗi. Lọc theo trạng thái hoặc tìm theo nội dung/ID; bấm một hàng để xem đủ đề, lựa chọn (đáp án đúng có ✓), lời giải, tag.
+   Câu **Cập nhật** có bảng so sánh *Trước / Sau* với câu đang có trong ngân hàng (chỉ liệt kê phần thay đổi: đề, đáp án, lựa chọn, độ khó, tag, lời giải...). Câu **Lỗi** hiện lý do, và nội dung gốc trong file nếu không đọc được.
+   Sửa file và kiểm tra lại cho tới khi sạch lỗi, rồi bấm **Nhập N câu** ngay dưới bảng (nếu đã đổi file hoặc nội dung sau lần kiểm tra thì phải kiểm tra lại).
 3. Bấm **Tải lên và nhập** để ghi thật.
 
 Quy tắc:

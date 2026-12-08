@@ -228,7 +228,7 @@ tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.s
 
 ## 9. Kiểm thử
 
-`mvn test` chạy 81 test trên SQLite và Postgres nhúng:
+`mvn test` chạy 84 test trên SQLite và Postgres nhúng:
 
 - Bộ test "vàng" của giao thức nhập (`src/test/resources/bank/`: mỗi file mẫu có kết quả mong đợi trong `bank_tests.json`).
 - Luồng đầu-cuối và bộ chọn đề (`BlueprintExamSelector`).

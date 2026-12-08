@@ -40,7 +40,35 @@ public final class QuestionService {
      * @param dryRun   true nếu chỉ kiểm tra, không ghi DB
      */
     public record ImportReport(int imported, int updated, int skipped, List<Long> ids,
-                               List<ImportError> errors, List<ImportError> warnings, boolean dryRun) {}
+                               List<ImportError> errors, List<ImportError> warnings, boolean dryRun,
+                               List<PreviewItem> preview, int previewTotal) {
+        public ImportReport(int imported, int updated, int skipped, List<Long> ids,
+                            List<ImportError> errors, List<ImportError> warnings, boolean dryRun) {
+            this(imported, updated, skipped, ids, errors, warnings, dryRun, List.of(), 0);
+        }
+    }
+
+    /**
+     * Một câu (một block của file) khi kiểm tra trước, để người nhập xem nội dung trước khi ghi.
+     *
+     * @param status   NEW (sẽ thêm), UPDATE (ghi đè câu cũ), SKIP (không đổi hoặc trùng nội dung) hoặc ERROR (bị bỏ vì lỗi)
+     * @param question câu đã đọc được từ file (null nếu block không đọc được, khi đó xem {@code raw})
+     * @param existing câu đang có trong ngân hàng mà câu này ghi đè hoặc trùng (null nếu không có), để so sánh trước/sau
+     * @param raw      nội dung gốc của block trong file JSON khi block không đọc được
+     */
+    public record PreviewItem(int block, int line, String status, Question question, String courseCode, String topicName,
+                              Long existingId, Question existing, String existingTopicName, String raw,
+                              List<ImportError> errors, List<ImportError> warnings) {}
+
+    /** Số block tối đa đưa vào bản xem trước của một file, để phản hồi không quá lớn. */
+    public static final int PREVIEW_LIMIT = 500;
+
+    private static final class Slot {
+        String status = "ERROR";
+        Question question;
+        String courseCode, topicName, existingTopicName;
+        Question existing;
+    }
 
     private final QuestionDao questions;
     private final TopicDao topics;
@@ -73,14 +101,22 @@ public final class QuestionService {
         Set<String> seenHashes = new HashSet<>();
         List<Question> creates = new ArrayList<>();
         Map<Long, Question> updates = new LinkedHashMap<>();
+        Map<Integer, Slot> slots = new java.util.TreeMap<>();
         int skipped = 0;
 
         for (QuestionDraft draft : extracted.questions()) {
+            Slot slot = new Slot();
+            slots.put(draft.block(), slot);
+            slot.courseCode = draft.course();
+            slot.topicName = draft.topic();
+            try { slot.question = toQuestion(draft, 0, "PENDING"); } catch (RuntimeException ignored) { /* câu hiển thị thiếu */ }
             try {
                 Course course = resolveCourse(draft.course(), courseCache);
+                slot.courseCode = course.code();
                 Topic topic = topics.findByCourseAndName(course.id(), draft.topic())
                     .orElseThrow(() -> unknownTopic(course, draft.topic()));
                 Question question = toQuestion(draft, topic.id(), "PENDING");
+                slot.question = question;
                 String hash = QuestionFingerprint.identity(question);
                 String hashKey = course.id() + "/" + hash;
                 for (String tag : draft.tags()) {
@@ -96,9 +132,13 @@ public final class QuestionService {
                     if (existing.isPresent()) {
                         Question old = existing.get();
                         seenHashes.add(hashKey);
+                        slot.existing = old;
+                        slot.existingTopicName = topicName(old);
                         if (QuestionFingerprint.full(old).equals(QuestionFingerprint.full(toQuestion(draft, topic.id(), old.getStatus())))) {
                             skipped++;
+                            slot.status = "SKIP";
                         } else {
+                            slot.status = "UPDATE";
                             if ("APPROVED".equals(old.getStatus())) {
                                 warnings.add(new ImportError(draft.block(), draft.line(), "REAPPROVAL",
                                     "câu #" + old.getId() + " (ID " + draft.externalId() + ") đã thay đổi nên trở lại PENDING để duyệt lại"));
@@ -111,12 +151,17 @@ public final class QuestionService {
                 Optional<Question> duplicate = questions.findByIdentity(course.id(), hash);
                 if (duplicate.isPresent()) {
                     skipped++;
+                    slot.status = "SKIP";
+                    slot.existing = duplicate.get();
+                    slot.existingTopicName = topicName(duplicate.get());
                     warnings.add(new ImportError(draft.block(), draft.line(), "DUPLICATE_CONTENT", "bỏ qua: trùng nội dung với câu #" + duplicate.get().getId() + " đã có"));
                 } else if (!seenHashes.add(hashKey)) {
                     skipped++;
+                    slot.status = "SKIP";
                     warnings.add(new ImportError(draft.block(), draft.line(), "DUPLICATE_CONTENT", "bỏ qua: trùng nội dung với một block trước trong cùng file"));
                 } else {
                     creates.add(question);
+                    slot.status = "NEW";
                 }
             } catch (ImportException exception) {
                 errors.add(new ImportError(draft.block(), draft.line(), exception.code(), exception.getMessage()));
@@ -130,7 +175,56 @@ public final class QuestionService {
             ids.addAll(updates.keySet());
             ids.addAll(questions.applyBatch(creates, updates));
         }
-        return new ImportReport(creates.size(), updates.size(), skipped, ids, errors, warnings, dryRun);
+        List<PreviewItem> preview = List.of();
+        int previewTotal = 0;
+        if (dryRun) {
+            java.util.SortedSet<Integer> blocks = new java.util.TreeSet<>(slots.keySet());
+            errors.stream().map(ImportError::block).filter(block -> block > 0).forEach(blocks::add);
+            previewTotal = blocks.size();
+            Map<Integer, String> raws = null;
+            List<PreviewItem> items = new ArrayList<>();
+            for (int block : blocks) {
+                if (items.size() >= PREVIEW_LIMIT) break;
+                Slot slot = slots.get(block);
+                List<ImportError> blockErrors = errors.stream().filter(issue -> issue.block() == block).toList();
+                List<ImportError> blockWarnings = warnings.stream().filter(issue -> issue.block() == block).toList();
+                int line = blockErrors.stream().mapToInt(ImportError::line).filter(value -> value > 0).findFirst()
+                    .orElse(blockWarnings.stream().mapToInt(ImportError::line).filter(value -> value > 0).findFirst().orElse(0));
+                if (slot == null) {
+                    if (raws == null) raws = rawBlocks(filename, content);
+                    items.add(new PreviewItem(block, line, "ERROR", null, null, null, null, null, null, raws.get(block), blockErrors, blockWarnings));
+                    continue;
+                }
+                String status = blockErrors.isEmpty() ? slot.status : "ERROR";
+                items.add(new PreviewItem(block, line, status, slot.question, slot.courseCode, slot.topicName,
+                    slot.existing == null ? null : slot.existing.getId(), slot.existing, slot.existingTopicName, null, blockErrors, blockWarnings));
+            }
+            preview = items;
+        }
+        return new ImportReport(creates.size(), updates.size(), skipped, ids, errors, warnings, dryRun, preview, previewTotal);
+    }
+
+    private String topicName(Question question) {
+        return topics.findById(question.getTopicId()).map(Topic::name).orElse(null);
+    }
+
+    /** Nội dung gốc của từng phần tử trong file JSON (khóa là số block, bắt đầu từ 1); rỗng với file không phải JSON. */
+    private static Map<Integer, String> rawBlocks(String filename, String content) {
+        Map<Integer, String> raws = new HashMap<>();
+        if (filename != null && !filename.toLowerCase(Locale.ROOT).endsWith(".json")) return raws;
+        try {
+            String text = content.startsWith("\uFEFF") ? content.substring(1) : content;
+            com.google.gson.JsonElement parsed = com.google.gson.JsonParser.parseString(text);
+            com.google.gson.JsonArray items = parsed.isJsonArray() ? parsed.getAsJsonArray()
+                : parsed.isJsonObject() && parsed.getAsJsonObject().has("questions") ? parsed.getAsJsonObject().getAsJsonArray("questions") : null;
+            if (items == null) return raws;
+            com.google.gson.Gson pretty = new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+            for (int i = 0; i < items.size(); i++) {
+                String raw = pretty.toJson(items.get(i));
+                raws.put(i + 1, raw.length() > 6000 ? raw.substring(0, 6000) + "…" : raw);
+            }
+        } catch (RuntimeException ignored) { /* file không đọc được: báo lỗi ở mức file */ }
+        return raws;
     }
 
     public List<Question> search(Long topicId, String status, String type, String tag) { return questions.search(topicId, status, type, tag); }

@@ -37,6 +37,122 @@ function multiImportReportHtml(results) {
   return head + perFile;
 }
 
+// ---- Xem trước khi nhập: từng câu của file (mới / cập nhật / bỏ qua / lỗi), có so sánh trước/sau với câu đang có ----
+const PREVIEW_STATUS = { NEW: ["Mới", "pv-new"], UPDATE: ["Cập nhật", "pv-update"], SKIP: ["Bỏ qua", "pv-skip"], ERROR: ["Lỗi", "pv-error"] };
+
+// Các phần khác nhau giữa câu đang có (before) và câu trong file (after): [nhãn, giá trị trước, giá trị sau].
+function questionDiff(before, after, beforeTopic, afterTopic) {
+  const rows = [];
+  const text = value => (value ?? "").toString().trim();
+  const add = (label, a, b) => { if (text(a) !== text(b)) rows.push([label, text(a), text(b)]); };
+  add("Chủ đề", beforeTopic, afterTopic);
+  add("Độ khó", before.difficulty, after.difficulty);
+  add("Đề bài", before.content, after.content);
+  if (before.qtype !== after.qtype) add("Loại câu", before.qtype, after.qtype);
+  if (before.qtype === "MCQ" && after.qtype === "MCQ") {
+    add("Đáp án đúng", "ABCD"[before.correctIndex], "ABCD"[after.correctIndex]);
+    for (let i = 0; i < 4; i++) add(`Lựa chọn ${"ABCD"[i]}`, before.options[i]?.text, after.options[i]?.text);
+  } else if (before.qtype === "TF" && after.qtype === "TF") {
+    for (let i = 0; i < 4; i++) {
+      add(`Mệnh đề ${"abcd"[i]}`, before.statements[i]?.text, after.statements[i]?.text);
+      add(`Đáp án mệnh đề ${"abcd"[i]}`, before.statements[i] ? (before.statements[i].answer ? "Đúng" : "Sai") : "", after.statements[i] ? (after.statements[i].answer ? "Đúng" : "Sai") : "");
+    }
+  }
+  add("Lời giải", before.solution, after.solution);
+  add("Gợi ý", before.hint, after.hint);
+  add("Phân tích", before.analysis, after.analysis);
+  add("Suy nghĩ", before.reasoning, after.reasoning);
+  add("Tag", [...(before.tags || [])].sort().join(", "), [...(after.tags || [])].sort().join(", "));
+  add("Nguồn", before.source, after.source);
+  return rows;
+}
+
+function previewBody(item) {
+  const issues = list => list.length ? `<ul class="issues">${list.map(issue => `<li><code>${escapeHtml(issue.code)}</code> ${escapeHtml(issue.reason)}</li>`).join("")}</ul>` : "";
+  const parts = [];
+  if (item.errors.length) parts.push(`<div class="pv-issues pv-issues-error"><strong>Lỗi (câu này sẽ bị bỏ)</strong>${issues(item.errors)}</div>`);
+  if (item.warnings.length) parts.push(`<div class="pv-issues"><strong>Cảnh báo</strong>${issues(item.warnings)}</div>`);
+  const q = item.question;
+  if (!q) {
+    parts.push(item.raw
+      ? `<div class="muted" style="margin:8px 0 4px">Nội dung gốc của câu trong file:</div><pre class="code"><code>${escapeHtml(item.raw)}</code></pre>`
+      : `<div class="muted">Không đọc được nội dung câu này${item.line ? ` (từ dòng ${item.line})` : ""}.</div>`);
+    return parts.join("");
+  }
+  if (item.existing && item.status === "UPDATE") {
+    const rows = questionDiff(item.existing, q, item.existingTopicName, item.topicName);
+    parts.push(`<div class="pv-diff"><strong>So sánh với câu #${item.existingId} đang có trong ngân hàng</strong>`
+      + (rows.length
+        ? `<div class="table-wrap"><table><thead><tr><th>Phần thay đổi</th><th>Trước</th><th>Sau</th></tr></thead><tbody>${rows.map(([label, a, b]) =>
+          `<tr><td>${escapeHtml(label)}</td><td class="pv-before">${a ? richText(a) : `<span class="muted">(trống)</span>`}</td><td class="pv-after">${b ? richText(b) : `<span class="muted">(trống)</span>`}</td></tr>`).join("")}</tbody></table></div>`
+        : `<div class="muted">Không có khác biệt nhìn thấy được.</div>`)
+      + `<div class="muted" style="margin-top:6px">Nhập sẽ ghi đè câu #${item.existingId}${item.existing.status === "APPROVED" ? " và đưa về trạng thái chờ duyệt" : ""}.</div></div>`);
+  } else if (item.existing && item.status === "SKIP") {
+    parts.push(`<div class="pv-issues"><strong>Đã có sẵn:</strong> câu #${item.existingId}${item.existingTopicName ? ` (${escapeHtml(item.existingTopicName)})` : ""} ${item.existing.externalId ? `có ID <code>${escapeHtml(item.existing.externalId)}</code>` : "có cùng nội dung"}; câu trong file không được nhập.</div>`);
+  }
+  parts.push(`<div class="pv-question"><div class="question-content">${richText(q.content)}</div>${answerList(q)}
+    ${q.solution ? `<div class="muted"><strong>Lời giải:</strong> ${richText(q.solution)}</div>` : ""}
+    ${q.hint ? `<div class="muted"><strong>Gợi ý:</strong> ${richText(q.hint)}</div>` : ""}
+    <div class="tags" style="margin:8px 0">${(q.tags || []).map(tag => `<span class="badge">${escapeHtml(tag)}</span>`).join(" ")}${q.source ? ` <span class="muted">Nguồn: ${escapeHtml(q.source)}</span>` : ""}${q.externalId ? ` <span class="muted">ID: <code>${escapeHtml(q.externalId)}</code></span>` : ""}</div></div>`);
+  return parts.join("");
+}
+
+function previewRow(item) {
+  const [label, css] = PREVIEW_STATUS[item.status] || ["?", "pv-skip"];
+  const q = item.question;
+  const codes = [...item.errors, ...item.warnings].map(issue => issue.code).filter((code, index, all) => all.indexOf(code) === index);
+  const shown = codes.filter(code => code !== "NEW_TAG");
+  const summary = q ? previewText(q.content, 300) : (item.raw ? "(không đọc được câu này, xem nội dung gốc)" : "(không đọc được câu này)");
+  const search = `${q ? q.content : item.raw || ""} ${q?.externalId || ""} ${item.topicName || ""}`.toLowerCase();
+  return `<details class="result-item manage-item preview-item" data-status="${item.status}" data-search="${escapeHtml(search)}">
+    <summary class="manage-row preview-row"><span class="mr-status"><span class="pv-badge ${css}">${label}</span></span><span class="mr-num">Câu ${item.block}</span>
+      <span class="mr-type">${q ? `<span class="badge ${q.qtype === "TF" ? "tf" : ""}">${q.qtype}</span>` : "—"}</span>
+      <span class="mr-diff">${q ? difficultyBadge(q.difficulty) : ""}</span>
+      <span class="mr-text" title="${escapeHtml(previewText(q ? q.content : "", 400))}">${escapeHtml(summary)}</span>
+      <span class="mr-flags">${shown.slice(0, 2).map(code => `<code>${escapeHtml(code)}</code>`).join(" ")}${shown.length > 2 ? ` +${shown.length - 2}` : ""}</span></summary>
+    <div class="result-body">${previewBody(item)}</div></details>`;
+}
+
+// Bản xem trước của tất cả file vừa kiểm tra. {filename, report}[] -> HTML.
+function importPreviewHtml(results) {
+  const files = results.filter(({ report }) => report.preview && report.preview.length);
+  if (!files.length) return "";
+  const all = files.flatMap(({ report }) => report.preview);
+  const count = status => all.filter(item => item.status === status).length;
+  const willWrite = count("NEW") + count("UPDATE");
+  const chips = [["ALL", "Tất cả", all.length], ["NEW", "Mới", count("NEW")], ["UPDATE", "Cập nhật", count("UPDATE")], ["SKIP", "Bỏ qua", count("SKIP")], ["ERROR", "Lỗi", count("ERROR")]]
+    .map(([key, name, n]) => `<button type="button" class="chip${key === "ALL" ? " on" : ""}" data-filter="${key}"${key !== "ALL" && !n ? " disabled" : ""}>${name} <strong>${n}</strong></button>`).join("");
+  const perFile = files.map(({ filename, report }) => `<section class="preview-file">${files.length > 1 ? `<h4>${escapeHtml(filename)}</h4>` : ""}
+    ${report.previewTotal > report.preview.length ? `<div class="muted">Chỉ hiện ${report.preview.length}/${report.previewTotal} câu đầu của file này.</div>` : ""}
+    ${report.preview.map(previewRow).join("")}</section>`).join("");
+  return `<section class="panel preview-panel" id="preview-panel">
+    <div class="preview-head"><h3 style="margin:0">Xem trước · ${all.length} câu</h3><div class="chips">${chips}</div><input type="search" id="preview-search" placeholder="Tìm trong đề, ID..." autocomplete="off"></div>
+    <p class="muted" style="margin:6px 0 12px">Bấm vào một câu để xem đầy đủ. Câu <strong>Cập nhật</strong> có bảng so sánh với bản đang có; câu <strong>Lỗi</strong> sẽ bị bỏ, các câu còn lại vẫn nhập bình thường.</p>
+    <div id="preview-list">${perFile}</div>
+    <div class="preview-actions"><span class="muted">${willWrite ? `Nhập sẽ thêm <strong>${count("NEW")}</strong> câu mới và cập nhật <strong>${count("UPDATE")}</strong> câu (chưa lưu gì).` : "Không có câu nào để nhập."}</span>
+      <button type="button" class="btn" id="preview-import"${willWrite ? "" : " disabled"}>Nhập ${willWrite} câu</button></div></section>`;
+}
+
+// Gắn bộ lọc, ô tìm và nút nhập cho bản xem trước vừa dựng. onImport() chạy khi bấm "Nhập".
+function bindImportPreview(host, onImport) {
+  const panel = host.querySelector("#preview-panel");
+  if (!panel) return;
+  let filter = "ALL";
+  const apply = () => {
+    const needle = panel.querySelector("#preview-search").value.trim().toLowerCase();
+    panel.querySelectorAll(".preview-item").forEach(row => {
+      row.hidden = (filter !== "ALL" && row.dataset.status !== filter) || (needle && !row.dataset.search.includes(needle));
+    });
+  };
+  panel.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
+    filter = chip.dataset.filter;
+    panel.querySelectorAll(".chip").forEach(other => other.classList.toggle("on", other === chip));
+    apply();
+  }));
+  panel.querySelector("#preview-search").addEventListener("input", apply);
+  panel.querySelector("#preview-import").addEventListener("click", onImport);
+}
+
 async function api(path, options = {}) {
   const response = await fetch(path, {
     credentials: "same-origin",
@@ -389,7 +505,7 @@ async function bankPage() {
       <div class="field" style="margin:0"><label>Độ khó từ (1-10)</label><input name="dmin" type="number" min="1" max="10" placeholder="1"></div>
       <div class="field" style="margin:0"><label>Độ khó đến (1-10)</label><input name="dmax" type="number" min="1" max="10" placeholder="10"></div>
     </form></section>
-    <section id="import-panel" class="panel" style="display:none;margin-bottom:18px"><h2>Nhập TXT / JSON</h2><div class="grid two"><form id="upload-form"><div class="field"><label>Chọn file (có thể chọn nhiều file cùng lúc)</label><input name="file" type="file" accept=".txt,.json" multiple required></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" type="submit" data-dry="1">Kiểm tra trước (không lưu)</button><button class="btn" type="submit">Tải lên và nhập</button></div></form><form id="paste-form"><div class="field"><label>Nội dung chuẩn</label><textarea name="content" required></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" type="submit" data-dry="1">Kiểm tra trước (không lưu)</button><button class="btn" type="submit">Nhập nội dung</button></div></form></div><div id="import-message" class="message"></div></section>
+    <section id="import-panel" class="panel" style="display:none;margin-bottom:18px"><h2>Nhập TXT / JSON</h2><div class="grid two"><form id="upload-form"><div class="field"><label>Chọn file (có thể chọn nhiều file cùng lúc)</label><input name="file" type="file" accept=".txt,.json" multiple required></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" type="submit" data-dry="1">Kiểm tra trước (không lưu)</button><button class="btn" type="submit">Tải lên và nhập</button></div></form><form id="paste-form"><div class="field"><label>Nội dung chuẩn</label><textarea name="content" required></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" type="submit" data-dry="1">Kiểm tra trước (không lưu)</button><button class="btn" type="submit">Nhập nội dung</button></div></form></div><div id="import-message" class="message"></div><div id="import-preview"></div></section>
     <section class="panel"><div id="question-list"></div></section>
     <dialog id="edit-dialog"><div class="dialog-head"><h2>Sửa câu hỏi</h2><button class="icon-btn" id="close-edit" type="button" title="Đóng">×</button></div><form id="edit-form" class="dialog-body"><div class="field"><label>JSON câu hỏi</label><textarea name="question" style="min-height:420px" required></textarea></div><div id="edit-message" class="message"></div><button class="btn" type="submit">Lưu thay đổi</button></form></dialog>
     <dialog id="copies-dialog"><div class="dialog-head"><h2>Đề đang dùng câu này</h2><button class="icon-btn" id="close-copies" type="button" title="Đóng">×</button></div><div class="dialog-body" id="copies-body">Đang tải...</div></dialog>`;
@@ -491,12 +607,36 @@ async function bankPage() {
         }
       }
       showMultiReport(message, results);
-      if (!dry) load();
+      const previewHost = document.querySelector("#import-preview");
+      if (dry) {
+        const signature = files.map(file => `${file.name}|${file.size}|${file.lastModified}`).join(";");
+        previewHost.innerHTML = importPreviewHtml(results);
+        bindImportPreview(previewHost, () => {
+          const form = document.querySelector("#upload-form");
+          const now = [...form.querySelector('input[name="file"]').files].map(file => `${file.name}|${file.size}|${file.lastModified}`).join(";");
+          if (now !== signature) { showMessage(message, "Danh sách file đã đổi sau lần kiểm tra, hãy bấm Kiểm tra trước lại.", true); return; }
+          form.requestSubmit(form.querySelector("button:not([data-dry])"));
+        });
+        if (previewHost.firstElementChild) previewHost.firstElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else { previewHost.innerHTML = ""; load(); }
     });
     document.querySelector("#paste-form").addEventListener("submit", async event => {
       event.preventDefault(); const message = document.querySelector("#import-message");
       const dry = event.submitter?.dataset.dry === "1";
-      try { const content = new FormData(event.target).get("content"); const result = await api(dry ? "/api/questions/validate" : "/api/questions/import", { method: "POST", body: JSON.stringify({ content }) }); showReport(message, result); if (!dry) load(); } catch (error) { showMessage(message, error.message, true); }
+      try {
+        const content = new FormData(event.target).get("content");
+        const result = await api(dry ? "/api/questions/validate" : "/api/questions/import", { method: "POST", body: JSON.stringify({ content }) });
+        showReport(message, result);
+        const previewHost = document.querySelector("#import-preview");
+        if (dry) {
+          previewHost.innerHTML = importPreviewHtml([{ filename: "Nội dung dán", report: result }]);
+          bindImportPreview(previewHost, () => {
+            const form = document.querySelector("#paste-form");
+            if (new FormData(form).get("content") !== content) { showMessage(message, "Nội dung đã đổi sau lần kiểm tra, hãy bấm Kiểm tra trước lại.", true); return; }
+            form.requestSubmit(form.querySelector("button:not([data-dry])"));
+          });
+        } else { previewHost.innerHTML = ""; load(); }
+      } catch (error) { showMessage(message, error.message, true); }
     });
   }
   await load();
