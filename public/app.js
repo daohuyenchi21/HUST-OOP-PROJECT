@@ -611,6 +611,27 @@ async function resultPage() {
   const raw = sessionStorage.getItem("smartexam:last-result");
   if (!attemptId && !raw) { document.querySelector("#result").innerHTML = `<div class="panel empty">Chưa có kết quả trong phiên này.</div>`; return; }
   const data = attemptId ? await api(`/api/attempts/${attemptId}`) : JSON.parse(raw); const percent = data.maxScore ? Math.round(data.attempt.score / data.maxScore * 100) : 0;
+  const answerChoices = item => {
+    if (item.qtype === "MCQ") {
+      const selected = Number.isInteger(item.selected) ? item.selected : null;
+      return `<div class="result-choices">${(item.options || []).map((option, index) => {
+        const correct = index === item.correctAnswer, chosen = index === selected;
+        const state = correct ? " correct" : chosen ? " incorrect" : "";
+        return `<div class="result-choice${state}"><strong>${"ABCD"[index]}.</strong><span>${richText(option)}</span>${chosen ? `<span class="answer-tag">Bạn chọn</span>` : ""}${correct ? `<span class="answer-tag">Đáp án đúng</span>` : ""}</div>`;
+      }).join("")}</div>`;
+    }
+    const selected = Array.isArray(item.selected) ? item.selected : [];
+    return `<div class="result-tf"><div class="result-tf-head"><span>Mệnh đề</span><span>Đúng</span><span>Sai</span></div>${(item.options || []).map((statement, index) => {
+      const answer = Array.isArray(item.correctAnswer) ? item.correctAnswer[index] : null;
+      const chosen = typeof selected[index] === "boolean" ? selected[index] : null;
+      const valueCell = value => {
+        const correct = answer === value, isChosen = chosen === value;
+        const state = correct ? " correct" : isChosen ? " incorrect" : "";
+        return `<span class="result-tf-value${state}">${value ? "Đúng" : "Sai"}${isChosen ? " · Bạn chọn" : ""}</span>`;
+      };
+      return `<div class="result-tf-row"><span>${String.fromCharCode(97 + index)}. ${richText(statement)}</span>${valueCell(true)}${valueCell(false)}</div>`;
+    }).join("")}</div>`;
+  };
   const tutorial = item => {
     const steps = [
       ["Phân tích", item.analysis || "Chưa có nội dung."],
@@ -628,7 +649,7 @@ async function resultPage() {
     ${report.byTopic.some(topic => topic.wrong) ? `<h3>Sai theo chủ đề</h3><div class="table-wrap"><table><thead><tr><th>Chủ đề</th><th>Sai / Tổng</th><th></th></tr></thead><tbody>${report.byTopic.filter(topic => topic.wrong).map(topic => `<tr><td>${escapeHtml(topic.topic)}</td><td><strong>${topic.wrong}</strong> / ${topic.total}</td><td>${topic.hasSummary ? `<button class="btn small secondary summary-open" type="button" data-id="${topic.topicId}" data-name="${escapeHtml(topic.topic)}">Ôn lý thuyết</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
     ${report.wrongItems.length ? `<h3>Câu còn sai (${report.wrongItems.length})</h3><div class="table-wrap"><table><thead><tr><th>Câu</th><th>Đề</th><th>Độ khó</th><th>Số lần đã sai</th></tr></thead><tbody>${report.wrongItems.map(item => `<tr><td><a href="#q-${item.questionId}" class="jump" data-target="q-${item.questionId}">${escapeHtml(item.preview)}</a></td><td>${escapeHtml(item.examTitle)}</td><td>${item.difficulty}/10</td><td>${item.timesWrong}</td></tr>`).join("")}</tbody></table></div>` : ""}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${report.remaining ? `<a class="btn" href="/exam-take.html?mode=review">Làm lại tiếp</a>` : ""}<a class="btn secondary" href="/exams.html">Về danh sách đề</a></div></section>`;
-  document.querySelector("#result").innerHTML = `${isReview ? `<h2 style="margin:0 0 12px">Kết quả làm lại tập câu hỏi</h2>` : ""}<section class="score-band"><div class="score-number">${data.attempt.score.toFixed(2)}</div><div><strong>${percent}% · ${data.maxScore} điểm tối đa</strong><div class="muted">${new Date(data.attempt.submittedAt).toLocaleString("vi-VN")}</div></div></section>${reportHtml}${data.results.map((item,index) => `<details class="result-item" id="q-${item.questionId}" ${index===0 && !isReview ?"open":""}><summary>Câu ${index+1} · ${item.score.toFixed(2)} điểm</summary><div class="result-body"><div class="question-content">${richText(item.content)}</div>${me.role === "ADMIN" || isReview ? "" : `<button class="btn small secondary" type="button" data-flag="${item.questionId}"></button>`}${tutorial(item)}</div></details>`).join("")}`;
+  document.querySelector("#result").innerHTML = `${isReview ? `<h2 style="margin:0 0 12px">Kết quả làm lại tập câu hỏi</h2>` : ""}<section class="score-band"><div class="score-number">${data.attempt.score.toFixed(2)}</div><div><strong>${percent}% · ${data.maxScore} điểm tối đa</strong><div class="muted">${new Date(data.attempt.submittedAt).toLocaleString("vi-VN")}</div></div></section>${reportHtml}${data.results.map((item,index) => { const correct = item.score === 1; return `<details class="result-item ${correct ? "is-correct" : "is-incorrect"}" id="q-${item.questionId}" ${index===0 && !isReview?"open":""}><summary><span>Câu ${index+1} · ${item.score.toFixed(2)} điểm</span><span class="result-status ${correct ? "correct" : "incorrect"}" aria-label="${correct ? "Đúng" : "Sai"}">${correct ? "✓ Đúng" : "✗ Sai"}</span></summary><div class="result-body"><div class="question-content">${richText(item.content)}</div>${answerChoices(item)}${me.role === "ADMIN" || isReview ? "" : `<button class="btn small secondary" type="button" data-flag="${item.questionId}"></button>`}${tutorial(item)}</div></details>`; }).join("")}`;
   document.querySelectorAll(".summary-open").forEach(button => button.addEventListener("click", () => openSummary(Number(button.dataset.id), button.dataset.name)));
   document.querySelectorAll(".jump").forEach(link => link.addEventListener("click", event => { event.preventDefault(); const target = document.getElementById(link.dataset.target); if (target) { target.open = true; target.scrollIntoView({ behavior: "smooth", block: "start" }); } }));
   if (me.role !== "ADMIN" && !isReview) {
