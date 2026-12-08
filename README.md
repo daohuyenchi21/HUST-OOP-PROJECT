@@ -19,7 +19,7 @@ học viên thi tính giờ có điểm rồi làm lại tập **"Câu hỏi c�
 ## Tính năng
 
 **Admin**
-- Nhập câu hỏi từ file JSON (khuyến nghị) hoặc TXT cũ, có chế độ kiểm tra trước (không ghi DB) và báo lỗi kèm vị trí, mã lỗi.
+- Nhập câu hỏi từ file JSON (khuyến nghị) hoặc TXT cũ, có chế độ kiểm tra trước (không ghi DB): báo lỗi kèm vị trí, mã lỗi và **bảng xem trước từng câu** (mới / cập nhật / bỏ qua / lỗi, lọc và tìm, so sánh trước/sau với câu đang có).
 - Duyệt câu hỏi từng câu hoặc **hàng loạt** (chọn nhiều, hoặc "Chọn tất cả câu chờ duyệt"); chỉ câu `APPROVED` mới dùng để tạo đề.
 - Quản lý môn học, topic, tag; tải **file markdown tóm tắt lý thuyết** cho từng chương.
 - Quản lý nội dung từng đề (mỗi đề giữ bản sao câu hỏi riêng): sửa, gỡ, thêm câu, đồng bộ từ ngân hàng, xóa đề.
@@ -103,12 +103,13 @@ Mục lục đầy đủ: [`docs/README.md`](docs/README.md).
 
 | Cần | Xem |
 |---|---|
-| Làm đề, ôn tập | [`docs/guides/student-guide.md`](docs/guides/student-guide.md) |
+| Làm đề, làm lại tập câu sai, đọc tóm tắt | [`docs/guides/student-guide.md`](docs/guides/student-guide.md) |
 | Nhập, duyệt câu hỏi, tạo đề | [`docs/guides/admin-guide.md`](docs/guides/admin-guide.md) |
 | API | [`docs/reference/api.md`](docs/reference/api.md) |
 | Biến môi trường, tài khoản, lưu trữ | [`docs/reference/configuration.md`](docs/reference/configuration.md) |
 | Định dạng file câu hỏi và mã lỗi | [`docs/reference/question-format.md`](docs/reference/question-format.md) |
 | Thang độ khó 1–10 | [`docs/reference/difficulty.md`](docs/reference/difficulty.md) |
 | Kiến trúc và quy tắc nghiệp vụ | [`docs/design/architecture.md`](docs/design/architecture.md) |
+| Code truy cập Neon/Postgres (pool, giao dịch, migration, DAO) | [`docs/design/neon-access.md`](docs/design/neon-access.md) |
 | Triển khai Neon + Render | [`docs/operations/deploy.md`](docs/operations/deploy.md) |
 | Tiến độ, việc còn lại | [`docs/project-status.md`](docs/project-status.md) |

@@ -179,7 +179,7 @@ Cảnh báo (không chặn): `NEW_TAG`, `TOO_MANY_TAGS`, `DUPLICATE_CONTENT`, `R
 
 ## 9. Nhập vào hệ thống
 
-- **Qua giao diện web** (Admin → Ngân hàng → **+ Nhập câu hỏi**, chọn một hoặc nhiều file, **Kiểm tra trước**, rồi **Tải lên và nhập**):
+- **Qua giao diện web** (Admin → Ngân hàng → **+ Nhập câu hỏi**, chọn một hoặc nhiều file, **Kiểm tra trước**, rồi **Tải lên và nhập**). Kiểm tra trước hiện **bảng xem trước từng câu** (Mới / Cập nhật / Bỏ qua / Lỗi, bấm để xem đủ nội dung, câu cập nhật có so sánh Trước/Sau với bản đang có, câu lỗi hiện lý do và JSON gốc):
   xem [`../guides/admin-guide.md`](../guides/admin-guide.md). Mỗi file ≤ 2 MB; mỗi file được xử lý độc lập.
 - **Qua API** (`POST /api/materials/upload`, `/api/questions/import`, `/api/questions/validate`): xem [`api.md`](api.md).
   Mỗi request chỉ nhận một file.

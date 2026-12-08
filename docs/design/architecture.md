@@ -120,6 +120,7 @@ Hai file schema: [`schema.sql`](../../src/main/resources/schema.sql) (SQLite) v�
 Đặc tả file và mã lỗi: [`../reference/question-format.md`](../reference/question-format.md). Điểm chính:
 câu mới luôn `PENDING`, chỉ câu `APPROVED` được tạo đề; câu có `id` được cập nhật tại chỗ khi nhập lại,
 câu không có `id` bị bỏ qua nếu trùng nội dung; một câu lỗi không làm mất các câu đúng trong cùng file.
+Kiểm tra trước (`QuestionService.preview`, chạy đúng quy trình nhập nhưng không ghi DB) trả thêm `preview`: mỗi block là `NEW`/`UPDATE`/`SKIP`/`ERROR` kèm câu đã đọc, câu đang có (để so sánh trước/sau) và JSON gốc khi block không đọc được; tối đa 500 block mỗi file.
 
 ### 6.2 Chủ đề (môn OOP IT3100)
 
@@ -220,10 +221,11 @@ src/main/java/com/smartexam/
   tools/           MakeExams (nhập ngân hàng + tạo đề hàng loạt), CheckBank (kiểm tra, không ghi DB)
 src/main/resources/ schema.sql, schema-postgres.sql
 src/test/           Unit, đầu-cuối, hai người dùng, Postgres nhúng, bộ test "vàng" của giao thức nhập
-public/             8 màn hình web: index, dashboard, courses, bank, exams, exam-new, exam-take, result
+public/             9 màn hình web: index, dashboard, courses, bank, exams, exam-new, exam-manage, exam-take, result
 data/banks/         Ngân hàng câu hỏi JSON theo môn (IT3100-oop, IT3080)
+data/summaries/     Tóm tắt lý thuyết markdown theo chương (nạp bằng tools/import_summaries)
 data/samples/       Dữ liệu mẫu cũ; tools/build_oop_bank.js tái tạo bộ 60 câu
-tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.sh
+tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.sh, import_summaries.cmd/.sh
 ```
 
 ## 9. Kiểm thử
@@ -237,5 +239,7 @@ tools/              run.cmd, load_env.cmd, make_exams.cmd/.sh, check_bank.cmd/.s
 - `ExamCopyTest` (SQLite và Postgres nhúng): đề chứa bản sao đủ nội dung/phương án/tag, ngân hàng không lẫn bản sao, sửa/xóa ngân hàng không đổi đề, kết quả cũ dựng từ câu trả lời, tạo lại đề không để bản sao mồ côi, chuyển dữ liệu cũ (kể cả DB chưa có cột mới) và chạy lại không đổi gì.
 - `ExamAdminTest` (SQLite và Postgres nhúng): sửa bản sao (tại chỗ và có giữ lịch sử), gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề cùng lượt làm; kết quả cũ không đổi.
 - `ReviewRunTest` (SQLite và Postgres nhúng): làm lại tập (đúng rời tập, sai/bỏ trống ở lại), báo cáo, so với lần trước, xóa đề kéo theo câu trả lời làm lại, không tạo lại được đề đã có người làm lại; `MultiUserFlowTest`/`MultiUserHttpTest` cũng kiểm tra quy tắc thi/làm lại và tóm tắt lý thuyết.
+- `ImportPreviewTest`: kiểm tra trước trả từng câu với trạng thái đúng (mới, cập nhật kèm câu cũ, bỏ qua, lỗi kèm JSON gốc), không ghi DB, giới hạn 500 block.
+- `ImportSummariesTest`: nạp tóm tắt theo tên chủ đề, `--check` không ghi, báo tên chủ đề lạ và file quá dài.
 - `DifficultyAndTopicGenerationTest`: chia đều theo chủ đề, tỷ lệ MCQ/TF, lọc độ khó trên cả bốn chiến lược, từ chối khoảng sai hoặc không đủ câu,
   tên đề, duyệt hàng loạt, migration DB cũ trên cả SQLite và Postgres nhúng.

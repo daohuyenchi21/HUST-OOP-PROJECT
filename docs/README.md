@@ -19,8 +19,8 @@ Tổng quan, chạy nhanh và bản đang chạy: [`../README.md`](../README.md)
 
 | File | Nội dung |
 |---|---|
-| [`student-guide.md`](guides/student-guide.md) | Ôn tập, thi, đánh dấu và tập "Cần làm lại" |
-| [`admin-guide.md`](guides/admin-guide.md) | Nhập câu hỏi, duyệt (kể cả hàng loạt), tạo và đặt tên đề, dữ liệu có sẵn |
+| [`student-guide.md`](guides/student-guide.md) | Thi, đánh dấu, làm lại tập "Cần làm lại" và đọc tóm tắt lý thuyết |
+| [`admin-guide.md`](guides/admin-guide.md) | Nhập câu hỏi (có xem trước từng câu), duyệt hàng loạt, tạo đề, quản lý nội dung từng đề, tóm tắt lý thuyết, dữ liệu có sẵn |
 
 ### `reference/`: tra cứu
 
@@ -28,7 +28,7 @@ Tổng quan, chạy nhanh và bản đang chạy: [`../README.md`](../README.md)
 |---|---|
 | [`api.md`](reference/api.md) | Toàn bộ endpoint, quyền và mã lỗi HTTP |
 | [`configuration.md`](reference/configuration.md) | Biến môi trường, tài khoản, nơi lưu dữ liệu, build và chạy |
-| [`question-format.md`](reference/question-format.md) | Đặc tả file câu hỏi JSON v2, mã lỗi, `check_bank`; phụ lục TXT cũ |
+| [`question-format.md`](reference/question-format.md) | Đặc tả file câu hỏi JSON v2, mã lỗi, `check_bank`, xem trước khi nhập; phụ lục TXT cũ |
 | [`difficulty.md`](reference/difficulty.md) | Thang độ khó 1–10, rubric, kết quả chấm; lý do từng câu ở [`difficulty-ratings.csv`](reference/difficulty-ratings.csv) |
 
 ### `design/`: thiết kế

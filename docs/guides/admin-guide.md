@@ -90,7 +90,7 @@ Không đủ câu trong bộ lọc thì báo `Ngân hàng chỉ có N câu phù 
 Mỗi đề giữ **bản sao riêng** của từng câu hỏi lúc tạo đề. Vì vậy sửa, xóa hay nhập lại câu trong ngân hàng **không làm đổi** các đề đã tạo, và ngược lại.
 Để sửa một đề, mở **Đề thi → Quản lý** của đề đó:
 
-- **Xem nhanh:** mỗi câu hiện một dòng rút gọn (mã nguồn thu gọn thành "‹mã›"); bấm vào dòng để xem đủ đề, phương án (đáp án đúng có dấu ✓) và lời giải.
+- **Xem nhanh:** mỗi câu một hàng, các cột thẳng nhau: số câu, loại, độ khó, đề rút gọn (mã nguồn thu gọn thành "‹mã›") và nhãn trạng thái ở bên phải; bấm vào hàng để xem đủ đề, phương án (đáp án đúng có dấu ✓) và lời giải.
   Nhãn "Đã có lượt làm" và "Khác ngân hàng" / "Mất câu nguồn" giúp nhận ra câu cần chú ý.
 - **Sửa:** hộp JSON giống trình sửa của ngân hàng. Kết quả học viên đã nộp **giữ nguyên** (hiện đúng nội dung và điểm lúc làm); lượt làm và ôn tập sau đó dùng bản đã sửa.
 - **Đồng bộ từ ngân hàng:** cập nhật bản sao theo bản hiện tại của câu nguồn trong ngân hàng (tùy chọn, dùng khi bạn đã sửa câu ở ngân hàng và muốn các đề dùng theo).

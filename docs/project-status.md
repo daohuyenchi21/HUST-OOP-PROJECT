@@ -1,6 +1,6 @@
 # Tiến độ và việc còn lại
 
-Cập nhật 2026-12-06. Nhánh phát triển: `03-12-2026`. Bản chạy: <https://hust-oop-project.onrender.com/> (Render Free + Neon Postgres, Singapore).
+Cập nhật 2026-12-09. Nhánh phát triển: `03-12-2026`. Bản chạy: <https://hust-oop-project.onrender.com/> (Render Free + Neon Postgres, Singapore).
 
 ## Lịch sử các giai đoạn
 
@@ -21,6 +21,7 @@ Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
 - Duyệt hàng loạt ở trang Ngân hàng (`POST /api/questions/approve`).
 - **Đề chứa bản sao câu hỏi** (giai đoạn 1 của thiết kế tách đề khỏi ngân hàng): tạo đề chép từng câu thành bản sao của đề, kết quả cũ dựng từ chính câu trả lời, tập "Cần làm lại" trỏ vào bản sao, chuyển dữ liệu cũ tự động khi khởi động; trang **Quản lý đề** (sửa/gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề); trang Ngân hàng chọn nhiều câu (cả đã duyệt), xóa hàng loạt, xem rút gọn và đồng bộ sang đề. **Chưa áp dụng cho Neon** (xem mục "Việc còn lại").
 - 12 file tóm tắt lý thuyết IT3100 (`data/summaries/IT3100-oop/`, tách từ 12 slide, thêm phần lưu ý khi thi) đã nạp lên Neon bằng `tools\import_summaries.cmd`; bộ dựng markdown nay hiển thị đúng chữ đậm bao quanh mã nội dòng.
+- Tài liệu code truy cập Neon: [`design/neon-access.md`](design/neon-access.md); trang Quản lý đề có hàng câu hỏi thẳng cột.
 - Xem trước khi nhập câu hỏi: kiểm tra trước trả `preview` từng câu (mới/cập nhật/bỏ qua/lỗi), giao diện có bộ lọc, tìm kiếm và so sánh trước/sau cho câu cập nhật.
 - 84 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
 - Tài liệu theo vai trò: xem [`README.md`](README.md).
@@ -38,8 +39,9 @@ Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
    "Constructor chaining" (Bài 1–4) chưa chuyển thành câu hỏi.
 5. **Dockerfile** chạy được trên Render nhưng chưa từng build thử cục bộ (máy dev không có Docker).
 6. **Bảo mật:** đổi mật khẩu admin trên bản công khai sang mật khẩu mạnh trước khi chia sẻ link; xóa các tài khoản thử (`neontestA`, `neontestB`) trên Neon.
-7. **Chưa có:** tạo nhiều đề cùng lúc trên giao diện web (hiện chỉ có `make_exams`), gán mỗi đề chỉ cho Thi hoặc chỉ cho Ôn tập, đổi tên đề đã tạo.
-8. **Dọn repo:** `smartexam.db` có thay đổi cục bộ chưa commit (cố ý), thư mục `data/OOP Tests/tr-dat-data/` (bản thô và PDF) chưa được theo dõi bởi git.
+7. **Chưa có:** tạo nhiều đề cùng lúc trên giao diện web (hiện chỉ có `make_exams`), đổi tên đề đã tạo.
+8. **IT3080 trên Neon:** môn đã có (id 2) nhưng mới có một chủ đề `NET-02-tang-ung-dung` (kiểu chữ thường), trong khi `data/banks/IT3080/*.json` dùng `NET-0x-TênPascal` (ví dụ `NET-02-TangUngDung`). Cần chọn một cách đặt tên rồi đổi trên Neon hoặc trong file, nếu không nhập sẽ báo `UNKNOWN_TOPIC`. Lỗi tag thừa dấu phẩy trong `cuoi-ki-20241.json` đã được sửa.
+9. **Dọn repo:** `smartexam.db` có thay đổi cục bộ chưa commit (cố ý), thư mục `data/OOP Tests/tr-dat-data/` (bản thô và PDF) chưa được theo dõi bởi git.
 
 ## Rủi ro đã biết
 

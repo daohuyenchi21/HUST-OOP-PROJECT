@@ -18,8 +18,8 @@ Ví dụ chạy ở cổng khác với DB riêng:
 SMARTEXAM_PORT=9090 SMARTEXAM_DB=data/demo.db mvn exec:java
 ```
 
-Trên Windows, `tools\run.cmd` và `tools\make_exams.cmd` tự đọc `neon.env` ở thư mục gốc (đã `.gitignore`) qua `tools\load_env.cmd`.
-Khi file này có `DATABASE_URL`, cả hai **ghi vào Neon thật**. Không commit file này và không dán chuỗi kết nối vào chat hay tài liệu.
+Trên Windows, `tools\run.cmd`, `tools\make_exams.cmd` và `tools\import_summaries.cmd` tự đọc `neon.env` ở thư mục gốc (đã `.gitignore`) qua `tools\load_env.cmd`.
+Khi file này có `DATABASE_URL`, các lệnh này **ghi vào Neon thật**. Không commit file này và không dán chuỗi kết nối vào chat hay tài liệu.
 
 ## Tài khoản
 
