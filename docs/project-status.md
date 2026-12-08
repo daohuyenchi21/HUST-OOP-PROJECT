@@ -19,18 +19,18 @@ Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
 - Độ khó 1–10: [`reference/difficulty.md`](reference/difficulty.md). Tạo đề bốn chiến lược, lọc độ khó, tên đề tùy chọn.
 - Ngân hàng IT3100 trên Neon: 120 câu, tất cả đã duyệt (87 gốc + 33 từ `04-12.json`, xem [`reports/import-04-12.md`](reports/import-04-12.md)).
 - Duyệt hàng loạt ở trang Ngân hàng (`POST /api/questions/approve`).
-- **Đề chứa bản sao câu hỏi** (giai đoạn 1 của thiết kế tách đề khỏi ngân hàng): tạo đề chép từng câu thành bản sao của đề, kết quả cũ dựng từ chính câu trả lời, tập "Cần làm lại" trỏ vào bản sao, chuyển dữ liệu cũ tự động khi khởi động; trang **Quản lý đề** (sửa/gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề); trang Ngân hàng chọn nhiều câu (cả đã duyệt), xóa hàng loạt, xem rút gọn và đồng bộ sang đề. **Chưa áp dụng cho Neon** (xem mục "Việc còn lại").
+- **Đề chứa bản sao câu hỏi** (giai đoạn 1 của thiết kế tách đề khỏi ngân hàng): tạo đề chép từng câu thành bản sao của đề, kết quả cũ dựng từ chính câu trả lời, tập "Cần làm lại" trỏ vào bản sao, chuyển dữ liệu cũ tự động khi khởi động; trang **Quản lý đề** (sửa/gỡ/thêm câu, đồng bộ từ ngân hàng, xóa đề); trang Ngân hàng chọn nhiều câu (cả đã duyệt), xóa hàng loạt, xem rút gọn và đồng bộ sang đề. **Đã áp dụng cho Neon** (migration chạy khi khởi động, 2026-12-07).
 - 12 file tóm tắt lý thuyết IT3100 (`data/summaries/IT3100-oop/`, tách từ 12 slide, thêm phần lưu ý khi thi) đã nạp lên Neon bằng `tools\import_summaries.cmd`; bộ dựng markdown nay hiển thị đúng chữ đậm bao quanh mã nội dòng.
 - Tài liệu code truy cập Neon: [`design/neon-access.md`](design/neon-access.md); trang Quản lý đề có hàng câu hỏi thẳng cột.
 - Tạo đề theo thứ tự môn → chủ đề (trống là cả môn) → tag (đủ mọi tag), có thống kê số câu phù hợp; một đề chỉ thuộc một môn. Đề lưu `course_id` nên trang **Đề thi** gom theo môn.
-- Tổng quan của học viên chia theo môn → chủ đề → tag; thành thạo theo lần trả lời gần nhất của từng câu, độ phủ, yếu nhất (ngưỡng 3 câu). Tập "Cần làm lại" tách theo môn (chọn môn trước khi làm lại, lượt làm lại và so sánh lần trước theo từng môn). Admin giữ giao diện cũ. Cột `exams.course_id` tự thêm và điền môn cho đề cũ khi khởi động (**chưa chạy trên Neon**).
+- Tổng quan của học viên chia theo môn → chủ đề → tag; thành thạo theo lần trả lời gần nhất của từng câu, độ phủ, yếu nhất (ngưỡng 3 câu). Tập "Cần làm lại" tách theo môn (chọn môn trước khi làm lại, lượt làm lại và so sánh lần trước theo từng môn). Admin giữ giao diện cũ. Cột `exams.course_id` tự thêm và điền môn cho đề cũ khi khởi động; **đã chạy trên Neon** khi Render deploy (kiểm tra 2026-12-09: 12 đề IT3100 đã có môn, không đề nào lẫn môn).
 - Xem trước khi nhập câu hỏi: kiểm tra trước trả `preview` từng câu (mới/cập nhật/bỏ qua/lỗi), giao diện có bộ lọc, tìm kiếm và so sánh trước/sau cho câu cập nhật.
 - 88 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
 - Tài liệu theo vai trò: xem [`README.md`](README.md).
 
 ## Việc còn lại
 
-0. **Đề chứa bản sao (cả 3 giai đoạn đã xong, chưa lên Neon):** cần tạo nhánh Neon làm điểm khôi phục, rồi push/deploy; lần khởi động đầu sẽ chạy migration (xem [`operations/deploy.md`](operations/deploy.md) mục 5). Các đề hiện có vẫn trỏ vào câu cũ cho tới lúc đó.
+0. **Lưu ý khi push:** Render theo dõi nhánh `03-12-2026`, nên **mỗi lần push đều tự deploy và chạy migration trên Neon thật** (đề chứa bản sao, `exams.course_id` đã chạy theo cách này). Muốn có điểm quay về thì sao lưu hoặc tạo nhánh Neon **trước khi push** một thay đổi schema (xem [`operations/deploy.md`](operations/deploy.md) mục 5). Bản sao lưu dữ liệu 2026-12-09 nằm ngoài repo (thư mục `neon-backups/` cạnh `PROJECT`, chứa mật khẩu băm của người dùng nên **không commit**).
 
 1. **Render:** xác nhận bản mới nhất (nút duyệt hàng loạt, ô tên đề) đã deploy; push chỉ có tác dụng nếu Render đang theo dõi nhánh đó.
 2. **Độ khó trên Neon:** 87 câu IT3100 gốc vẫn thang cũ 1–3. Nạp lại để áp thang 1–10:
