@@ -49,8 +49,11 @@ public final class ReviewService {
     }
 
     /** Các câu hiện có trong tập (không kèm đáp án), mỗi câu là một bản sao trong một đề và có tên đề. */
-    public List<Map<String, Object>> list(long userId) {
-        List<ReviewDao.Entry> entries = reviews.list(userId);
+    public List<Map<String, Object>> list(long userId) { return list(userId, null); }
+
+    /** Như trên, chỉ gồm câu của môn {@code courseId} (null là mọi môn). */
+    public List<Map<String, Object>> list(long userId, Long courseId) {
+        List<ReviewDao.Entry> entries = reviews.list(userId, courseId);
         Map<Long, Question> byId = new HashMap<>();
         Map<Long, String> titles = new HashMap<>();
         for (Question question : questions.findByIds(entries.stream().map(ReviewDao.Entry::questionId).toList())) byId.put(question.getId(), question);
@@ -71,15 +74,24 @@ public final class ReviewService {
      * Nộp một lần làm lại tập. Mỗi câu gửi lên phải đang trong tập; câu bỏ trống tính là sai. Lượt được lưu như một lượt thi đã nộp
      * (kind REVIEW) kèm thống kê; câu đúng rời tập, câu sai ở lại. Câu được thêm vào tập trong lúc làm không bị đụng tới.
      */
-    public GradingService.Submission submitRun(long userId, List<GradingService.SubmittedAnswer> submitted) {
+    public GradingService.Submission submitRun(long userId, List<GradingService.SubmittedAnswer> submitted) { return submitRun(userId, null, submitted); }
+
+    /**
+     * Một lần làm lại chỉ gồm câu của <b>một môn</b>: {@code courseId} cho biết môn (null thì suy ra từ các câu gửi lên); gửi câu của nhiều môn
+     * hoặc của môn khác {@code courseId} bị từ chối.
+     */
+    public GradingService.Submission submitRun(long userId, Long courseId, List<GradingService.SubmittedAnswer> submitted) {
         if (submitted == null || submitted.isEmpty()) throw new IllegalArgumentException("Không có câu nào để nộp");
-        Set<Long> inSet = reviews.list(userId).stream().map(ReviewDao.Entry::questionId).collect(Collectors.toSet());
+        Set<Long> inSet = reviews.list(userId, courseId).stream().map(ReviewDao.Entry::questionId).collect(Collectors.toSet());
         Map<Long, JsonElement> inputs = new LinkedHashMap<>();
         for (GradingService.SubmittedAnswer answer : submitted) {
             if (inSet.contains(answer.questionId())) inputs.putIfAbsent(answer.questionId(), answer.selected() == null ? JsonNull.INSTANCE : answer.selected());
         }
         if (inputs.isEmpty()) throw new IllegalArgumentException("Tập câu hỏi cần làm lại đã thay đổi, hãy tải lại trang");
         List<Question> run = questions.findByIds(new ArrayList<>(inputs.keySet()));
+        Set<Long> courseIds = run.stream().map(question -> topics.findById(question.getTopicId()).map(Topic::courseId).orElse(-1L)).collect(Collectors.toSet());
+        if (courseIds.size() > 1) throw new IllegalArgumentException("Một lần làm lại chỉ gồm câu của một môn học");
+        long runCourse = courseIds.iterator().next();
         List<AttemptDao.ScoredAnswer> scored = new ArrayList<>();
         List<Map<String, Object>> results = new ArrayList<>();
         for (Question question : run) {
@@ -88,7 +100,7 @@ public final class ReviewService {
             scored.add(new AttemptDao.ScoredAnswer(question.getId(), selected.toString(), score));
             results.add(GradingService.result(question, selected, score));
         }
-        Attempt attempt = attempts.createReview(userId, exams.reviewContainer(userId), scored);
+        Attempt attempt = attempts.createReview(userId, exams.reviewContainer(userId, runCourse), scored);
         return new GradingService.Submission(attempt, run.size(), results, null).withReport(report(attempt, run, results));
     }
 
@@ -144,10 +156,12 @@ public final class ReviewService {
         report.put("correct", correct);
         report.put("total", run.size());
         report.put("percent", run.isEmpty() ? 0 : Math.round(100.0 * correct / run.size()));
-        report.put("remaining", reviews.count(attempt.studentId()));
+        Long courseId = run.isEmpty() ? null : topics.findById(run.get(0).getTopicId()).map(Topic::courseId).orElse(null);
+        report.put("courseId", courseId);
+        report.put("remaining", reviews.count(attempt.studentId(), courseId));
         report.put("byTopic", byTopic);
         report.put("wrongItems", wrong);
-        attempts.previousReview(attempt.studentId(), attempt.id()).ifPresent(previous -> {
+        attempts.previousReview(attempt.studentId(), attempt.id(), courseId).ifPresent(previous -> {
             Map<String, Object> value = new LinkedHashMap<>();
             value.put("score", previous.score());
             value.put("maxScore", previous.maxScore());

@@ -61,10 +61,16 @@ public final class AttemptDao {
     }
 
     /** Lượt làm lại đã nộp ngay trước lượt {@code beforeId} của học viên (để so sánh xu hướng), nếu có. */
-    public Optional<Attempt> previousReview(long studentId,long beforeId){
+    public Optional<Attempt> previousReview(long studentId,long beforeId){return previousReview(studentId,beforeId,null);}
+
+    /** Như trên nhưng chỉ xét các lượt làm lại của một môn (môn của đề chứa, hoặc môn của câu đầu tiên với lượt cũ). */
+    public Optional<Attempt> previousReview(long studentId,long beforeId,Long courseId){
         return database.use(c->{
-            try(PreparedStatement s=c.prepareStatement("SELECT * FROM attempts WHERE student_id=? AND kind='REVIEW' AND status='SUBMITTED' AND id<? ORDER BY id DESC LIMIT 1")){
-                s.setLong(1,studentId);s.setLong(2,beforeId);
+            String sql="SELECT t.* FROM attempts t JOIN exams e ON e.id=t.exam_id WHERE t.student_id=? AND t.kind='REVIEW' AND t.status='SUBMITTED' AND t.id<? "
+                +(courseId==null?"":"AND COALESCE(e.course_id,(SELECT tp.course_id FROM answers a JOIN questions q ON q.id=a.question_id JOIN topics tp ON tp.id=q.topic_id WHERE a.attempt_id=t.id ORDER BY a.id LIMIT 1))=? ")
+                +"ORDER BY t.id DESC LIMIT 1";
+            try(PreparedStatement s=c.prepareStatement(sql)){
+                s.setLong(1,studentId);s.setLong(2,beforeId);if(courseId!=null)s.setLong(3,courseId);
                 try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(map(r)):Optional.<Attempt>empty();}
             }
         });

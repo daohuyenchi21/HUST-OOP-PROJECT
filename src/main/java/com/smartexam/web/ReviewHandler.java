@@ -25,7 +25,8 @@ public final class ReviewHandler {
     }
 
     public void list(HttpExchange e, Map<String, String> p) throws IOException {
-        HttpUtil.sendJson(e, 200, reviews.list(student(e).getId()));
+        String course = HttpUtil.query(e).get("courseId");
+        HttpUtil.sendJson(e, 200, reviews.list(student(e).getId(), course == null || course.isBlank() ? null : Long.valueOf(course)));
     }
 
     public void flag(HttpExchange e, Map<String, String> p) throws IOException {
@@ -46,6 +47,7 @@ public final class ReviewHandler {
             JsonObject answer = element.getAsJsonObject();
             answers.add(new GradingService.SubmittedAnswer(answer.get("questionId").getAsLong(), answer.has("selected") ? answer.get("selected") : null));
         }
-        HttpUtil.sendJson(e, 201, reviews.submitRun(user.getId(), answers));
+        Long courseId = body.has("courseId") && !body.get("courseId").isJsonNull() ? Long.valueOf(body.get("courseId").getAsLong()) : null;
+        HttpUtil.sendJson(e, 201, reviews.submitRun(user.getId(), courseId, answers));
     }
 }

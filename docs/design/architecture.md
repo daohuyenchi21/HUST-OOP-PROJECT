@@ -163,6 +163,7 @@ Chỉ còn hai kiểu làm bài (chế độ "ôn tập" chấm từng câu đã
 
 ### 6.5 Tập "Câu hỏi cần làm lại"
 
+- Tập tách **theo môn** (môn của câu qua `topics.course_id`): `GET /api/review-set?courseId=` và `POST /api/review/submit` nhận `courseId`; một lần làm lại chỉ gồm câu của một môn, được lưu trong đề chứa ẩn của (học viên, môn) (`ExamDao.reviewContainer(userId, courseId)`, có `exams.course_id`). Lượt làm lại cũ nằm trong đề chứa chưa có môn vẫn được tính theo môn của câu đầu tiên; "lần làm lại trước" và `remaining` chỉ tính trong cùng môn.
 - Một dòng `user_question_state` là một câu trong tập. `flagged`: học viên tự đánh dấu **lúc thi** (bật/tắt). `wrong_pending`: tự động bật khi làm sai trong một lần **thi**.
   Câu thuộc tập khi `flagged OR wrong_pending`; bỏ đánh dấu một câu không còn sai thì dòng bị xóa.
 - **Đúng** = điểm đầy đủ 1,0 (TF đúng 3/4 = 0,5 vẫn là sai). Bỏ trống hoặc hết giờ = sai.
@@ -189,7 +190,7 @@ Trang kết quả che cả bốn thẻ; người học mở tuần tự **Phân 
 
 - **Thành thạo** = điểm trung bình của **lần trả lời gần nhất** của từng câu đã gặp, gồm cả lượt thi và lượt làm lại. Các bản sao của một câu nguồn trong nhiều đề tính là **một câu** (khóa là `COALESCE(source_question_id, id)`).
 - **Độ phủ** = số câu đã gặp / số câu đã duyệt của ngân hàng. Chủ đề hoặc tag chỉ được xếp "yếu nhất" khi đã gặp ít nhất 3 câu.
-- Lượt thi tính vào môn theo `exams.course_id`; lượt làm lại nằm trong đề ẩn nên tính theo môn của câu đầu tiên trong lượt. Tập "cần làm lại" và các lượt làm lại hiện vẫn gộp mọi môn.
+- Lượt thi tính vào môn theo `exams.course_id`; lượt làm lại nằm trong đề ẩn nên tính theo môn của câu đầu tiên trong lượt. Tập "cần làm lại" tách theo môn (mục 6.5).
 - Trang Tổng quan của Admin giữ giao diện cũ (`GET /api/stats/:studentId`).
 
 ### 6.9 Phiên đăng nhập và mật khẩu

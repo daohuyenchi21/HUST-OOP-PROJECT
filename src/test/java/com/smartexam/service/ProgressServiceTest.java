@@ -168,6 +168,33 @@ class ProgressServiceTest {
         assertEquals(0L, untouched.get("answered"));
         assertThrows(IllegalArgumentException.class, () -> progress.course(alice.getId(), 999_999L));
 
+        // Tập "cần làm lại" tách theo môn: mỗi môn 2 câu, tổng 4.
+        assertEquals(2, reviews.list(alice.getId(), oop).size());
+        assertEquals(2, reviews.list(alice.getId(), net).size());
+        assertEquals(4, reviews.list(alice.getId()).size());
+        List<GradingService.SubmittedAnswer> oopRun = reviews.list(alice.getId(), oop).stream().map(m -> new GradingService.SubmittedAnswer((Long) m.get("id"), pick(1))).toList();
+        List<GradingService.SubmittedAnswer> netRun = reviews.list(alice.getId(), net).stream().map(m -> new GradingService.SubmittedAnswer((Long) m.get("id"), pick(1))).toList();
+        List<GradingService.SubmittedAnswer> mixed = new ArrayList<>(oopRun);
+        mixed.addAll(netRun);
+        assertThrows(IllegalArgumentException.class, () -> reviews.submitRun(alice.getId(), mixed));   // không chọn môn mà gửi lẫn hai môn
+        // Chọn môn IT3080: câu của môn khác trong danh sách gửi lên bị bỏ qua, chỉ làm lại IT3080.
+        GradingService.Submission netSubmission = reviews.submitRun(alice.getId(), net, mixed);
+        assertEquals(2, netSubmission.results().size());
+        assertEquals(net, ((Number) netSubmission.report().get("courseId")).longValue());
+        assertEquals(0, ((Number) netSubmission.report().get("remaining")).intValue());
+        assertTrue(!netSubmission.report().containsKey("previous"), "lần làm lại trước là của môn khác nên không so sánh");
+        assertEquals(2, reviews.list(alice.getId(), oop).size());
+        assertEquals(0, reviews.list(alice.getId(), net).size());
+        assertEquals(0L, progress.course(alice.getId(), net).get("reviewCount"));
+        assertEquals(2L, progress.course(alice.getId(), oop).get("reviewCount"));
+        assertTrue(((List<?>) progress.course(alice.getId(), net).get("history")).size() >= 2);   // đề thi + lượt làm lại thuộc môn IT3080
+        // Làm lại IT3100 lần nữa: so sánh với lần làm lại IT3100 trước đó.
+        GradingService.Submission oopSubmission = reviews.submitRun(alice.getId(), oop, oopRun);
+        assertTrue(oopSubmission.report().containsKey("previous"));
+        assertEquals(0, ((Number) oopSubmission.report().get("remaining")).intValue());
+        List<Map<String, Object>> overviewAfter = progress.overview(alice.getId());
+        assertTrue(overviewAfter.stream().allMatch(row -> ((Number) row.get("reviewCount")).intValue() == 0));
+
         // Môn của đề: điền lại cho đề cũ thiếu môn, và không thêm câu của môn khác vào đề.
         database.use(conn -> { try (var st = conn.createStatement()) { st.executeUpdate("UPDATE exams SET course_id=NULL"); } return null; });
         assertNull(exams.findById(examA).orElseThrow().courseId());

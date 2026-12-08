@@ -60,10 +60,17 @@ public final class ReviewDao {
     }
 
     /** Số câu hiện có trong tập của học viên. */
-    public int count(long userId) {
+    public int count(long userId) { return count(userId, null); }
+
+    /** Số câu trong tập của học viên; {@code courseId} khác null thì chỉ tính câu của môn đó. */
+    public int count(long userId, Long courseId) {
         return database.use(c -> {
-            try (PreparedStatement s = c.prepareStatement("SELECT COUNT(*) FROM user_question_state st JOIN questions q ON q.id=st.question_id AND q.exam_id IS NOT NULL WHERE st.user_id=?")) {
-                s.setLong(1, userId);
+            String sql = "SELECT COUNT(*) FROM user_question_state st JOIN questions q ON q.id=st.question_id AND q.exam_id IS NOT NULL "
+                + (courseId == null ? "" : "JOIN topics t ON t.id=q.topic_id AND t.course_id=? ") + "WHERE st.user_id=?";
+            try (PreparedStatement s = c.prepareStatement(sql)) {
+                int i = 1;
+                if (courseId != null) s.setLong(i++, courseId);
+                s.setLong(i, userId);
                 try (ResultSet r = s.executeQuery()) { r.next(); return r.getInt(1); }
             }
         });
@@ -101,14 +108,20 @@ public final class ReviewDao {
         });
     }
 
-    public List<Entry> list(long userId) {
+    public List<Entry> list(long userId) { return list(userId, null); }
+
+    /** Các câu trong tập của học viên; {@code courseId} khác null thì chỉ lấy câu của môn đó. */
+    public List<Entry> list(long userId, Long courseId) {
         return database.use(c -> {
             List<Entry> values = new ArrayList<>();
-            try (PreparedStatement s = c.prepareStatement(
-                "SELECT st.question_id,st.flagged,st.wrong_pending FROM user_question_state st "
-                    + "JOIN questions q ON q.id=st.question_id AND q.exam_id IS NOT NULL "
-                    + "WHERE st.user_id=? ORDER BY st.updated_at DESC, st.question_id")) {
-                s.setLong(1, userId);
+            String sql = "SELECT st.question_id,st.flagged,st.wrong_pending FROM user_question_state st "
+                + "JOIN questions q ON q.id=st.question_id AND q.exam_id IS NOT NULL "
+                + (courseId == null ? "" : "JOIN topics t ON t.id=q.topic_id AND t.course_id=? ")
+                + "WHERE st.user_id=? ORDER BY st.updated_at DESC, st.question_id";
+            try (PreparedStatement s = c.prepareStatement(sql)) {
+                int i = 1;
+                if (courseId != null) s.setLong(i++, courseId);
+                s.setLong(i, userId);
                 try (ResultSet r = s.executeQuery()) { while (r.next()) values.add(map(r)); }
             }
             return values;

@@ -30,7 +30,7 @@ học viên thi tính giờ có điểm rồi làm lại tập **"Câu hỏi c�
 **Học viên**
 - **Thi:** tính giờ do server giữ, chấm điểm khi nộp, xem lời giải theo từng bước (Phân tích → Hint → Suy nghĩ → Lời giải). Bảng đề có cột **Điểm** của từng đề.
 - **Đánh dấu làm lại (★)** lúc thi; câu làm sai khi thi tự vào tập **Cần làm lại**.
-- **Làm lại tập:** một lượt nộp bài có thống kê (không đáp án trong lúc làm); câu đúng rời tập, câu sai ở lại; sau khi nộp có **báo cáo ngắn** (sai theo chủ đề, câu còn sai).
+- **Làm lại tập (theo từng môn):** một lượt nộp bài có thống kê (không đáp án trong lúc làm); câu đúng rời tập, câu sai ở lại; sau khi nộp có **báo cáo ngắn** (sai theo chủ đề, câu còn sai).
 - **Môn học:** xem tóm tắt lý thuyết (markdown) của từng chương.
 - **Tổng quan theo môn:** chọn môn → xem tiến độ từng chủ đề → tag (thành thạo theo lần trả lời gần nhất của từng câu, độ phủ, chủ đề/tag yếu nhất); trang **Đề thi** gom đề theo môn.
 

@@ -55,6 +55,7 @@ public final class ProgressService {
             row.put("id", course.id()); row.put("code", course.code()); row.put("name", course.name());
             row.put("approved", progress.approvedByTopic(course.id()).values().stream().mapToLong(Long::longValue).sum());
             row.put("answered", stat.answered); row.put("mastery", stat.mastery());
+            row.put("reviewCount", progress.reviewCount(studentId, course.id()));
             rows.add(row);
         }
         return rows;

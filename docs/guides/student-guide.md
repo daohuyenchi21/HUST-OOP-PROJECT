@@ -32,7 +32,7 @@ Thành thạo tính theo **lần trả lời gần nhất** của từng câu b�
 
 ## Làm lại tập "Câu hỏi cần làm lại"
 
-Mỗi học viên có một tập riêng, vào mục **Cần làm lại**. Mỗi câu trong tập là một câu trong **một đề cụ thể** (có ghi tên đề), nên cùng một câu có thể xuất hiện nhiều lần nếu nó nằm trong nhiều đề.
+Mỗi học viên có một tập riêng, **tách theo môn**: vào mục **Cần làm lại** rồi chọn môn (nếu chỉ một môn có câu cần làm lại thì vào thẳng; từ trang **Tổng quan** bấm "Làm lại ngay" sẽ vào đúng môn đang xem). Một lần làm lại chỉ gồm câu của một môn, và "so với lần làm lại trước" cũng chỉ so trong cùng môn. Mỗi câu trong tập là một câu trong **một đề cụ thể** (có ghi tên đề), nên cùng một câu có thể xuất hiện nhiều lần nếu nó nằm trong nhiều đề.
 
 - Một lần làm lại là **một lượt nộp bài có thống kê**, không tính giờ. Trong lúc làm **không** có đáp án, giải thích hay nút đánh dấu.
 - Gọi s0 là tập hiện tại. Khi nộp: câu **đúng** rời tập, câu **sai** hoặc **bỏ trống** ở lại (Đúng/Sai đúng 3/4 mệnh đề vẫn là sai). Sau đó s0 là tập còn lại.
@@ -40,4 +40,4 @@ Mỗi học viên có một tập riêng, vào mục **Cần làm lại**. Mỗi
   và danh sách câu còn sai (đề nào, độ khó, đã sai bao nhiêu lần). Bấm câu để xem đáp án và lời giải ngay bên dưới.
 - Lượt làm lại nằm trong lịch sử ở trang **Tổng quan** (có nhãn "làm lại") nhưng không tính vào điểm trung bình các đề thi.
 
-Điểm, lượt làm và tập "Cần làm lại" của bạn tách riêng khỏi các học viên khác.
+Điểm, lượt làm và tập "Cần làm lại" của bạn tách riêng khỏi các học viên khác, và tập "Cần làm lại" còn tách theo môn.

@@ -97,11 +97,11 @@ một hàng lịch sử trước khi sửa, còn id của bản sao hiện hành
 | `POST` | `/api/attempts/start` | Body `{examId}`; bắt đầu hoặc tiếp tục lượt thi, trả `attemptId`, `expiresAt`, `serverNow` |
 | `POST` | `/api/attempts` | Body `{examId, answers[]}`; nộp và chấm, trả điểm và tutorial. Phải đã `start`; nộp trễ quá 30 giây → `409` |
 | `GET` | `/api/attempts/:id` | Kết quả một lượt đã nộp (chủ sở hữu hoặc Admin) |
-| `POST` | `/api/review/submit` | Nộp một lần làm lại tập: body `{"answers":[{"questionId":N,"selected":...}]}`; mọi câu phải đang trong tập, câu `selected: null` là bỏ trống (sai). Lưu thành lượt `kind = REVIEW`, trả điểm, kết quả từng câu và `report` |
-| `GET` | `/api/review-set` | Tập "Cần làm lại" của chính người gọi (không kèm đáp án). Mỗi mục là một **bản sao trong một đề**, có `examId` và `examTitle` |
+| `POST` | `/api/review/submit` | Nộp một lần làm lại tập của **một môn**: body `{"courseId":N,"answers":[{"questionId":N,"selected":...}]}` (`courseId` tùy chọn, thiếu thì suy ra từ các câu; gửi lẫn câu của nhiều môn mà không có `courseId` trả `400`, câu của môn khác `courseId` bị bỏ qua); mọi câu phải đang trong tập, câu `selected: null` là bỏ trống (sai). Lưu thành lượt `kind = REVIEW`, trả điểm, kết quả từng câu và `report` |
+| `GET` | `/api/review-set?courseId=` | Tập "Cần làm lại" của chính người gọi (không kèm đáp án); có `courseId` thì chỉ gồm câu của môn đó, không có thì mọi môn. Mỗi mục là một **bản sao trong một đề**, có `examId` và `examTitle` |
 | `PUT` | `/api/review-set/:questionId` | Body `{flagged}`; bật/tắt đánh dấu |
 | `GET` | `/api/stats/:studentId` | Mức nắm vững theo chủ đề/tag, `SUM(score)/SUM(max)` (chủ sở hữu hoặc Admin); dùng cho trang Tổng quan của Admin |
-| `GET` | `/api/progress/:studentId` | Mỗi môn một dòng `{id, code, name, approved, answered, mastery}` cho các tab của Tổng quan (chủ sở hữu hoặc Admin) |
+| `GET` | `/api/progress/:studentId` | Mỗi môn một dòng `{id, code, name, approved, answered, mastery, reviewCount}` cho các tab của Tổng quan (chủ sở hữu hoặc Admin) |
 | `GET` | `/api/progress/:studentId/courses/:courseId` | Tiến độ một môn (xem dưới bảng) |
 
 `GET /api/progress/:studentId/courses/:courseId` trả `{course, approved, answered, examAttempts, averagePercent, reviewCount, topics, weakestTopics, weakestTags, history}`. `topics` là `{id, name, orderIndex, hasSummary, approved, answered, mastery, lastAt, tags}` với `tags` là `{name, type, approved, answered, mastery}`. **Thành thạo** là điểm trung bình của lần trả lời gần nhất của từng câu đã gặp (các bản sao của một câu trong nhiều đề tính là một câu, lượt làm lại được tính), `null` khi chưa gặp câu nào. Yếu nhất chỉ xét chủ đề/tag đã gặp ít nhất 3 câu.

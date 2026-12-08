@@ -450,7 +450,7 @@ function courseProgressHtml(data, exams) {
     <section class="grid three" style="margin-bottom:18px">
       <div class="metric"><small>Đã gặp / câu đã duyệt</small><strong>${data.answered}/${data.approved}</strong><div class="muted" style="margin-top:6px">${coverage}% ngân hàng của môn</div></div>
       <div class="metric"><small>Điểm trung bình các đề thi</small><strong>${data.averagePercent == null ? "—" : `${Math.round(data.averagePercent)}%`}</strong><div class="muted" style="margin-top:6px">${data.examAttempts} lượt thi</div></div>
-      <div class="metric"><small>Câu cần làm lại</small><strong>${data.reviewCount}</strong><div style="margin-top:6px">${data.reviewCount ? `<a href="/exam-take.html?mode=review">Làm lại ngay →</a>` : `<span class="muted">Không còn câu nào</span>`}</div></div>
+      <div class="metric"><small>Câu cần làm lại</small><strong>${data.reviewCount}</strong><div style="margin-top:6px">${data.reviewCount ? `<a href="/exam-take.html?mode=review&courseId=${course.id}">Làm lại ngay →</a>` : `<span class="muted">Không còn câu nào</span>`}</div></div>
     </section>
     <section class="grid dash-grid">
       <div class="panel"><h2>Chủ đề</h2><p class="muted" style="margin:0 0 10px;font-size:13px">Thành thạo tính theo lần trả lời gần nhất của từng câu. Bấm một chủ đề để xem tag.</p>
@@ -805,10 +805,23 @@ async function examTakePage() {
   const reviewRun = mode === "review";
   const canFlag = mode === "exam"; // chỉ khi thi mới đánh dấu để làm lại
   let data;
+  let reviewCourse = null;
   if (reviewRun) {
-    const questions = await api("/api/review-set");
-    if (!questions.length) { document.querySelector("#exam-take").innerHTML = `<div class="panel empty">Chưa có câu nào cần làm lại. Câu làm sai hoặc câu bạn đánh dấu khi thi sẽ xuất hiện ở đây.</div><a class="btn secondary" href="/exams.html">Về danh sách đề</a>`; return; }
-    data = { exam: { title: "Làm lại các câu sai / đã đánh dấu", examType: "REVIEW" }, questions };
+    // Tập "cần làm lại" tách theo môn: chưa chọn môn thì chọn trước (tự vào luôn nếu chỉ một môn có câu cần làm lại).
+    const overview = await api(`/api/progress/${me.id}`);
+    const withItems = overview.filter(course => course.reviewCount > 0);
+    const requested = Number(params.get("courseId"));
+    reviewCourse = overview.find(course => course.id === requested) || (withItems.length === 1 ? withItems[0] : null);
+    const host = document.querySelector("#exam-take");
+    if (!withItems.length) { host.innerHTML = `<div class="panel empty">Chưa có câu nào cần làm lại. Câu làm sai hoặc câu bạn đánh dấu khi thi sẽ xuất hiện ở đây.</div><a class="btn secondary" href="/exams.html">Về danh sách đề</a>`; return; }
+    if (!reviewCourse) {
+      host.innerHTML = `<header class="page-head"><div><span class="eyebrow">Làm lại</span><h1>Chọn môn để làm lại</h1><p>Câu cần làm lại được tách theo môn học.</p></div></header>
+        <div class="course-tabs">${withItems.map(course => `<a class="course-tab" href="/exam-take.html?mode=review&courseId=${course.id}"><strong>${escapeHtml(course.code)}</strong><small>${escapeHtml(course.name.replace(/^.*? [–-] /, ""))}</small><span class="muted">${course.reviewCount} câu cần làm lại</span></a>`).join("")}</div>`;
+      return;
+    }
+    const questions = await api(`/api/review-set?courseId=${reviewCourse.id}`);
+    if (!questions.length) { host.innerHTML = `<div class="panel empty">Môn ${escapeHtml(reviewCourse.code)} chưa có câu nào cần làm lại.</div><a class="btn secondary" href="/exam-take.html?mode=review">Chọn môn khác</a>`; return; }
+    data = { exam: { title: "Làm lại · " + reviewCourse.code, examType: "REVIEW" }, questions };
   } else {
     if (!examId) throw new Error("Thiếu mã đề");
     data = await api(`/api/exams/${examId}`);
@@ -858,7 +871,7 @@ async function examTakePage() {
     try {
       if (reviewRun) {
         // Mọi câu trong lượt đều được gửi lên; câu bỏ trống tính là sai (ở lại trong tập).
-        const payload = { answers: data.questions.map(question => ({ questionId: question.id, selected: answers.has(question.id) ? answers.get(question.id) : null })) };
+        const payload = { courseId: reviewCourse.id, answers: data.questions.map(question => ({ questionId: question.id, selected: answers.has(question.id) ? answers.get(question.id) : null })) };
         const result = await api("/api/review/submit", { method: "POST", body: JSON.stringify(payload) });
         location.href = `/result.html?attemptId=${result.attempt.id}`;
         return;
@@ -920,7 +933,7 @@ async function resultPage() {
     <p class="${report.remaining ? "" : "muted"}">${report.remaining ? `Trong tập còn <strong>${report.remaining}</strong> câu cần làm lại.` : "Tập câu hỏi cần làm lại đã hết."}</p>
     ${report.byTopic.some(topic => topic.wrong) ? `<h3>Sai theo chủ đề</h3><div class="table-wrap"><table><thead><tr><th>Chủ đề</th><th>Sai / Tổng</th><th></th></tr></thead><tbody>${report.byTopic.filter(topic => topic.wrong).map(topic => `<tr><td>${escapeHtml(topic.topic)}</td><td><strong>${topic.wrong}</strong> / ${topic.total}</td><td>${topic.hasSummary ? `<button class="btn small secondary summary-open" type="button" data-id="${topic.topicId}" data-name="${escapeHtml(topic.topic)}">Ôn lý thuyết</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
     ${report.wrongItems.length ? `<h3>Câu còn sai (${report.wrongItems.length})</h3><div class="table-wrap"><table><thead><tr><th>Câu</th><th>Đề</th><th>Độ khó</th><th>Số lần đã sai</th></tr></thead><tbody>${report.wrongItems.map(item => `<tr><td><a href="#q-${item.questionId}" class="jump" data-target="q-${item.questionId}">${escapeHtml(item.preview)}</a></td><td>${escapeHtml(item.examTitle)}</td><td>${item.difficulty}/10</td><td>${item.timesWrong}</td></tr>`).join("")}</tbody></table></div>` : ""}
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${report.remaining ? `<a class="btn" href="/exam-take.html?mode=review">Làm lại tiếp</a>` : ""}<a class="btn secondary" href="/exams.html">Về danh sách đề</a></div></section>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${report.remaining ? `<a class="btn" href="/exam-take.html?mode=review${report.courseId ? `&courseId=${report.courseId}` : ""}">Làm lại tiếp</a>` : ""}<a class="btn secondary" href="/exams.html">Về danh sách đề</a></div></section>`;
   document.querySelector("#result").innerHTML = `${isReview ? `<h2 style="margin:0 0 12px">Kết quả làm lại tập câu hỏi</h2>` : ""}<section class="score-band"><div class="score-number">${data.attempt.score.toFixed(2)}</div><div><strong>${percent}% · ${data.maxScore} điểm tối đa</strong><div class="muted">${new Date(data.attempt.submittedAt).toLocaleString("vi-VN")}</div></div></section>${reportHtml}${data.results.map((item,index) => { const correct = item.score === 1; return `<details class="result-item ${correct ? "is-correct" : "is-incorrect"}" id="q-${item.questionId}" ${index===0 && !isReview?"open":""}><summary><span>Câu ${index+1} · ${item.score.toFixed(2)} điểm</span><span class="result-status ${correct ? "correct" : "incorrect"}" aria-label="${correct ? "Đúng" : "Sai"}">${correct ? "✓ Đúng" : "✗ Sai"}</span></summary><div class="result-body"><div class="question-content">${richText(item.content)}</div>${answerChoices(item)}${me.role === "ADMIN" || isReview ? "" : `<button class="btn small secondary" type="button" data-flag="${item.questionId}"></button>`}${tutorial(item)}</div></details>`; }).join("")}`;
   document.querySelectorAll(".summary-open").forEach(button => button.addEventListener("click", () => openSummary(Number(button.dataset.id), button.dataset.name)));
   document.querySelectorAll(".jump").forEach(link => link.addEventListener("click", event => { event.preventDefault(); const target = document.getElementById(link.dataset.target); if (target) { target.open = true; target.scrollIntoView({ behavior: "smooth", block: "start" }); } }));

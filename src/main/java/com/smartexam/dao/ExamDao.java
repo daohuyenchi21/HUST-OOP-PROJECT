@@ -206,16 +206,17 @@ public final class ExamDao {
 
     /**
      * Đề chứa riêng của học viên để lưu các lần làm lại tập câu hỏi (khóa ngoại của lượt thi cần một đề). Do học viên tạo nên không bao giờ
-     * được coi là đề đã phát hành (chỉ đề do Admin tạo mới hiện ở danh sách). Tạo khi cần.
+     * được coi là đề đã phát hành (chỉ đề do Admin tạo mới hiện ở danh sách). Mỗi (học viên, môn) có một đề chứa, tạo khi cần;
+     * các lượt làm lại cũ nằm trong đề chứa chưa có môn vẫn được tính theo môn của câu đầu tiên trong lượt.
      */
-    public long reviewContainer(long userId) {
+    public long reviewContainer(long userId, long courseId) {
         return database.transaction(c -> {
-            try (PreparedStatement s = c.prepareStatement("SELECT id FROM exams WHERE created_by=? ORDER BY id LIMIT 1")) {
-                s.setLong(1, userId);
+            try (PreparedStatement s = c.prepareStatement("SELECT id FROM exams WHERE created_by=? AND course_id=? ORDER BY id LIMIT 1")) {
+                s.setLong(1, userId); s.setLong(2, courseId);
                 try (ResultSet r = s.executeQuery()) { if (r.next()) return r.getLong(1); }
             }
-            try (PreparedStatement s = c.prepareStatement("INSERT INTO exams(title,exam_type,time_limit_sec,created_by,created_at) VALUES(?,?,?,?,?)", Statement.RETURN_GENERATED_KEYS)) {
-                s.setString(1, "Tập câu hỏi cần làm lại"); s.setString(2, "MIXED"); s.setInt(3, 0); s.setLong(4, userId); s.setString(5, Instant.now().toString());
+            try (PreparedStatement s = c.prepareStatement("INSERT INTO exams(title,exam_type,time_limit_sec,created_by,created_at,course_id) VALUES(?,?,?,?,?,?)", Statement.RETURN_GENERATED_KEYS)) {
+                s.setString(1, "Tập câu hỏi cần làm lại"); s.setString(2, "MIXED"); s.setInt(3, 0); s.setLong(4, userId); s.setString(5, Instant.now().toString()); s.setLong(6, courseId);
                 s.executeUpdate();
                 try (ResultSet r = s.getGeneratedKeys()) { r.next(); return r.getLong(1); }
             }

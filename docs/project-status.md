@@ -23,7 +23,7 @@ Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
 - 12 file tóm tắt lý thuyết IT3100 (`data/summaries/IT3100-oop/`, tách từ 12 slide, thêm phần lưu ý khi thi) đã nạp lên Neon bằng `tools\import_summaries.cmd`; bộ dựng markdown nay hiển thị đúng chữ đậm bao quanh mã nội dòng.
 - Tài liệu code truy cập Neon: [`design/neon-access.md`](design/neon-access.md); trang Quản lý đề có hàng câu hỏi thẳng cột.
 - Tạo đề theo thứ tự môn → chủ đề (trống là cả môn) → tag (đủ mọi tag), có thống kê số câu phù hợp; một đề chỉ thuộc một môn. Đề lưu `course_id` nên trang **Đề thi** gom theo môn.
-- Tổng quan của học viên chia theo môn → chủ đề → tag; thành thạo theo lần trả lời gần nhất của từng câu, độ phủ, yếu nhất (ngưỡng 3 câu). Admin giữ giao diện cũ. Cột `exams.course_id` tự thêm và điền môn cho đề cũ khi khởi động (**chưa chạy trên Neon**).
+- Tổng quan của học viên chia theo môn → chủ đề → tag; thành thạo theo lần trả lời gần nhất của từng câu, độ phủ, yếu nhất (ngưỡng 3 câu). Tập "Cần làm lại" tách theo môn (chọn môn trước khi làm lại, lượt làm lại và so sánh lần trước theo từng môn). Admin giữ giao diện cũ. Cột `exams.course_id` tự thêm và điền môn cho đề cũ khi khởi động (**chưa chạy trên Neon**).
 - Xem trước khi nhập câu hỏi: kiểm tra trước trả `preview` từng câu (mới/cập nhật/bỏ qua/lỗi), giao diện có bộ lọc, tìm kiếm và so sánh trước/sau cho câu cập nhật.
 - 88 test (SQLite + Postgres nhúng, hai người dùng ở tầng service và HTTP, migration độ khó).
 - Tài liệu theo vai trò: xem [`README.md`](README.md).
