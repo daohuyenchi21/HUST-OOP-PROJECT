@@ -36,7 +36,7 @@ Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
 2. **Độ khó trên Neon:** 87 câu IT3100 gốc vẫn thang cũ 1–3. Nạp lại để áp thang 1–10:
    `tools\make_exams.cmd --import data\banks\IT3100-oop\IT3100-oop.json --approve-imported`. Phải kèm `--approve-imported` (hoặc duyệt lại hàng loạt sau đó),
    vì đổi độ khó khiến câu `APPROVED` quay về `PENDING` và biến khỏi đề mới (xem [`operations/deploy.md`](operations/deploy.md) mục 5).
-3. **IT3080 (Mạng máy tính, 234 câu)** chưa nạp lên Neon. Các file `.txt` cũ trong `data/banks/IT3080/` chưa chấm lại độ khó, chỉ nên nhập bằng `.json`.
+3. **IT3080 (Mạng máy tính, 234 câu)** chưa nạp lên Neon (6 file tóm tắt lý thuyết đã có tại `data/summaries/IT3080/`). Các file `.txt` cũ trong `data/banks/IT3080/` chưa chấm lại độ khó, chỉ nên nhập bằng `.json`.
 4. **Trích thêm câu hỏi từ PDF:** khoảng 70 câu của đề 20232 (dạng ảnh) và các PDF 20202, 20211, 20222, 20231 chưa trích; bài tập tổng hợp còn các bài
    "Constructor chaining" (Bài 1–4) chưa chuyển thành câu hỏi.
 5. **Dockerfile** chạy được trên Render nhưng chưa từng build thử cục bộ (máy dev không có Docker).

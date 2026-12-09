@@ -122,12 +122,15 @@ câu mới luôn `PENDING`, chỉ câu `APPROVED` được tạo đề; câu có
 câu không có `id` bị bỏ qua nếu trùng nội dung; một câu lỗi không làm mất các câu đúng trong cùng file.
 Kiểm tra trước (`QuestionService.preview`, chạy đúng quy trình nhập nhưng không ghi DB) trả thêm `preview`: mỗi block là `NEW`/`UPDATE`/`SKIP`/`ERROR` kèm câu đã đọc, câu đang có (để so sánh trước/sau) và JSON gốc khi block không đọc được; tối đa 500 block mỗi file.
 
-### 6.2 Chủ đề (môn OOP IT3100)
+### 6.2 Chủ đề
 
-Mã topic theo slide `OOP23/Slide/Bai 01..12`: `OOP-01-TongQuan`, `OOP-02-JavaUML`, `OOP-03-TruuTuongDongGoi`, `OOP-04-KhoiTaoDT`,
+- **OOP (`IT3100`):** mã topic theo slide `OOP23/Slide/Bai 01..12`: `OOP-01-TongQuan`, `OOP-02-JavaUML`, `OOP-03-TruuTuongDongGoi`, `OOP-04-KhoiTaoDT`,
 `OOP-05-XayDungLop`, `OOP-06-KetTapKeThua`, `OOP-07-KyThuatKeThua`, `OOP-08-DaHinh`, `OOP-09-Generic`, `OOP-10-Exception`,
 `OOP-11-JavaFX`, `OOP-12-ClassDiagram`. Tag mẫu: loại đề `midterm`/`final`, kỹ năng `ly-thuyet`/`code-tracing`/`code-writing`.
 `examType` chỉ là nhãn gợi ý (giữa kỳ: chủ đề 01–07, cuối kỳ: 07–12); việc lọc chương dùng `topicIds`.
+- **Mạng máy tính (`IT3080`):** 6 chủ đề theo thứ tự 6 slide trong `data/summaries/IT3080/`: `NET-01-TongQuan` (Chương 1),
+`NET-02-TangVatLy` (Chương 2), `NET-03-TangLienKet` (Chương 3), `NET-04-TangMang` (Chương 4),
+`NET-05-TangGiaoVan` (Chương 5), `NET-06-TangUngDung` (Chương 6). *(Lưu ý: ngân hàng JSON hiện có trong `data/banks/IT3080/` vẫn đang dùng mã cũ ngược chiều 02↔06, 03↔05.)*
 
 ### 6.3 Sinh đề
 

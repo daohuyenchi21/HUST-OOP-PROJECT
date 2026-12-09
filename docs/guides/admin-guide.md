@@ -21,6 +21,7 @@ Nạp cả thư mục một lần từ dòng lệnh: tên file (bỏ `.md`) ph�
 ```bash
 tools/import_summaries.sh data/summaries/IT3100-oop --check   # chỉ kiểm tra, không ghi DB
 tools\import_summaries.cmd data\summaries\IT3100-oop        # Windows; đọc neon.env nên ghi vào Neon thật
+tools\import_summaries.cmd --course IT3080 data\summaries\IT3080 --check   # kiểm tra tóm tắt môn IT3080
 ```
 
 ## Nhập câu hỏi
@@ -113,6 +114,7 @@ Công cụ `make_exams` nhập ngân hàng, duyệt câu vừa nhập và tạo 
 | `data/banks/IT3100-oop/04-12.json` | 33 | Bổ sung từ các đề 20241/20221/20232 và bài tập tổng hợp; xem [`../reports/import-04-12.md`](../reports/import-04-12.md) |
 | `data/banks/IT3080/*.json` | 234 | Mạng máy tính |
 | `data/summaries/IT3100-oop/OOP-01…12-*.md` | 12 file | Tóm tắt lý thuyết từng chương OOP (nguồn: 12 slide), nạp bằng `import_summaries` |
+| `data/summaries/IT3080/NET-01…06-*.md` | 6 file | Tóm tắt lý thuyết 6 chương Mạng máy tính (nguồn: 6 slide), nạp bằng `import_summaries --course IT3080` |
 | `data/samples/*.json` | 20 + 60 | Dữ liệu mẫu cũ (`tools/build_oop_bank.js` tái tạo bộ 60 câu) |
 
 Các file `.txt` cũ trong `data/banks/IT3080/` chưa chấm lại độ khó; chỉ nên nhập bằng file `.json`.
