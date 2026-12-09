@@ -1,0 +1,633 @@
+{
+  "schema": 2,
+  "course": "IT3100",
+  "topic": "OOP-11-JavaFX",
+  "tags": [
+    "javafx-quiz",
+    "studocu"
+  ],
+  "questions": [
+    {
+      "id": "oop-javafx-q01",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 1",
+      "tags": [
+        "javafx",
+        "lifecycle",
+        "application-thread"
+      ],
+      "content": "Trong vòng đời của một ứng dụng JavaFX, phương thức nào được đảm bảo thực thi trên JavaFX Application Thread?",
+      "options": [
+        "init()",
+        "start() và stop()",
+        "Chỉ start()",
+        "Cả init(), start() và stop()"
+      ],
+      "answer": 1,
+      "solution": "start(Stage stage) là điểm bắt đầu chính của giao diện, bắt buộc chạy trên JavaFX Application Thread. stop() được gọi khi ứng dụng kết thúc cũng chạy trên luồng này. init() không chạy trên JavaFX Application Thread.",
+      "hint": "start() và stop() chạy trên JavaFX Application Thread, init() không.",
+      "analysis": "start() và stop() luôn được thực thi trên luồng ứng dụng JavaFX (JavaFX Application Thread).",
+      "reasoning": "init() không chạy trên FXAT; start() và stop() chạy trên FXAT.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Đáp án: start(Stage stage) là điểm bắt đầu chính của giao diện, bắt buộc chạy trên JavaFX Application Thread. stop() được gọi khi ứng dụng kết thúc cũng chạy trên luồng này. init() không chạy trên JavaFX Application Thread.",
+        "C": "Không phải đáp án.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q02",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 2",
+      "tags": [
+        "javafx",
+        "event",
+        "dispatch-chain"
+      ],
+      "content": "Khi một Event xảy ra, lộ trình \"Event Dispatch Chain\" được xây dựng trong giai đoạn nào?",
+      "options": [
+        "Target Selection",
+        "Event Capturing",
+        "Route Construction",
+        "Event Bubbling"
+      ],
+      "answer": 2,
+      "solution": "Route Construction là giai đoạn hệ thống xác định đường đi từ Stage (Gốc) đến Target node, xây dựng lộ trình phân bổ sự kiện.",
+      "hint": "Route Construction xác định đường đi từ gốc đến target.",
+      "analysis": "Giai đoạn Route Construction xây dựng lộ trình phân bổ sự kiện từ root đến target node.",
+      "reasoning": "Route Construction xác định đường phân bổ sự kiện trên Scene Graph.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Không phải đáp án.",
+        "C": "Đáp án: Route Construction là giai đoạn hệ thống xác định đường đi từ Stage (Gốc) đến Target node, xây dựng lộ trình phân bổ sự kiện.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q03",
+      "type": "MCQ",
+      "difficulty": 3,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 3",
+      "tags": [
+        "javafx",
+        "event",
+        "filter-handler"
+      ],
+      "content": "Đâu là sự khác biệt cốt lõi giữa Event Filter và Event Handler?",
+      "options": [
+        "Filter chỉ dùng cho chuột, Handler dùng cho bàn phím.",
+        "Filter thực hiện trong giai đoạn Bubbling, Handler trong giai đoạn Capturing.",
+        "Filter thực hiện từ Root đến Target, Handler thực hiện từ Target về Root.",
+        "Filter không thể gọi phương thức consume(), còn Handler thì có thể."
+      ],
+      "answer": 2,
+      "solution": "Filter thực hiện từ Root đến Target (giai đoạn Capturing), Handler thực hiện từ Target về Root (giai đoạn Bubbling). Câu D sai vì cả Filter cũng có thể gọi consume().",
+      "hint": "Filter: Root → Target; Handler: Target → Root.",
+      "analysis": "Filter hoạt động trong giai đoạn Capturing (từ gốc đến target), Handler hoạt động trong giai đoạn Bubbling (từ target về gốc).",
+      "reasoning": "Filter chạy từ Root đến Target, Handler chạy từ Target về Root.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Không phải đáp án.",
+        "C": "Đáp án: Filter thực hiện từ Root đến Target (giai đoạn Capturing), Handler thực hiện từ Target về Root (giai đoạn Bubbling). Câu D sai vì cả Filter cũng có thể gọi consume().",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q04",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 4",
+      "tags": [
+        "javafx",
+        "stage",
+        "style"
+      ],
+      "content": "Một Stage trong JavaFX có các style như DECORATED, UNDECORATED, TRANSPARENT, UNIFIED, UTILITY. Style nào tạo ra cửa sổ không có thanh tiêu đề và có nền trong suốt?",
+      "options": [
+        "StageStyle.DECORATED",
+        "StageStyle.UNDECORATED",
+        "StageStyle.TRANSPARENT",
+        "StageStyle.UTILITY"
+      ],
+      "answer": 2,
+      "solution": "StageStyle.TRANSPARENT tạo cửa sổ không viền, không thanh tiêu đề và nền trong suốt. UNDECORATED chỉ bỏ viền và thanh tiêu đề, nền vẫn là màu đặc. Một Stage chỉ khởi tạo với một style, nên không thể kết hợp UNDECORATED và TRANSPARENT.",
+      "hint": "Nền trong suốt chỉ có ở một style duy nhất.",
+      "analysis": "Cần hai đặc điểm: không thanh tiêu đề và nền trong suốt. TRANSPARENT đáp ứng cả hai; UNDECORATED chỉ đáp ứng đặc điểm đầu.",
+      "reasoning": "DECORATED có thanh tiêu đề. UNDECORATED bỏ thanh tiêu đề nhưng nền vẫn đặc. UTILITY là cửa sổ tiện ích có thanh tiêu đề gọn. TRANSPARENT vừa không trang trí vừa trong suốt.",
+      "explanations": {
+        "A": "DECORATED là cửa sổ thông thường, có thanh tiêu đề và viền.",
+        "B": "UNDECORATED bỏ thanh tiêu đề nhưng nền vẫn là màu đặc, không trong suốt.",
+        "C": "Đáp án: TRANSPARENT không có trang trí cửa sổ và nền trong suốt.",
+        "D": "UTILITY là cửa sổ tiện ích, vẫn có thanh tiêu đề (gọn hơn)."
+      }
+    },
+    {
+      "id": "oop-javafx-q05",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 5",
+      "tags": [
+        "javafx",
+        "scene-graph",
+        "branch-node"
+      ],
+      "content": "Trong cấu trúc Scene Graph, một Branch Node (Parent Node) có đặc điểm gì?",
+      "options": [
+        "Không bao giờ là Root node.",
+        "Luôn luôn là một UI Control.",
+        "Có thể chứa các Node con khác.",
+        "Là các lớp như Circle, Rectangle."
+      ],
+      "answer": 2,
+      "solution": "Branch Node (Parent) là các node có thể chứa các node khác, ví dụ: Group, Region, WebView.",
+      "hint": "Branch Node có thể chứa node khác.",
+      "analysis": "Branch Node là parent node, có thể chứa nhiều node con trong Scene Graph.",
+      "reasoning": "Branch Node (Parent) có thể chứa các Node con khác.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Không phải đáp án.",
+        "C": "Đáp án: Branch Node (Parent) là các node có thể chứa các node khác, ví dụ: Group, Region, WebView.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q06",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 6",
+      "tags": [
+        "javafx",
+        "layout",
+        "flowpane"
+      ],
+      "content": "Layout nào tự động đẩy phần tử con xuống dòng tiếp theo nếu không đủ không gian hiển thị?",
+      "options": [
+        "HBox",
+        "VBox",
+        "GridPane",
+        "FlowPane"
+      ],
+      "answer": 3,
+      "solution": "FlowPane có tính năng \"tự xuống dòng\". Nếu co nhỏ cửa sổ, các nút bấm sẽ tự động nhảy xuống hàng dưới thay vì bị mất đi. HBox chỉ có một hàng.",
+      "hint": "FlowPane tự xuống dòng khi không đủ không gian.",
+      "analysis": "FlowPane tự đẩy phần tử xuống dòng tiếp theo khi không đủ không gian.",
+      "reasoning": "FlowPane hỗ trợ tự xuống dòng, khác HBox (chỉ một hàng).",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Không phải đáp án.",
+        "C": "Không phải đáp án.",
+        "D": "Đáp án: FlowPane có tính năng \"tự xuống dòng\". Nếu co nhỏ cửa sổ, các nút bấm sẽ tự động nhảy xuống hàng dưới thay vì bị mất đi. HBox chỉ có một hàng."
+      }
+    },
+    {
+      "id": "oop-javafx-q07",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 7",
+      "tags": [
+        "javafx",
+        "fxml",
+        "controller"
+      ],
+      "content": "Khi kết nối FXML với Controller, annotation @FXML được sử dụng để làm gì?",
+      "options": [
+        "Khởi tạo đối tượng ngay lập tức khi ứng dụng chạy.",
+        "Đánh dấu các thuộc tính và phương thức để FXMLLoader có thể truy cập dù chúng ở dạng private.",
+        "Ép kiểu dữ liệu cho các Node.",
+        "Tự động tạo file CSS đi kèm."
+      ],
+      "answer": 1,
+      "solution": "@FXML đánh dấu các thuộc tính và phương thức để FXMLLoader có thể truy cập vào chúng nếu chúng ở dạng private, liên kết với ID trong file FXML.",
+      "hint": "@FXML cho phép FXMLLoader truy cập biến private.",
+      "analysis": "@FXML cho phép FXMLLoader truy cập vào các thuộc tính private của Controller bằng việc liên kết với ID trong FXML.",
+      "reasoning": "@FXML đánh dấu biến thuộc tính/phương thức để FXMLLoader truy cập dùng khi ở dạng private.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Đáp án: @FXML đánh dấu các thuộc tính và phương thức để FXMLLoader có thể truy cập vào chúng nếu chúng ở dạng private, liên kết với ID trong file FXML.",
+        "C": "Không phải đáp án.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q08",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 8",
+      "tags": [
+        "javafx",
+        "stage",
+        "scene"
+      ],
+      "content": "Đối tượng nào đóng vai trò là \"Cửa sổ\" (Window) chính chứa toàn bộ Scene graph trong JavaFX?",
+      "options": [
+        "Scene",
+        "Group",
+        "Stage",
+        "Application"
+      ],
+      "answer": 2,
+      "solution": "Stage là đối tượng cửa sổ cấp cao nhất, chứa toàn bộ Scene và Scene graph trong JavaFX.",
+      "hint": "Stage là cửa sổ chính, chứa Scene graph.",
+      "analysis": "Stage là đối tượng window chính, chứa Scene và toàn bộ Scene graph.",
+      "reasoning": "Stage là đối tượng cửa sổ cấp cao nhất trong JavaFX.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Không phải đáp án.",
+        "C": "Đáp án: Stage là đối tượng cửa sổ cấp cao nhất, chứa toàn bộ Scene và Scene graph trong JavaFX.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q09",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 9",
+      "tags": [
+        "javafx",
+        "event",
+        "consume"
+      ],
+      "content": "Trong mô hình xử lý sự kiện, nếu một Event Filter tại Node cha gọi phương thức consume(), điều gì sẽ xảy ra?",
+      "options": [
+        "Sự kiện vẫn tiếp tục đến Target node nhưng không quay lại.",
+        "Quá trình xử lý sự kiện lập tức kết thúc, không Node con nào nhận được nữa.",
+        "Chỉ các Event Handler tại Target node mới bị bỏ qua.",
+        "Ứng dụng sẽ ném ra ngoại lệ RuntimeException."
+      ],
+      "answer": 1,
+      "solution": "Khi Event Filter gọi consume(), sự kiện sẽ dừng lại ngay lập tức và không bao giờ đến được Target node.",
+      "hint": "consume() dừng sự kiện, không node con nào nhận được.",
+      "analysis": "Event Filter gọi consume() → sự kiện dừng lại, không đến target hoặc các node khác.",
+      "reasoning": "consume() trên Event Filter dừng sự kiện ngay lập tức.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Đáp án: Khi Event Filter gọi consume(), sự kiện sẽ dừng lại ngay lập tức và không bao giờ đến được Target node.",
+        "C": "Không phải đáp án.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q10",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 10",
+      "tags": [
+        "javafx",
+        "group",
+        "render"
+      ],
+      "content": "Thứ tự render của một Group node diễn ra như thế nào?",
+      "options": [
+        "Render Node cha trước, sau đó Render tất cả Node con đồng thời.",
+        "Render các Node con theo thứ tự trong list, Node nào thêm sau sẽ đè lên Node trước.",
+        "Render Node con có ID lớn nhất trước.",
+        "Group không có khả năng render, chỉ có tác dụng gom nhóm logic."
+      ],
+      "answer": 1,
+      "solution": "Group render các con theo thứ tự trong danh sách con, node được thêm vào sau sẽ ghi đè lên node được thêm vào trước (z-order theo thứ tự thêm vào).",
+      "hint": "Group render theo thứ tự danh sách, node sau đè lên trước.",
+      "analysis": "Group vẽ các node con theo thứ tự trong danh sách, node cuối cùng được vẽ trên cùng.",
+      "reasoning": "Group render các con theo thứ tự thêm vào, node sau được vẽ trên cùng.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Đáp án: Group render các con theo thứ tự trong danh sách con, node được thêm vào sau sẽ ghi đè lên node được thêm vào trước (z-order theo thứ tự thêm vào).",
+        "C": "Không phải đáp án.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q11",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 11",
+      "tags": [
+        "javafx",
+        "fxml",
+        "scene-builder"
+      ],
+      "content": "Để tích hợp mã nguồn JavaFX với công cụ Scene Builder, file đầu ra có định dạng là gì?",
+      "options": [
+        ".java",
+        ".class",
+        ".fxml",
+        ".css"
+      ],
+      "answer": 2,
+      "solution": "Scene Builder xuất ra file .fxml (XML-based), sử dụng để thiết kế giao diện trực quan.",
+      "hint": "Scene Builder xuất file .fxml.",
+      "analysis": "Scene Builder lưu giao diện đã thiết kế vào file .fxml.",
+      "reasoning": "Scene Builder xuất ra file có định dạng .fxml.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Không phải đáp án.",
+        "C": "Đáp án: Scene Builder xuất ra file .fxml (XML-based), sử dụng để thiết kế giao diện trực quan.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q12",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 12",
+      "tags": [
+        "javafx",
+        "control",
+        "region",
+        "inheritance"
+      ],
+      "content": "Lớp nào là lớp cơ sở chung gần nhất của các UI Control như Button, CheckBox, TextField?",
+      "options": [
+        "javafx.scene.layout.Region",
+        "javafx.scene.Parent",
+        "javafx.scene.control.Control",
+        "javafx.scene.Node"
+      ],
+      "answer": 2,
+      "solution": "Chuỗi kế thừa là Control extends Region extends Parent extends Node. Button, CheckBox, TextField... đều kế thừa Control, nên javafx.scene.control.Control là lớp cơ sở chung gần nhất. Region, Parent và Node cũng là tổ tiên nhưng ở xa hơn và còn dùng chung cho cả Pane, Chart.",
+      "hint": "Tên lớp nằm trong gói javafx.scene.control.",
+      "analysis": "Control là lớp cơ sở chung của các UI Control; Region, Parent, Node là các tổ tiên xa hơn.",
+      "reasoning": "Tìm lớp gần nhất mà mọi UI Control đều kế thừa, nằm trong gói control: Control.",
+      "explanations": {
+        "A": "Region là cha của Control nhưng cũng là cha của Pane và Chart, không phải lớp gần nhất của UI Control.",
+        "B": "Parent là tổ tiên xa hơn, chung cho mọi node có thể chứa node con.",
+        "C": "Đáp án: Control là lớp cơ sở chung gần nhất của các UI Control.",
+        "D": "Node là gốc của mọi thành phần trong Scene Graph, quá tổng quát."
+      }
+    },
+    {
+      "id": "oop-javafx-q13",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 13",
+      "tags": [
+        "javafx",
+        "layout",
+        "borderpane"
+      ],
+      "content": "Trong BorderPane, nếu vùng TOP không có thành phần con, không gian của nó sẽ ra sao?",
+      "options": [
+        "Vẫn giữ nguyên khoảng trống màu trắng.",
+        "Bị các vùng khác (Center, Left, Right) chiếm chỗ hoàn toàn.",
+        "Ứng dụng báo lỗi khi chạy.",
+        "Tự động thu nhỏ toàn bộ Stage."
+      ],
+      "answer": 1,
+      "solution": "Khi vùng TOP của BorderPane không có thành phần, các vùng còn lại (LEFT, CENTER, RIGHT) mở rộng lên phía trên để lấp đầy khoảng trống đó.",
+      "hint": "BorderPane TOP trong, CENTER mở rộng lên trên.",
+      "analysis": "BorderPane: nếu vùng TOP rỗng thì các vùng khác mở rộng chiếm chỗ của nó, không để lại khoảng trống.",
+      "reasoning": "BorderPane TOP rỗng → các vùng khác (CENTER...) chiếm đầy khoảng trống.",
+      "explanations": {
+        "A": "BorderPane không giữ chỗ trống cho vùng rỗng.",
+        "B": "Đáp án: vùng rỗng không chiếm chỗ, các vùng khác mở rộng lấp đầy.",
+        "C": "Vùng rỗng là trường hợp bình thường, không gây lỗi.",
+        "D": "Kích thước Stage không tự đổi theo vùng rỗng."
+      }
+    },
+    {
+      "id": "oop-javafx-q14",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 14",
+      "tags": [
+        "javafx",
+        "platform-exit",
+        "lifecycle"
+      ],
+      "content": "Phương thức Platform.exit() có tác dụng gì đặc biệt so với System.exit(0)?",
+      "options": [
+        "Nó tắt toàn bộ máy tính.",
+        "Nó chỉ đóng Stage hiện tại nhưng không tắt JVM.",
+        "Nó tắt JavaFX Application Thread một cách an toàn và cho phép phương thức stop() được gọi.",
+        "Nó không có khác biệt gì."
+      ],
+      "answer": 2,
+      "solution": "Platform.exit() là cách chính thức để dừng ứng dụng JavaFX: nó đóng ứng dụng một cách có trật tự và gọi phương thức stop() trước khi JVM kết thúc. System.exit(0) tắt JVM ngay nên stop() không được gọi.",
+      "hint": "Platform.exit() an toàn, cho phép stop() trước khi tắt JVM.",
+      "analysis": "Platform.exit() dùng để dừng JavaFX an toàn, gọi stop() trước khi đóng JVM.",
+      "reasoning": "Platform.exit() tắt JavaFX Application Thread an toàn và gọi stop() trước khi tắt JVM.",
+      "explanations": {
+        "A": "Không có phương thức nào tắt máy tính.",
+        "B": "Platform.exit() kết thúc cả ứng dụng JavaFX, không chỉ một Stage.",
+        "C": "Đáp án: dừng JavaFX có trật tự và cho phép stop() chạy.",
+        "D": "Có khác biệt: System.exit(0) không gọi stop()."
+      }
+    },
+    {
+      "id": "oop-javafx-q15",
+      "type": "MCQ",
+      "difficulty": 1,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 15",
+      "tags": [
+        "javafx",
+        "layout",
+        "gridpane"
+      ],
+      "content": "Layout GridPane quản lý các node con dựa trên cấu trúc nào?",
+      "options": [
+        "Danh sách liên kết.",
+        "Cây nhị phân.",
+        "Lưới gồm các hàng và các cột (Grid of rows and columns).",
+        "Chồng lớp (Stacking)."
+      ],
+      "answer": 2,
+      "solution": "GridPane sử dụng cấu trúc hàng và cột để sắp xếp các node con.",
+      "hint": "GridPane dùng lưới hàng và cột.",
+      "analysis": "GridPane dùng cấu trúc hàng và cột để đặt các node con.",
+      "reasoning": "GridPane dùng cấu trúc lưới hàng và cột.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Không phải đáp án.",
+        "C": "Đáp án: GridPane sử dụng cấu trúc hàng và cột để sắp xếp các node con.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q16",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 16",
+      "tags": [
+        "javafx",
+        "scene",
+        "constructor"
+      ],
+      "content": "Khi tạo một Scene mới, tham số nào là bắt buộc phải truyền vào hàm khởi tạo?",
+      "options": [
+        "Width và Height.",
+        "Title của ứng dụng.",
+        "Root object (một node cha).",
+        "Đường dẫn file CSS."
+      ],
+      "answer": 2,
+      "solution": "Scene yêu cầu một Root object (node cha) để khởi tạo. Width/Height không bắt buộc, Title thuộc về Stage.",
+      "hint": "Scene bắt buộc có Root object (node cha).",
+      "analysis": "Scene phải có Root object (một node cha) để khởi tạo.",
+      "reasoning": "Scene bắt buộc phải truyền Root object (node cha).",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Không phải đáp án.",
+        "C": "Đáp án: Scene yêu cầu một Root object (node cha) để khởi tạo. Width/Height không bắt buộc, Title thuộc về Stage.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q17",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 17",
+      "tags": [
+        "javafx",
+        "event",
+        "mouse"
+      ],
+      "content": "Sự kiện \"Mouse Clicked\" thuộc loại sự kiện nào sau đây?",
+      "options": [
+        "Background Event.",
+        "System Event.",
+        "Foreground Event (cần tương tác trực tiếp).",
+        "Hardware Error Event."
+      ],
+      "answer": 2,
+      "solution": "Mouse Clicked là sự kiện Foreground, yêu cầu tương tác trực tiếp từ người dùng (click chuột).",
+      "hint": "Mouse Clicked là sự kiện Foreground (tương tác trực tiếp).",
+      "analysis": "Mouse Clicked là sự kiện cần tương tác trực tiếp từ người dùng.",
+      "reasoning": "Mouse Clicked thuộc loại sự kiện Foreground.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Không phải đáp án.",
+        "C": "Đáp án: Mouse Clicked là sự kiện Foreground, yêu cầu tương tác trực tiếp từ người dùng (click chuột).",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q18",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 18",
+      "tags": [
+        "javafx",
+        "region",
+        "control",
+        "pane"
+      ],
+      "content": "Lớp Region trong JavaFX là lớp cha của những thành phần nào?",
+      "options": [
+        "Chỉ các loại hình học (Shapes).",
+        "Chart, Pane và Control.",
+        "Chỉ MediaView và ImageView.",
+        "Chỉ các hiệu ứng chuyển động (Animations)."
+      ],
+      "answer": 1,
+      "solution": "Region là lớp cha của các UI Control (Button, Label...), các Pane (HBox, GridPane...) và Chart. Shapes extends Node trực tiếp, không qua Region.",
+      "hint": "Region là cha của Chart, Pane và Control.",
+      "analysis": "Region là lớp cha của Chart, các Pane layout và các UI Control.",
+      "reasoning": "Region là lớp cha của Chart, Pane và Control.",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Đáp án: Region là lớp cha của các UI Control (Button, Label...), các Pane (HBox, GridPane...) và Chart. Shapes extends Node trực tiếp, không qua Region.",
+        "C": "Không phải đáp án.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q19",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 19",
+      "tags": [
+        "javafx",
+        "jdk-11",
+        "vm-arguments"
+      ],
+      "content": "Để chạy một ứng dụng JavaFX từ phiên bản Java SDK 11 trở lên trên Eclipse, bạn cần cấu hình thêm gì?",
+      "options": [
+        "Không cần gì vì nó đã tích hợp sẵn.",
+        "Thêm thư viện Swing.",
+        "Cấu hình VM Arguments (module-path và add-modules).",
+        "Cài đặt lại hệ điều hành."
+      ],
+      "answer": 2,
+      "solution": "Từ JDK 11, JavaFX được tách ra khỏi kho chứa JDK, nên cần cấu hình VM Arguments (--module-path và --add-modules) để chương trình biết tìm JavaFX.",
+      "hint": "JDK 11+ cấu hình VM Arguments (module-path, add-modules).",
+      "analysis": "Từ JDK 11, JavaFX không còn trong JDK, cần cấu hình module-path và add-modules.",
+      "reasoning": "JDK 11+ cấu hình VM Arguments (--module-path và --add-modules).",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Không phải đáp án.",
+        "C": "Đáp án: Từ JDK 11, JavaFX được tách ra khỏi kho chứa JDK, nên cần cấu hình VM Arguments (--module-path và --add-modules) để chương trình biết tìm JavaFX.",
+        "D": "Không phải đáp án."
+      }
+    },
+    {
+      "id": "oop-javafx-q20",
+      "type": "MCQ",
+      "difficulty": 2,
+      "topic": "OOP-11-JavaFX",
+      "course": "IT3100",
+      "source": "OOP JavaFX Quiz (studocu), Câu 20",
+      "tags": [
+        "javafx",
+        "event",
+        "bubbling"
+      ],
+      "content": "Trong giai đoạn \"Event Bubbling\", sự kiện di chuyển theo hướng nào?",
+      "options": [
+        "Từ Root Node đến Target Node.",
+        "Từ Target Node ngược lên Root Node.",
+        "Di chuyển ngang giữa các Node anh em.",
+        "Ngẫu nhiên."
+      ],
+      "answer": 1,
+      "solution": "Event Bubbling là sự kiện \"nổi bọt\" ngược lên từ Target Node về Root Node sau khi đã đến Target.",
+      "hint": "Event Bubbling: Target -> Root (nổi bọt lên).",
+      "analysis": "Event Bubbling: sự kiện di chuyển từ Target Node ngược lên Root Node.",
+      "reasoning": "Event Bubbling di chuyển từ target lên root (nổi bọt).",
+      "explanations": {
+        "A": "Không phải đáp án.",
+        "B": "Đáp án: Event Bubbling là sự kiện \"nổi bọt\" ngược lên từ Target Node về Root Node sau khi đã đến Target.",
+        "C": "Không phải đáp án.",
+        "D": "Không phải đáp án."
+      }
+    }
+  ]
+}
