@@ -57,7 +57,7 @@ Trên Linux/macOS dùng `tools/make_exams.sh`. Kiểm tra định dạng file tr
 
 ## 4. Render
 
-1. Render → **New → Web Service** → kết nối repo GitHub, chọn nhánh cần deploy.
+1. Render → **New → Web Service** → kết nối repo GitHub, chọn nhánh `main`.
 2. **Runtime:** Docker (dùng `Dockerfile` ở thư mục gốc). **Region:** cùng vùng với Neon (Singapore).
 3. **Environment Variables:** `DATABASE_URL` (chuỗi pooled của Neon) và `SMARTEXAM_ADMIN_PASSWORD` (cùng giá trị như `neon.env`; Render không đọc file này).
    `PORT` do Render tự cấp, app đã đọc sẵn.
@@ -73,8 +73,8 @@ nhưng câu hỏi đã được trích vào DB ngay lúc upload.
   Nhập lại ghi đè câu có cùng `id` (kể cả độ khó), không cần deploy lại Render; câu không đổi thì bị bỏ qua. Câu mới **và câu đã đổi nội dung**
   (kể cả chỉ đổi độ khó hay tag) đều về trạng thái chờ duyệt, nên thêm `--approve-imported` hoặc duyệt hàng loạt trên trang **Ngân hàng**. Chi tiết độ khó: [`../reference/difficulty.md`](../reference/difficulty.md).
 - **Tóm tắt lý thuyết mới:** sửa file trong `data/summaries/`, rồi chạy `tools\import_summaries.cmd data\summaries\IT3100-oop` (thêm `--check` để thử); không cần deploy lại. Cũng có thể tải từng file ở trang **Môn học** bằng tài khoản Admin.
-- **Render tự deploy mỗi lần push** lên nhánh `03-12-2026`, và migration chạy ngay trên Neon thật lúc app khởi động. Với thay đổi schema, hãy sao lưu (hoặc tạo nhánh Neon) **trước khi push**, không phải sau.
-- **Đổi code:** push lên nhánh đã nối với Render; Render build lại image. Tính năng mới (ví dụ nút duyệt hàng loạt, ô tên đề) chỉ xuất hiện
+- **Render tự deploy mỗi lần push** lên nhánh `main` (nhánh chính; Render → Settings → **Branch** phải đặt là `main`), và migration chạy ngay trên Neon thật lúc app khởi động. Với thay đổi schema, hãy sao lưu (hoặc tạo nhánh Neon) **trước khi push**, không phải sau.
+- **Đổi code:** push lên `main` (nhánh đã nối với Render); Render build lại image. Tính năng mới (ví dụ nút duyệt hàng loạt, ô tên đề) chỉ xuất hiện
   sau khi Render deploy xong. Khi khởi động, app tự nâng cấp schema (ví dụ nới ràng buộc độ khó lên 1–10).
 - **Nâng cấp lên mô hình "đề chứa bản sao" (một lần):** khi khởi động, app tự thêm cột/chỉ mục mới và **chép mỗi câu của mỗi đề thành bản sao**, rồi đổi liên kết của `exam_questions`, `answers` và tập "Cần làm lại" sang bản sao (một transaction, chạy lại không đổi gì). Với Neon, trước lần deploy đầu tiên của bản này nên tạo một **nhánh Neon** làm điểm khôi phục (Neon Console → Branches); migration dùng các câu SQL theo tập hợp nên rất nhanh (chạy thử trên Neon với 330 bản sao mất khoảng 0,5 giây). Chạy thử trước trên bản sao SQLite: `SMARTEXAM_DB=<bản-sao> mvn exec:java`.
 - **Môn của đề (một lần):** khi khởi động, app thêm cột `exams.course_id` và điền môn cho đề cũ từ môn của câu hỏi trong đề (một câu SQL theo tập hợp, chạy lại không đổi gì). Nên tạo nhánh Neon làm điểm khôi phục trước lần deploy này, như với migration bản sao câu hỏi.
@@ -96,7 +96,7 @@ nhưng câu hỏi đã được trích vào DB ngay lúc upload.
 | App không khởi động, log nói về `SMARTEXAM_ADMIN_PASSWORD` | Với Postgres thiếu, < 8 ký tự hoặc là `admin123` | Đặt biến môi trường hợp lệ trên Render |
 | Đăng nhập admin báo sai mật khẩu | Biến môi trường chỉ có tác dụng ở lần tạo DB đầu | Cập nhật mật khẩu trực tiếp trong bảng `users` |
 | Lọc độ khó "từ 6" thấy ít câu | Dữ liệu Neon còn thang cũ 1–3 | Nạp lại ngân hàng (mục 5) |
-| Chưa thấy nút duyệt hàng loạt / ô tên đề | Render chưa deploy bản mới | Deploy lại từ nhánh đã push |
+| Chưa thấy nút duyệt hàng loạt / ô tên đề | Render chưa deploy bản mới | Deploy lại từ `main` (kiểm tra Render đang theo dõi đúng nhánh) |
 | Build Render lỗi | `Dockerfile` chưa từng được build thử cục bộ | Gửi log build để sửa |
 
 ## 7. Kiểm thử

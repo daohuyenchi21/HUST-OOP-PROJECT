@@ -1,6 +1,6 @@
 # Tiến độ và việc còn lại
 
-Cập nhật 2026-12-09. Nhánh phát triển: `03-12-2026`. Bản chạy: <https://hust-oop-project.onrender.com/> (Render Free + Neon Postgres, Singapore).
+Cập nhật 2026-12-09. Nhánh chính: `main` (nhánh cũ `03-12-2026` đã gộp vào `main`, không còn dùng để deploy). Bản chạy: <https://hust-oop-project.onrender.com/> (Render Free + Neon Postgres, Singapore).
 
 ## Lịch sử các giai đoạn
 
@@ -30,7 +30,7 @@ Thiết kế chi tiết: [`design/architecture.md`](design/architecture.md).
 
 ## Việc còn lại
 
-0. **Lưu ý khi push:** Render theo dõi nhánh `03-12-2026`, nên **mỗi lần push đều tự deploy và chạy migration trên Neon thật** (đề chứa bản sao, `exams.course_id` đã chạy theo cách này). Muốn có điểm quay về thì sao lưu hoặc tạo nhánh Neon **trước khi push** một thay đổi schema (xem [`operations/deploy.md`](operations/deploy.md) mục 5). Bản sao lưu dữ liệu 2026-12-09 nằm ngoài repo (thư mục `neon-backups/` cạnh `PROJECT`, chứa mật khẩu băm của người dùng nên **không commit**).
+0. **Lưu ý khi push:** Render theo dõi nhánh `main`, nên **mỗi lần push đều tự deploy và chạy migration trên Neon thật** (đề chứa bản sao, `exams.course_id` đã chạy theo cách này). Muốn có điểm quay về thì sao lưu hoặc tạo nhánh Neon **trước khi push** một thay đổi schema (xem [`operations/deploy.md`](operations/deploy.md) mục 5). Bản sao lưu dữ liệu 2026-12-09 nằm ngoài repo (thư mục `neon-backups/` cạnh `PROJECT`, chứa mật khẩu băm của người dùng nên **không commit**).
 
 1. **Render:** xác nhận bản mới nhất (nút duyệt hàng loạt, ô tên đề) đã deploy; push chỉ có tác dụng nếu Render đang theo dõi nhánh đó.
 2. **Độ khó trên Neon:** 87 câu IT3100 gốc vẫn thang cũ 1–3. Nạp lại để áp thang 1–10:
